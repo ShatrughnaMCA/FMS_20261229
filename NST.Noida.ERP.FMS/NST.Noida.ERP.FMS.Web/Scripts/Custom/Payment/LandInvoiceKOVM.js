@@ -1,0 +1,724 @@
+﻿var InvoicePrototype = function () {
+    var self = this;
+    self.Id = ko.observable();
+    self.InvoiceRefId = ko.observable();
+    self.InvoiceCode = ko.observable();
+    self.BondTypeId = ko.observable();
+    self.DivisionId = ko.observable();
+    self.PartyId = ko.observable();
+    self.PartyCode = ko.observable();
+    self.JobNo = ko.observable();
+    self.WorkRefCode = ko.observable();
+    self.BondReferenceNo = ko.observable();
+    self.WorkDescription = ko.observable();
+    self.WorkCodeId = ko.observable();
+    self.EstimatedAmount = ko.observable();
+    self.BondAmount = ko.observable();
+    self.VariationAmount = ko.observable();
+    self.RevisedAmount = ko.observable();
+    self.TaxableAmount = ko.observable();
+    self.GSTAmount = ko.observable(0);
+    self.GrossAmount = ko.observable();
+   
+    self.StartDate = ko.observable();
+    self.EndDate = ko.observable();
+    self.CompletionDate = ko.observable();
+    self.ExtensionDate = ko.observable();
+    self.InvoiceNo = ko.observable();
+    self.BillNo = ko.observable();
+    self.DivisionRegisterNo = ko.observable();
+    self.OrderNo = ko.observable();
+    self.StatusId = ko.observable(1);
+    self.IsActive = ko.observable(true);
+    self.ProjectId = ko.observable();
+    self.OrderId = ko.observable();
+    self.FinancialYearCode = ko.observable();
+    self.Narration = ko.observable();
+    self.CreatedBy = ko.observable();
+    self.CreatedDate = ko.observable();
+    self.ModifiedBy = ko.observable();
+    self.ModifiedDate = ko.observable();
+    self.InvoiceDate = ko.observable();
+    self.OrderDate = ko.observable();
+    self.EMD = ko.observable();
+    self.EPF = ko.observable();
+    self.ESI = ko.observable();
+    self.CommissionRate = ko.observable();
+    self.EmployerCommision = ko.observable();
+    self.ApproverId = ko.observable();
+
+    self.VoucherCode = ko.observable();
+    self.VoucherRefId = ko.observable();
+    self.SanctionOfficer = ko.observable("FAO");
+    self.OfficerName = ko.observable();
+
+    self.DepartmentId = ko.observable();
+    self.Division = ko.observable();
+    self.DivisionCode = ko.observable();
+    self.BondType = ko.observable();
+    self.Status = ko.observable();
+    self.PartyName = ko.observable();
+    self.WorkCode = ko.observable();
+    self.WorkCodeDescription = ko.observable();
+    self.Message = ko.observable();
+    self.InvoiceRefCode = ko.observable("LAND");
+    self.Approver = ko.observable();
+
+    self.ApprovedBudget = ko.observable();
+    self.RevisedBudget = ko.observable();
+    self.BudgetAmount = ko.observable();
+    self.BudgetBalance = ko.observable();
+    self.EstimatedBalance = ko.observable();
+
+    self.ActionType = ko.observable();
+    self.UserRefId = ko.observable();
+
+    self.InvoicePartyList = ko.observableArray([]);
+};
+
+var InvoicePartyPrototype = function () {
+    var self = this;
+    self.Id = ko.observable();
+    self.InvoiceRefId = ko.observable();
+    self.InvoiceCode = ko.observable();
+    self.PartyId = ko.observable();
+    self.PartyCode = ko.observable();
+    self.PartyName = ko.observable();
+    self.PartyAddress = ko.observable();
+    self.BankName = ko.observable();
+    self.BranchAddress = ko.observable();
+    self.IFSC = ko.observable();
+    self.AccountNo = ko.observable();
+    self.MobileNo = ko.observable();
+    self.Email = ko.observable();
+    self.PAN = ko.observable();
+    self.GSTNo = ko.observable();
+    self.PayAmount = ko.observable();
+    self.Description = ko.observable();
+    self.Remarks = ko.observable();
+    self.IsActive = ko.observable();
+    self.CreatedOn = ko.observable();
+    self.CreatedBy = ko.observable();
+    self.ModifiedOn = ko.observable();
+    self.ModifiedBy = ko.observable();
+    self.UserRefId = ko.observable();
+};
+
+var InvoiceMasterVVM = function () {
+    var self = this;
+    self.InvoiceVM = ko.observable(new InvoicePrototype());
+    self.PartyVM = ko.observable(new InvoicePartyPrototype());
+    self.PartyList = ko.observableArray([]);
+    //self.PartyList.push(new InvoicePartyPrototype());
+    self.TotalAmountInWords = ko.observable();
+    self.TotalPartyAmount = ko.observable();
+
+    self.ActivePage = ko.observable("WorkOrder");
+    self.HeaderLabelText = ko.observable("Work/Supply Order");
+    self.BondLabelText = ko.observable("Contract Bond No");
+    self.ActionType = ko.observable();
+    self.IsOrderDocumentUploaded = ko.observable();
+
+    self.CBPartyName = ko.observable();
+    self.CBPartyCode = ko.observable();
+    self.PartyName = ko.observable();
+    self.PartyCode = ko.observable();
+
+    self.IsMultipleParty = ko.observable('FALSE');
+
+    self.DepartmentDropDownList = ko.observableArray(
+        [
+            { DivisionId: "1062", Division: "LAND", DivisionCode: "LAND", DepartmentId: 82 }
+        ]
+    );
+
+    self.BondTypeDropDownList = ko.observableArray(
+        [
+            { Value: "39", Text: "LAND", RefCode: "LAND" }
+        ]
+    );
+
+    self.SanctionOfficerDropDownList = ko.observableArray(
+        [
+            { Text: "FAO", Value: 'FAO' },
+            { Text: "SFAO", Value: 'SFAO' },
+            { Text: "FC", Value: 'FC' },
+            { Text: "CFAO", Value: 'CFAO' },
+            { Text: "OSD", Value: 'OSD' },
+            { Text: "DCEO", Value: 'DCEO' },
+            { Text: "ACEO", Value: 'ACEO' },
+            { Text: "CEO", Value: 'CEO' }
+        ]
+    );
+
+
+    self.InitializeManageWorkSupplyOrderPage = function () {
+        self.ActivePage("ManageWorkSupplyOrder");
+        self.InvoiceVM().OrderTypeId(2);
+        self.InvoiceVM().OrderType("Work Order");
+        self.HeaderLabelText("Work/Supply Order");
+
+        self.BindDivisionComboBox();
+        self.BindWorkCodeComboBox();
+        self.BindPartyComboBox();
+        self.BindComboBoxContractorBond();
+    };
+
+    self.InitializeInvoicePage = function (id) {
+        self.ActivePage("LandInvoice");
+        self.InvoiceVM().BondTypeId(39);
+        self.InvoiceVM().BondType("LAND");
+        self.HeaderLabelText("LAND INVOICE");
+
+        self.BindCurrentFinancialYear();
+        self.BindSanctionOfficerDropDownList();
+        self.BindDivisionComboBox();
+        self.BindWorkCodeComboBox();
+        self.BindPartyComboBox();
+        self.BindApproverComboBox();
+
+        if (id != undefined && id != "" && id != null && id > 0) {
+            self.ActionType("EDIT");
+            //self.GetWorkSupplyOrderDetailById(id);
+            self.GetVoucherInvoiceDetailById(id);
+        }
+        else {
+            self.ActionType("ADD");
+        }
+    };
+
+    self.InitializeInvoiceVPage = function (id) {
+        self.ActivePage("LandInvoiceV");
+        self.ActionType("VIEW");
+        self.BindCurrentFinancialYear();
+
+        self.GetVoucherInvoiceDetailById(id);
+    };
+
+    self.BindCurrentFinancialYear = function () {
+        $.get("/Common/GetFinanialYearListAsDataSource", function (data, status) {
+            var currentFY = data.Data.find(x => x.IsCurrentFinancialYear == true).FYYearCode;
+            var fyIndex = data.Data.findIndex(x => x.IsCurrentFinancialYear == true);
+            self.InvoiceVM().FinancialYearCode(currentFY);
+        });
+    };
+
+    self.InvoiceVM().BondTypeId.subscribe(function (item) {
+        if (self.ActionType() == "ADD") {
+            var _data = self.BondTypeDropDownList().find(x => x.Value == item);
+            self.HeaderLabelText(_data.Text);
+            self.InvoiceVM().InvoiceRefCode(_data.RefCode);
+        }
+
+    });
+
+    self.BindComputedOrderCode = ko.computed(function () {
+        if (self.ActionType() == "ADD") {
+            var ordno = self.InvoiceVM().OrderNo();
+            var sby = self.InvoiceVM().SanctionOfficer();
+            var dvzn = self.InvoiceVM().DivisionCode();
+            var sancdate = self.InvoiceVM().OrderDate();
+            var dt = new Date();
+
+            if (ordno == undefined || ordno == "" || ordno == null) {
+                ordno = "";
+            }
+            if (sby == undefined || sby == "" || sby == null) {
+                sby = "";
+            }
+            if (dvzn == undefined || dvzn == "" || dvzn == null) {
+                dvzn = "";
+            }
+            if (sancdate == undefined || sancdate == "" || sancdate == null) {
+                dt = new Date();
+            }
+            else {
+                dt = sancdate;
+            }
+            //var dtm = dt.getFullYear() + ("0" + (dt.getMonth() + 1)).slice(-2) + ("0" + dt.getDate()).slice(-2) + ("0" + dt.getHours()).slice(-2) + ("0" + dt.getMinutes()).slice(-2);
+            var dtm = dt.getFullYear() + ("0" + (dt.getMonth() + 1)).slice(-2) + ("0" + dt.getDate()).slice(-2);
+            var ordcode = ordno + "/" + sby + "/" + dvzn + "/" + dtm;
+
+            self.InvoiceVM().WorkRefCode(ordcode);
+            self.InvoiceVM().BondReferenceNo(ordcode);
+        }
+        else {
+            //to do
+        }
+    });
+
+    //self.BindFinancialYearDropDown = function () {
+    //    jQuery("#FinancialYearDropDown").kendoDropDownList({
+    //        //"dataBound": self.FinancialYearDropDownDataBoundEvent,
+    //        "dataSource": {
+    //            "type": "aspnetmvc-ajax",
+    //            "transport": { "read": { "url": "/Common/GetFinancialYearAsDataSource" } },
+    //            "pageSize": 999, "page": 0, "total": 0,
+    //            "serverPaging": true, "serverFiltering": true, "filter": [],
+    //            "schema": { "data": "Data", "total": "Total" }
+    //        },
+    //        "dataTextField": "FYYearCode",
+    //        "filter": "contains",
+    //        "height": 290,
+    //        "minLength": 3,
+    //        "dataValueField": "FYYearCode",
+    //        "optionLabel": "--select--"
+    //    });
+    //};
+
+    //self.FinancialYearDropDownDataBoundEvent = function (e) {
+    //    alert("fy bound event");
+    //}
+
+    self.BindSanctionOfficerDropDownList = function () {
+        jQuery("#SanctionOfficerDropDownList").kendoDropDownList({
+            "dataSource": {
+                "data": self.SanctionOfficerDropDownList()
+            },
+            "dataTextField": "Text",
+            "height": 290,
+            "minLength": 3,
+            "dataValueField": "Value",
+        });
+    };
+
+    self.BindPartyComboBox = function () {
+        jQuery("#PartyId").kendoComboBox({
+            "change": self.PartyComboBoxChangeEvent,
+            "dataSource": {
+                "type": "aspnetmvc-ajax",
+                "transport": { "read": { "url": "/Payment/GetPartyCodeDetailsAsDataSource" } },
+                "pageSize": 999, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+                "schema": { "data": "Data", "total": "Total" }
+            },
+            //"dataTextField": "PartyName",
+            "dataTextField": "PartyWithCode",
+            "dataValueField": "PartyId",
+            //"template": "<label>#=PartyName# [#=PartyCode#]</label>",
+            "filter": "contains",
+            "height": 290, "minLength": 3,
+            "placeholder": "--Select Party--"
+        });
+    };
+
+    self.PartyComboBoxChangeEvent = function (e, vm) {
+        if (self.PartyVM().PartyId() != "" && self.PartyVM().PartyId() != undefined) {
+            var pm = e.sender.dataSource.data().find(x => x.PartyId == e.sender._old);
+            self.PartyVM().PartyCode(pm.PartyCode);
+            self.PartyVM().PartyName(pm.PartyName);
+            self.PartyVM().BankName(pm.BankName);
+            self.PartyVM().IFSC(pm.IFSCode);
+            self.PartyVM().AccountNo(pm.PartyAcno);
+            self.PartyVM().PAN(pm.PanNo);
+            self.PartyVM().BranchAddress(pm.BranchName);
+            self.PartyVM().MobileNo(pm.MobileNo);
+            self.PartyVM().Email(pm.EmailId);
+            self.PartyVM().GSTNo(pm.GSTNo);
+            self.InvoiceVM().PartyCode(pm.PartyCode);
+            self.InvoiceVM().PartyName(pm.PartyName);
+        }
+        else {
+            self.PartyVM().PartyCode('');
+            self.PartyVM().PartyName('');
+        }
+    };
+
+    self.BindDivisionComboBox = function () {
+        jQuery("#DivisionId").kendoComboBox({
+            "change": self.DivisionComboBoxChangeEvent,
+            //"dataSource": {
+            //    "type": "aspnetmvc-ajax",
+            //    "transport": { "read": { "url": "/Common/GetDivisionListAsDataSource" } },
+            //    "pageSize": 999, "page": 0, "total": 0,
+            //    "serverPaging": true, "serverFiltering": true, "filter": [],
+            //    "schema": { "data": "Data", "total": "Total" }
+            //},
+            "dataSource": {
+                "data": self.DepartmentDropDownList()
+            },
+            "dataTextField": "Division",
+            "filter": "contains",
+            "height": 290,
+            "minLength": 3,
+            "dataValueField": "DivisionId",
+            "placeholder": "--select division--"
+        });
+    };
+
+    self.DivisionComboBoxChangeEvent = function (e) {
+        if (e.sender._old != "" && e.sender._old != undefined) {
+            var wc = e.sender.dataSource.data().find(f => f.DivisionId == e.sender._old);
+            self.InvoiceVM().DepartmentId(wc.DepartmentId);
+            self.InvoiceVM().Division(wc.Division);
+            self.InvoiceVM().DivisionCode(wc.DivisionCode);
+        }
+        else {
+            self.InvoiceVM().DepartmentId('');
+            self.InvoiceVM().Division('');
+            self.InvoiceVM().DivisionCode('');
+        }
+    };
+
+    self.BindWorkCodeComboBox = function () {
+        jQuery("#WorkCodeId").kendoComboBox({
+            "change": self.WorkCodeChangeEvent,
+            "dataSource": {
+                "type": "aspnetmvc-ajax",
+                "transport": { "read": { "url": "/Common/GetWorkcodeListAsDataSource" } },
+                "pageSize": 999, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+                "schema": { "data": "Data", "total": "Total" }
+            },
+            "dataTextField": "WorkCodeId",
+            "filter": "contains",
+            "height": 250,
+            "minLength": 3,
+            "dataValueField": "WorkId",
+            "placeholder": "--select workcode--",
+            "cascadeFrom": "DivisionId",
+            "cascadeFromField": "DivisionId"
+        });
+    };
+
+    self.WorkCodeChangeEvent = function (e) {
+        if (e.sender._old != "" && e.sender._old != undefined) {
+            var wc = e.sender.dataSource.data().find(f => f.WorkId == e.sender._old);
+            self.InvoiceVM().WorkCodeDescription(wc.WorkCodeDescription);
+            self.InvoiceVM().WorkCode(wc.WorkCodeId);
+
+            //$.get("/Payment/GetWorkCodeBudgetBalance", { workcodeId: wc.WorkId }, function (data, status) {
+            //    self.InvoiceVM().ApprovedBudget(data.ApprovedBudget);
+            //    self.InvoiceVM().RevisedBudget(data.RevisedBudget);
+            //    self.InvoiceVM().BudgetBalance(data.BudgetBalance);
+            //    self.InvoiceVM().EstimatedBalance(data.EstimatedBalance);
+            //});
+
+            $.ajax({
+                type: "GET",
+                dataType: "Json",
+                url: '/Payment/GetWorkCodeBudgetBalance',
+                data: { workcodeId: wc.WorkId },
+                contentType: 'application/json; charset=utf-8',
+                success: function (response) {
+                    if (response != undefined && response != '' && response != null) {
+                        self.InvoiceVM().ApprovedBudget(response.ApprovedBudget);
+                        self.InvoiceVM().RevisedBudget(response.RevisedBudget);
+                        self.InvoiceVM().BudgetBalance(response.BudgetBalance);
+                        self.InvoiceVM().EstimatedBalance(response.EstimatedBalance);
+                    }
+                    else {
+                        self.InvoiceVM().ApprovedBudget('');
+                        self.InvoiceVM().RevisedBudget('');
+                        self.InvoiceVM().BudgetBalance('');
+                        self.InvoiceVM().EstimatedBalance('');
+                    }
+                },
+                error: function (textStatus, errorThrown) {
+                    //alertify.error("Network Error, try again later.").dismissOthers();
+                    self.InvoiceVM().ApprovedBudget('');
+                    self.InvoiceVM().RevisedBudget('');
+                    self.InvoiceVM().BudgetBalance('');
+                    self.InvoiceVM().EstimatedBalance('');
+                }
+            });
+
+        }
+        else {
+            self.InvoiceVM().WorkCodeDescription('');
+            self.InvoiceVM().WorkCode('');
+            self.InvoiceVM().ApprovedBudget('');
+            self.InvoiceVM().RevisedBudget('');
+            self.InvoiceVM().BudgetBalance('');
+            self.InvoiceVM().EstimatedBalance('');
+        }
+    };
+
+    self.BindApproverComboBox = function () {
+        jQuery("#ApproverId").kendoComboBox({
+            "dataSource": {
+                "type": "aspnetmvc-ajax",
+                "transport": { "read": { "url": "/Common/GetApproverListAsDataSource", "data": self.FilterApproverByApplication } },
+                "pageSize": 999, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+                "schema": { "data": "Data", "total": "Total" }
+            },
+            "dataTextField": "FullName",
+            "dataValueField": "UserRefId",
+            "template": "<label>#=FullName# [#=UserName#]</label>",
+            "placeholder": "--select approver--",
+            "filter": "contains",
+            "height": 290,
+            "minLength": 3
+        });
+    };
+
+    self.FilterApproverByApplication = function () {
+        return { ApplicationId: 108, IsActive: true };
+    };
+
+    self.OrderDocumentChangeEvent = function (vvm, event) {
+        //var _file = event.target.files[0];// FileList object
+        //if (_file != undefined && _file.size > 0) {
+        //    self.IsOrderDocumentUploaded(true);
+        //    return true;
+        //}
+        //else {
+        //    self.IsOrderDocumentUploaded('');
+        //    alertify.error("Please upload scanned Invoice document.");
+        //    return false;
+        //}
+    };
+
+
+    self.SaveInvoiceDetail = function () {
+        if ($("#order-container").validationEngine('validate', { validateNonVisibleFields: false })) {
+            var flag = true;
+            if (self.ActionType() == "EDIT") {
+                self.InvoiceVM().StatusId(1);
+                var _orderDate = self.InvoiceVM().OrderDate();
+                var _startdDate = self.InvoiceVM().StartDate();
+                var _endDate = self.InvoiceVM().EndDate();
+                var _InvoiceDate = self.InvoiceVM().InvoiceDate();
+                if (_orderDate != undefined && _orderDate != '' && _orderDate != null && typeof (_orderDate) == 'string') {
+                    self.InvoiceVM().OrderDate(new Date(parseInt(_orderDate.replace('/Date(', ''))));
+                }
+                if (_startdDate != undefined && _startdDate != '' && _startdDate != null && typeof (_startdDate) == 'string') {
+                    self.InvoiceVM().StartDate(new Date(parseInt(_startdDate.replace('/Date(', ''))));
+                }
+                if (_endDate != undefined && _endDate != '' && _endDate != null && typeof (_endDate) == 'string') {
+                    self.InvoiceVM().EndDate(new Date(parseInt(_endDate.replace('/Date(', ''))));
+                }
+                if (_InvoiceDate != undefined && _InvoiceDate != '' && _InvoiceDate != null && typeof (_InvoiceDate) == 'string') {
+                    self.InvoiceVM().InvoiceDate(new Date(parseInt(_InvoiceDate.replace('/Date(', ''))));
+                }
+            }
+            var _workcodeId = self.InvoiceVM().WorkCodeId();
+            if (_workcodeId != null && _workcodeId != undefined && _workcodeId != "") {
+                var _balanceAmount = self.InvoiceVM().EstimatedBalance();
+                var _orderAmount = self.InvoiceVM().BondAmount();
+                flag = self.ActionType() != "VIEW" ? (parseFloat(_balanceAmount) >= parseFloat(_orderAmount)) : true;
+            }
+
+            var _action = self.ActionType() != "VIEW" ? "SAVEINVOICE" : "SAVESTATUS";
+            self.InvoiceVM().ActionType(_action);
+            //self.InvoiceVM().OrderCode(self.InvoiceVM().SupplyOrderName());//new added
+            if (flag) {
+                self.InvoiceVM().EstimatedAmount(self.InvoiceVM().BondAmount());
+                self.InvoiceVM().RevisedAmount(self.InvoiceVM().BondAmount());
+                self.InvoiceVM().InvoicePartyList(self.PartyList());
+                var _partyFlag = self.InvoiceVM().InvoicePartyList().length > 0 ? true : false;
+                if (_partyFlag) {
+                    $.ajax({
+                        url: '/Payment/SaveVoucherInvoiceMaster',
+                        type: "POST",
+                        data: ko.toJSON(self.InvoiceVM),
+                        contentType: 'application/json; charset=utf-8',
+                        success: function (response) {
+                            if (response != null && response != '') {
+                                if (response.Status == "FAILED") {
+                                    alertify.error(response.Message);
+                                }
+                                else {
+                                    alertify.alert('Voucher Invoice Info', response.Message, function () { window.location.reload(true); });
+                                }
+                            }
+                        }
+                    });
+                }
+                else {
+                    alertify.error("Please add Party information");
+                }
+                //var formData = new FormData($("#order-container").get(0));
+                //if (formData != null) {
+                //    $.ajax({
+                //        url: '/Payment/SaveVoucherInvoiceMaster',
+                //        type: "POST",
+                //        data: formData,
+                //        contentType: false,
+                //        enctype: 'multipart/form-data',
+                //        processData: false,
+                //        success: function (response) {
+                //            if (response != null && response != '') {
+                //                if (response.Status == "FAILED") {
+                //                    alertify.error(response.Message);
+                //                }
+                //                else {
+                //                    alertify.alert('Voucher Invoice Info', response.Message, function () { window.location.reload(true); });
+                //                }
+                //            }
+                //        }
+                //    });
+                //}
+            }
+            else {
+                alertify.error("WorkCode Budget balance is less than Order Amount.");
+            }
+        }
+        else {
+            $("#order-container").validationEngine({});
+        }
+    };
+
+    self.GetVoucherInvoiceDetailById = function (id) {
+        $.ajax({
+            type: "GET",
+            dataType: "Json",
+            url: '/Payment/GetVoucherInvoiceMasterById',
+            data: { Id: id },
+            contentType: 'application/json; charset=utf-8',
+            success: function (response) {
+                ko.mapping.fromJS(response, {}, self.InvoiceVM);
+                ko.mapping.fromJS(response.InvoicePartyList, {}, self.PartyList);
+                ko.mapping.fromJS(response.InvoicePartyList[0], {}, self.PartyVM);
+                if (response.InvoicePartyList.length > 1) {
+                    self.IsMultipleParty('TRUE');
+                }
+            },
+            error: function (textStatus, errorThrown) {
+                alertify.error("Network Error, try again later.").dismissOthers();
+            }
+        });
+    };
+
+    self.DownloadInvoiceDocument = function () {
+        var _id = self.InvoiceVM().Id();
+        if (_id != undefined && _id != "" && parseInt(_id) > 0) {
+            window.location.href = "/Report/DownloadVoucherInvoiceDetailById?id=" + self.InvoiceVM().Id();
+        }
+    };
+
+    self.ApproveWorkSupplyOrderDetail = function () {
+        self.InvoiceVM().StatusId(2);
+        self.InvoiceVM().Remarks("APPROVED");
+        self.SaveWorkSupplyOrder();
+    };
+
+    self.RejectWorkSupplyOrderDetail = function () {
+        self.InvoiceVM().StatusId(3);
+        self.InvoiceVM().Remarks("REJECTED");
+        self.SaveWorkSupplyOrder();
+    };
+
+    self.InvoiceVM().OrderNo.subscribe(function (number) {
+        if (self.ActivePage() == "WorkOrder") {
+            if (number != undefined && number != "" && parseInt(number) > 0) {
+                $.ajax({
+                    type: "post",
+                    dataType: "Json",
+                    url: '/Payment/ValidateWorkSupplyOrder',
+                    data: ko.toJSON(self.InvoiceVM()),
+                    contentType: 'application/json; charset=utf-8',
+                    success: function (response) {
+                        if (response.Status == "EXIST") {
+                            alertify.success("This Order No is already saved forWork/Supply Order.");
+                        }
+                    },
+                    error: function (textStatus, errorThrown) {
+                        alertify.error("Network Error, try again later.").dismissOthers();
+                    }
+                });
+            }
+        }
+    });
+
+    self.ComputedGrossAmount = ko.computed(function () {
+        var _TaxableAmount = parseFloat(0);  
+        var _GrossAmount = parseFloat(0);
+
+        var _partyList = self.PartyList();
+
+        //if (self.InvoiceVM().TaxableAmount() != null && self.InvoiceVM().TaxableAmount() != undefined) {
+        //    if (!isNaN(self.InvoiceVM().TaxableAmount())) {
+        //        _GrossAmount += parseFloat(self.InvoiceVM().TaxableAmount());
+        //    }
+        //}
+        //if (self.InvoiceVM().GSTAmount() != null && self.InvoiceVM().GSTAmount() != undefined) {
+        //    if (!isNaN(self.InvoiceVM().GSTAmount())) {
+        //        _GrossAmount += parseFloat(self.InvoiceVM().GSTAmount());
+        //    }
+        //}
+
+        if (_partyList != null && _partyList.length > 0) {
+            for (var i = 0; i < _partyList.length; i++) {
+                if (!isNaN(_partyList[i].PayAmount())) {   
+                    _GrossAmount += parseFloat(_partyList[i].PayAmount());
+                }
+            }
+        }
+
+        self.InvoiceVM().BondAmount(_GrossAmount.toFixed(2));
+        self.InvoiceVM().TaxableAmount(_GrossAmount.toFixed(2));
+        self.InvoiceVM().GrossAmount(_GrossAmount.toFixed(2));                        
+        self.TotalPartyAmount(parseFloat(_GrossAmount).toFixed(0));
+        self.TotalAmountInWords(UtilityJS.INRInWords(parseFloat(_GrossAmount).toFixed(0)) + " Only");
+        return false;
+    });
+
+    self.AddInvoicePartyName = function () {
+        var flag = true;
+        if (self.PartyVM().PartyId() == undefined || self.PartyVM().PartyId() == "" || self.PartyVM().PartyId() == null) {
+            flag = false;
+            alertify.error("Please select Party Name.");
+            return false;
+        }
+        if (self.PartyVM().PayAmount() == undefined || self.PartyVM().PayAmount() == "" || self.PartyVM().PayAmount() == null) {
+            flag = false;
+            alertify.error("Please enter party payable amaount.");
+            return false;
+        }
+        if (flag) {
+            var _party = new InvoicePartyPrototype();
+            ko.mapping.fromJS(self.PartyVM(), {}, _party);
+            if (self.PartyList().length == 0) {  
+                self.PartyList.push(_party);  
+                self.PartyVM(new InvoicePartyPrototype());    
+                jQuery("#PartyId").data("kendoComboBox").text('');
+
+                self.InvoiceVM().PartyId(_party.PartyId());
+                self.InvoiceVM().PartyCode(_party.PartyCode());
+            }
+            else {
+                var dp = self.PartyList().filter(x => x.PartyId() == _party.PartyId());
+
+                if (dp != undefined && dp != null && dp.length > 0) {
+                    alertify.error("This party already added");
+                    return false;
+                }
+                else {
+                    self.PartyList.push(_party);
+                    self.InvoiceVM().PartyId(_party.PartyId());
+                    self.InvoiceVM().PartyCode(_party.PartyCode());
+                }
+                self.PartyVM(new InvoicePartyPrototype());
+                jQuery("#PartyId").data("kendoComboBox").text('');
+            } 
+        }  
+    };
+
+    self.RemovePartyName = function (emp) {
+        self.PartyList.remove(emp);
+    };
+
+    self.RejectButtonClickAction = function () {
+        alertify.confirm('VOUCHER INVOICE', 'Are You sure to reject this invoice?', function () { self.RejectVoucherInvoice(); }, function () { alertify.error('Canceled'); });
+    };
+
+    self.RejectVoucherInvoice = function () {
+        self.InvoiceVM().ActionType("SAVESTATUS");
+        self.InvoiceVM().StatusId(3);
+        $.ajax({
+            url: '/Payment/SaveVoucherInvoiceMaster',
+            type: "POST",
+            data: ko.toJSON(self.InvoiceVM),
+            contentType: 'application/json; charset=utf-8',
+            success: function (response) {
+                if (response != null && response != '') {
+                    if (response.Status == "FAILED") {
+                        alertify.error(response.Message);
+                    }
+                    else {
+                        alertify.alert('VOUCHER INVOICE', response.Message, function () { window.location.reload(true); });
+                    }
+                }
+            }
+        });
+    };
+};

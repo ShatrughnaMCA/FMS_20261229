@@ -1,0 +1,203 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Ddpartment Mapping";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .textalign {
+        text-align: right;
+    }
+
+    .k-link.k-pager-nav.k-state-disabled {
+        pointer-events: all !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .col-rejected {
+        background-color: red;
+        color: #fff;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .col-md-2.col-20 {
+        max-width: 20% !important;
+        flex: 20% !important;
+    }
+
+    .col-md-2.col-28 {
+        max-width: 28% !important;
+        flex: 28% !important;
+    }
+
+    .col-md-2.col-12 {
+        max-width: 12% !important;
+        flex: 12% !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .col-md-2.col-22 {
+        max-width: 22% !important;
+        flex: 22% !important;
+    }
+
+    .col-md-2.col-23 {
+        max-width: 12% !important;
+        flex: 12% !important;
+    }
+    .fa.fa-trash{
+        cursor : pointer;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="row m-0 bdr-btm-green">
+        <div class="col-md-12 p-0 d-block">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">User Department Mapping</h1>
+            <div class="text-right d-inline-block float-right">
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row m-0" id="">
+        <div class="col-md-3 pl-0">
+            <label>User Name</label>
+            <input id="UserComboBox" class="full-width rounded-0" style="flex:auto;" data-bind="value: _vvm.UserVM().UserRefId" />
+        </div>
+        <div class="col-md-3 col-xs-12">
+            <label>Department</label>
+            <input id="DepartmentComboBox" class="full-width rounded-0" data-bind="value: _vvm.UserVM().DepartmentId" />
+        </div>
+        <div class="col-md-3 pl-0">
+
+        </div>
+        <div class="col-md-3 pl-0 pr-0 text-right">
+            <label style="visibility:hidden;width:100%;">Search Button</label>
+            <input type="button" class="btn btn-success btn-sm btn-submit text-uppercase" style="min-width:50%" value="Add" data-bind="click: _vvm.AddUserDepartmet" />
+        </div>
+    </div>
+
+    <div class="row m-0">
+        <div class="col-md-12 p-0 mt-2 k-content">
+            <div id="MenuGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                         data: _vvm.UsersMappedDepartmentList,
+                          columns: [
+                                  { field:'UserRefId()', title: 'Id', width:'7%'},
+                                  { field:'UserName()', title: 'Username', width:'10%'},
+                                  { field:'FullName()', title: 'Name'},
+                                  { field:'Mobile()', title: 'Mobile',width:'10%',style:'text-align: center'},
+                                  { field:'Email()', title: 'Email'},
+                                  { field:'UserProfile()', title: 'Profile',width:'13%'},
+                                  { field: 'Department()', title: 'Department',width:'15%'},
+                                  {  title: 'Action',width: '5%'}
+                         ],
+                         noRecords: {template: 'No Records Found.'},
+                         rowTemplate: 'userDepartmentTemplate',
+                         useKOTemplates: true,
+                         scrollable: true
+                         }">
+            </div>
+            <script id="userDepartmentTemplate" type="text/html">
+                <tr class="header">
+                    <td class="forrelative">
+                        <span data-bind="text: UserRefId"></span>
+                    </td>
+                    <td class="forrelative">
+                        <span data-bind="text:UserName"></span>
+                    </td>
+                    <td class="forrelative">
+                        <span data-bind="text: FullName"></span>
+                    </td>
+                    <td class="text-center">
+                        <span data-bind="text: Mobile"></span>
+                    </td>
+
+                    <td class="text-center">
+                        <span data-bind="text: Email"></span>
+                    </td>
+                    <td>
+                        <span data-bind="text: UserProfile()"></span>
+                    </td>
+                    <td class="text-center">
+                        <span data-bind="text: Department"></span>
+                    </td>
+                    <td class="text-center">
+                        <span data-bind="click: _vvm.RemoveDepartmentFromList"><i class="fa fa-trash"></i></span>
+                    </td>
+                </tr>
+            </script>
+        </div>
+    </div>
+
+    @*<div class="row">
+        <div class="col-md-12 mt-3 mb-5 text-center">
+            <input type="button" class="btn btn-danger" style="min-width:120px;" value="CLEAR" data-bind="click: _vvm.ClearInputFields" />
+            <input type="button" class="btn btn-primary" style="min-width:120px;" value="SAVE" data-bind="click: _vvm.SaveUserDepartment" />
+        </div>
+    </div>*@
+</div>
+
+<script src="~/Scripts/Custom/Home/AppUserKOVM.js"></script>
+
+<script type="text/javascript">
+
+    var _vvm = new UserMasterVVM();
+    ko.applyBindings(_vvm, document.getElementById('user-form'));
+    $("#user-form").validationEngine('attach');
+    
+    _vvm.InitializeDepartmentMapping();
+   
+
+    function AdditionalData() {
+        var appId = $("#ApplicationComboBox").data("kendoComboBox").value();
+        var roleId = $("#RoleComboBox").data("kendoComboBox").value();
+        return {
+            ApplicationId: appId,
+            RoleId: roleId
+        };
+    }
+
+    $("#btnSearch").click(function () {
+        $('#UsersKendoGrid').data('kendoGrid').dataSource.read();
+
+    });
+
+
+    //function GridDataBoundColumnAutofitEvent(e) {
+    //    for (var i = 0; i < this.columns.length; i++) {
+    //        this.autoFitColumn(i);
+    //    }
+    //}
+</script>
+
+
+
+

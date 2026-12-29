@@ -1,0 +1,280 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Manage Allocation";
+    var YearId = ViewBag.YearId;
+}
+<style>
+    .topSpace {
+        padding-top: 2%;
+    }
+
+    .leftSpace {
+        padding-left: 7%;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .colorExp {
+        color: blue;
+    }
+
+    .hiddendiv {
+        display: none;
+    }
+    .lbl-view{
+        cursor:pointer;
+        color:blue;
+    }
+    .k-grid>.lbl-view>.k-icon{
+        font-size:14px;
+    }
+    .k-grid a{
+        color:blue;
+    }
+    .k-icon.k-icon-24 {
+        font-size: 22px; /* Sets icon size to 32px */
+    }
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+    .btn-custom{
+        padding:4px 40px;
+    }
+    .k-grid .k-pager-sizes .k-widget.k-dropdown.k-header {
+        width: auto;
+    }
+    .btn.btn-sm {
+        padding: .15rem .5rem;
+        margin-top:8px;
+    }
+    a.k-button {
+        background: #7dc34a !important;
+        border-radius: 0;
+        color: #ffffff;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+</style>
+
+<form id="budget-container" class="manage-allocation page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row ml-0 mr-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Budget Allocation Information</h1>
+                <div class="text-right d-inline-block float-right">
+                    <a id="a-add-budget" href="/Budget/Allocation" target="_blank" class="btn btn-success btn-sm btn-submit text-uppercase">Add Budget Allocation</a>
+                </div>
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="value: _vvm.BudgetVM().FinancialYearCode">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 pl-0 pr-0">
+        <div class="row p-0">
+            <div class="col-md-3" data-bind="">
+                <label>Division</label>
+                <div data-bind="value: _vvm.BudgetVM().DivisionId">
+                    <input id="DivisionDropDownList" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().DivisionId" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Budget Type</label>
+                <div data-bind="value: _vvm.BudgetVM().BudgetTypeId">
+                    <input class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: _vvm.BudgetTypeDropDownList, dataTextField   :'BudgetTypeName', dataValueField  :'BudgetTypeId', value: _vvm.BudgetVM().BudgetTypeId, filter: 'contains', optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label>Work Code</label>
+                <div data-bind="value: _vvm.BudgetVM().WorkCodeId">
+                    <input id="WorkCodeComboBox" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().WorkCodeId" />
+                </div>
+            </div>
+            <div class="col-md-3 text-right">
+                <label style="visibility:hidden;width:100%;margin-bottom:4px;">Search Button</label>
+                <input type="button" value="Back" data-bind="click:$root.Back" class="btn btn-custom btn-cancel text-uppercase" style="width:49%; float:left;" />
+                <input type="submit" value="Search" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _vvm.SearchBudgetAllocations" style="width:49%; float:right;" />
+            </div>
+        </div>
+       
+    </div>
+    <div class="col-12 pl-0 pr-0">
+        <div class="row m-0 mt-3">
+            <div class="col-12 k-content pl-0 pr-0">
+                <div id="AllocatedBudged"></div>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script src="~/Scripts/lib/knockout/knockout.mapping-latest.js"></script>
+<script src="~/Scripts/Custom/Budget/ManageAllocation.js"></script>
+
+<script type="text/javascript">
+    var yearId = '@ViewBag.YearId' == '' ? '' : '@ViewBag.YearId';
+
+    var _vvm = new BudgetAllocationVVM();
+    ko.applyBindings(_vvm, document.getElementById('budget-container'));
+    _vvm.DisplayBasicData();
+
+    $("#btnUploadBudget").on("click", function () {
+        $("#FailedUploadData").hide();
+        $("#uploadErrorHead").hide();
+        $("#uploadFile").val('');
+        $(".popup-upload-document").data("kendoWindow").center();
+        $(".popup-upload-document").data("kendoWindow").open();
+        //$(".popup-upload-document").data("kendoWindow").pin();
+    })
+
+    //$('#btn-close-upload-window').click(function () {
+    //    $(".popup-upload-document").data("kendoWindow").close();
+    //});
+
+    $('#btnUploadExcelFile').click(function () {
+        UploadExcel();
+    });
+
+    $('.popup-upload-document').kendoWindow({
+        modal: true,
+        title: "Import Budget",
+        visible: false,
+        position: {
+            top: 60, // or "100px"
+            left: "15%"
+        },
+        width: "80%",
+        height: "70%"
+    });
+
+    $(document).ready(function () {
+
+        //_vvm.displayBudgetOnEdit(yearId);
+        $("#FailedUploadData").hide();
+        $("#uploadErrorHead").hide();
+    });
+
+   
+
+    function ViewAllocationBudget(e) {
+        //e.preventDefault();
+
+        //var dataItem = this.dataItem($(e.currentTarget).closest("tr"));
+        //alert(dataItem);
+        //var YearId = self.FinancialYear().Id();
+        //window.location.href = "/Budget/Edit?id=" + budget.Id + "&YearId=" + YearId;
+    }
+
+    var result = window.location.hash.substring(1);
+    if (result)
+        Common.DisplaySuccess("Data Saved Successfully");
+
+
+    function UploadExcel() {
+        //var idfile = $("#uploadFile").val();
+        if (validateDoc()) {
+            var formData = new FormData($('#documentform').get(0));
+            formData.append("uploadFile", $('#uploadFile')[0].files[0]);
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: formData,
+                url: '/Budget/ImportBulkBudgetData',
+                success: function (result) {
+                    if (result.length > 0) {
+                        $("#FailedUploadData").data("kendoGrid").dataSource.data(result);
+                        $("#uploadFile").val('');
+                        $("#FailedUploadData").show();
+                        $("#uploadErrorHead").show();
+                    }
+                    else {
+                        $('#upload-window').data("kendoWindow").close();
+                        alertify.success("File uploaded successfully.");
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    //alert(ajaxRequest.responseText);
+                    alertify.error("Something is wrong, try again later");
+                }
+            });
+        }
+    }
+
+
+    function validateDoc() {
+        var flag = true;
+        var File = document.getElementById('uploadFile');
+        // VALIDATE OR CHECK IF ANY FILE IS SELECTED.
+        if (File.files.length > 0) {
+
+            // THE TOTAL FILE COUNT.
+            var SumOfTotalFileSize = 0;
+            // RUN A LOOP TO CHECK EACH SELECTED FILE.
+            for (var i = 0; i <= File.files.length - 1; i++) {
+                var FileName = File.files.item(i).name;      // THE NAME OF THE FILE.
+                var FileSize = File.files.item(i).size / 1024;      // THE SIZE OF THE FILE.
+                //var extension = File.files.item(i).value.substr((File.files.item(i).value.lastIndexOf('.') + 1)); //Extension
+                var extension = FileName.split('.').pop();
+                if (extension.toLowerCase() == "xlsx") {
+                    flag = true;
+                }
+                else {
+                    alertify.error("Only Excel file allowed.");
+                    return flag = false;;
+                }
+                if (SumOfTotalFileSize == 0) {
+                    SumOfTotalFileSize = (FileSize);
+                }
+                else {
+                    SumOfTotalFileSize = SumOfTotalFileSize + (FileSize);
+                }
+                //if (FileSize < 10) {
+                //    alertify.error(" Min 10kb file size is allowed");
+                //    $("#documentfiles").val('');
+                //    return flag = false;;
+                //}
+                //if (FileSize > 15000) {
+                //    alertify.error(" Max 5Mb file size is allowed");
+                //    $("#documentfiles").val('');
+                //    return flag = false;
+                //}
+            }
+        }
+        else {
+            alertify.error('Please select a file.')
+            return flag = false;
+        }
+        return flag;
+    }
+</script>
+

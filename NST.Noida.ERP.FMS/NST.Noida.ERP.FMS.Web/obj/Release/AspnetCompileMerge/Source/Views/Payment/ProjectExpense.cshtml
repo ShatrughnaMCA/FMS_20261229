@@ -1,0 +1,89 @@
+﻿@using Kendo.Mvc.Extensions;
+@using Kendo.Mvc.UI;
+@{
+    ViewBag.Title = "ProjectExpense";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .hyperlink{
+        color:blue;
+    }
+</style>
+<div class="content-area" style="margin-bottom:20px;">
+    <div class="col-12 page-spcaing">
+        <div class="page-title d-block bdr-btm-green">
+            <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0 pr-0">Manage Booking</h1>
+        </div>
+    </div>
+    <div class="row mt-2 mx-0">
+        <div class="tab-content full-width page-spcaing py-0">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="k-content">
+                        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.PMSModel.BookingVM>()
+                                               .Name("gridDocumentDetails")
+                                               .Columns(columns =>
+                                               {
+                                                   columns.Bound(c => c.BookingId).Hidden(true);
+                                                   columns.Bound(c => c.BookingNo).Title("Booking No");
+                                                   columns.Bound(c => c.VoucherNumber).Title("Expense Voucher");
+                                                   columns.Bound(c => c.Department).Title("Department");
+                                                   columns.Bound(c => c.WorkDepartment).Title("Sub Department");
+                                                   columns.Bound(c => c.ProjectName).Title("Project");
+                                                   columns.Bound(c => c.VendorName).Title("Vendor");
+                                                   columns.Bound(c => c.BookingId).Title("Action").ClientTemplate("#if(VoucherCode == null){#<a target='_blank' style='color:blue;cursor: -webkit-grab; cursor: grab;' onclick='javascript:CreateExpense(#=BookingId#);' >Creat Expense</a>#}else{#<a target='_blank' style='color:blue;cursor: -webkit-grab; cursor: grab;' onclick='javascript:EditExpense(#=BookingId#);' >Edit</a> | <a target='_blank' style='color:blue;cursor: -webkit-grab; cursor: grab;' onclick='javascript:ViewExpense(#=BookingId#);' >View</a> #}#");
+                                               })
+                                               .AutoBind(true)
+                                               .Pageable(pageable => pageable.Enabled(true).Refresh(true).PageSizes(true).ButtonCount(5).Input(true))
+                                               .DataSource(dataSource =>
+                                               {
+                                                   dataSource.Ajax().ServerOperation(true)
+                                                           .Read(read => read.Action("GetBookingList", "Payment"))
+                                                           .Model(m => m.Id(n => n.BookingId));
+                                               })
+                        )
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function CreateExpense(id) {
+        window.location.href = "/Payment/AddBookingExpenseVoucher" + "?BookingId=" + id + "&EntryType=A";
+    }
+    function EditExpense(id) {
+        window.location.href = "/Payment/AddBookingExpenseVoucher" + "?BookingId=" + id + "&EntryType=E";
+    }
+    function ViewExpense(id) {
+        window.location.href = "/Payment/AddBookingExpenseVoucher" + "?BookingId=" + id + "&EntryType=V";
+    }
+
+    var result = window.location.hash.substring(1);
+    if (result != null) {
+        var resultArray = result.split("$");
+
+        if (resultArray[2] == 2) {
+            if (resultArray[0]) {
+                Common.DisplaySuccess('Expense Voucher for Booking No: ' + resultArray[1] + ' generated successfully.');
+            }
+        }
+        else if (resultArray[2] == 3) {
+            if (resultArray[0]) {
+                Common.DisplaySuccess('Expense Voucher for Booking No: ' + resultArray[1] + ' updated successfully.');
+            }
+        }
+        else {
+            if (resultArray[2] == 0) {
+                Common.DisplaySuccess('Expense Voucher for booking No: ' + resultArray[1] + ' rejected');
+            }
+            //else if (resultArray[2] == 1) {
+            //    Common.DisplaySuccess('Expense Voucher ' + resultArray[1] + ' approved successfully.');
+            //}
+            //else if (resultArray[2] == 3) {
+            //    Common.DisplayError('Duplicate Data cannot be saved.');
+            //}
+        }
+    }
+</script>

@@ -1,0 +1,591 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Manage Budget Estimation";
+    var YearId = ViewBag.YearId;
+    var approverId = ViewBag.ApproverId;
+    var approver1 = ViewBag.Approver1;
+    var approver2 = ViewBag.Approver2;
+    var approver3 = ViewBag.Approver3;
+    var approver4 = ViewBag.Approver4;
+    var approveStatus = ViewBag.approveStatus;
+    var rejectStatus = ViewBag.rejectStatus;
+    var waitStatus = ViewBag.waitStatus;
+    var adimnId = ViewBag.AdminId;
+    var UserName = ViewBag.UserName;
+    var IsClosed = ViewBag.IsClosed;
+    var RoleId = ViewBag.RoleId;
+}
+<style>
+   
+    .cursur {
+        cursor: pointer;
+    }
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+    #BudgetEstimationKendoGrid,.k-grid{
+        overflow-x: auto !important;
+    }
+    .td-small{
+        /*font-size:small !important;*/
+    }
+    .k-grid{
+        font-size: 11px !important;
+    }
+</style>
+<form id="AllocationGrid" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row ml-0 mr-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Manage Budget Estimation</h1>
+                <div class="text-right d-inline-block float-right pt-2">
+                    <a id="a-add-budget" href="/Budget/Estimation" target="_blank" class="btn btn-success btn-sm btn-submit text-uppercase">Add Budget Estimation</a>
+                </div>
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="value: _vvm.BudgetVM().FinancialYear">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        <div class="row p-0" data-bind="">
+            <div class="col-md-3">
+                <label>Division</label>
+                <div data-bind="value: _vvm.BudgetVM().DivisionId">
+                    <input id="DivisionDropDownList" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().DivisionId" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Budget Type</label>
+                <div data-bind="value: _vvm.BudgetVM().BudgetTypeId">
+                    <input id="BudgetTypeDropDownList" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().BudgetTypeId" />
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label>Work Code</label>
+                <div data-bind="value: _vvm.BudgetVM().WorkCodeId">
+                    <input id="WorkCodeDropDownList" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().WorkCodeId" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden">Button</label>
+                <input type="button" class="btn btn-sm btn-submit btn-success" value="Search" data-bind="click: _vvm.SearchBudgetEstimationDetail" />
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 p-0">
+        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BudgetEstimationDetailVM>()
+                .Name("BudgetEstimationKendoGrid")
+                .Columns(columns =>
+                {
+                    columns.Bound(e => e.Division).Title("Division").Width(130);
+                    columns.Bound(e => e.BudgetType).Title("Budget Type").Width(250);
+                    columns.Bound(e => e.WorkCode).Title("WorkCode").Width(120);
+                    columns.Bound(e => e.WorkCodeDescription).Title("Description").Width(500).HtmlAttributes(new { @class="td-small"});
+                    columns.Bound(e => e.LyProposedAmount).Title("LY Approved").Width(130);
+                    columns.Bound(e => e.LyRevisedAmount).Title("LY Revised").Width(130);
+                    columns.Bound(e => e.ProposedAmount).Title("Proposed Amount").Width(130);
+                    //columns.Bound(e => e.Id).Title("Approval Status")
+                    //.ClientTemplate("#if(LastApproverStatus == '" + ViewBag.approveStatus + "'){#<div class=''>Approved By : <I><B>#= LastApproverName#</B></I></div>#}else if(LastApproverStatus == '" + ViewBag.rejectStatus + "'){#<div class=''>Rejected By <I><B>#= LastApproverName#</B></I></div>#}else if(LastApproverStatus == '" + ViewBag.waitStatus + "'){#<div class=''><I><B>Waiting for APPROVAL</B></I></div>#}else {#<div class=''><I><B>Not Sent for APPROVAL</B></I></div>#}#")
+                    //.Width(240);
+
+                    //columns.Bound(e => e.Id).Title("Approval view").ClientTemplate("<a onclick='javascript: ApprovaView(#=Id#)'><i class='fa fa-eye font-weight-normal cursur colorExp'></i></a>").Width(70).Filterable(false).Sortable(false);
+
+                })
+                .ToolBar(tools => tools.Excel())
+                .Excel(excel=>excel.FileName("BudgetEstimation.xlsx").Filterable(true).AllPages(true))
+                .Scrollable().Sortable().Filterable().AutoBind(true)
+                .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10,50, 100, 500, 1000 }).ButtonCount(5).Input(true))
+                .DataSource(source =>
+                {
+                    source.Custom()
+                    .ServerFiltering(true)
+                    .ServerPaging(true)
+                    .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                    .Transport(transport => { transport.Read(read => read.Action("GetBudgetEstimationDetailAsDataSource", "Budget").Data("AdditionalData")); })
+                    .Schema(schema => { schema.Data("Data").Total("Total"); })
+                    .Sort(s => s.Add(o => o.Id).Descending())
+                    .PageSize(10);
+                })
+        )
+    </div>
+
+    <div class="row">
+        <div class="col-sm-8 col-sm-offset-4">
+            <div class="modal fade" id="SetRemarkPopUp" role="dialog" style="padding-top: 13%; padding-right: 13%">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="modal-dialog modal-md">
+                            <div class="modal-content">
+                                <div class="modal-header" style="padding-left: 32%;">
+                                    <h4 class="modal-title" id="headerRemark">ADD REMARK</h4>
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                </div>
+                                <div class="modal-body" style="overflow: unset;">
+                                    <div class="forms">
+                                        <form id="formRemark">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <div class="col-md-12">
+                                                        <div class="col-md-12" style="position:center">
+                                                            <label class="s-label font-weight-bold">Remarked by : </label>
+                                                            <label class="l-label d-block pb-1 full-width">@UserName</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="col-md-12" style="position:center">
+                                                            <label class="s-label font-weight-bold">Remark : </label><br />
+                                                            <textarea id="txtRemark" class="form-control full-width rounded-0 mb-1 validate[required]" type="text"></textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mx-0 mt-3">
+                                                <div class="col-12 text-center page-spacing">
+                                                    <div class="btn-wrap pb-3">
+                                                        <input title="Cancel" type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" />
+                                                        <input type="submit" value="Approve" class="btn btn-custom btn-submit text-uppercase" data-bind="click: $root.ApprovalRejection" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/Scripts/Custom/Budget/BudgetEstimationKOVM.js"></script>
+
+<script type="text/javascript">
+    var approved = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_APPROVED)';
+    var rejected = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_REJECTED)';
+    var waiting_for_approval = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_WAITING)';
+
+    var _vvm = new BudgetEstimationVVM();
+    ko.applyBindings(_vvm, document.getElementById('AllocationGrid'));
+   
+    _vvm.InitializeManageEstimationPage();
+
+    var gridRowCount = 0;
+
+    var yearId = '@ViewBag.YearId' == '' ? '' : '@ViewBag.YearId';
+
+    $(document).ready(function () {
+        
+        //$("#BudgetGridData").data("kendoGrid").dataSource.pageSize(100);
+    });
+
+    function AdditionalData() {
+        return {
+            FinancialYear: _vvm.BudgetVM().FinancialYear(),
+            DivisionId: _vvm.BudgetVM().DivisionId(),
+            BudgetTypeId: _vvm.BudgetVM().BudgetTypeId(),
+            WorkCodeId: _vvm.BudgetVM().WorkCodeId()
+        };
+    }
+
+    function AdditionalDataApprover() {
+        //var FinancialYearId = parseInt(_vvm.FinancialYear().Id() == undefined ? 0 : _vvm.FinancialYear().Id());
+        //var DepartmentId = parseInt(_vvm.BudgetVM().DepartmentId() == undefined ? 0 : _vvm.BudgetVM().DepartmentId());
+        //var WorkCircleId = parseInt(_vvm.BudgetVM().WorkCircleId() == undefined ? 0 : _vvm.BudgetVM().WorkCircleId());
+
+        //return {
+        //    FinancialYearId: FinancialYearId,
+        //    DepartmentId: DepartmentId,
+        //    WorkCircleId: WorkCircleId
+        //};
+    }
+    
+    var checkedIds = {};
+    var checkCount = 0;
+    //on click of the checkbox:
+    $('#BudgetGridData').on('click', '.budgets', function () {
+        // calculate row count
+        gridRowCount = 0;
+        var grid = $("#BudgetGridData").data("kendoGrid");
+        for (var i = 0; i < grid.dataSource.total(); i++) {
+            var dataRow = grid.dataSource.data()[i];
+            if (dataRow.ApproverL1Name == "")
+                ++gridRowCount;
+        }
+
+        var checked = this.checked,
+            row = $(this).closest("tr"),
+            grid = $("#BudgetGridData").data("kendoGrid"),
+            dataItem = grid.dataItem(row);
+
+        if (!checked) {
+            $('#masterCheckBox').attr('checked', false); // Unchecks it
+        }
+
+        checkedIds[dataItem.Id] = checked;
+        if (checked) {
+            ++checkCount;
+            dataItem.IsVisible = true;
+            //-select the row
+            row.addClass("k-state-selected");
+        } else {
+            --checkCount;
+            dataItem.IsVisible = false;
+            //-remove selection
+            row.removeClass("k-state-selected");
+        }
+        if (checkCount == gridRowCount) {
+            $('#masterCheckBox').prop('checked', 'checked');
+        }
+        else {
+            $('#masterCheckBox').prop('checked', false);
+        }
+    });
+
+    function ApprovaView(Id) {
+        var YearId = _vvm.FinancialYear().Id();
+        var url = "/DigitalSign/EstimatedBudget?id=" + Id + "&YearId=" + YearId;
+        window.location.href = url;
+        //$("#myModalBodyDiv1").load(url, function () {
+        //    $("#myModal").modal("show");
+        //});
+    }
+
+    //on dataBound event restore previous selected rows:
+    function onDataBound(e) {
+        if ('@approverId' == '@adimnId')
+            this.hideColumn(7);
+        if ('@IsClosed' == 'False') {
+            this.hideColumn(5);
+        }
+        var view = this.dataSource.view();
+        for (var i = 0; i < view.length; i++) {
+            if (checkedIds[view[i].Id] || view[i].IsVisible == true) {
+                    this.tbody.find("tr[data-uid='" + view[i].uid + "']")
+                        .addClass("k-state-selected")
+                        .find(".budgets")
+                        .attr("checked", "checked");
+            }
+        }
+
+        var masterCbChecked = $("#masterCheckBox").is(':checked');
+        var grid = $("#BudgetGridData").data("kendoGrid");
+
+        if(!masterCbChecked)
+        {
+            checkedIds = {};
+        }
+        if (masterCbChecked) {
+            var count = 0;
+            for (var i = 0; i < grid.dataSource.total(); i++) {
+                var dataRow = $("#BudgetGridData").data("kendoGrid").dataSource.data()[i];
+                if (dataRow.ApproverL1Name == "") {
+                    var elementRow = grid.table.find(".budgets")[count];
+                    if (elementRow != null) {
+                        var checked = elementRow.checked,
+                            row = $(elementRow).closest("tr"),
+                            dataItem = grid.dataItem(grid.tbody.find("tr").eq(i));
+                        if (masterCbChecked && dataItem != null && dataItem.ApproverL1Name == "") {
+                            checkedIds[dataItem.Id] = masterCbChecked;
+                            //-select the row
+                            elementRow.checked = true;
+                            row.addClass("k-state-selected");
+                            dataRow.IsVisible = true;
+                        } else {
+                            //-remove selection
+                            elementRow.checked = false;
+                            row.removeClass("k-state-selected");
+                            dataRow.IsVisible = false;
+                        }
+                    }
+                    ++count;
+                }
+            }
+        }
+    }
+
+    //function checkAll(ele) {
+    //    gridRowCount = 0;
+    //    var grid = $("#BudgetGridData").data("kendoGrid");
+    //    for (var i = 0; i < grid.dataSource.total(); i++) {
+    //        var dataRow = grid.dataSource.data()[i];
+    //        if (dataRow.ApproverL1Name == "")
+    //            ++gridRowCount;
+    //    }
+    //    var state = $(ele).is(':checked');
+    //    var grid = $("#BudgetGridData").data("kendoGrid");
+    //    //grid.dataSource.pageSize(grid.dataSource.total());
+    //    //grid.dataSource.read();
+    //    //grid.refresh();
+
+    //    if (state == false)
+    //        checkCount = 0;
+    //    else
+    //        checkCount = gridRowCount;
+
+    //    checkedIds = {};
+    //    var count = 0;
+
+
+    //    //for (var i = 0; i < grid.dataSource.total(); i++) {
+    //    //    var dataRow = $("#BudgetGridData").data("kendoGrid").dataSource.data()[i];
+    //    //    //if (dataRow.ApproverL1Name == "") {
+
+    //    //        var elementRow = grid.table.find(".budgets")[i];
+    //    //        if (elementRow != null) {
+    //    //            var checked = elementRow.checked,
+    //    //                row = $(elementRow).closest("tr"),
+    //    //                dataItem = grid.dataItem(grid.tbody.find("tr").eq(i));
+
+    //    //            if (state) {
+
+    //    //                //-select the row
+    //    //                if (dataItem.ApproverL1Name == "") {
+    //    //                    checkedIds[dataItem.Id] = state;
+    //    //                    elementRow.checked = true;
+    //    //                    row.addClass("k-state-selected");
+    //    //                    dataRow.IsVisible = true;
+    //    //                }
+    //    //            } else {
+    //    //                //-remove selection
+    //    //                delete checkedIds[dataItem.Id];
+    //    //                elementRow.checked = false;
+    //    //                row.removeClass("k-state-selected");
+    //    //                dataRow.IsVisible = false;
+    //    //            }
+    //    //        }
+    //    //        ++count;
+    //    //    //}
+
+    //    //    //mark for paging
+    //    //    if (dataRow != null) {
+    //    //        if (state) {
+    //    //            if (dataRow.ApproverL1Name == "") {
+    //    //                dataRow.IsVisible = true;
+    //    //            }
+    //    //        } else {
+    //    //            dataRow.IsVisible = false;
+    //    //        }
+    //    //    }
+
+    //    //};
+
+    //    // set back to 50 page size
+    //    //grid.dataSource.pageSize(100);
+    //    //$("#BudgetGridData").data("kendoGrid").dataSource.pageSize(50);
+    //}
+
+    function dataBoundApprover() {
+        var dataSource = this.dataSource;
+        this.element.find('tr.k-master-row').each(function () {
+            var row = $(this);
+            var data = dataSource.getByUid(row.data('uid'));
+            if (!data.get('NoOfWorkCode')) {
+                row.find('.k-hierarchy-cell a').css({ opacity: 0, cursor: 'default' }).click(function (e) { e.stopImmediatePropagation(); return true; });
+            }
+        });
+    }
+
+    var isAllChecked = false;
+    var selected = false;
+
+    $('#ApproverData').on("click", ".Parentbudgets", function (e) {
+
+        selected = $(this).is(':checked');
+
+        var checked = this.checked,
+            row = $(this).closest("tr"),
+            grid = $("#ApproverData").data("kendoGrid"),
+            dataItem = grid.dataItem(row);
+
+        var grid = $("#ApproverData").data("kendoGrid");
+        grid.expandRow("tr[data-uid='" + dataItem.uid + "']");
+
+        isAllChecked = true;
+
+        var data = 'div#ApproverCircle_' + dataItem.WorkCircleId;
+
+        if (selected == true) {
+
+            var check = $('.k-detail-row').find('td.k-detail-cell').find(data).find('tbody').find('[type="checkbox"]').prop('checked', 'checked');
+            $('.k-detail-row').find('td.k-detail-cell').find(data).find('tbody').find('tr').addClass("k-state-selected");
+            $.each($(data).data("kendoGrid").dataSource.data(), function (index, val) {
+                val.IsChecked = true;
+            });
+        }
+        else {
+            var check = $('.k-detail-row').find('td.k-detail-cell').find(data).find('tbody').find('[type="checkbox"]').prop('checked', false);
+            $('.k-detail-row').find('td.k-detail-cell').find(data).find('tbody').find('tr').removeClass("k-state-selected");
+            $.each($(data).data("kendoGrid").dataSource.data(), function (index, val) {
+                val.IsChecked = false;
+            });
+        }
+    });
+
+    function checkChildRow(e) {
+        var checked = e.checked,
+            row = $(e).closest("tr");
+        if (e.checked) {
+            row.addClass("k-state-selected");
+        }
+        else {
+            row.removeClass("k-state-selected");
+        }
+    }
+
+    function dataBoundCircle(e) {
+
+        if (isAllChecked == true) {
+
+            var data = 'div#ApproverCircle_' + e.sender._data[0].WorkCircleId;
+
+            if (selected == true) {
+
+                var check = $('.k-detail-row').find('td.k-detail-cell').find(data).find('tbody').find('[type="checkbox"]').prop('checked', 'checked');
+                $('.k-detail-row').find('td.k-detail-cell').find(data).find('tbody').find('tr').addClass("k-state-selected");
+                $.each($(data).data("kendoGrid").dataSource.data(), function (index, val) {
+                    val.IsChecked = true;
+                });
+            }
+            else {
+                var check = $('.k-detail-row').find('td.k-detail-cell').find(data).find('tbody').find('[type="checkbox"]').prop('checked', false);
+                $('.k-detail-row').find('td.k-detail-cell').find(data).find('tbody').find('tr').removeClass("k-state-selected");
+                $.each($(data).data("kendoGrid").dataSource.data(), function (index, val) {
+                    val.IsChecked = false;
+                });
+            }
+            isAllChecked = false;
+        }
+    }
+
+
+    $('#BudgetGridData').on('click', '.previousYearBudget', function () {
+
+        var budgetAmtPrev = 0;
+
+        var checked = this.checked,
+            row = $(this).closest("tr"),
+            grid = $("#BudgetGridData").data("kendoGrid"),
+            dataItem = grid.dataItem(row);
+
+        Common.Ajax('GET', '/Budget/GetWorkCodePreviousYearBalanceBudget', { WorkCode: parseInt(dataItem.WorkCodeId) }, 'json', GetPrevyearBudgetSuccessHandler);
+        function GetPrevyearBudgetSuccessHandler(response) {
+            budgetAmtPrev = parseFloat(response);
+
+            if (checked) {
+
+                alertify.confirm('Information!', 'Previous Year budget for work code ' + dataItem.WorkCode + ' -- Rs. ' + budgetAmtPrev + ' will be ADDED to total budget.', function () {
+                    var value = false;
+                    if (row.hasClass("k-state-selected")) {
+                        value = true;
+                    }
+                    dataItem.IsPreviousBudgetAdded = true;
+                    dataItem.BudgetAmount += budgetAmtPrev;
+                    var rowHtml = grid.rowTemplate(dataItem);
+                    row.replaceWith(rowHtml);
+                    if (value == true)
+                        row.addClass("k-state-selected");
+                }
+                    , function () {
+                        row.find('[type="checkbox"]').closest('td .previousYearBudget').prop('checked', false);
+                        dataItem.IsPreviousBudgetAdded = false;// no
+                    });
+
+            } else {
+                alertify.confirm('Information!', 'Previous Year budget for work code ' + dataItem.WorkCode + ' -- Rs. ' + budgetAmtPrev + ' will be REMOVED from total budget.', function () {
+                    var value = false;
+                    if (row.hasClass("k-state-selected")) {
+                        value = true;
+                    }
+                    dataItem.IsPreviousBudgetAdded = false;
+                    dataItem.BudgetAmount -= budgetAmtPrev;
+                    var rowHtml = grid.rowTemplate(dataItem);
+                    row.replaceWith(rowHtml);
+                    if (value == true)
+                        row.addClass("k-state-selected");
+                }
+                    , function () {
+                        row.find('[type="checkbox"]').closest('td .previousYearBudget').prop('checked', 'checked');
+                        dataItem.IsPreviousBudgetAdded = true;// no
+                    });
+            }
+        }
+        
+    });
+
+    function checkChildPrevRow(e) {
+        var budgetAmtPrev = 0;
+
+        var parentGridItem = $('#ApproverData').data().kendoGrid.dataItem($(e).closest('.k-detail-row').prev('.k-master-row'));
+        var dataId = '#ApproverCircle_' + parentGridItem.WorkCircleId;
+        var checked = e.checked,
+            row = $(e).closest("tr"),
+            grid = $(dataId).data("kendoGrid"),
+            dataItem = grid.dataItem(row);
+
+        Common.Ajax('GET', '/Budget/GetWorkCodePreviousYearBalanceBudget', { WorkCode: parseInt(dataItem.WorkId) }, 'json', GetPrevyearBudgetSuccessHandler);
+        function GetPrevyearBudgetSuccessHandler(response) {
+            budgetAmtPrev = parseFloat(response);
+
+            if (checked) {
+
+                alertify.confirm('Information!', 'Previous Year budget for work code ' + dataItem.WorkCode + ' -- Rs. ' + budgetAmtPrev + ' will be ADDED to total budget.', function () {
+                    var value = false;
+                    if (row.hasClass("k-state-selected")) {
+                        value = true;
+                    }
+                    dataItem.IsPreviousBudgetAdded = true;
+                    dataItem.BudgetAmount += budgetAmtPrev;
+                    var rowHtml = grid.rowTemplate(dataItem);
+                    row.replaceWith(rowHtml);
+                    if (value == true)
+                        row.addClass("k-state-selected");
+                }
+                    , function () {
+                        row.find('[type="checkbox"]').closest('td .ChildPreviousYearBudget').prop('checked', false);
+                        dataItem.IsPreviousBudgetAdded = false;// no
+                    });
+
+            } else {
+                alertify.confirm('Information!', 'Previous Year budget for work code ' + dataItem.WorkCode + ' -- Rs. ' + budgetAmtPrev + ' will be REMOVED from total budget.', function () {
+                    var value = false;
+                    if (row.hasClass("k-state-selected")) {
+                        value = true;
+                    }
+                    dataItem.IsPreviousBudgetAdded = false;
+                    dataItem.BudgetAmount -= budgetAmtPrev;
+                    var rowHtml = grid.rowTemplate(dataItem);
+                    row.replaceWith(rowHtml);
+                    if (value == true)
+                        row.addClass("k-state-selected");
+                }
+                    , function () {
+                        row.find('[type="checkbox"]').closest('td .ChildPreviousYearBudget').prop('checked', 'checked');
+                        dataItem.IsPreviousBudgetAdded = true;// no
+                    });
+            }
+        }
+        
+    }
+</script>

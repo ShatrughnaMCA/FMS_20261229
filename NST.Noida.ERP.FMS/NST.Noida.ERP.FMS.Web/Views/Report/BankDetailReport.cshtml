@@ -1,0 +1,110 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Bank Detail Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="col-12 pl-0 pr-0">
+            <h2 class="blue sub-title di-blck text-uppercase pb-2 mb-3">Bank Transaction Report</h2>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        @using (Html.BeginForm("BankDetailsReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "BankDetailsForm" }))
+        {
+            <div class="row">
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(m => m.BankName)
+                @Html.HiddenFor(m => m.BranchName)
+            </div>
+            <div class="row">
+                <div class="col-md-3" id="divBank">
+                    <label class="font-weight-bold mb-2">Bank</label>
+                    @(Html.Kendo().DropDownListFor(m => m.BankID)
+                                .Name("BankID")
+                                .HtmlAttributes(new { style = "width:100%" })
+                                .OptionLabel(" -- Select --")
+                                .Filter("contains")
+                                .DataTextField("BankName")
+                                .DataValueField("BankId")
+                                .DataSource(source => { source.Read(read => { read.Action("GetBank", "Report"); }); })
+                    )
+                    @Html.ValidationMessageFor(model => model.BankID, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3">
+                    <label>Start Date</label>
+                    @(Html.Kendo().DatePickerFor(m => m.StartDate).Format("{0:dd-MMM-yyyy}").HtmlAttributes(new { style = "width:100%;" }))
+                </div>
+                <div class="col-md-3">
+                    <label>End Date</label>
+                    @(Html.Kendo().DatePickerFor(m => m.EndDate).Format("{0:dd-MMM-yyyy}").HtmlAttributes(new { style = "width:100%;" }))
+                </div>
+                @*<div class="col-md-3" id="divBranch">
+                    <label class="font-weight-bold mb-2">Branch</label>
+                    @(Html.Kendo().DropDownListFor(m => m.BranchID)
+                                .Name("BranchID")
+                                .HtmlAttributes(new { style = "width:100%" })
+                                .OptionLabel("Select state...")
+                                .DataTextField("BranchName")
+                                .DataValueField("BranchId")
+                                .DataSource(source =>
+                                {
+                                    source.Read(read => { read.Action("GetBranch", "Report").Data("filterState"); }).ServerFiltering(true);
+                                })
+                                .AutoBind(false)
+                                .CascadeFrom("BankID")
+                    )
+                    @Html.ValidationMessageFor(model => model.BranchID, "", new { @class = "text-danger" })
+                </div>*@
+            </div>
+            <div class="row mx-0 mt-5">
+                <div class="col-2 pl-0">
+                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel w-100" />
+                </div>
+                <div class="col-2 pl-0">
+                    <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit w-100" />
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/Index";
+    })
+
+    function filterState() {
+        return {
+            BankID: $("#BankID").val()
+        };
+    }  
+
+    $("#btnSave").click(function () {
+        var _BankID = $("#BankID").val();
+        var _BranchID = $("#BranchID").val();
+
+        $("#BankName").val($("#BankID").data("kendoDropDownList").text());
+        //$("#BranchName").val($("#BranchID").data("kendoDropDownList").text());
+
+        $("#BankDetailsForm").submit();
+    })
+
+</script>

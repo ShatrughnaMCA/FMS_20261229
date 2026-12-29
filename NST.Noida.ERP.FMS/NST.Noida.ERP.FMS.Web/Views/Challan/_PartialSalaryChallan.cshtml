@@ -1,0 +1,627 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ChallanViewModel
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Constants;
+
+<style>
+    /*#divChallanGridSalary {
+        display: none;
+    }
+
+    #divPrintChallan {
+        display: none;
+    }*/
+</style>
+
+<div class="col-12 mb-3">
+    <div class="page-title d-block bdr-btm-green">
+        <h6 class="page-title text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 pull-left">Employee Details</h6>
+    </div>
+</div>
+<div class="col-md-12 border">
+    <div class="col-md-12 content-top-spce">
+        <div class="form-bx">
+            <div class="row">
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    <label>Department</label>
+                    @(Html.Kendo().DropDownListFor(m => m.Department_Id)
+                              .Name("Sal_Dept_Id")
+                              .Filter("contains")
+                              .DataTextField("Text")
+                              .DataValueField("Value")
+                              .OptionLabel(" -- Select --")
+                              .Value("30")
+                              .BindTo(new List<SelectListItem>() {
+                                 new SelectListItem() { Text = "Salary and Bill", Value = "30" }
+                              })
+                              .HtmlAttributes(new { @class = "input-disabled", style = "width:90%;", @readonly = "readonly" })
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    <label>Phone No</label>
+                    @Html.TextAreaFor(model => model.Mobile_No, htmlAttributes: new { @class = "form-control", @maxlength = "30", style = "width:90%;height:32px;", @id = "Sal_MobileNo" })
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    <label>Received From(Bank)</label>
+                    @Html.TextBoxFor(model => model.ReceivedBank, htmlAttributes: new { @class = "form-control", style = "width:90%; ", @id = "Sal_RecBank" })
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    <label>Received From(Org)</label>
+                    @Html.TextBoxFor(model => model.ReceivedOrg, htmlAttributes: new { @class = "form-control", style = "width:90%; ", @id = "Sal_RecOrg" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    <label class="required">Cheque Number</label>
+                    @Html.TextBoxFor(model => model.ChequeNumber, htmlAttributes: new { @class = "form-control", @maxlength = "50", style = "width:90%; " })
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    <label class="required">Cheque Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.ChequeDate).HtmlAttributes(new { style = "width:90%;", onkeydown = "return false;" }))
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Received Amount", htmlAttributes: new { @id = "lblTotalAmount", @class = "required" })
+                    @(Html.Kendo().NumericTextBoxFor(m => m.DepositedAmount)
+                                        .Min(0)
+                                        .Max(999999999999999999)
+                                        .Spinners(false).Step(0)
+                                        .Enable(true)
+                                        .HtmlAttributes(new { style = "width: 90%; ", @maxlength = "18", @class = "k-textbox  text-right" })
+                    )
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Employee Code", htmlAttributes: new { @class = "required" })
+                    @(Html.Kendo().DropDownListFor(model => model.EmployeeCode)
+                                                                .DataTextField("EmpId")
+                                                                .DataValueField("EmpId")
+                                                                .OptionLabel("---select---")
+                                                                .Filter("contains")
+                                                                .DataSource(source =>
+                                                                {
+                                                                    source.Custom().ServerFiltering(true).ServerPaging(true).Type("aspnetmvc-ajax")
+                                                                    .Transport(transport => transport.Read("GetEmployeeList", "challan"))
+                                                                    .Schema(schema => schema.Data("Data").Total("Total"))
+                                                                    .PageSize(100);
+                                                                })
+                                                                .HtmlAttributes(new { style = "width: 90%;" })
+                                                                .Events(model => model.Change("GetEmployeeDetails"))
+                    )
+                    @*@Html.TextBoxFor(m => m.EmployeeCode, new { @class = "form-control", @maxlength = "20", style = "width:90%; float:right;", onchange = "GetEmployeeDetails();" })*@
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Employee Name", htmlAttributes: new { @class = "required" })
+                    @Html.TextBoxFor(m => m.EmployeeName, new { @class = "form-control", style = "width:90%; " })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-12 mb-3">
+    <div class="page-title d-block bdr-btm-green">
+        <h6 class="page-title text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 pull-left">Payment Details</h6>
+    </div>
+</div>
+
+<div class="col-md-12 border">
+    <div class="col-md-12 content-top-spce">
+        <div class="form-bx">
+            <div class="row">
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Bank Name", htmlAttributes: new { @class = "required" })
+                    @(Html.Kendo().DropDownListFor(model => model.Bank_Id)
+                                                        .Name("Sal_Bank_Id")
+                                                                .DataTextField("Text")
+                                                                .DataValueField("Id")
+                                                                .OptionLabel("---select---")
+                                                                .Filter("contains")
+                                                                //.DataSource(source =>source.Read(read =>read.Action("GetAllBanks", "PropertyRegistration")))
+                                                                .DataSource(source =>
+                                                                {
+                                                                    source.Custom().ServerFiltering(true).ServerPaging(true).Type("aspnetmvc-ajax")
+                                                                    //.Transport(transport => transport.Read("GetBankListAsDataSource", "Authority", new { area = "Member" }))
+                                                                    .Transport(transport => transport.Read(read => read.Action("GetBankListForPayment", "Challan")))/*.Data("FilterBankByPaymentType")*/
+                                                                    .Schema(schema => schema.Data("Data").Total("Total"))
+                                                                    .PageSize(100);
+                                                                })
+                                                                //.Events(model => model.Change("CleanAccountNumber"))
+                                                                .HtmlAttributes(new { style = "width: 90%; " })
+                    )
+                </div>
+
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Branch Address", htmlAttributes: new { @class = "required" })
+                    @(Html.Kendo().DropDownListFor(model => model.Branch_Id)
+                                                                .Name("Sal_Branch_Id")
+                                                                .DataTextField("Text")
+                                                                .DataValueField("Id")
+                                                                .Filter("contains")
+                                                                .OptionLabel("---select---")
+                                                                //.DataSource(source =>source.Read(read =>read.Action("GetAllBranchs", "PropertyRegistration").Data("filterBranches")).ServerFiltering(true))
+                                                                .DataSource(source =>
+                                                                {
+                                                                    source.Custom().ServerFiltering(true)//.ServerPaging(true).Type("aspnetmvc-ajax")
+                                                                    .Transport(transport => transport.Read(read => read.Action("GetBranchListOfBank", "Challan").Data("FilterBankId_Sal")))
+                                                                    .Schema(schema => schema.Data("Data").Total("Total"))
+                                                                    .PageSize(100);
+                                                                })
+                                                                .CascadeFrom("Sal_Bank_Id")
+                                                                .Events(model => model.Change("ChangeInBankBranchEvent"))
+                                                                .HtmlAttributes(new { style = "width: 90%;" })
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Account No", htmlAttributes: new { @id = "lblAccountddl", @class = "required" })
+                    @Html.TextBoxFor(m => m.Account_Number, new { @class = "form-control", @maxlength = "20", style = "width:90%; ", @id = "Sal_Account_Number" })
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("IFSC Code", htmlAttributes: new { @id = "lblAccountddl" })
+                    @Html.TextBoxFor(m => m.IFSCCode, new { @class = "form-control", @maxlength = "20", style = "width:90%; ", @id = "Sal_IFSCCode" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Receipt Head", htmlAttributes: new { @class = "required" })
+                    @(Html.Kendo().DropDownListFor(model => model.ReceiptHeadId)
+                                                        .Name("Sal_ReceiptHeadId")
+                                                        .DataTextField("Text")
+                                                        .DataValueField("Id")
+                                                        .OptionLabel("---select---")
+                                                        .Filter("contains")
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Custom().ServerFiltering(true).ServerPaging(true).Type("aspnetmvc-ajax")
+                                                            .Transport(transport => transport.Read("GetReceiptHeadList", "challan"))
+                                                            .Schema(schema => schema.Data("Data").Total("Total"))
+                                                            .PageSize(100);
+                                                        })
+                                                        .HtmlAttributes(new { style = "width: 90%;" })
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Receipt Subhead", htmlAttributes: new { @class = "required" })
+                    @(Html.Kendo().DropDownListFor(model => model.ReceiptSubHeadId)
+                                                        .Name("Sal_ReceiptSubHeadId")
+                                                        .DataTextField("Text")
+                                                        .DataValueField("Id")
+                                                        .OptionLabel("---select---")
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Custom().ServerFiltering(true)//.ServerPaging(true).Type("aspnetmvc-ajax")
+                                                            .Transport(transport => transport.Read(read => read.Action("GetreceiptSubHeadList", "Challan").Data("FilterAccountHeadId_Sal")))
+                                                            .Schema(schema => schema.Data("Data").Total("Total"))
+                                                            .PageSize(100);
+                                                        })
+                                                        .CascadeFrom("Sal_ReceiptHeadId")
+                                                        //.Events(model => model.Change("HideShowBranch").DataBound("onDataBound"))
+                                                        .HtmlAttributes(new { style = "width: 90%;" })
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Head Amount", htmlAttributes: new { @id = "lblAccountddl", @class = "" })
+                    @(Html.Kendo().NumericTextBoxFor(m => m.HeadAmount)
+                                                        .Name("Sal_HeadAmount")
+                                                        .Min(0).Max(999999999999999999)
+                                                        .Spinners(false).Step(0).Enable(true)
+                                                        .HtmlAttributes(new { style = "width: 90%; ", @maxlength = "18", @class = "k-textbox  text-right" })
+                                                        .Events(model => model.Change("GetCorrectAmount"))
+                    )
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12 form-group" style="text-align:right">
+                    <input type="button" id="btnAdd_Sal" value="Add" class="btn btn-success" style="width:100px;" />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 k-grid-content" id="divChallanGridSalary">
+            @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.ChallanViewModel>()
+                                    .Name("gridChargeDetails_Sal")
+                                    .Columns(columns =>
+                                    {
+                                        columns.Bound(c => c.Id).Title("Id").ClientFooterTemplate("Total:");
+                                        columns.Bound(c => c.EmployeeCode).Title("Employee code");
+                                        columns.Bound(c => c.EmployeeName).Title("Employee Name");
+                                        columns.Bound(c => c.ReceiptHead).Title("Account Head");
+                                        columns.Bound(c => c.ReceiptSubHead).Title("Account Sub Head");
+                                        columns.Bound(c => c.Amount).Title("Amount").ClientFooterTemplate("#=sum#");
+                                        columns.Bound(c => c.Id).Title("Action").ClientTemplate("<a onclick='javascript:RemoveChallanDetails_Sal(this);'><label style='color:red;' >Remove</label></a>").Filterable(false).Sortable(false);
+                                    })
+                                        .Sortable().Filterable().Resizable(resize => resize.Columns(true))
+                                        .Pageable(pageable => pageable.Enabled(true).Refresh(true).PageSizes(true))
+                                        .Groupable()
+                                        .DataSource(dataSource => dataSource
+                                                .Ajax().Model(model => model.Id(c => c.Id))
+                                                .ServerOperation(true)
+                                                .Read(read => read.Action("GetTempChallanChargesForEmployee", "Challan")).PageSize(5) //.Data("AdditionalInfo")
+                                                .Group(group => group.Add(p => p.EmployeeCode))
+                                                .Aggregates(aggregates =>
+                                                {
+                                                    aggregates.Add(p => p.Amount).Sum();
+                                                })
+                                        )
+                                        .Events(e => e.DataBinding("ChallanGridDataBoundEvent"))
+            )
+        </div>
+        <div class="col-md-12">
+            <div class="row challan-btn-box">
+                <div class="col-md-12">
+                    <input type="button" value="Generate Challan" id="btn-generate-challan-Sal" class="k-button" style="min-width:110px;border-radius:0;float:right;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#btnAdd_Sal").prop("disabled", true);
+        $("#btnAdd_Sal").click(function () {
+            AddChallanDetail_Sal()
+        });
+        $("#btn-generate-challan-Sal").click(function () {
+            //GenerateParsedChallan();
+            var flag = ValidateChallanDetails_Sal();
+            if (flag) {
+                var depoAmount = $("#DepositedAmount").val();
+                $.ajax({
+                    dataType: 'json',
+                    type: 'Post',
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify({ amount: '0' }),
+                    url: '/Member/Authority/GetTotalAmount',
+                    success: function (result) {
+                        if (result > depoAmount || result < depoAmount) {
+                            alertify.error("The sum of charges mismatch with Total Amount.");
+                            //$("#btnGenerateChallan").prop("disabled", true);
+                        }
+                        else {
+                            GenerateParsedChallan_Sal();
+                        }
+                    },
+                    error: function (ajaxRequest, strError) {
+                        var respText = ajaxRequest.responseText;
+                        alertify.error("Network error, Please try again later.");
+                    }
+                });
+            }
+        });
+
+        //$('#divPrintChallan_Sal').on('hidden.bs.modal', function () {
+        //    ClearFieldValue();
+        //    $("#EmployeeCode").val("");
+        //    $("#EmployeeName").val("");
+        //    $("#AccountHeadId").data("kendoDropDownList").value("");
+        //    $("#AccountSubHeadId").data("kendoDropDownList").value("");
+        //    $("#Amount").data("kendoNumericTextBox").value("");
+        //    $("#BankId").data("kendoDropDownList").value("");
+        //    $("#gridChargeDetails").data('kendoGrid').dataSource.data([]);
+        //});
+    });
+    function FilterBankId_Sal() {
+        return {
+            bankId: $("#Sal_Bank_Id").val()
+        };
+    }
+    function FilterAccountHeadId_Sal() {
+        return {
+            id: $("#Sal_ReceiptHeadId").val()
+        };
+    }
+    function filterBankAccounts_Sal() {
+        return {
+            bankId: $("#Sal_Bank_Id").val(),
+            branchId: $("#Sal_Branch_Id").val()
+        };
+    }
+    function ChallanGridDataBoundEvent() {
+        var total = $('#gridChargeDetails').data("kendoGrid").dataSource.total();
+        if (total == 0) {
+            $('#divChallanGrid').css("display", "none");
+        }
+        else if (total > 0) {
+            $('#divChallanGrid').show();
+        }
+    }
+    function ChangeInBankBranchEvent_Sal() {
+        if ($('#Sal_Branch_Id').val() != '') {
+            var bank = {
+                Bank_Id: $('#Sal_Bank_Id').val(),
+                Branch_Id: $('#Sal_Branch_Id').val()//,
+                //FilterType: "AccountNo"
+            };
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ model: bank }),
+                url: '/Challan/GetBankAccountDetailById',
+                success: function (result) {
+                    if (result != null && result != '') {
+                        $("#Sal_Account_Number").val(result.accountNumber);
+                        $("#Sal_IFSCCode").val(result.IFSCcode);
+                        return false;
+                    }
+                    else {
+                        alertify.error("Account No is not available.");
+                        return true;
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    alertify.error("Network error, Please try again later.");
+                }
+            });
+        }
+    }
+    function GetCorrectAmount() {
+        var currentAmount = $("#Sal_HeadAmount").val();
+        var depoAmount = $("#DepositedAmount").val();
+        if (depoAmount == "") {
+            alertify.error("Please select Total Deposited Amount.");
+            return false;
+        }
+        if (depoAmount == 0) {
+            $("#DepositedAmount").data("kendoNumericTextBox").value("");
+            alertify.error("Enter a valid Deposited Amount.");
+            return false;
+        }
+        if (currentAmount == "") {
+            alertify.error("Please enter Amount.");
+            return false;
+        }
+        if (currentAmount == 0) {
+            $("#Sal_HeadAmount").data("kendoNumericTextBox").value("");
+            alertify.error("Enter a valid amount.");
+            return false;
+        }
+        else {
+            GetTotalAmount(currentAmount, depoAmount);
+        }
+    }
+
+    function GetTotalAmount(currentAmount, depoAmount) {
+        $.ajax({
+            dataType: 'json',
+            type: 'Post',
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify({ amount: currentAmount }),
+            url: '/Challan/GetTotalAmount',
+            success: function (result) {
+                if (result > depoAmount) {
+                    $("#Sal_HeadAmount").data("kendoNumericTextBox").value("");
+                    alertify.error("The sum of charges exceeds the diposited amount.");
+                    $("#btnAdd_Sal").prop("disabled", true);
+                    //$("#btnGenerateChallan").prop("disabled", true);
+                }
+                else {
+                    $("#btnAdd_Sal").prop("disabled", false);
+                    //$("#btnGenerateChallan").prop("disabled", false);
+                }
+            },
+            error: function (ajaxRequest, strError) {
+                var respText = ajaxRequest.responseText;
+                alertify.error("Network error, Please try again later.");
+            }
+        });
+    }
+    function ValidateChallanDetails_Sal() {
+        var flag = true;
+        if ($("#Sal_Dept_Id").val() == "") {
+            alertify.error("Please select Department.");
+            return flag = false;
+        }
+        if ($("#Sal_RecBank").val().trim() == "") {
+            alertify.error("Please enter Received From.");
+            return flag = false;
+        }
+        if ($("#Sal_RecOrg").val().trim() == "") {
+            alertify.error("Please enter Organization name.");
+            return flag = false;
+        }
+        if ($("#ChequeNumber").val().trim() == "") {
+            alertify.error("Please enter Cheque Number.");
+            return flag = false;
+        }
+        if ($("#ChequeDate").val() == "") {
+            alertify.error("Please enter Cheque Date");
+            return flag = false;
+        }
+        if ($("#Sal_Bank_Id").val() == "") {
+            alertify.error("Please select Bank.");
+            return flag = false;
+        }
+        if ($("#Sal_Branch_Id").val() == "") {
+            alertify.error("Please select branch.");
+            return flag = false;
+        }
+        if ($("#Sal_Account_Number").val() != "") {
+            if ($("#Sal_Account_Number").val().length < 6) {
+                alertify.error("Please enter atleast 6 digits in Account No.");
+                return flag = false;
+            }
+        }
+
+        //CheckChallanSessionData();
+
+        var grid = $("#gridChargeDetails_Sal").data("kendoGrid");
+        var totalRecords = grid.dataSource.total();
+        if (totalRecords == 0) {
+            alertify.error("Please enter atleast one record in Charge Details.");
+            return flag = false;
+        }
+
+
+        return flag;
+    }
+    function AddChallanDetail_Sal() {
+        if ($("#DepositedAmount").val() == "") {
+            alertify.error("Please select Total Deposited Amount.");
+            return false;
+        }
+        if ($("#EmployeeCode").val() == "") {
+            alertify.error("Please select EmployeeCode.");
+            return false;
+        }
+        if ($("#EmployeeName").val() == "") {
+            alertify.error("Please Enter EmployeeName.");
+            return false;
+        }
+        if ($("#Sal_ReceiptHeadId").val() == "") {
+            alertify.error("Please select Account Head.");
+            return false;
+        }
+        if ($("#Sal_ReceiptSubHeadId").val() == "") {
+            alertify.error("Please select Sub Account Head.");
+            return false;
+        }
+        if ($("#Sal_HeadAmount").val() == "") {
+            alertify.error("Please enter  Amount.");
+            return false;
+        }
+        var challan = {
+            EmployeeCode: $("#EmployeeCode").val(),
+            EmployeeName: $("#EmployeeName").val(),
+            ReceiptHeadId: $("#Sal_ReceiptHeadId").val(),
+            ReceiptSubHeadId: $("#Sal_ReceiptSubHeadId").val(),
+            ReceiptHead: $("#Sal_ReceiptHeadId").data("kendoDropDownList").text(),
+            ReceiptSubHead: $("#Sal_ReceiptSubHeadId").data("kendoDropDownList").text(),
+            HeadAmount: $("#Sal_HeadAmount").val()
+        };
+        $.ajax({
+            dataType: 'json',
+            type: 'Post',
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify({ model: challan }),
+            url: '/Challan/SaveTempChallanChargeDetailForEmployee',
+            success: function (result) {
+                if (result == '@ReturnType.Saved') {
+                    $("#EmployeeCode").val(""),
+                    $("#EmployeeName").val(""),
+                    $("#ReceiptHeadId").data("kendoDropDownList").value("");
+                    $("#ReceiptSubHeadId").data("kendoDropDownList").value("");
+                    $("#HeadAmount").data("kendoNumericTextBox").value("");
+                    $("#gridChargeDetails_Sal").data("kendoGrid").dataSource.read();
+                    alertify.success("Data saved successfully.");
+                    $("#gridChargeDetails_Sal").show();
+                    $("#btnAdd_Sal").prop("disabled", true);
+                    return false;
+                }
+                else {
+                    alertify.error("Data is not saved.");
+                    $("#btnAdd_Sal").prop("disabled", true);
+                    return true;
+                }
+            },
+            error: function (ajaxRequest, strError) {
+                var respText = ajaxRequest.responseText;
+                alertify.error("Network error, Please try again later.");
+            }
+        });
+    }
+    function GenerateParsedChallan_Sal() {
+            //var radiobtnRefNo = $('input[name=reference-type]:checked').val();
+            var challan = {
+                Department_Id: $("#Sal_Dept_Id").val(),
+                DepartmentName: $("#Sal_Dept_Id").data("kendoDropDownList").text(),
+                Bank_Id: $("#Sal_Bank_Id").val(),
+                BankName: $("#Sal_Bank_Id").data("kendoDropDownList").text(),
+                Branch_Id: $("#Sal_Branch_Id").val(),
+                BranchName: $("#Sal_Branch_Id").data("kendoDropDownList").text(),
+                Account_Number: $("#Sal_Account_Number").val(),
+                IFSCCode: $("#Sal_IFSCCode").val(),
+                Mobile_No: $("#Sal_MobileNo").val(),
+                ReceivedBank: $("#Sal_RecBank").val(),
+                ReceivedOrg: $("#Sal_RecOrg").val(),
+                ChequeNumber: $("#ChequeNumber").val(),
+                ChequeDate: $("#ChequeDate").val()
+            };
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ model: challan }),
+                url: '/Challan/SaveChallanDetailsForEmployee',
+                success: function (result) {
+                    if (result.ReturnTypeId == '@ReturnType.Mismatch') {
+                        alertify.error("Challan data not available.");
+                    }
+                    else {
+                        $('#gridChargeDetails_Sal').data('kendoGrid').dataSource.read();
+                        $('#gridChargeDetails_Sal').data('kendoGrid').refresh();
+                        $("#divChallanBody").html(result);
+                        $("#divPrintChallan").modal('show');
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    alertify.error("Network Error, please try again later.");
+                }
+            });
+    }
+    function GetEmployeeDetails() {
+        if ($('#EmployeeCode').val() != '') {
+            var emp = $('#EmployeeCode').val();
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ empId: emp }),
+                url: '/Challan/GetEmployeeDetailsById',
+                success: function (result) {
+                    if (result != null) {
+                        $("#EmployeeName").val(result.EMP_FULLNAME);
+                    }
+                    else {
+                        $("#EmployeeName").val('');
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    alertify.error("Network error, Please try again later.");
+                }
+            });
+        }
+    }
+    function RemoveChallanDetails_Sal(row) {
+        var tr = $(row).parent().parent();
+        var id = $(tr).children("td:eq(1)").text();
+        var employeeCode = $(tr).children("td:eq(2)").text();
+        var employeeName = $(tr).children("td:eq(3)").text();
+        var headname = $(tr).children("td:eq(4)").text();
+        var subheadname = $(tr).children("td:eq(5)").text();
+        var amount = $(tr).children("td:eq(6)").text();
+        var removeNotification = confirm('Are you sure to remove this details?');
+        if (removeNotification) {
+            var challan = {
+                Id: id,
+                EmployeeCode: employeeCode,
+                EmployeeName: employeeName,
+                AccountHead: headname,
+                AccountSubHead: subheadname,
+                Amount: amount,
+                ActionType: "Remove"
+            };
+            $.ajax({
+                type: 'POST',
+                data: { model: challan },
+                @*url: '@(Url.Action("RemoveTempChallanChargeDetail", "Challan"))',*@
+                url: '/Challan/SaveChallanDetailsForEmployee',
+                success: function (result) {
+                    if (result.ReturnTypeId == '@ReturnType.Removed') {
+                        $('#gridChargeDetails_Sal').data('kendoGrid').dataSource.read();
+                        alertify.success("Charges removed successfully.");
+                    }
+                    else if (result.ReturnTypeId == '@ReturnType.None') {
+                        alert("Charge Detail is not removed");
+                        return false;
+                    }
+                }
+            });
+        }
+        else {
+            return false;
+        }
+    }
+</script>

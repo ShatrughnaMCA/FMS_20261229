@@ -1,0 +1,232 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.Budget.BudgetAnnualGetVM
+<!-- inner content wrapper starts here  -->
+@{
+    ViewBag.Title = "Annual";
+}
+
+<form class="content-area" id="ContentAreaBudget">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="page-title d-block">
+            <h1 class="page-title text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Create Budget</h1>
+        </div>
+    </div>
+
+
+    <div class="row mt-3 mx-0 ">
+        <div class="col-12 ">
+            <div class="row page-spcaing ">
+                <div class="col-12 pl-0 pr-0">
+                    <ul class="nav nav-tabs full-width tabs" data-bind="foreach: FinancialYears">
+                        <li><a href="#" data-bind="click:function(){ $root.displayBudget(Id,FYYearCode)},css: Id == $root.FinancialYearVM().Id() ? 'active show' : ''"><span data-bind="text:FYYearCode"></span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="tab-content full-width tab-contnt-bdr-tp page-spcaing pt-3">
+            <div id="fyTab1" class="tab-pane fade in ">
+                <div class="row mt-0 mb-0"></div>
+            </div>
+            <div id="fyTab2" class="tab-pane fade in ">
+                <div class="row mt-0 mb-0"></div>
+            </div>
+            <div id="fyTab3" class="tab-pane fade in ">
+                <div class="row mt-0 mb-0"></div>
+            </div>
+            <div id="fyTab4" class="tab-pane fade in active show">
+                <div class="row mt-1 mb-2 ">
+                    <div class="col-12 ml-0 mr-0">
+                        <div class="row mt-1 ">
+                            <div class="col-md-3">
+                                <label class="mb-1">Financial Year</label>
+                                <input type="text" data-bind="value:$root.FinancialYearVM().FYYear" disabled readonly class="form-control rounded-0 mb-1">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="required mb-1">Opening Balance</label>
+                                <input type="text" data-bind="value:PrimaryBudgetVM().OpeningBalance" class="form-control rounded-0 mb-1 text-right validate[required, custom[price]]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 ml-0 mr-0 mt-2">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-condensed table-sm">
+                                <thead style="background-color:#006cac; color:white; font-size:14px; font-weight:600;">
+                                    <tr>
+                                        <th> <label class="required text-white">Source</label></th>
+                                        <th><label class="required text-white">Fund Amount</label></th>
+                                        <th> <label class="text-white">Funding Cost</label></th>
+                                        <th> <label class="text-white">Total Budget from Source</label></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody data-bind="foreach: RetainedEarningVMs, css: parseInt(RetainedEarningVMs().length) > 0 && $root.IsTodayInCurrentFinancial() == true ? '' : 'di-none'">
+                                    <tr>
+                                        <td>
+                                            <input type="text" disabled onmouseover="displayText(this)" data-bind="value:LedgerName"  class="form-control rounded-0 mb-1" readonly>
+                                        </td>
+                                        <td>
+                                            <input type="number" disabled data-bind="value:OpeningBalance().toFixed(2)" class="form-control rounded-0 mb-1 text-right" readonly>
+                                        </td>
+                                        <td>
+                                            <input type="number" disabled value="0" class="form-control rounded-0 mb-1 text-right" readonly>
+                                        </td>
+                                        <td>
+                                            <input type="number" disabled data-bind="value:OpeningBalance().toFixed(2)" readonly class="form-control rounded-0 mb-1 text-right">
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                                <tbody data-bind="foreach: BudgetDetailVMs">
+                                    <tr>
+                                        <td>
+                                            <input type="text" data-bind="value:SourceName" class="form-control rounded-0 mb-1 text-left">
+                                        </td>
+                                        <td>
+                                            <input type="text" data-bind="value:FundingAmount" class="form-control rounded-0 mb-1 text-right validate[required, custom[price]]">
+                                        </td>
+                                        <td>
+                                            <div class="row">
+                                                <div class="col-4 pr-0" data-bind="value: FundingCostTypeId">
+                                                    <select id="fundingCost" data-bind="options: $root.BudgetFundingCostTypes,
+                                                                                optionsText: 'ConfigText',
+                                                                                optionsValue: 'ConfigurationId',
+                                                                                value: FundingCostTypeId" class="form-control full-width rounded-0"></select>
+                                                </div>
+                                                <div class="col-8">
+                                                    <input type="text" data-bind="value:FundingCost, css : FundingCostTypeId() == 5 ? 'validate[custom[price], max[100]]' : (parseFloat(FundingCost()) > parseFloat(FundingAmount()) ? 'validate[required, custom[price], custom[LessThan]]' : 'validate[required, custom[price]]')" class="form-control rounded-0 mb-1 text-right">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <input type="text" disabled data-bind="value:TotalBudgetfromSource().toFixed(2)" readonly class="form-control rounded-0 mb-1 text-right">
+
+                                        </td>
+                                        <td>
+                                            <a href="#" class="add" data-bind="click:$root.addBudgetDetail, visible: $root.isaddBudgetDetail($index()) === true" data-icon="add_circle"></a>
+
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-12 ml-0 mr-0">
+                            <div class="row mt-4">
+                                <div class="col-3">
+                                    <label class="required">Source</label>
+                                </div>
+                                <div class="col-3">
+                                    <label class="required">Fund Amount</label>
+                                </div>
+                                <div class="col-3">
+                                    <label>Funding Cost</label>
+                                </div>
+                                <div class="col-3">
+                                    <label>Total Budget from Source</label>
+                                </div>
+                            </div>
+                            <div class="row mt-1" data-bind="foreach: RetainedEarningVMs, css: parseInt(RetainedEarningVMs().length) > 0 ? '' : 'di-none'">
+                                <div class="col-3">
+                                    <input type="text" disabled onmouseover="displayText(this)" data-bind="value:LedgerName" class="form-control rounded-0 mb-1" readonly>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" disabled data-bind="value:OpeningBalance().toFixed(2)"
+                                           class="form-control rounded-0 mb-1 text-right" readonly>
+                                </div>
+                                <div class="col-3">
+                                    <input type="number" disabled value="0" class="form-control rounded-0 mb-1 text-right" readonly>
+                                </div>
+                                <div class="col-3">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <input type="number" disabled data-bind="value:OpeningBalance().toFixed(2)" readonly class="form-control rounded-0 mb-1 text-right">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-0 mb-1" data-bind="foreach: BudgetDetailVMs">
+                                <div class="col-3">
+                                    <input type="text" data-bind="value:SourceName"
+                                           class="form-control rounded-0 mb-1 text-left">
+                                </div>
+
+                                <div class="col-3">
+                                    <input type="text" data-bind="value:FundingAmount" class="form-control rounded-0 mb-1 text-right validate[required, custom[price]]">
+                                </div>
+                                <div class="col-3">
+                                    <div class="row">
+                                        <div class="col-4 pr-0" data-bind="value: FundingCostTypeId">
+                                            <select id="fundingCost" data-bind="options: $root.BudgetFundingCostTypes,
+                                                                                optionsText: 'ConfigText',
+                                                                                optionsValue: 'ConfigurationId',
+                                                                                value: FundingCostTypeId" class="form-control full-width rounded-0"></select>
+                                        </div>
+                                        <div class="col-8">
+                                            <input type="text" data-bind="value:FundingCost, css : FundingCostTypeId() == 5 ? 'validate[custom[price], max[100]]' : (parseFloat(FundingCost()) > parseFloat(FundingAmount()) ? 'validate[required, custom[price], custom[LessThan]]' : 'validate[required, custom[price]]')" class="form-control rounded-0 mb-1 text-right">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <input type="text" disabled data-bind="value:TotalBudgetfromSource().toFixed(2)" readonly class="form-control rounded-0 mb-1 text-right">
+                                        </div>
+                                        <div class="col-12 pl-0 text-right">
+                                            <a href="#" class="add" data-bind="click:$root.addBudgetDetail, visible: $root.isaddBudgetDetail($index()) === true" data-icon="add_circle"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @*<hr style="margin-bottom:10px;">*@
+                    <div class="col-12 ml-0 mr-0 mt-1">
+                        <div class="row mt-0 mb-1">
+            <div class="col-sm-3">
+                <labe>Total Available Budget (in Rs.)</labe>
+            </div>
+
+            <div class="col-sm-3">
+                <div class="row">
+                    <div class="col-12">
+                        <input type="text" disabled readonly data-bind="value:$root.TatalAvailableBudget().toFixed(2)" class="form-control rounded-0 mb-1 text-right">
+                    </div>
+                </div>
+            </div>
+        </div>
+                    
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row mx-0 mt-1 mb-3">
+        <div class="col-12 text-center page-spacing">
+            <div class="btn-wrap ">
+                <input type="button" value="Back" data-bind="click:$root.Back" class="btn btn-custom btn-cancel text-uppercase" />
+                <input type="button" value="Save" data-bind="click:create" class="btn btn-custom btn-submit text-uppercase" />
+            </div>
+        </div>
+    </div>
+
+</form>
+
+
+<!-- inner content wrapper ends here  -->
+<script src="~/Scripts/Custom/Budget/Create.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var data = @Html.Raw(Json.Encode(Model));
+        var budgetAnnual = new BudgetAnnual(null);
+        //budgetAnnual.GetAnnualBudget(0);
+
+        ko.applyBindings(budgetAnnual, document.getElementById('ContentAreaBudget'));
+        budgetAnnual.BudgetAnnualVMSuccessHandler(data);
+        $("#ContentAreaBudget").validationEngine('attach');
+    });
+
+    function displayText(obj, event) {
+        $(this).css('cursor', 'pointer').prop('title', obj.value.toString());
+    }
+</script>

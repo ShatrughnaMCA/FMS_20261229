@@ -1,0 +1,323 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+<!-- inner content wrapper starts here  -->
+@{
+    var UserId = ViewBag.UserId;
+    var UserName = ViewBag.UserName;
+
+    ViewBag.Title = "Journal Voucher";
+}
+<style>
+   
+    .action .text-custom {
+        margin-top: 5px;
+        vertical-align: top;
+    }
+
+    .text-custom {
+        color: #7dc34a;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .spaceFromTop {
+        padding-top: 2%;
+    }
+
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    .unsetLPadding {
+        padding-left: unset;
+    }
+
+    .unsetRPadding {
+        padding-right: unset;
+    }
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+    .form-control{
+        border-radius:0 !important;
+    }
+</style>
+<form id="JournalVoucher" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green ">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2">Journal Voucher</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: jv.JournalVoucherMasterVM().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Division</label>
+                <input id="DivisionComboBox" class="form-control full-width" data-bind="value: jv.JournalVoucherMasterVM().DivisionId" />
+            </div>
+            <div class="col-md-3">
+                <label class="" data-bind="css:{'required':jv.JournalVoucherMasterVM().VendorCode() > 0}">Party/Vendor</label>
+                <input id="PartyNameList" class="form-control full-width" data-bind="value: jv.JournalVoucherMasterVM().VendorCode" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Voucher Date</label>
+                <div type="hidden" class="validate[required,custom[date]]" data-bind="value:jv.JournalVoucherMasterVM().VoucherDate()!=null? moment(jv.JournalVoucherMasterVM().VoucherDate()).format('DD-MM-YYYY'):jv.JournalVoucherMasterVM().VoucherDate">
+                    <div class="k-content" data-provide="datepicker">
+                        <input onchange="this.focus()" id="voucherDate" class="full-width setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: jv.JournalVoucherMasterVM().VoucherDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="full-width required">Register Reference No</label>
+                <input type="number" class="form-control full-width text-right validate[required]" data-bind="value: jv.JournalVoucherMasterVM().RegisterReferenceNo" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="">Work Code </label>
+                <input id="SourceWorkCodeComboBox" class="form-control full-width" data-bind="value: jv.JournalVoucherDetailsVM().WorkCodeId" />
+            </div>
+            <div class="col-md-6">
+                <label class="">Work Code Description </label>
+                <span data-bind="text: jv.JournalVoucherDetailsVM().WorkCodeDescription" style="font-weight:bold;min-height:30px;" class=" form-control full-width"></span>
+            </div>
+            <div class="col-md-3 text-right">
+                <label class="full-width" style="visibility:hidden;">Debit/Credit button</label>
+                <div class="rdio-inr-cont" style="padding:0;margin-bottom:0;">
+                    <label class="chk-inr-cont" style="margin-bottom:0;">
+                        <input id="rbtn-debit" type="radio" name="AdjustmentType" value="Debit" data-bind="checked : jv.AdjustmentType">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-debit">Debit</label>
+                </div>
+                <div class="rdio-inr-cont" style="margin-bottom:0;">
+                    <label class="chk-inr-cont">
+                        <input id="rbtn-credit" type="radio" name="AdjustmentType" value="Credit" data-bind="checked : jv.AdjustmentType">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-credit">Credit</label>
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <div data-bind="" class="col-md-3">
+                <label class="">Account Category</label>
+                <div class="" data-bind="value: jv.JournalVoucherDetailsVM().AccountCategoryCode">
+                    <input class="form-control full-width rounded-0 setWidth"
+                           data-bind="kendoDropDownList: { data: jv.AccountCategoryDropDown, dataTextField: 'AccountCategoryDescription', dataValueField: 'AccountCategoryId', value: jv.JournalVoucherDetailsVM().AccountCategoryCode, optionLabel : '--select--'}" />
+                </div>
+            </div>
+
+            <div data-bind="" class="col-md-6">
+                <label class="">Account Head</label>
+                <div class="" data-bind="value: jv.JournalVoucherDetailsVM().AccountHeadCode">
+                    <input class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: jv.AccountHeadDropDown, dataTextField: 'LedgerName', dataValueField: 'LedgerId', value: jv.JournalVoucherDetailsVM().AccountHeadCode, optionLabel : '--select--',filter: 'contains'}" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="full-width required">Amount</label>
+                <div data-bind="if: jv.AdjustmentType() == 'Debit'">
+                    <input type="number" class="form-control full-width text-right validate[required]" data-bind="value: jv.JournalVoucherDetailsVM().Debit" />
+                </div>
+                <div data-bind="if: jv.AdjustmentType() == 'Credit'">
+                    <input type="number" class="form-control full-width text-right validate[required]" data-bind="value: jv.JournalVoucherDetailsVM().Credit" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="full-width required">Approver</label>
+                <input id="ApproverDropDown" class="form-control full-width" data-bind="value: jv.JournalVoucherMasterVM().ApprovedBy" />
+            </div>
+            <div class="col-md-3">
+                <label class="full-width required">Financial Year</label>
+                <input type="text" class="form-control full-width validate[required]" data-bind="value: jv.JournalVoucherMasterVM().FinancialYearCode" />
+            </div>
+            <div class="col-md-6">
+                <label class="full-width required">Description</label>
+                <input type="text" class="form-control full-width validate[required]" data-bind="value: jv.JournalVoucherDetailsVM().Description" />
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-12 p-0 mt-3">
+        <div class="row m-0 bdr-btm-green">
+            <div class="col-6 p-0">
+                <h6 class="blue sub-title di-blck text-uppercase">Voucher Entry</h6>
+            </div>
+            <div class="col-6 pl-0 pr-0">
+                <div data-bind="" id="JournalHeader" class="col-12 pr-0 float-right">
+                    <div class="d-block pb-1 pr-0 float-right">
+                        <span href="#" data-icon="" data-toggle="tooltip" title="Add Journal" class="cursur" data-bind="click : jv.AddJournalVoucherDetail "><i class="fa fa-plus-circle text-custom text-custom"></i>&nbsp;Add Journal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-12 mb-3 pl-0 pr-0 k-content">
+                <span id="ErrorMsg" class="float-right col-sm-3"></span>
+                <div id="JournalVoucherGrid" class="custom-grid" data-bind="kendoGrid: {
+                          data: jv.JournalVoucherDetailsList,
+                          columns: [
+                                  { field:'WorkCode()', title: 'WorkCode', width:'120px'},
+                                  { field:'AccountHeadCode()', title: 'Account Head'},
+                                  { field:'Description()', title: 'Description'},
+                                  { field:'Debit()', title: 'Debit(Rs.)', width:'120px'},
+                                  { field:'Credit()', title: 'Credit(Rs.)', width:'120px'},
+                                  { title: '', width:'50px'}
+                         ],
+                         noRecords: { template: 'No Records Found.' },
+                         rowTemplate: 'journalTmpl',
+                         useKOTemplates: true
+                         }">
+                </div>
+                <script id="journalTmpl" type="text/html">
+                    <tr>
+                        <td class="forrelative">
+                            <span data-bind="text: WorkCode"></span>
+                        </td>
+                        <td class="forrelative">
+                            <span data-bind="text: AccountHeadName"></span>
+                        </td>
+                        <td>
+                            <span data-bind="text:Description"></span>
+                        </td>
+                        <td>
+                            <span data-bind="text:Debit"></span>
+                        </td>
+                        <td>
+                            <span data-bind="text:Credit"></span>
+                        </td>
+                        <td data-bind="" class="action">
+                            <span title="Delete" data-icon="clear" class="delete cursur" data-bind="click:$root.RemoveJouranalVoucherDetail"></span>
+                        </td>
+                    </tr>
+                </script>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-12 mt-2">
+                <div class="description-sec input-group">
+                    <div class="input-group mb-2">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Description</div>
+                        </div>
+                        <input type="text" class="form-control rounded-0 validate[required]" maxlength="500" data-bind="value: jv.JournalVoucherMasterVM().Description">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row mx-0 mt-3 mb-5">
+            <div class="col-12 text-center">
+                <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: $root.CancelData" />
+                <input type="submit" value="Send For Approval" data-bind="click: $root.Post, css: ($root.JournalVoucherMasterVM().IsApproved() != 2)? '' : 'di-none'" class="btn btn-custom btn-success text-uppercase" />
+                <input type="submit" value="Approve" data-bind="click: $root.Approved, css: ($root.JournalVoucherMasterVM().IsApproved() == 2)? '' : 'di-none'" class="btn btn-custom btn-success text-uppercase" />
+                <input type="submit" value="Reject" data-bind="click: $root.Rejected, css: ($root.JournalVoucherMasterVM().IsApproved() == 2)? '' : 'di-none'" class="btn btn-custom btn-success text-uppercase" />
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 p-0">
+        <div class="modal fade" id="SetRemarkPopUp" role="dialog" style="padding-top: 13%; padding-right: 13%">
+            <div class="modal-dialog modal-md">
+                <div class="modal-content">
+                    <div class="modal-header" style="padding-left: 32%;">
+                        <h4 class="modal-title" id="headerRemark">ADD REMARK</h4>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body" style="overflow: unset;">
+                        <div id="formRemark" class="col-12 p-0 forms">
+                            <div class="row">
+                                <div class="col-md-12" style="position:center">
+                                    <label class="s-label font-weight-bold">Remarked by : </label>
+                                    <label class="l-label d-block pb-1 full-width">@UserName</label>
+                                </div>
+                                <div class="col-md-12" style="position:center">
+                                    <label class="s-label font-weight-bold">Remark : </label><br />
+                                    <textarea id="txtRemark" class="form-control full-width rounded-0 mb-1 validate[required]" type="text"></textarea>
+                                </div>
+                            </div>
+                            <div class="row mx-0 mt-3">
+                                <div class="col-12 text-center">
+                                    <div class="btn-wrap pb-3">
+                                        <input title="Cancel" type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                        <input title="Approval/Rejection" type="button" value="Save" class="btn btn-custom btn-submit" data-bind="click:$root.ApprovalRejeciton" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script type="text/javascript">
+    var approved = '@NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_APPROVED';
+    var rejected = '@NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_REJECTED';
+    var sent_for_approval = '@NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_WAITING';
+    var UserId = '@ViewBag.UserId';
+</script>
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/JournalVoucher.js"></script>
+<script type="text/javascript">
+    var jv = new JournalVoucher();
+    ko.applyBindings(jv, document.getElementById('JournalVoucher'));
+    $("#JournalVoucher").validationEngine('attach');
+    $(document).ready(function () {
+        var entryType = '@ViewBag.EntryType';
+        var VoucherCode = '@ViewBag.JournalVoucherCode';
+        if (VoucherCode == undefined || VoucherCode == 0 || VoucherCode == null || VoucherCode === "") {
+            VoucherCode = 0;
+        }
+        else {
+            
+        }
+
+        jv.InitializeBasicInfo(VoucherCode);
+
+    });
+    $('#SetRemarkPopUp').on('hidden.bs.modal', function () {
+        jv.JournalVoucherMasterVM().IsApproved(parseInt(sent_for_approval));
+        $("#txtRemark").val('');
+    })
+
+</script>

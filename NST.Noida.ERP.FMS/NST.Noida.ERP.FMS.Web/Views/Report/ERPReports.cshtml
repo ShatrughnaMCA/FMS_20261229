@@ -1,0 +1,514 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "ERP Reports";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-1 p-0">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Payment Reports</h1>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <input type="hidden" id="ReportTypeId" />
+            <div class="col-md-3">
+                <label>Start Date</label>
+                @(Html.Kendo().DatePicker().Name("StartDate").Value("2022-05-01").HtmlAttributes(new { style = "width:100%;" }))
+            </div>
+            <div class="col-md-3">
+                <label>End Date</label>
+                @(Html.Kendo().DatePicker().Name("EndDate").Value(DateTime.Today).HtmlAttributes(new { style = "width:100%;" }))
+            </div>
+            <div class="col-md-3">
+                <label>Report Type</label>
+                @(Html.Kendo().DropDownList()
+                        .Name("ddlReportType")
+                        .DataTextField("ConfigText")
+                        .DataValueField("ConfigurationId")
+                        .Filter(FilterType.Contains)
+                        .OptionLabel("--select--")
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true).ServerPaging(true).PageSize(100)
+                            .Type("aspnetmvc-ajax")
+                            .Transport(transport => { transport.Read("GetReportType", "Setup"); })
+                            .Schema(schema => { schema.Data("Data").Total("Total"); });
+                        })
+                        .HtmlAttributes(new { style = "width:100%" })
+                        //.Events(model => model.Change("DisplayDiv"))
+                )
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3" id="colDept">
+                <label>Department</label>
+                @(Html.Kendo().DropDownList()
+                        .Name("ddlDepartment")
+                        .Filter("contains")
+                        .DataTextField("Text")
+                        .DataValueField("Id")
+                        .OptionLabel("---select---")
+                        .Enable(true)
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .Transport(transport => { transport.Read(read => read.Action("GetCategoryList", "Challan").Data("FilterDepartment")); })
+                            .Schema(schema => { schema.Data("Data").Total("Total"); })
+                            .PageSize(100);
+                        })
+                        .HtmlAttributes(new { @class = "col-custom", style = "width:100%; " })
+                )
+            </div>
+            <div class="col-md-3" id="colBank">
+                <label>Bank Name</label>
+                @(Html.Kendo().DropDownList()
+                    .Name("ddlBank")
+                    .DataTextField("bankName")
+                    .DataValueField("bankId")
+                    .OptionLabel("---select---")
+                    .Filter("contains")
+                    .AutoBind(true)
+                    .DataSource(source =>
+                    {
+                        source.Custom().ServerFiltering(true).ServerPaging(true).Type("aspnetmvc-ajax")
+                        .Transport(transport => transport.Read(read => read.Action("GetBankData", "Setup")))
+                        .Schema(schema => schema.Data("Data").Total("Total"))
+                        .PageSize(100);
+                    })
+                    .HtmlAttributes(new { style = "width: 100%; " })
+                )
+            </div>
+            <div class="col-md-3" id="colWC">
+                <label>WorkCode</label>
+                <input type="text" maxlength="20" id="txtWorkCode" class="form-control rounded-0" style="width:100%; " />
+            </div>
+            <div class="col-md-3" id="colFY">
+                <label>Financial Year</label>
+                @(Html.Kendo().DropDownList()
+                    .Name("ddlFY")
+                    .DataTextField("FYYearCode")
+                    .DataValueField("Id")
+                    .OptionLabel("---select---")
+                    .Filter("contains")
+                    .AutoBind(true)
+                    .DataSource(source =>
+                    {
+                        source.Custom().ServerFiltering(true).ServerPaging(true).Type("aspnetmvc-ajax")
+                        .Transport(transport => transport.Read(read => read.Action("GetFinancialYearLoad", "Setup")))
+                        .Schema(schema => schema.Data("Data").Total("Total"))
+                        .PageSize(100);
+                    })
+                    .HtmlAttributes(new { style = "width: 100%; " })
+                )
+            </div>
+        </div>
+    </div>
+   
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3" id="colPartyCode">
+                <label>Party Code</label>
+                <input type="text" maxlength="10" id="txtPartyCode" class="form-control" style="width:100%; " />
+            </div>
+            <div class="col-md-3" id="colPartyType">
+                <label>Party Type</label>
+                @(Html.Kendo().DropDownList()
+                        .Name("ddlPartyType")
+                        .DataTextField("ConfigText")
+                        .DataValueField("ConfigurationId")
+                        .Filter(FilterType.Contains)
+                        .OptionLabel("--select--")
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true).ServerPaging(true).PageSize(100)
+                            .Type("aspnetmvc-ajax")
+                            .Transport(transport => { transport.Read("GetPartyType", "Setup"); })
+                            .Schema(schema => { schema.Data("Data").Total("Total"); });
+                        })
+                        .HtmlAttributes(new { style = "width:100%" })
+                )
+            </div>
+            <div class="col-md-3" id="colTaxType">
+                <label>Tax Type</label>
+                @(Html.Kendo().DropDownList()
+                        .Name("ddlTaxType")
+                        .DataTextField("ConfigText")
+                        .DataValueField("ConfigurationId")
+                        .Filter(FilterType.Contains)
+                        .OptionLabel("--select--")
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true).ServerPaging(true).PageSize(100)
+                            .Type("aspnetmvc-ajax")
+                            .Transport(transport => { transport.Read("GetTaxType", "Setup"); })
+                            .Schema(schema => { schema.Data("Data").Total("Total"); });
+                        })
+                        .HtmlAttributes(new { style = "width:100%" })
+                )
+            </div>
+            <div class="col-md-3" id="colPayMode">
+                <label>Payment Mode</label>
+                @(Html.Kendo().DropDownList()
+                        .Name("ddlPayMode")
+                        .DataTextField("Text")
+                        .DataValueField("Value")
+                        .OptionLabel(" --- Select ---")
+                        .BindTo(new List<SelectListItem>() {
+                        new SelectListItem() { Text = "BOTH", Value = "1" },
+                        new SelectListItem() { Text = "RTGS", Value = "4" },
+                        new SelectListItem() { Text = "CHEQUE", Value = "2" },
+                        new SelectListItem() { Text = "LOCKID CHQ.", Value = "3" }
+                        })
+                        .HtmlAttributes(new { style = "width: 100%;" })
+                )
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row" id="divDept" style="padding-top:30px; ">
+            <div class="col-md-6" id="colTaxReportType">
+                <input type="radio" name="TaxReportType" id="rbtnExSB" value="ExcludingSB" checked="checked">&nbsp;<b>&nbsp;Excluding S & B</b> &nbsp;&nbsp;
+                <input type="radio" name="TaxReportType" id="rbtnInSB" value="IncludingSB" />&nbsp;<b>&nbsp;Including S & B</b>
+                <input type="radio" name="TaxReportType" id="rbtnOnlySB" value="OnlySB" />&nbsp;<b>&nbsp;Only S & B</b>
+            </div>
+            
+            <div class="col-md-2">
+                <input type="button" id="btnSearch" value="Generate Report" class="btn btn-success btn-sm text-uppercase" style="min-width:150px;" />
+            </div>
+            <div class="col-md-2">
+                <input type="button" id="btnCancel" value="Cancel" class="btn btn-danger btn-sm text-uppercase" style="min-width:150px;"/>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="row page-spcaing">
+        <div id="divHTMLBody"></div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var rType = '@ViewBag.ReportTypeId';
+        //$('#ReportTypeId').val(rType);
+        //$('#colDept').hide();
+        //$('#colBank').hide();
+        //$('#colPartyCode').hide();
+        //$('#colPartyType').hide();
+        //$('#colTaxType').hide();
+        //$('#colTaxReportType').hide();
+        //$('#colPayMode').hide();
+
+        //$('#colWC').hide();
+        //$('#colFY').hide();
+
+        //DisplayCol();
+        
+
+    });
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/Index";
+    });
+
+    //$("#btnSearch").click(function () {
+    //    if ($('#StartDate').val() == "") {
+    //        alertify.error("Select Start Date.");
+    //        return false;
+    //    }
+    //    if ($('#EndDate').val() == "") {
+    //        alertify.error("Select End Date.");
+    //        return false;
+    //    }
+    //    //if ($("#ddlReportType").data("kendoDropDownList").value() == "") {
+    //    //    alertify.error("Select Report Type.");
+    //    //    return false;
+    //    //}
+    //    var model = {
+    //        StartDate: $('#StartDate').val(),
+    //        EndDate: $('#EndDate').val(),
+    //        ReportType: $('#ReportTypeId').val(), //$("#ddlReportType").data("kendoDropDownList").value(),
+    //        //DepartmentId: $('#ddlDepartment').val(),
+    //        SubDepartmentId: $('#ddlDepartment').val(),
+    //        BankId: $('#ddlBank').val(),
+    //        WorkCircleCode: $('#txtWorkCode').val(),
+    //        FinancialYearId: $('#ddlFY').val(),
+    //        PartyCode: $('#txtPartyCode').val(),
+    //        TaxTypeId: $('#ddlTaxType').val(),
+    //        PartyTypeId: $('#ddlPartyType').val(),
+    //        PaymentMode: $("#ddlPayMode").data("kendoDropDownList").text(),
+    //        PaymentModeId: $("#ddlPayMode").data("kendoDropDownList").value(),
+    //        TaxReportType: $('input[name=TaxReportType]:checked', '#colTaxReportType').val()
+    //    };
+    //    $.ajax({
+    //        dataType: 'json',
+    //        type: 'Post',
+    //        contentType: 'application/json; charset=utf-8',
+    //        data: JSON.stringify({ model: model }),
+    //        url: '/Report/GetERPReportAsHTML',
+    //        success: function (result) {
+    //            if (result != null) {
+    //                $("#divHTMLBody").html(result);
+    //                //$("#divHTMLBody").html('result');
+    //            }
+    //            else {
+    //                alertify.error("Provider failed to create challan, try again.");
+    //            }
+    //        },
+    //        error: function (ajaxRequest, strError) {
+    //            var respText = ajaxRequest.responseText;
+    //            alertify.error("Network Error, please try again later.");
+    //        }
+    //    });
+    //});
+
+    function FilterDepartment() {
+        return {
+            FilterType: "All"
+        };
+    }
+    //function DisplayCol() {
+    //    if ($('#ReportTypeId').val() == "175" || $('#ReportTypeId').val() == "182" || $('#ReportTypeId').val() == "177") {
+
+    //        $('#colDept').show();
+    //        $('#colBank').hide();
+    //        $('#colPartyCode').hide();
+    //        $('#colPartyType').hide();
+    //        $('#colTaxType').hide();
+    //        $('#colTaxReportType').hide();
+            
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+
+    //        if ($('#ReportTypeId').val() == "175") {
+    //            $('#colPayMode').show();
+    //        }
+    //        else {
+    //            $('#colPayMode').show();
+    //        }
+
+    //    }
+    //    else if ($('#ReportTypeId').val() == "176" || $('#ReportTypeId').val() == "180") {
+    //        $('#colDept').hide();
+    //        $('#colBank').show();
+    //        $('#colPartyCode').hide();
+    //        $('#colPartyType').hide();
+    //        $('#colTaxType').hide();
+    //        $('#colTaxReportType').hide();
+            
+            
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+
+    //        if ($('#ReportTypeId').val() == "180") {
+    //            $('#colPayMode').show();
+    //        }
+    //        else {
+    //            $('#colPayMode').hide();
+    //        }
+    //    }
+    //    else if ($('#ReportTypeId').val() == "179") {
+    //        $('#colDept').hide();
+    //        $('#colBank').hide();
+    //        $('#colPartyCode').hide();
+    //        $('#colPartyType').hide();
+    //        $('#colTaxType').hide();
+    //        $('#colTaxReportType').hide();
+    //        $('#colPayMode').hide();
+    //        $('#colWC').show();
+    //        $('#colFY').show();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "178") {
+
+    //        $('#colDept').show();
+    //        $('#colBank').hide();
+    //        $('#colPartyCode').show();
+    //        $('#colPartyType').hide();
+    //        $('#colTaxType').hide();
+    //        $('#colTaxReportType').hide();
+    //        $('#colPayMode').show();
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "184") {
+
+    //        $('#colDept').hide();
+    //        $('#colBank').hide();
+    //        $('#colPartyCode').show();
+    //        $('#colPartyType').hide();
+    //        $('#colTaxType').show();
+    //        $('#colTaxReportType').hide();
+    //        $('#colPayMode').hide();
+    //        $('#colWC').hide();
+    //        $('#colFY').show();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "185") {
+
+    //        $('#colDept').hide();
+    //        $('#colBank').hide();
+    //        $('#colPartyCode').hide();
+    //        $('#colPartyType').show();
+    //        $('#colTaxType').hide();
+    //        $('#colTaxReportType').hide();
+    //        $('#colPayMode').hide();
+    //        $('#colWC').hide();
+    //        $('#colFY').show();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "183") {
+
+    //        $('#colDept').show();
+    //        $('#colBank').hide();
+    //        $('#colPartyCode').hide();
+    //        $('#colPartyType').hide();
+    //        $('#colTaxType').show();
+    //        $('#colTaxReportType').hide();
+    //        $('#colPayMode').hide();
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "181") {
+
+    //        $('#colDept').hide();
+    //        $('#colBank').hide();
+    //        $('#colPartyCode').hide();
+    //        $('#colPartyType').hide();
+    //        $('#colTaxType').show();
+    //        $('#colTaxReportType').show();
+    //        $('#colPayMode').hide();
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+    //    }
+    //    else {
+    //        $('#colDept').hide();
+    //        $('#colBank').hide();
+    //        $('#colPartyCode').hide();
+    //        $('#colPartyType').hide();
+    //        $('#colTaxType').hide();
+    //        $('#colTaxReportType').hide();
+    //        $('#colPayMode').hide();
+
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+    //    }
+    //}
+
+    //function DisplayDiv() {
+    //    if ($('#ReportTypeId').val() == "175" || $('#ReportTypeId').val() == "182" || $('#ReportTypeId').val() == "177") {
+    //        $('#divDept').show();
+    //        $('#divBank').hide();
+    //        $('#divPartyLedgerByType').hide();
+    //        $('#divPartyWisePay').hide();
+    //        $('#divTaxType').hide();
+
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "176" || $('#ReportTypeId').val() == "180") {
+    //        $('#divDept').hide();
+    //        $('#divBank').show();
+    //        $('#divWorkCode').hide();
+    //        $('#divPartyWisePay').hide();
+    //        $('#divPartyLedgerByType').hide();
+    //        $('#divTaxType').hide();
+
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "179") {
+    //        $('#divDept').hide();
+    //        $('#divBank').hide();
+    //        $('#divWorkCode').show();
+    //        $('#divPartyWisePay').hide();
+    //        $('#divPartyLedgerByType').hide();
+    //        $('#divTaxType').hide();
+
+    //        $('#colWC').show();
+    //        $('#colFY').show();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "178") {
+    //        $('#divDept').show();
+    //        $('#divBank').hide();
+    //        $('#divWorkCode').hide();
+    //        $('#divPartyWisePay').show();
+    //        $('#divPartyLedgerByType').hide();
+    //        $('#divTaxType').hide();
+
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "184") {
+    //        $('#divDept').hide();
+    //        $('#divBank').hide();
+    //        $('#divWorkCode').show();
+    //        $('#divPartyWisePay').show();
+    //        $('#divPartyLedgerByType').hide();
+    //        $('#divTaxType').show();
+    //        $('#colWC').hide();
+    //        $('#colFY').show();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "185") {
+    //        $('#divDept').hide();
+    //        $('#divBank').hide();
+    //        $('#divWorkCode').show();
+    //        $('#divPartyWisePay').hide();
+    //        $('#divPartyLedgerByType').show();
+    //        $('#divTaxType').hide();
+    //        $('#colWC').hide();
+    //        $('#colFY').show();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "183") {
+    //        $('#divDept').show();
+    //        $('#divBank').hide();
+    //        $('#divWorkCode').hide();
+    //        $('#divPartyWisePay').hide();
+    //        $('#divPartyLedgerByType').hide();
+    //        $('#divTaxType').show();
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+    //    }
+    //    else if ($('#ReportTypeId').val() == "181") {
+    //        $('#divDept').hide();
+    //        $('#divBank').hide();
+    //        $('#divWorkCode').hide();
+    //        $('#divPartyWisePay').hide();
+    //        $('#divPartyLedgerByType').hide();
+    //        $('#divTaxType').show();
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+    //    }
+    //    else {
+    //        $('#divDept').hide();
+    //        $('#divBank').hide();
+    //        $('#divWorkCode').hide();
+    //        $('#divPartyWisePay').hide();
+    //        $('#divPartyLedgerByType').hide();
+    //        $('#divTaxType').hide();
+
+    //        $('#colWC').hide();
+    //        $('#colFY').hide();
+    //    }
+    //}
+</script>
+

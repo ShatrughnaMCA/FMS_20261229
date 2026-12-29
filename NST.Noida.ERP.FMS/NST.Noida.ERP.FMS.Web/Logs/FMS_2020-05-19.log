@@ -1,0 +1,144 @@
+2020-05-19 15:58:20,298 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Challan for Action GetTempChallanCharges for User FMSUSER - sort :- 
+group :- 
+aggregate :- HeadAmount-sum~Amount-sum
+filter :- 
+Rid :- 10000899
+ConsumerNumber :- 10000899
+ActionType :- 1
+ChallanTypeId :- 1
+IsGSTNo :- false
+IsAllotteeGST :- false
+FilterType :- Property
+
+System.InvalidOperationException: Nullable object must have a value.
+   at System.ThrowHelper.ThrowInvalidOperationException(ExceptionResource resource)
+   at System.Nullable`1.get_Value()
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetPropertyDuesById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 1198
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 163
+   at NST.Noida.ERP.FMS.Web.Controllers.ChallanController.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ChallanController.cs:line 105
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-05-19 15:58:23,328 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Challan for Action GetTempChallanCharges for User  - sort :- 
+group :- 
+aggregate :- HeadAmount-sum~Amount-sum
+filter :- 
+Rid :- 10000899
+ConsumerNumber :- 10000899
+ActionType :- 1
+ChallanTypeId :- 1
+IsGSTNo :- false
+IsAllotteeGST :- false
+FilterType :- Property
+
+System.InvalidOperationException: Nullable object must have a value.
+   at System.ThrowHelper.ThrowInvalidOperationException(ExceptionResource resource)
+   at System.Nullable`1.get_Value()
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetPropertyDuesById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 1198
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 163
+   at NST.Noida.ERP.FMS.Web.Controllers.ChallanController.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ChallanController.cs:line 105
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-05-19 16:01:47,514 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Challan for Action GetTempChallanCharges for User  - sort :- 
+group :- 
+aggregate :- HeadAmount-sum~Amount-sum
+filter :- 
+Rid :- 40000028
+ConsumerNumber :- 40000028
+ActionType :- 1
+ChallanTypeId :- 1
+IsGSTNo :- false
+IsAllotteeGST :- false
+FilterType :- Property
+
+System.InvalidOperationException: Nullable object must have a value.
+   at System.ThrowHelper.ThrowInvalidOperationException(ExceptionResource resource)
+   at System.Nullable`1.get_Value()
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetPropertyDuesById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 1198
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 163
+   at NST.Noida.ERP.FMS.Web.Controllers.ChallanController.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ChallanController.cs:line 105
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-05-19 16:01:50,031 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Challan for Action GetTempChallanCharges for User  - sort :- 
+group :- 
+aggregate :- HeadAmount-sum~Amount-sum
+filter :- 
+Rid :- 40000028
+ConsumerNumber :- 40000028
+ActionType :- 1
+ChallanTypeId :- 1
+IsGSTNo :- false
+IsAllotteeGST :- false
+FilterType :- Property
+
+System.InvalidOperationException: Nullable object must have a value.
+   at System.ThrowHelper.ThrowInvalidOperationException(ExceptionResource resource)
+   at System.Nullable`1.get_Value()
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetPropertyDuesById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 1198
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 163
+   at NST.Noida.ERP.FMS.Web.Controllers.ChallanController.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ChallanController.cs:line 105
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)

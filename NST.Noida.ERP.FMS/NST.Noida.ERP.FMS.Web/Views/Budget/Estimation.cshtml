@@ -1,0 +1,205 @@
+﻿@{
+    ViewBag.Title = "Budget Estimation";
+    var YearId = ViewBag.YearId;
+    var budgetGridIds = ViewBag.BudgetGridId;
+    var approverId = ViewBag.ApproverId;
+    var approver1 = ViewBag.Approver1;
+    var approver2 = ViewBag.Approver2;
+    var approver3 = ViewBag.Approver3;
+    var approver4 = ViewBag.Approver4;
+    var UserName = ViewBag.UserName;
+}
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .moveCenter {
+        padding-left: 40%;
+        padding-top: 2%;
+    }
+
+    .moveCenter1 {
+        padding-left: 28%;
+        padding-top: 2%;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+</style>
+
+<!-- inner content wrapper starts here  -->
+<form class="content-area page-spcaing" id="budget-container">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Budget Estimation</h1>
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="value: _vvm.BudgetVM().FinancialYear">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().FinancialYear" readonly/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row pb-2" data-bind="">
+            <div class="col-md-4">
+                <label>Financial Year</label>
+                <input type="text" class="form-control rounded-0 mb-1 disabled" data-bind="value:_vvm.BudgetVM().ExFinancialYear" readonly>
+            </div>
+            <div class="col-md-4">
+                <label>Last Year Approved Budget</label>
+                <input type="text" class="form-control rounded-0 mb-1" data-bind="value: _vvm.BudgetVM().LyProposedAmount" readonly>
+            </div>
+            <div class="col-md-4">
+                <label>Last Year Revised Budget</label>
+                <input type="text" class="form-control rounded-0 mb-1  disabled" data-bind="value: _vvm.BudgetVM().LyRevisedAmount" readonly>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Division</label>
+                <div class="validate[required]" data-bind="value: _vvm.BudgetVM().DivisionId">
+                    <input id="DivisionDropDownList" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().DivisionId" />
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label class="required">Work Code </label>
+                <div class="validate[required]" data-bind="value: _vvm.BudgetVM().WorkCodeId">
+                    <input id="WorkCodeDropDownList" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().WorkCodeId" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Budget Type</label>
+                <div class="validate[required]" data-bind="value: _vvm.BudgetVM().BudgetTypeId">
+                    <input id="BudgetType" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().BudgetType" />
+                </div>
+            </div>
+            <div class="col-md-3 Correspondence_tootlip">
+                <label class="required">Proposed Budget</label>
+                <input type="number" class="form-control text-right rounded-0 validate[required, custom[price]]" data-bind="value: _vvm.BudgetVM().ProposedAmount" />
+            </div>
+            <div class="col-md-3"></div>
+            <div class="col-md-9">
+                <label><small data-bind="text: _vvm.BudgetVM().WorkCodeDescription"> </small></label>
+            </div>
+        </div>
+       
+        <div class="row">
+            <div class="col-12 text-right">
+                <input type="button" value="Add Budget" class="btn btn-sm btn-success btn-custom btn-submit text-uppercase ml-2" data-bind="click: _vvm.AddBudgetEstimationDetail" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mt-2 mb-3 k-content">
+        <span id="ErrorMsg" class="float-right col-sm-3"></span>
+        <div id="BudgetEstimation-K-Grid" class="custom-grid" data-bind="kendoGrid: {
+                          data: _vvm.BudgetEstimationList,
+                          columns: [
+                                    { field:'Division()', title: 'Division', width:'120px'},
+                                    { field:'BudgetType()', title: 'BudgetType', width:'200px'},
+                                    { field:'WorkCode()', title: 'WorkCode', width:'120px'},
+                                    { field:'WorkCodeDescription()', title: 'Description', width:'300px'},
+                                    { field:'ProposedAmount()', title: 'Proposed', width:'120px'},
+                                    { field:'ApprovedAmount()', title: 'Approved', width:'120px'},
+                                    { title: '', width:'50px'}
+                         ],
+                         noRecords: { template: 'No Records Found.' },
+                         rowTemplate: 'journalTmpl',
+                         useKOTemplates: true
+                         }">
+        </div>
+        <script id="journalTmpl" type="text/html">
+            <tr>
+                <td>
+                    <span data-bind="text:Division"></span>
+                </td>
+                <td class="forrelative">
+                    <span data-bind="text: BudgetType"></span>
+                </td>
+                <td class="forrelative">
+                    <span data-bind="text: WorkCode"></span>
+                </td>
+                <td class="forrelative">
+                    <small><span data-bind="text: WorkCodeDescription"></span></small>
+                </td>
+
+                <td>
+                    <span data-bind="text:ProposedAmount"></span>
+                </td>
+                <td>
+                    <span data-bind="text:ApprovedAmount"></span>
+                </td>
+                <td data-bind="" class="action">
+                    <span title="Delete" data-icon="clear" class="delete cursur" data-bind="click:  _vvm.RemoveBudgetEstimationDetail"></span>
+                </td>
+            </tr>
+        </script>
+    </div>
+
+    <div class="col-12 text-center mb-5">
+        <input type="button" value="Back" class="btn btn-sm btn-success btn-custom btn-cancel text-uppercase" data-bind="click: _vvm.BackToManageEstimationPage" />
+        <input type="button" value="Save" class="btn btn-sm btn-success btn-custom btn-submit text-uppercase ml-2" data-bind="click: _vvm.SaveBudgetEstimation" />
+    </div>
+</form>
+
+
+<!-- inner content wrapper ends here  -->
+<!-- include javascript files -->
+<script src="~/Scripts/Custom/Budget/BudgetEstimationKOVM.js"></script>
+
+<script>
+    var approved = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_APPROVED)';
+    var rejected = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_REJECTED)';
+    var waiting_for_approval = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_WAITING)';
+
+    var _vvm = new BudgetEstimationVVM();
+    ko.applyBindings(_vvm, document.getElementById('budget-container'));
+    _vvm.InitializeEstimationPage();
+
+    $("#budget-container").validationEngine('attach');
+
+    /**/
+    /**/
+    var BudgetGridId = '@ViewBag.BudgetGridId' != '' ? '@ViewBag.BudgetGridId' : '';
+    /**/
+    /**/
+    /**/
+    /**/
+    /**/
+    var YearId = '@ViewBag.YearId' != '' ? '@ViewBag.YearId' : '';
+    /**/
+    /**/
+
+    //if (BudgetGridId != '') {
+    //    //_vvm.GetBudgetData(BudgetGridId);
+    //    _vvm.BudgetEstimateStatus().BudgetEstimateId(parseInt(BudgetGridId));
+    //}
+
+    //$(document).ready(function () {
+    //    $("#frmWorkCodePopUp").validationEngine('attach');
+
+    //    $('#frmWorkCodePopUp').on('hidden.bs.modal', function () {
+    //        $("#txtWorkCode").val("");
+    //        $("#txtAccountCode").val("");
+    //        $("#txtWorkCodeDesc").val("");
+    //    });
+
+    //    _vvm.displayBudgetOnEdit(YearId);
+    //});
+
+    //$("#BudgetAllocate").validationEngine('attach');
+
+</script>

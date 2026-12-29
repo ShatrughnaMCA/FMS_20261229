@@ -1,0 +1,257 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Payment Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var dateFormat = NST.Noida.ERP.FMS.Common.FMSConstant.DD_MM_YYYY;
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-dropdown-wrap, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+
+@using (Html.BeginForm("PaymentSummaryReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "PaymentForm" }))
+{
+    <div class="content-area page-spcaing">
+        <div class="col-12 p-0 bdr-btm-green">
+            <div class="row m-0">
+                <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Payment Report</h1>
+                </div>
+                <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                    <div class="financial-year input-group">
+                        <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                            <div class="input-group-prepend rounded-0">
+                                @*<div class="blue-bg border-blue input-group-text rounded-0" data-bind="">Financial Year</div>*@
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 p-0 mb-3">
+            <div>
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(m => m.Division)
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="required font-weight-bold full-width">Report Type</label>
+                    <div class="rdio-inr-cont pl-0">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 1, htmlAttributes: new { @class = "", @checked = true, @id = "PaymentChecklist" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">Summary(All)</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 2, htmlAttributes: new { @class = "", @id = "PartyCheckReport" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">Summary(Division)</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 3, htmlAttributes: new { @class = "", @id = "BudgetTypeReport" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">Budget Type(All)</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 4, htmlAttributes: new { @class = "", @id = "BudgetTypeReport_WC" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">BudgetType/WorkCode(Division)</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 5, htmlAttributes: new { @class = "", @id = "BudgetTypeReport_DB" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">BudgetType(Division)</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 6, htmlAttributes: new { @class = "", @id = "BudgetTypeReport_BD" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">Division(Budget Type)</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 7, htmlAttributes: new { @class = "", @id = "BudgetTypeReport_RTGS_Summary" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">RTGS(Summary)</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 8, htmlAttributes: new { @class = "", @id = "BudgetTypeReport_Cheque_Summary" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">Cheques(Summary)</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label class=" font-weight-bold mb-2">Financial Year</label>
+                    @(Html.Kendo().DropDownListFor(m => m.FinancialYearCode)
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .OptionLabel("-- Select --")
+                        .Filter("contains")
+                        .DataTextField("FYYearCode")
+                        .DataValueField("FYYearCode")
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .PageSize(100)
+                            .Type("aspnetmvc-ajax")
+                            .Transport(transport => transport.Read("GetFinanialYearListAsDataSource", "Common"))
+                            .Schema(schema => schema.Data("Data").Total("Total"));
+                        }).AutoBind(true)
+                    )
+                </div>
+                <div class="col-md-3" id="divDivision">
+                    <label class=" font-weight-bold mb-2">Division</label>
+                    @(Html.Kendo().DropDownListFor(m => m.DivisionId)
+                        .Name("DivisionId")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .OptionLabel("-- Select --")
+                        .Filter("contains")
+                        .DataTextField("Division")
+                        .DataValueField("DivisionId")
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .PageSize(100)
+                            .Type("aspnetmvc-ajax")
+                            .Transport(transport => transport.Read("GetDivisionListAsDataSource", "Common"))
+                            .Schema(schema => schema.Data("Data").Total("Total"));
+                        }).AutoBind(true)
+                    )
+                    @Html.ValidationMessageFor(model => model.DivisionId, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3">
+                    <label class=" font-weight-bold mb-2">Budget Type</label>
+                    @(Html.Kendo().DropDownListFor(m => m.BudgetTypeId)
+                                .HtmlAttributes(new { style = "width:100%" })
+                                .OptionLabel("-- Select --")
+                                .Filter("contains")
+                                .DataTextField("BudgetTypeName")
+                                .DataValueField("BudgetTypeId")
+                                .DataSource(source =>
+                                {
+                                    source.Custom()
+                                    .ServerFiltering(true)
+                                    .ServerPaging(true)
+                                    .PageSize(100)
+                                    .Type("aspnetmvc-ajax")
+                                    .Transport(transport => transport.Read("GetBudgetTypeMasterAsDataSource", "Budget"))
+                                    .Schema(schema => schema.Data("Data").Total("Total"));
+                                }).AutoBind(true)
+                    )
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3" id="divStartDate">
+                    <label class="required font-weight-bold mb-2">Start Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.StartDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divEndDate">
+                    <label class="required font-weight-bold mb-2">End Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.EndDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3">
+                    <label class="full-width" style="visibility:hidden">Button</label>
+                    @*<input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel w-100" />*@
+                    <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit w-100" />
+                </div>
+
+            </div>
+            <div class="row mx-0 mt-4">
+                <div class="col-2 pl-0">
+                    
+                </div>
+                <div class="col-2 pl-0">
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+
+    var items = "#divDivisionalAccountHead,#divIntermidiateAccountHead,#divPrimaryAccountHead,#divAccountHead,#divAccountCategory,#divDepartment";
+    $(document).ready(function () {
+        $(items).hide();
+        $('#div-deduction').css("display", "none");
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    });
+
+    $("#btnSave").click(function () {
+        var _startDate = $("#StartDate").val();
+        var _endDate = $("#EndDate").val();
+        var _division = $('#DivisionId').val();
+
+        $("#Division").val($("#DivisionId").data("kendoDropDownList").text());
+        //$("#AccountCategoryName").val($("#AccountCategoryId").data("kendoDropDownList").text());
+        //$("#AccountHeadName").val($("#AccountHeadId").data("kendoDropDownList").text());
+        //$("#PrimaryAccountName").val($("#PrimaryAccountId").data("kendoDropDownList").text());
+        //$("#IntermediateAccountName").val($("#IntermediateAccountId").data("kendoDropDownList").text());
+        //$("#DivisionalAccountName").val($("#DivisionalAccountId").data("kendoDropDownList").text());
+
+
+        if (_startDate == "") {
+            Common.DisplayError("start date is required.");
+            return false;
+        }
+
+        if (_endDate == "") {
+            Common.DisplayError("end date is required.");
+            return false;
+        }
+
+        //if (_division == "") {
+        //    Common.DisplayError("Please select Division.");
+        //    return false;
+        //}
+
+        if (DateRangeValidation(_startDate, _endDate) == true)
+            $("#PaymentForm").submit();
+    })
+
+
+    $("input[name=ReportTypeId]").click(function () {
+        if ($('#DeductionReport').is(':checked')) {
+            $('#div-deduction').css("display", "block");
+        }
+        else {
+            $('#div-deduction').css("display", "none");
+        }
+    });
+
+</script>

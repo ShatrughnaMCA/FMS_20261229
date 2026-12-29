@@ -1,0 +1,384 @@
+﻿@using Kendo.Mvc.UI
+@using Kendo.Mvc.Extensions
+@{
+    ViewBag.Title = "RTGS PAYMENT DETAIL";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    
+    span.form-control{
+        min-height:25px;
+    }
+    .td-dispatched {
+        color: #fff;
+        background-color: #28a745;
+        border: 0.5px solid #f8f9fa !important;
+        text-align: center !important;
+    }
+
+    .td-not-dispatched {
+        color: #fff;
+        background-color: #dc3545;
+        border: 1px solid #f8f9fa !important;
+        text-align: center !important;
+    }
+    .rtgs-div {
+        border: 1px solid #d0bfbf !important;
+    }
+    td.td-10{
+        width: 10% !important;
+    }
+    td.td-15 {
+        width: 15% !important;
+    }
+    td.td-20 {
+        width: 20% !important;
+    }
+    .k-button.btn-cheque-print {
+        min-width: 100px;
+        margin-top: 8px;
+        border-radius: 0;
+        text-transform: uppercase;
+    }
+    .col-md-3.col-20 {
+        /*width: 20% !important;
+        max-width: 20% !important;
+        flex: 20% !important;*/
+    }
+</style>
+
+<div class="content-area page-spcaing" id="rtgs-container">
+    <div class="col-12 p-0">
+        <div class="d-block bdr-btm-green pb-1  bdr-btm-green">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2 px-0">RTGS Payment Detail</h2>
+            <div class="text-right d-inline-block float-right">
+                <a href="#" data-bind="click: _vvm.DisplayRTGSApproverWindow" class="btn btn-success btn-sm btn-submit text-uppercase pull-right">Download RTGS List</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 rtgs-div">
+        <form id="rtgs-cheque-detail">
+            <div class="row m-0">
+                <div class="col-md-3 col-20">
+                    <label class="">Voucher No</label>
+                    <span readonly type="text" data-bind="text:RTGSVM().RTGS_VoucherNo()" class="form-control rounded-0 mb-1 text-left"></span>
+                </div>
+                <div class="col-md-3 col-20">
+                    <label class="">Lock Id</label>
+                    <span readonly data-bind="text:RTGSVM().RTGS_LockId()" class="form-control rounded-0 mb-1 text-left"></span>
+                </div>
+
+                <div class="col-md-6 col-20">
+                    <label class="">Bank Name</label>
+                    <span readonly type="text" class="form-control rounded-0 mb-1 text-left" data-bind="text:RTGSVM().BankName()"></span>
+                </div>
+
+                <div class="col-md-3 col-20">
+                    <label class="">Bank Code</label>
+                    <span readonly type="text" data-bind="text: RTGSVM().BankCode()" class="form-control rounded-0 mb-1 text-left"></span>
+                </div>
+
+                <div class="col-md-3 col-20">
+                    <label class="">RTGS Cheque Amount </label>
+                    <span id="span-total-amount" readonly data-bind="text:RTGSVM().RTGS_ChequeAmount(),css:{'pt-4':RTGSVM().RTGS_ChequeAmount()==undefined}" class="form-control rounded-0 mb-1 text-right"></span>
+                </div>
+                <div class="col-md-3 col-20">
+                    <label class="required">Cheque No </label>
+                    <input type="text" maxlength="50" min="1" class="form-control rounded-0 mb-1 text-right" data-bind="value:RTGSVM().RTGS_ChequeNo,enable: RTGSVM().IsChequePrinted()==false, css: _vvm.RTGSVM().IsChequePrinted()==false ? 'validate[required]' : ''">
+                </div>
+
+                <div class="col-md-3 col-20">
+                    <label class="full-width required">Cheque Date</label>
+                    <div class="" data-bind="value:RTGSVM().ChequePrintDate, css: _vvm.RTGSVM().IsChequePrinted()==false ? 'validate[required]' : ''">
+                        <input onchange="this.focus()" class="full-width form-control setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: RTGSVM().ChequePrintDate, format: 'dd-MMM-yyyy'}, enable: RTGSVM().IsChequePrinted()==false" />
+                    </div>
+                </div>
+            </div>
+            <div class="row m-0 mb-3">
+                <div class="col-md-3 col-20">
+                    <label class="required">Dispatch No </label>
+                    <input type="number" maxlength="5" min="1" class="form-control rounded-0 mb-1 text-right" data-bind="value:RTGSVM().DispatchNo,enable: RTGSVM().IsChequePrinted()==true, css: _vvm.RTGSVM().IsChequePrinted()==true ? 'validate[required]' : ''">
+                </div>
+                <div class="col-md-3 col-20">
+                    <label class="full-width required">Dispatch Date</label>
+                    <div class="" data-bind="value:RTGSVM().DispatchDate, css: _vvm.RTGSVM().IsChequePrinted()==true ? 'validate[required]' : ''">
+                        <input onchange="this.focus()" class="full-width form-control setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: RTGSVM().DispatchDate, format: 'dd-MMM-yyyy'}, enable: RTGSVM().IsChequePrinted()==true" />
+                    </div>
+                </div>
+                <div class="col-md-3 col-20">
+                    <label class="full-width required">Bank Clearance Date</label>
+                    <div class="" data-bind="value:RTGSVM().BankClearanceDate">
+                        <input onchange="this.focus()" class="full-width form-control setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: RTGSVM().BankClearanceDate, format: 'dd-MMM-yyyy'}, enable: RTGSVM().IsChequePrinted()==true" />
+                    </div>
+                </div>
+                <div class="col-3 text-right">
+                    <label class="full-width" style="visibility:hidden;">Save Button</label>
+                    <input type="button" value="Print Status" class="btn btn-sm btn-success btn-custom btn-cancel text-uppercase" data-bind="click: _vvm.RTGSChequePrintStatusAction" style="padding: 6px 15px;"/>
+                    <input type="button" value="Save" class="btn btn-sm btn-success btn-custom btn-submit text-uppercase" data-bind="click: _vvm.SaveChequeDetail,css: RTGSVM().IsChequePrinted()==false ? '' : 'di-none'" />
+                    <input type="button" value="Save Dispatch" class="btn btn-sm btn-success btn-custom btn-submit text-uppercase" data-bind="click: _vvm.RTGSDispatchStatusAction,css: RTGSVM().IsChequePrinted()==false ? 'di-none' : ''"  style="padding: 6px 15px;"/>
+                </div>
+            </div>
+        </form>
+
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-12 k-content p-0">
+                <div id="ChequeIssueRTGSDispatchGrid" class="custom-grid" data-bind="kendoGrid: {
+                    data: _vvm.PaymentVoucherList,
+                    columns: [
+                        { field:'VoucherNumber()', title: 'Voucher Number',width: '15%'},
+                        { field:'VoucherDate()', title: 'Py Date',width: '10%'},
+                        { field:'PartyCode()', title: 'Party Code',width: '10%'},
+                        { field:'PaidAmount()', title: 'Amount', filterable:false,width: '10%'},
+                        { field:'BankName()', title: 'Bank Name',width: '15%'},
+                        { field:'BankCode()', title: 'Bank Code',width: '10%'},
+                        { field:'TransactionRefNo()', title: 'UTR No.',width: '20%'},
+                        { field:'IsDispatched()', title: 'Status',width: '10%',width: '10%'}
+                    ],
+                    noRecords: { template: '!No Records Found.' },
+                    rowTemplate: 'PaymentVoucherTmpl',
+                    useKOTemplates: true ,
+                    scrollable: true,
+                    filterable: true,
+                    sortable: true
+                    }"></div>
+
+                <script id="PaymentVoucherTmpl" type="text/html">
+                    <tr class="header">
+                        <td class="td-15">
+                            <span data-bind="text: VoucherNumber()"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: VoucherDate()!=undefined? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: PartyCode"></span>
+                        </td>
+                        <td class="td-10 text-right">
+                            <span data-bind="text: PaidAmount"></span>
+                        </td>
+                        <td class="td-15 text-center">
+                            <span data-bind="text: BankName()"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: BankCode()"></span>
+                        </td>
+                        <td class="td-20">
+                            <span data-bind="text: TransactionRefNo(), visible:IsDispatched()==false"></span>
+                            <input type="text" class="form-control rounded-0 full-width" maxlength="30" data-bind="value: TransactionRefNo, visible:IsDispatched()==true" />
+                        </td>
+                        <td class="td-10" data-bind="css:IsDispatched()==true ? 'td-dispatched' : 'td-not-dispatched'">
+                            <span data-bind="if: IsDispatched()==true"><span class="">Dispatched</span></span>
+                            <span data-bind="if: IsDispatched()==false"><span class="">Not Dispatched</span></span>
+                        </td>
+                    </tr>
+                </script>
+            </div>
+        </div>
+        <div class="row mt-3 mb-4">
+            <div class="col-12 text-center">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _vvm.CancelAction" />
+                <input type="submit" value="Update UTR NO" class="btn btn-custom btn-submit text-uppercase ml-2" data-bind="click: _vvm.SaveTransactionRefNo" />
+                @*<input type="button" value="Print" class="btn btn-custom btn-submit text-uppercase ml-2" onclick="DisplayCheque()" />*@
+                <input type="button" value="Print" class="btn btn-custom btn-submit text-uppercase ml-2" data-bind="click: _vvm.DisplayChequeApproverWindow, css:RTGSVM().IsChequePrinted()==true ? 'di-none' : ''" />
+            </div>
+        </div>
+    </div>
+
+    <div id="rtgslist-approver-window" style="min-height:200px;">
+        <div class="row m-0">
+            <div class="col-md-12 p-0 mt-2" id="option-container" style="min-height:100px;">
+                <label class="required font-weight-bold full-width">Select Approver</label>
+                <div class="rdio-inr-cont mt-2">
+                    <label class="chk-inr-cont">
+                        <input checked="True" class="" data-val="true" id="rtgs-fc-cfao" name="rtgs-approver-option" type="radio" value="FC">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="fc-cfao">CFAO -  FC </label>
+                </div>
+                <div class="rdio-inr-cont mt-2">
+                    <label class="chk-inr-cont">
+                        <input class="" id="rtgs-cfao-sfao" name="rtgs-approver-option" type="radio" value="CFAO">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="cfao-sfao">FAO/SFAO  -  CFAO</label>
+                </div>
+
+            </div>
+            <div class="col-md-12 p-0" style="text-align: center;margin:10px 0 0 0;">
+                <button class="k-button btn-cheque-print" data-dismiss="modal" data-bind="click: _vvm.ApproverWindowAction">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="rtgs-cheque-popup-window" style="min-height:250px;">
+        <div class="col-md-12" id="divChequeContent" style="margin:0;padding:0;">
+            <table style="width:100%; font-family:Arial;font-size:12px;">
+                <tr style="height: 36px;margin-top:12px;">
+                    <td colspan="10" style="text-align:center;margin-top:12px;"><b><span style="padding-left:20px;">A/c Payable</span></b></td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10" style="text-align:right;"><b><span style="padding-right:40px;">@DateTime.Now.ToString("dd-MMM-yyyy")</span></b></td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10">
+                        <label style="font:bold;"> <span class="spn-bearer" style="font:bold;text-transform:uppercase"><b>YOUR SELF (FOR RTGS LIST ENCLOSE)******</b></span></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10" style="padding-left:70px;word-wrap:normal;">
+                        <label><b>&nbsp;&nbsp;<span class="span-amount-in-word" style="font:bold;text-transform:uppercase">TWO CRORE FIFTY LACS ONLY</span></b></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10" style="text-align:right;">
+                        <b><label class="lbl-amount" style="padding-right:35px;">Rs: 25000000.00</label></b>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10">
+                        <label style="display:none;"><b>&nbsp;&nbsp;&nbsp;<span class="span-account-no">12345678901</span></b></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10" style="font:bold;text-transform:uppercase;text-align:right;width:100%;">
+                        <label class="lbl-nda" style="margin-left:0px; padding-right:35px;"><b>New Okhla Industrial Development Authority</b></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="5" style="width:50%;"></td>
+                    <td colspan="5" style="font:bold;text-transform:uppercase;width:50%;">
+                        <label class="lbl-cfao" style="float:left;padding-left:100px;"><b>cfao</b></label>
+                        <label class="lbl-fc" style="float:right;padding-right:80px;"><b>fc</b></label>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="col-md-12" style="text-align: center;margin:10px 0 0 0;padding:0;border-top:1px solid #808080">
+            <button type="button" class="k-button btn-cheque-print" data-dismiss="modal" data-bind="click: _vvm.PrintRTGSChequeContent">Print</button>
+            @*<button type="submit" id="btnPrintDiv" class="k-button" data-dismiss="modal" onclick="PrintChequeContentDiv();" style="min-width:100px;margin-top:8px;border-radius:0;text-transform:uppercase;">Print</button>*@
+        </div>
+    </div>
+</div>
+
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/RTGSPaymentKOVM.js"></script>
+<script type="text/javascript">
+    var lockId = '@ViewBag.Id' != '' ? '@ViewBag.Id' : '';
+
+    var _vvm = new RTGSKOVM();
+    ko.applyBindings(_vvm, document.getElementById('rtgs-container'));
+    //_vvm.InitializeBasicInfo(lockId);
+    _vvm.InitializeRTGSDetailPage(lockId);
+    
+    $(document).ready(function () {
+        //$('#rtgs-cheque-popup-window').kendoWindow({
+        //    modal: true,
+        //    title: "Cheque Print",
+        //    visible: false,
+        //    position: {
+        //        top: 60, // or "100px"
+        //        left: "30%"
+        //    },
+        //    width: "768"
+        //});
+    })
+    
+    
+    //function DisplayCheque() {
+    //    //alert(lockId);
+    //    $.ajax({
+    //        url: '/Report/PrintPartyCheque',
+    //        type: 'POST',
+    //        dataType: 'json',
+    //        data: { id: lockId },
+    //        success: function (result) {
+    //            if (result != null) {
+    //                //result[result.length - 1]
+    //                //$('.span-amount-in-word').html(result[result.length - 1].AmountInWords);
+    //                //$('.lbl-amount').html("Rs: " + $('#span-total-amount').html());
+    //                var ta = result[result.length - 1].TotalAmount;
+    //                $('.span-amount-in-word').html(result[result.length - 1].TotalAmountInWords + " ONLY");
+    //                //$('.lbl-amount').html(" *****" + result[result.length - 1].TotalAmount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + ".00");
+    //                $('.lbl-amount').html(" *****" + result[result.length - 1].TotalAmount.toLocaleString('en-IN') + ".00");
+    //                //$('.span-account-no').html(result[result.length - 1].PartyAccountNumber);
+    //                if (ta > 10000000) {
+    //                    $('.lbl-fc').html("FC");
+    //                    $('.lbl-cfao').html("CFAO");
+    //                }
+    //                else {
+    //                    $('.lbl-fc').html("CFAO");
+    //                    $('.lbl-cfao').html("AO");
+    //                }
+
+    //                $("#rtgs-cheque-popup-window").data("kendoWindow").center().open();
+    //            }
+    //            else {
+    //                alertify.error("Form fee not paid.");
+    //            }
+    //        },
+    //        error: function (ajaxRequest, strError) {
+    //            var respText = ajaxRequest.responseText;
+    //            //alert(respText);
+    //        }
+    //    });
+
+    //}
+
+    //function PrintChequeContentDiv() {
+    //    var contents = document.getElementById("divChequeContent").innerHTML;
+    //    var frame1 = document.createElement('iframe');
+    //    frame1.name = "frame1";
+    //    frame1.style.position = "absolute";
+    //    document.body.appendChild(frame1);
+    //    var frameDoc = frame1.contentWindow ? frame1.contentWindow : frame1.contentDocument.document ? frame1.contentDocument.document : frame1.contentDocument;
+    //    frameDoc.document.open();
+    //    frameDoc.document.write('<html><head><title></title>');
+    //    frameDoc.document.write('<style>.spn-bearer{padding-left: 70px;} .span-amount-in-word{padding-left: 40px;}</style>');
+    //    frameDoc.document.write('</head><body style="width: 768px; height: 350px; transform: rotateZ(-90deg);padding:0px 180px 240px 0px; ">');
+    //    frameDoc.document.write(contents);
+    //    frameDoc.document.write('</body></html>');
+    //    frameDoc.document.close();
+
+    //    //var cheque = UpdateCheque(contents);
+    //    setTimeout(function () {
+    //        window.frames["frame1"].focus();
+    //        window.frames["frame1"].print();
+    //        document.body.removeChild(frame1);
+    //        $("#rtgs-cheque-popup-window").data("kendoWindow").center().close();
+    //    }, 500);
+
+    //    return false;
+    //}
+
+    function UpdateCheque(cheque) {
+        $.ajax({
+            url: '/Payment/SavePrintedRTGSChequeStatus',
+            type: 'POST',
+            dataType: 'json',
+            data: { ID: lockId },
+            success: function (result) {
+                if (result != null && result.IsChequePrinted == true) {
+                    return true;
+                }
+                else {
+                    //alertify.error("Cheque not saved.");
+                    return false;
+                }
+            },
+            error: function (ajaxRequest, strError) {
+                var respText = ajaxRequest.responseText;
+                //alert(respText);
+                return false;
+            }
+        });
+    }
+</script>

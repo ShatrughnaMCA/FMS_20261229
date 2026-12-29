@@ -1,0 +1,152 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Manage Role";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .textalign {
+        text-align: right;
+    }
+
+    .k-link.k-pager-nav.k-state-disabled {
+        pointer-events: all !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .col-rejected {
+        background-color: red;
+        color: #fff;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .col-md-2.col-20 {
+        max-width: 20% !important;
+        flex: 20% !important;
+    }
+
+    .col-md-2.col-28 {
+        max-width: 28% !important;
+        flex: 28% !important;
+    }
+
+    .col-md-2.col-12 {
+        max-width: 12% !important;
+        flex: 12% !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .col-md-2.col-22 {
+        max-width: 22% !important;
+        flex: 22% !important;
+    }
+
+    .col-md-2.col-23 {
+        max-width: 12% !important;
+        flex: 12% !important;
+    }
+    .jumbotron{
+        padding:2px !important;
+        border-radius:0 !important;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="row m-0 bdr-btm-green">
+        <div class="col-md-12 p-0 d-block">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Manage Role</h1>
+            <div class="text-right d-inline-block float-right">
+                <a id="a-expense-voucher" href="/Home/RegisterUser" class="btn btn-success btn-sm btn-submit text-uppercase" style="display:none;">Register User</a>
+            </div>
+        </div>
+    </div>
+    <div class="row m-0 jumbotron">
+        <div class="col-md-3">
+            <label>Role</label>
+            <input id="UpdateRoleComboBox" class="full-width rounded-0" data-bind="value: _vvm.RoleVM().RoleId" />
+        </div>
+        <div class="col-md-3">
+            <label>Role Type</label>
+            <input type="text" class="form-control rounded-0" data-bind="value: _vvm.RoleVM().RoleType" />
+        </div>
+        <div class="col-md-3">
+            <label>Role In Department</label>
+            <input type="text" class="form-control rounded-0" data-bind="value: _vvm.RoleVM().RoleInDepartment" />
+        </div>
+        <div class="col-md-3">
+            <label class="full-width" style="visibility:hidden;">Action Type</label>
+            <div class="rdio-inr-cont" style="padding-top:2px;">
+                <label class="chk-inr-cont">
+                    <input id="rdoIGST" type="radio" name="sourceType1" value="1" data-bind="checked :_vvm.RoleVM().ActionType">
+                    <span class="circmark"></span>
+                </label>
+                <label style="vertical-align: middle;" for="rdoIGST">ADD</label>
+            </div>
+            <div class="rdio-inr-cont">
+                <label class="chk-inr-cont">
+                    <input id="rdoSGST" type="radio" name="sourceType1" value="2" data-bind="checked :_vvm.RoleVM().ActionType">
+                    <span class="circmark"></span>
+                </label>
+                <label style="vertical-align: middle;" for="rdoSGST">UPDATE</label>
+            </div>
+        </div>
+    </div>
+    <div class="row m-0 jumbotron">
+        <div class="col-md-6">
+            <label>Description</label>
+            <input type="text" class="form-control rounded-0" data-bind="value: _vvm.RoleVM().RoleDescription" />
+        </div>
+        <div class="col-md-3">
+           
+        </div>
+        <div class="col-md-3 mb-2 text-right">
+            <label class="full-width" style="visibility:hidden;">Button</label>
+            <input type="button" class="btn btn-submit btn-sm rounded-0 text-uppercase" value="Submit" data-bind="" style="min-width:50%;" />
+        </div>
+    </div>
+    <div class="row m-0">
+        <div class="col-md-12 p-0" id="RoleMasterKendoGrid"></div>
+    </div>
+</div>
+
+<script src="~/Scripts/Custom/Home/AppUserKOVM.js"></script>
+
+<script type="text/javascript">
+
+    var _vvm = new UserMasterVVM();
+    ko.applyBindings(_vvm, document.getElementById('user-form'));
+    $("#user-form").validationEngine('attach');
+    _vvm.ActionType("ManageRole");
+    _vvm.InitializeManageRole();
+
+</script>
+
+
+
+

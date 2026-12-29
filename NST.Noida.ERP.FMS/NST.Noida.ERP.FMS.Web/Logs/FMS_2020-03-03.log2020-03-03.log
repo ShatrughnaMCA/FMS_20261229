@@ -1,0 +1,341 @@
+2020-03-03 13:18:20,476 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Home for Action Index for User  - 
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at NST.Noida.ERP.FMS.Web.Controllers.HomeController.<Index>d__7.MoveNext() in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\HomeController.cs:line 108
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at System.Web.Mvc.Async.TaskAsyncActionDescriptor.EndExecute(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass8_0.<BeginInvokeAsynchronousActionMethod>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-03-03 13:24:51,992 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Report for Action BalanceSheetReportSearch for User FMSAdmin - __RequestVerificationToken :- LPowdGxhyTN4yfBMp-4DhDgZj4z6KPTpLVlgIYlyCYTi53VD1-pszwOlIb4_Ta5cdJxOwFonk9yDd6lVfdTEgURlKPPWptWcuWMyXmp5SPo1
+ReportTypeId :- 1
+FinancialYearId :- 1
+AccountCategoryId :- 
+
+AutoMapper.AutoMapperMappingException: Error mapping types.
+
+Mapping types:
+EnumerableQuery`1 -> List`1
+System.Linq.EnumerableQuery`1[[NST.Noida.ERP.FMS.Model.DbContextEntities.FMSEntityDataModel.USP_GetBalanceSheetReport_Result, NST.Noida.ERP.FMS.Model, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]] -> System.Collections.Generic.List`1[[NST.Noida.ERP.FMS.ViewModel.Report.BalanceSheetReportVM, NST.Noida.ERP.FMS.ViewModel, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]] ---> AutoMapper.AutoMapperConfigurationException: 
+Unmapped members were found. Review the types and members below.
+Add a custom mapping expression, ignore, add a custom resolver, or modify the source/destination type
+For no matching constructor, add a no-arg ctor, add optional arguments, or map all of the constructor parameters
+=========================================================================================================================================================
+AutoMapper created this type map for you, but your types cannot be mapped using the current configuration.
+USP_GetBalanceSheetReport_Result -> BalanceSheetReportVM (Destination member list)
+NST.Noida.ERP.FMS.Model.DbContextEntities.FMSEntityDataModel.USP_GetBalanceSheetReport_Result -> NST.Noida.ERP.FMS.ViewModel.Report.BalanceSheetReportVM (Destination member list)
+
+Unmapped properties:
+PrimaryAccountId
+
+   at AutoMapper.ConfigurationValidator.AssertConfigurationIsValid(IEnumerable`1 typeMaps)
+   at AutoMapper.MapperConfiguration.AssertConfigurationIsValid(TypeMap typeMap)
+   at lambda_method(Closure , EnumerableQuery`1 , List`1 , ResolutionContext )
+   --- End of inner exception stack trace ---
+   at lambda_method(Closure , EnumerableQuery`1 , List`1 , ResolutionContext )
+   at lambda_method(Closure , Object , Object , ResolutionContext )
+   at AutoMapper.Mapper.AutoMapper.IMapper.Map[TDestination](Object source)
+   at NST.Noida.ERP.FMS.Service.Report.FMSReportService.USPGetBalanceSheetReport(Object[] parameters) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Report\FMSReportService.cs:line 218
+   at NST.Noida.ERP.FMS.Web.Controllers.ReportController.GetBalanceSheetReport(ReportSearchParameter reportSearchParameter) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ReportController.cs:line 1121
+   at NST.Noida.ERP.FMS.Web.Controllers.ReportController.BalanceSheetReportSearch(ReportSearchParameter reportSearchParameter) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ReportController.cs:line 1100
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-03-03 13:55:29,594 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Receipt for Action GetDuesByRegistrationId for User FMSAdmin - ReferenceNumber :- 10001357
+_ :- 1583222490654
+
+System.TypeInitializationException: The type initializer for 'NST.Noida.ERP.FMS.Common.Constants.Constants' threw an exception. ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt32(String s, NumberStyles style, NumberFormatInfo info)
+   at System.Convert.ToInt32(String value)
+   at NST.Noida.ERP.FMS.Common.Constants.Constants..cctor() in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\Constants\Constants.cs:line 57
+   --- End of inner exception stack trace ---
+   at NST.Noida.ERP.FMS.Service.ReceiptService.ReturnHeadList(List`1 lst) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Receipt\ReceiptService.cs:line 520
+   at NST.Noida.ERP.FMS.Service.ReceiptService.GetDuesByRegistrationId(Int32 AllocationNumber, Int32 Checking, List`1& pment, Nullable`1 dtFrom, Nullable`1 dtTo) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Receipt\ReceiptService.cs:line 661
+   at NST.Noida.ERP.FMS.Web.Controllers.ReceiptController.GetDuesByRegistrationId(String ReferenceNumber) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ReceiptController.cs:line 62
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-03-03 16:15:44,652 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Home for Action Index for User  - ReturnUrl :- /Receipt/GetReceiptDetails?_=1583232336668
+_ :- 1583232336668
+
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at NST.Noida.ERP.FMS.Web.Controllers.HomeController.<Index>d__7.MoveNext() in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\HomeController.cs:line 108
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at System.Web.Mvc.Async.TaskAsyncActionDescriptor.EndExecute(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass8_0.<BeginInvokeAsynchronousActionMethod>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-03-03 16:19:34,490 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Receipt for Action GetDuesByRegistrationId for User FMSAdmin - ReferenceNumber :- 10001357
+_ :- 1583232371838
+
+System.TypeInitializationException: The type initializer for 'NST.Noida.ERP.FMS.Common.Constants.Constants' threw an exception. ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt32(String s, NumberStyles style, NumberFormatInfo info)
+   at System.Convert.ToInt32(String value)
+   at NST.Noida.ERP.FMS.Common.Constants.Constants..cctor() in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\Constants\Constants.cs:line 57
+   --- End of inner exception stack trace ---
+   at NST.Noida.ERP.FMS.Service.ReceiptService.ReturnHeadList(List`1 lst) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Receipt\ReceiptService.cs:line 520
+   at NST.Noida.ERP.FMS.Service.ReceiptService.GetDuesByRegistrationId(Int32 AllocationNumber, Int32 Checking, List`1& pment, Nullable`1 dtFrom, Nullable`1 dtTo) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Receipt\ReceiptService.cs:line 661
+   at NST.Noida.ERP.FMS.Web.Controllers.ReceiptController.GetDuesByRegistrationId(String ReferenceNumber) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ReceiptController.cs:line 62
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-03-03 16:20:50,664 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Receipt for Action GetDuesByRegistrationId for User FMSAdmin - ReferenceNumber :- 10001358
+_ :- 1583232371839
+
+System.TypeInitializationException: The type initializer for 'NST.Noida.ERP.FMS.Common.Constants.Constants' threw an exception. ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt32(String s, NumberStyles style, NumberFormatInfo info)
+   at System.Convert.ToInt32(String value)
+   at NST.Noida.ERP.FMS.Common.Constants.Constants..cctor() in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\Constants\Constants.cs:line 57
+   --- End of inner exception stack trace ---
+   at NST.Noida.ERP.FMS.Service.ReceiptService.ReturnHeadList(List`1 lst) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Receipt\ReceiptService.cs:line 520
+   at NST.Noida.ERP.FMS.Service.ReceiptService.GetDuesByRegistrationId(Int32 AllocationNumber, Int32 Checking, List`1& pment, Nullable`1 dtFrom, Nullable`1 dtTo) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Receipt\ReceiptService.cs:line 661
+   at NST.Noida.ERP.FMS.Web.Controllers.ReceiptController.GetDuesByRegistrationId(String ReferenceNumber) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ReceiptController.cs:line 62
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-03-03 17:30:36,494 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Home for Action Index for User  - 
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at NST.Noida.ERP.FMS.Web.Controllers.HomeController.<Index>d__7.MoveNext() in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\HomeController.cs:line 108
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at System.Web.Mvc.Async.TaskAsyncActionDescriptor.EndExecute(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass8_0.<BeginInvokeAsynchronousActionMethod>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-03-03 17:32:45,290 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Challan for Action GetTempChallanCharges for User  - sort :- 
+group :- 
+aggregate :- HeadAmount-sum~Amount-sum
+filter :- 
+Rid :- 
+ActionType :- 3
+ChallanTypeId :- 3
+FilterType :- GA
+
+System.InvalidOperationException: Nullable object must have a value.
+   at System.ThrowHelper.ThrowInvalidOperationException(ExceptionResource resource)
+   at System.Nullable`1.get_Value()
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetDuesDetailForGAChallanById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 227
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetGAPropertyDuesById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 215
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 167
+   at NST.Noida.ERP.FMS.Web.Controllers.ChallanController.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ChallanController.cs:line 93
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-03-03 17:47:18,522 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Challan for Action GetTempChallanCharges for User  - sort :- 
+group :- 
+aggregate :- HeadAmount-sum~Amount-sum
+filter :- 
+Rid :- 10001357
+ActionType :- 3
+ChallanTypeId :- 3
+FilterType :- GA
+
+System.InvalidOperationException: Nullable object must have a value.
+   at System.ThrowHelper.ThrowInvalidOperationException(ExceptionResource resource)
+   at System.Nullable`1.get_Value()
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.<>c__DisplayClass13_0.<GetPropertyPaymentScheduleByAllocationId>b__0(PaymentScheduleVM x) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 261
+   at System.Linq.Enumerable.WhereListIterator`1.MoveNext()
+   at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+   at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetPropertyPaymentScheduleByAllocationId(Int32 paymentId, Int32 Checking, Nullable`1 dtFfrom, Nullable`1 dtTo) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 261
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetAllottedPropertyDetails(Int32 allocationId, Int32 PropPayUID, Int32 Checking, Nullable`1 dtFfrom, Nullable`1 dtTo) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 242
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetDuesDetailForGAChallanById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 227
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetGAPropertyDuesById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 215
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 167
+   at NST.Noida.ERP.FMS.Web.Controllers.ChallanController.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ChallanController.cs:line 93
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-03-03 18:58:32,380 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Home for Action Index for User  - 
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at NST.Noida.ERP.FMS.Web.Controllers.HomeController.<Index>d__7.MoveNext() in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\HomeController.cs:line 108
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at System.Web.Mvc.Async.TaskAsyncActionDescriptor.EndExecute(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass8_0.<BeginInvokeAsynchronousActionMethod>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-03-03 19:13:53,173 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Home for Action Index for User  - 
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at NST.Noida.ERP.FMS.Web.Controllers.HomeController.<Index>d__7.MoveNext() in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\HomeController.cs:line 108
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at System.Web.Mvc.Async.TaskAsyncActionDescriptor.EndExecute(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass8_0.<BeginInvokeAsynchronousActionMethod>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-03-03 19:26:19,141 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Home for Action Index for User  - 
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at NST.Noida.ERP.FMS.Web.Controllers.HomeController.<Index>d__7.MoveNext() in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\HomeController.cs:line 108
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at System.Web.Mvc.Async.TaskAsyncActionDescriptor.EndExecute(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass8_0.<BeginInvokeAsynchronousActionMethod>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)

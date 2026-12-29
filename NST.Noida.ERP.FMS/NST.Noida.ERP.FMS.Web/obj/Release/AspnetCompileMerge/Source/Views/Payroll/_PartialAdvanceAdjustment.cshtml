@@ -1,0 +1,79 @@
+﻿
+
+@{
+    ViewBag.Title = "Index";
+}
+<style>
+    .topSpace {
+        padding-top: 2%;
+    }
+    .leftMagin {
+        margin-left: 5%;
+    }
+    .advance {
+        margin-left: 4.4%;
+        width: 26%;
+    }
+    .marginButton {
+        MARGIN-LEFT: 26%;
+    }
+</style>
+
+<form id="AdjustmentView">
+    <div class="content-area">
+        <div id="EmployeeDetails">
+            <div class="row">
+                <div class="form-group col-md-3">
+                    <label class="medium font-weight-bold form-group">Employee Code:</label>
+                    <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.PayrollSaveDataVM().EmployeeId" />
+                </div>
+                <div class="form-group col-md-3 leftMagin">
+                    <label class="medium font-weight-bold form-group">Employee Name:</label>
+                    <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmployeeName" />
+                </div>
+                <div class="form-group col-md-3 leftMagin">
+                    <label class="medium font-weight-bold form-group">Department:</label>
+                    <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmployeeDepartment" />
+                </div>
+                <div class="form-group col-md-3">
+                    <label class="medium font-weight-bold form-group">Designation:</label>
+                    <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmployeeDesignation" />
+                </div>
+                <div class="form-group col-md-3 leftMagin">
+                    <label class="medium font-weight-bold form-group">PAN No.:</label>
+                    <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmployeePanNo" />
+                </div>
+                <div class="form-group col-md-3 leftMagin">
+                    <label class="small font-weight-bold form-group">Advance:</label>
+                    <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmployeeAdvance" />
+                </div>
+            </div>
+            <label class="medium font-weight-bold required form-group">ENTER ADVANCE AMOUNT TO ADJUST:</label>
+            <input type="number" class="form-control-sm rounded-0 text-right validate[required, custom[price]] advance" data-bind="value : Payroll.AdvanceAmount" />
+        </div>
+
+        <div class="row topSpace">
+            <div class="col-md-5 pl-0 marginButton">
+                <div class="col-12 text-center centerMargin">
+                    <input type="button" value="CLOSE" class="btn btn-success btn-sm btn-submit" data-bind="click: Payroll.CloseAdjustmentPop" />
+                    <input type="submit" value="SUBMIT" class="btn btn-success btn-sm btn-submit" data-bind="click: Payroll.AdjustAdvance" />
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payroll/PayrollArrearsKOVM.js"></script>
+
+<script type="text/javascript">
+
+        //var PayrollAd = new PayrollArrearsFunVM();
+        //ko.applyBindings(PayrollAd, document.getElementById('AdjustmentView'));
+
+        //$(document).ready(function () {
+
+        //});
+
+</script>
+

@@ -1,0 +1,158 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Account Ledger";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ISessionProvider iSession = new SessionProvider();
+    var _UserInfo = iSession.SessionCurrentUserDetail;
+    var _UserList = new List<int>() { 1613, 1373 };
+}
+<style>
+    #AccountGrid.k-grid {
+        overflow-x: auto !important;
+        font-size: 11px !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .k-list-scroller ul li {
+        font-size: 11px !important;
+    }
+
+    label {
+        margin: 0 !important;
+        font-weight: bold;
+    }
+    h2.panel-title {
+        font-size: 1.1rem;
+        padding: 1px 0 1px 1px !important;
+        cursor: pointer;
+    }
+</style>
+
+<form id="AccountLedger" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <h2 class="blue sub-title di-blck text-uppercase" style="vertical-align:middle;">Manage Account Ledger</h2>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row mb-2">
+            <div class="col-md-3">
+                <label class="required">Account Category</label>
+                <div class="validate[required]" data-bind="value: _vvm.LedgerVM().AccountCategoryId">
+                    <input id="AccountCategoryComboBox" data-bind="value:_vvm.LedgerVM().AccountCategoryId" class="form-control full-width">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Account Type</label>
+                <div class="validate[required]" data-bind="value: _vvm.LedgerVM().AccountTypeId">
+                    <input id="AccountTypeComboBox" data-bind="value:_vvm.LedgerVM().AccountTypeId" class="form-control full-width">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Account Head</label>
+                <div class="validate[required]" data-bind="value: _vvm.LedgerVM().AccountHeadId">
+                    <input id="AccountHeadComboBox" data-bind="value:_vvm.LedgerVM().AccountHeadId" class="form-control full-width">
+                </div>
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="required">Primary Account</label>
+                <div class="" data-bind="value: _vvm.LedgerVM().PrimaryAccountId">
+                    <input id="PrimaryAccountComboBox" data-bind="value:_vvm.LedgerVM().PrimaryAccountId" class="form-control full-width">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Intermediate Account</label>
+                <div class="" data-bind="value: _vvm.LedgerVM().IntemediateAccountId">
+                    <input id="IntermediateAccountComboBox" data-bind="value:_vvm.LedgerVM().IntemediateAccountId" class="form-control full-width">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="required">Ledger Name</label>
+                <input id="LedgerName" data-bind="value:_vvm.LedgerVM().LedgerName" class="form-control full-width rounded-0 validate[required]" maxlength="250">
+            </div>
+            @{
+                if (_UserList.Contains(_UserInfo.UserID))
+                {
+                    <div class="col-md-3 text-right">
+                        <label class="hdn-visibility full-width">Action Button</label>
+                        <input type="button" value="Cancel" class="btn btn-cancel" data-bind="click: _vvm.CancelAccountAction" />
+                        <input type="submit" value="Save" class="btn btn-submit" data-bind="click: _vvm.SaveLedgerAccount" />
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+
+    <div class="col-12 pl-0 pr-0 mt-2">
+        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.AccountViewModel>()
+                        .Name("AccountGrid")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(e => e.LedgerId).Title("Id").Width(70).Sortable(false);
+                            columns.Bound(e => e.LedgerName).Title("Ledger Name").Sortable(false);
+                            columns.Bound(e => e.AccountCategory).Title("Category");
+                            columns.Bound(e => e.AccountType).Title("Account Type");
+                            columns.Bound(e => e.AccountHead).Title("Account Head");
+                            columns.Bound(e => e.PrimaryAccount).Title("Primary");
+                            columns.Bound(e => e.IntermediateAccount).Title("Intermediate");
+                            columns.Bound(e => e.AccountLedgerCode).Title("Account Code").HtmlAttributes(new { @class = "text-center" });
+                            if(_UserInfo.UserID == 1613)
+                            {
+                                columns.Bound(e => e.LedgerAccountNo).Title("Account No").HtmlAttributes(new { @class = "text-center" });
+                                columns.Bound(e => e.LedgerCode).Title("Ledger Code").HtmlAttributes(new { @class="text-center"});
+                                columns.Bound(e => e.LedgerId).Title(" ").ClientTemplate("<a onclick='javascript: EditAccountLedgerById(#=LedgerId#)'><i class='fa fa-edit'></i></a>").Width(70).Filterable(false).Sortable(false);
+                            }
+                        })
+                        .Sortable().Filterable().Scrollable().Resizable(resize => resize.Columns(true))
+                        .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100, 500 }).ButtonCount(5).Input(true))
+                        .DataSource
+                        (
+                            dataSource => dataSource
+                            .Ajax().ServerOperation(true)
+                            .Model(model => model.Id(p => p.LedgerId))
+                            .Read(read => read.Action("GetLedgerAccountDetailAsDataSource", "Setup").Data("FilterLedgerAccount"))
+                            .Sort(s => s.Add(c => c.LedgerId))
+                            .PageSize(10)
+                        )
+                        .Events(e => e.DataBound("AutoFitColumnDataBoundEvent"))
+        )
+    </div>
+</form>
+
+<script src="~/Scripts/Custom/common.js"></script>
+<script src="~/Scripts/Custom/Setup/AccountLedgerKOVM.js"></script>
+<script type="text/javascript">
+
+    var _vvm = new AccountLedgerKOVM();
+    ko.applyBindings(_vvm, document.getElementById('AccountLedger'));
+
+    $(document).ready(function () {
+        $("#AccountLedger").validationEngine('attach');
+        _vvm.InitializeAccountLedgerPage();
+    });
+
+    function FilterLedgerAccount() {
+        //_vvm.LedgerVM().AccountType("AccountHead");
+        return ko.toJS(_vvm.LedgerVM());
+    }
+
+    function EditAccountLedgerById(id) {
+        _vvm.EditAccountLedgerById(id);
+    }
+
+    function AutoFitColumnDataBoundEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    };
+
+</script>

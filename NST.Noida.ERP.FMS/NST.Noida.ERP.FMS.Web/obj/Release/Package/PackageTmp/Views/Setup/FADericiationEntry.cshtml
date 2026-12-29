@@ -1,0 +1,100 @@
+﻿@using Kendo.Mvc.UI;
+@using NST.Noida.ERP.FMS.ViewModel;
+
+@{
+    ViewBag.Title = "Fixed Asset Depriciation Entry";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+</style>
+<form id="FADepriciation">
+    <div class="content-area">
+        <div class="col-12 mb-3 page-spcaing">
+            <div class="col-12 mt-2">
+                <div class="row mb-3">
+                    <div class="col-12 pl-0 pr-0">
+                        <div class="d-block bdr-btm-green pb-1  bdr-btm-green">
+                            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 px-0">Fixed Asset Depriciation Entry</h2>
+                            <div class="text-right d-inline-block float-right">
+                                <a class="btn btn-success btn-sm btn-submit text-uppercase pull-right" href="#" onclick="javascript:DisplayWindowNew()">Add Depriciation Rate</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 kendo-popup-window" id="bank-window">
+                        @{Html.RenderPartial("_PartialAddDepriciation");}
+                    </div>
+                    <div class="col-12 mb-3 mt-2 pl-0 pr-0 tableoverflowhidden" id="UserFADepGridData">
+
+                        @(Html.Kendo().Grid<AssetReceivableMasterVM>()
+                            .Name("FADepGrid")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(e => e.Id).Hidden(true);
+                                columns.Bound(e => e.FinancialYearCode).Title("Financial Year");
+                                columns.Bound(e => e.AssetName).Title("Asset");
+                                columns.Bound(e => e.DepriciationRate).Title("Depriciation Rate (in %)");
+                                columns.Bound(e => e.Id).Title("Action").ClientTemplate("<a onclick='javascript: DisplayWindow(#=AssetId#, #=DepriciationRate#, #=Id#)'><i class='fa fa-edit'></i></a>").Width(70).Filterable(false).Sortable(false);
+                            })
+                            .Sortable().Filterable().Resizable(resize => resize.Columns(true))
+                            .Pageable(pageable =>
+                            {
+                                pageable.Refresh(true);
+                                pageable.PageSizes(new[] { 5, 10, 20, 50, 100 });
+                                pageable.ButtonCount(5);
+                                pageable.Input(true);
+                            })
+                            .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .Sort(m => m.Add("Id").Ascending())
+                            .PageSize(10)
+                            .Read(read => read.Action("GetFixedAssetDepData", "Setup"))
+                            )
+                        )
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<script src="~/Scripts/Custom/Setup/PartialFADepriciationKOVM.js"></script>
+<script type="text/javascript">
+    var depriciate = new FADepriciationVM();
+    ko.applyBindings(depriciate, document.getElementById('FADepriciation'));
+    $(document).ready(function () {
+
+
+        $('.kendo-popup-window').kendoWindow({
+            modal: true,
+            title: "Add Depriciation Rate",
+            actions: ["Close"],
+            visible: false,
+            position: {
+                top: 60, // or "100px"
+                left: "30%"
+            },
+            width: "60%",// height: "35%"
+        });
+    });
+
+    $("#FADepriciation").validationEngine('attach');
+
+    function DisplayWindowNew() {
+        $('.kendo-popup-window').data("kendoWindow").open();
+        $('.kendo-popup-window').data("kendoWindow").center();
+    }
+
+    function DisplayWindow(AssetId, DepriciationRate, Id) {
+        depriciate.FADepriciationData().Id(parseInt(Id));
+        depriciate.FADepriciationData().AssetId(parseInt(AssetId));
+        depriciate.FADepriciationData().DepriciationRate(parseFloat(DepriciationRate));
+        $('.kendo-popup-window').data("kendoWindow").open();
+        $('.kendo-popup-window').data("kendoWindow").center();
+    }
+
+</script>
+
+
+

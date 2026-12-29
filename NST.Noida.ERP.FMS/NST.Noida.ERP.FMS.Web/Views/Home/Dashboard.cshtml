@@ -1,0 +1,90 @@
+﻿@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Index";
+}
+@{ 
+    ISessionProvider iSession = new SessionProvider();
+    var _userInfo = iSession.SessionCurrentUserDetail;
+}
+<style>
+    .tiles li {
+        width: 15.7% !important;
+        height: 180px;
+        float: left;
+        list-style: none;
+        text-align: center;
+        background-color: #dce7f0;
+        margin-right: 10px;
+        margin-bottom: 10px;
+        transition: 0.3s;
+        -webkit-transition: background 0.3s;
+        transition: background 0.3s;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    @{
+        if (_userInfo != null && (_userInfo.UserID == 1613 || _userInfo.UserID == 1231))
+        {
+            <div class="col-12 p-0 bdr-btm-green">
+                <div class="page-title d-block">
+                    <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0">Home</h1>
+                </div>
+            </div>
+            <div class="col-12 p-0">
+                <ul class="tiles">
+                    <li>
+                        <a href="/Home/ManageUsers" class="">
+                            <span>Manage Users</span>
+                            <img src="~/Content/Custom/images/manageworlcircle.png" width="103" height="95" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Home/ManageRole" class="">
+                            <span>Manage Roles</span>
+                            <img src="~/Content/Custom/images/Bank-Detail-Report.png" width="103" height="95" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Home/ManageAppMenu" class="">
+                            <span>Manage Menu</span>
+                            <img src="~/Content/Custom/images/icn_project_task.png" width="103" height="95" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Home/RoleMapping" class="">
+                            <span>Role User Mapping</span>
+                            <img src="~/Content/Custom/images/Department-Budget-Report.png" width="103" height="95" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Home/DepartmentMapping" class="">
+                            <span>Department User Mapping</span>
+                            <img src="~/Content/Custom/images/Department-Budget-Report.png" width="103" height="95" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Home/MenuMapping" class="">
+                            <span>Role Menu Mapping</span>
+                            <img src="~/Content/Custom/images/CLR.png" width="103" height="95" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Home/ChangePassword" class="">
+                            <span>Change Password</span>
+                            <img src="~/Content/Custom/images/ManageWorkCode.png" width="103" height="95" />
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        }
+        else
+        {
+            <div class="col-12 p-0 text-center">
+                <h3 class="text-uppercase">Contact System Administrator</h3>
+            </div>
+        }
+    }
+
+</div>
+<!--inner content wrapper ends here-->

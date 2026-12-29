@@ -1,0 +1,94 @@
+﻿
+@{
+    ViewBag.Title = "RTGS PAYMENT";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .rtgs-div {
+        border: 1px solid #d0bfbf !important;
+    }
+</style>
+<div id="DispatchChequeIssuedForRTGS" class="content-area page-spcaing">
+    <div class="col-12 p-0">
+        <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-0">Dispatch RTGS Cheque Detail</h2>
+    </div>
+    <div class="col-12 p-0 mb-3 rtgs-div">
+        <form id="updateDispatchChequeIssuedForRTGS">
+            <div class="row m-0">
+                <div class="col-md-3">
+                    <label class="">Voucher Number</label>
+                    <input type="text" readonly data-bind="value:ChequeIssueRTGSDispatchVM().VoucherNumber" class="form-control rounded-0 mb-1 text-left">
+                </div>
+                <div class="col-md-3">
+                    <label class="">Lock Id</label>
+                    <input type="text" readonly data-bind="value:ChequeIssueRTGSDispatchVM().LockID" class="form-control rounded-0 mb-1 text-left">
+                </div>
+                <div class="col-md-3">
+                    <label class="">Branch</label>
+                    <span readonly type="text" data-bind="text:ChequeIssueRTGSDispatchVM().BranchMaster().BranchName()" class="form-control rounded-0 mb-1 pt-1 text-left"></span>
+                </div>
+                <div class="col-md-3">
+                    <label class="">Branch Code</label>
+                    <span readonly type="text" data-bind="text:ChequeIssueRTGSDispatchVM().BranchMaster().Bank_BranchCode()" class="form-control rounded-0 mb-1 pt-1 text-left"></span>
+                </div>
+            </div>
+            <div class="row m-0">
+                <div class="col-md-3">
+                    <label class="required">Cheque Amount </label>
+                    <input type="text" readonly data-bind="value:ChequeIssueRTGSDispatchVM().ChequeAmount" class="form-control rounded-0 mb-1 text-right">
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Cheque Number </label>
+                    <input type="text" maxlength="50" min="1" data-bind="value:ChequeIssueRTGSDispatchVM().ChequeNumber" class="form-control rounded-0 mb-1 text-right validate[required]">
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Cheque Date</label>
+                    <div class="validate[required]" data-bind="value:ChequeIssueRTGSDispatchVM().ChequeDate">
+                        <input onchange="this.focus()" class="full-width setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: ChequeIssueRTGSDispatchVM().ChequeDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="">Payment Mode</label>
+                    <span readonly type="text" data-bind="text: 'RTGS'" class="form-control rounded-0 mb-1 pt-1 text-left"></span>
+                </div>
+               
+            </div>
+            <div class="row m-0">
+                <div class="col-md-6">
+                    <label class="required">Description</label>
+                    <input type="text" data-bind="value:ChequeIssueRTGSDispatchVM().Description" class="form-control rounded-0 mb-1 text-left validate[required]" />
+                </div>
+                <div class="col-md-6 text-center moveRight p-0">
+                    <label class="full-width" style="visibility:hidden;">sumbit button</label>
+                    <input type="button" value="Cancel" class="btn btn-sm btn-success btn-custom btn-cancel text-uppercase" data-bind="click: chequeIssueRTGSDispatchKOVM.CancelData" />
+                    <input type="submit" value="Save" class="btn btn-sm btn-success btn-custom btn-submit text-uppercase" data-bind="click: chequeIssueRTGSDispatchKOVM.DispatchCheque" />
+                </div>
+            </div>
+            <div class="row mx-0 mt-3">
+                <div class="row mx-0 mt-3">
+                    
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/ChequeIssueRTGSDispatch.js"></script>
+<script type="text/javascript">
+    var cd = new Date();
+    var nd = new Date(cd.setDate(cd.getDate() - 30));
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(nd),
+        max: new Date()
+    };
+
+    var lockId = '@ViewBag.Id' != '' ? '@ViewBag.Id' : '';
+    var chequeIssueRTGSDispatchKOVM = new ChequeIssueRTGSDispatch();
+    ko.applyBindings(chequeIssueRTGSDispatchKOVM, document.getElementById('DispatchChequeIssuedForRTGS'));
+    chequeIssueRTGSDispatchKOVM.GetChequeIssueRTGSDispatch(lockId);
+
+    $(document).ready(function () {
+        $("#updateDispatchChequeIssuedForRTGS").validationEngine('attach');
+    });
+</script>

@@ -1,0 +1,118 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReceiptDetailModelVM
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+
+@{
+    ViewBag.Title = "Due";
+}
+<script src="~/Scripts/Custom/Due/due.js"></script>
+<style>
+
+
+    .shift_left {
+        margin-left: -11%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .moveRight {
+        margin-left: 3.5%;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+
+    .tdwidth {
+        width: 10%;
+    }
+
+    .taxwidth {
+        width: 70%;
+    }
+</style>
+
+
+<!-- inner content wrapper starts here  -->
+<div class="content-area">
+    <form class="content-area" id="ReceiptForm">
+        <div class="col-12 page-spcaing">
+            <div class="page-title d-block">
+                <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0 pr-0">Generate Demand</h1>
+            </div>
+        </div>
+        <div class="row mt-2 mx-0 ">
+            <div class="tab-content full-width tab-contnt-bdr-tp page-spcaing py-0">
+                <div data-bind="visible: isIncomeTab">
+                    <div data-bind="stopBinding: true">
+                        @Html.Partial("../Due/_PartialReceipt")
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<!-- inner content wrapper ends here  -->
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#OReceiptDate").attr("readonly", true);
+    });
+</script>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        var receiptForm = new ReceiptForm(null);
+
+        ko.applyBindings(receiptForm);
+
+
+    });
+    var viewModel = new receiptVM();
+    ko.applyBindings(viewModel, document.getElementById('incomeTab'));
+    $("#ReceiptForm").validationEngine('attach');
+
+    function valueMapper(options) {
+        $.ajax({
+            url: "@Url.Action("Party_ValueMapper", "Receipt")",
+            data: convertValues(options.value),
+            success: function (data) {
+                options.success(data);
+            }
+        });
+    }
+
+    function convertValues(value) {
+        var data = {};
+
+        value = $.isArray(value) ? value : [value];
+
+        for (var idx = 0; idx < value.length; idx++) {
+            data["values[" + idx + "]"] = value[idx];
+        }
+
+        return data;
+    }
+
+    function onSelect(e) {
+        if (this.dataItem(e.item) != undefined) {
+            viewModel.AccountChartData().PartyId(this.dataItem(e.item).PartyId);
+        }
+        else {
+            viewModel.AccountChartData().PartyId("");
+            $("#PartyNameList").data("kendoComboBox").value("");
+        }
+        }
+</script>

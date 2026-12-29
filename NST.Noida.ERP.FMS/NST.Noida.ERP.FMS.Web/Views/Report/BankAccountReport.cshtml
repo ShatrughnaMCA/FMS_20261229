@@ -1,0 +1,77 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Bank Account Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .k-grid-footer{
+        padding-right:0px !important;
+    }
+    .k-dropdown, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap.k-state-default {
+        border-radius: 0 !important;
+    }
+</style>
+<div id="TaxReportContainer" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-12 pl-0 d-block">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Bank Account Report</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-3 pl-0">
+                <label>Bank Name</label>
+                <input id="BankDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: report.TaxReport().BankId" />
+            </div>
+            <div class="col-3 pl-0 di-none">
+                <label>Start Date</label>
+                <input id="StartDate" onchange="this.focus()" data-role="datepicker"
+                       class="full-width rounded-0 k-content" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: report.TaxReport().StartDate, format: 'dd-MMM-yyyy' }" />
+            </div>
+            <div class="col-3 pl-0">
+                <label>Reporting Date</label>
+                <input id="EndDate" onchange="this.focus()" data-role="datepicker"
+                       class="full-width rounded-0 k-content" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: report.TaxReport().EndDate, format: 'dd-MMM-yyyy' }" />
+            </div>
+            <div class="col-3 pr-0">
+                <label class="full-width" style="visibility:hidden">Search Bank Transaction</label>
+                <input title="submit" id="btn-submit" type="button" value="Search Bank Transaction" class="btn btn-primary btn-sm btn-submit w-100 text-uppercase" data-bind="click: report.SearchDeductedTaxByType" />
+            </div>
+        </div>
+        
+    </div>
+    <div class="col-12 mt-3 mb-3 p-0">
+        <div id="BankAccountReportContent"></div>
+    </div>
+
+
+</div>
+
+@*<script src="~/Scripts/moment.js"></script>*@
+<script src="~/Scripts/Custom/Reports/BankAccountReportKOVM.js"></script>
+<script type="text/javascript">
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2000, 1, 1)//,
+        //max: new Date(2015, 11, 31)
+    }
+
+    $('.kendo-date').kendoDatePicker();
+
+    var report = new TaxReportVVM();
+    ko.applyBindings(report, document.getElementById('TaxReportContainer'));
+    //$("#TaxReportContainer").validationEngine('attach');
+
+    $(document).ready(function () {
+        report.InitializeBasicData();
+    });
+
+</script>

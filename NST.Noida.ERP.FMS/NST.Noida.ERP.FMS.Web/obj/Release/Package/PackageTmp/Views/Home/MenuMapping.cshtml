@@ -1,0 +1,340 @@
+﻿@using Kendo.Mvc.UI
+@using Kendo.Mvc.Extensions
+@{
+    ViewBag.Title = "Menu Mapping";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    hr {
+        padding: 2px;
+        margin: 0;
+        width: 100%;
+    }
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .btn.btn-12{
+        min-width: 12% !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+
+<div id="form-area" class="content-area page-spcaing">
+    <div class="row m-0 bdr-btm-green">
+        <div class="col-md-4 pl-0 d-block" style="max-width:40%;flex:40% !important;">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Menu Mapping</h1>
+        </div>
+        <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+            <div class="input-group">
+                <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                    <div class="input-group-prepend rounded-0">
+                        <div class="blue-bg border-blue input-group-text rounded-0 ">Application</div>
+                    </div>
+                    <input id="ApplicationComboBox" class="rounded-0" style="flex:auto;" data-bind="value: _vvm.RoleVM().ApplicationId" />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+            <div class="input-group">
+                <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                    <div class="input-group-prepend rounded-0">
+                        <div class="blue-bg border-blue input-group-text rounded-0 ">Role</div>
+                    </div>
+                    <input id="RoleComboBox" style="flex:auto;" data-bind="value: _vvm.RoleVM().RoleId" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row m-0">
+        <div class="col-md-12 p-0 mt-2 k-content">
+            <div id="MenuGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                         data: _vvm.MenuList,
+                          columns: [
+                                  { field:'MenuId()', title: 'Menu Id', width:'10%'},
+                                  { field:'MenuName()', title: 'Menu Name', width:'25%'},
+                                  { field:'ParentMenuName()', title: 'Parent Menu', width:'25%'},
+                                  { field:'IsWrite()', title: 'Write',width:'10%',headerAttributes:{style:'text-align:center'}},
+                                  { field:'IsRead()', title: 'Read',width:'10%',headerAttributes:{style:'text-align:center'}},
+                                  { field:'IsUpdate()', title: 'Update',width:'10%',headerAttributes:{style:'text-align:center'}},
+                                  {field: 'IsUpdate()', title: 'Delete', width:'10%',headerAttributes:{style:'text-align:center'}}
+                         ],
+                         noRecords: {template: 'No Records Found.'},
+                         rowTemplate: 'menuTemplate',
+                         useKOTemplates: true,
+                         filterable: true,
+                         scrollable: true
+                         }">
+            </div>
+            <script id="menuTemplate" type="text/html">
+                <tr class="header">
+                    <td class="forrelative">
+                        <span data-bind="text: MenuId"></span>
+                    </td>
+                    <td class="forrelative">
+                        <span data-bind="text:MenuName"></span>
+                    </td>
+                    <td class="forrelative">
+                        <span data-bind="text: ParentMenuName"></span>
+                    </td>
+                    <td class="text-center">
+                        <input class="rounded-0" type="checkbox" data-bind="value:IsWrite,checked: IsWrite" />
+                    </td>
+
+                    <td class="text-center">
+                        <input class="rounded-0" type="checkbox" data-bind="value:IsRead, checked: IsRead" />
+                    </td>
+                    <td class="text-center">
+                        <input class="rounded-0" type="checkbox" data-bind="value:IsUpdate, checked: IsUpdate" />
+                    </td>
+                    <td class="text-center">
+                        <input class="rounded-0" type="checkbox" data-bind="value:IsDelete, checked: IsDelete" />
+                    </td>
+                </tr>
+            </script>
+        </div>
+    </div>
+   
+    <div class="row">
+
+        <div class="col-md-12 blnk-rw"></div>
+        <div class="col-md-12 content-top-spce">
+
+            <div class="inr-bx" style="border:solid #e2e3e4; border-width:0 1px 1px;" id="dvDdl"></div>
+
+            <div class="box-button text-center mt-3 mb-5">
+                <input type="button" value="Cancel" class="btn btn-danger btn-sm text-uppercase btn-12" data-bind="click: _vvm.CancelAction" />
+                <input type="button" value="Submit" class="btn btn-success btn-sm text-uppercase btn-12"  data-bind="click: _vvm.SaveRoleMenuMapping" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/Custom/Home/AppUserKOVM.js"></script>
+
+<script type="text/javascript">
+
+    var _vvm = new UserMasterVVM();
+    ko.applyBindings(_vvm, document.getElementById('user-form'));
+    $("#user-form").validationEngine('attach');
+    _vvm.ActionType("MenuMapping");
+    _vvm.InitializeBasicData();
+    _vvm.InitializeForRoleMenuMapping();
+
+
+
+    function FilterApplication() {
+        return {
+            FilterType: "Application"
+        }
+    }
+
+    function FilterRoleOnApplication() {
+        return {
+            FilterType: "RolesByApplication",
+            ApplicationId: $("#ApplicationId").val()
+        };
+    }
+
+    $(document).ready(function () {
+
+        $(document).on('click', ".imgApp", function () {
+            $(this).parents('fieldset:eq(0)').find('.dvMenu').toggle();
+            $(this).toggleClass("menu-map-icn-minus");
+            return false;
+        });
+
+        $(document).on('click', ".imgMenu", function () {
+            $(this).parents('fieldset:eq(0)').find('.dvSubMenu').toggle();
+            $(this).toggleClass("submenu-map-icn-minus");
+            return false;
+        });
+
+        //clicking the parent checkbox should check or uncheck all child checkboxes
+        $(document).on('click', ".chkMenuRead", function () {
+            $(this).parents('fieldset:eq(0)').find('.chkSubMenuRead').prop('checked', this.checked);
+        });
+        //clicking the last unchecked or checked checkbox should check or uncheck the parent checkbox
+        $(document).on('click', ".chkSubMenuRead", function () {
+            if ($(this).parents('fieldset:eq(0)').find('.chkMenuRead').prop('checked') == true && this.checked == false)
+                $(this).parents('fieldset:eq(0)').find('.chkMenuRead').prop('checked', false);
+            if (this.checked == true) {
+                var flag = true;
+                $(this).parents('fieldset:eq(0)').find('.chkSubMenuRead').each(
+                    function () {
+                        if (this.checked == false)
+                            flag = false;
+                    }
+                );
+                $(this).parents('fieldset:eq(0)').find('.chkMenuRead').prop('checked', flag);
+            }
+
+        });
+
+        //clicking the parent checkbox should check or uncheck all child checkboxes
+        $(document).on('click', ".chkMenuWrite", function () {
+            $(this).parents('fieldset:eq(0)').find('.chkSubMenuWrite').prop('checked', this.checked);
+        });
+        //clicking the last unchecked or checked checkbox should check or uncheck the parent checkbox
+        $(document).on('click', ".chkSubMenuWrite", function () {
+            if ($(this).parents('fieldset:eq(0)').find('.chkMenuWrite').prop('checked') == true && this.checked == false)
+                $(this).parents('fieldset:eq(0)').find('.chkMenuWrite').prop('checked', false);
+            if (this.checked == true) {
+                var flag = true;
+                $(this).parents('fieldset:eq(0)').find('.chkSubMenuWrite').each(
+                    function () {
+                        if (this.checked == false)
+                            flag = false;
+                    }
+                );
+                $(this).parents('fieldset:eq(0)').find('.chkMenuWrite').prop('checked', flag);
+            }
+
+        });
+
+        //clicking the parent checkbox should check or uncheck all child checkboxes
+        $(document).on('click', ".chkMenuModify", function () {
+            $(this).parents('fieldset:eq(0)').find('.chkSubMenuModify').prop('checked', this.checked);
+        });
+        //clicking the last unchecked or checked checkbox should check or uncheck the parent checkbox
+        $(document).on('click', ".chkSubMenuModify", function () {
+            if ($(this).parents('fieldset:eq(0)').find('.chkMenuModify').prop('checked') == true && this.checked == false)
+                $(this).parents('fieldset:eq(0)').find('.chkMenuModify').prop('checked', false);
+            if (this.checked == true) {
+                var flag = true;
+                $(this).parents('fieldset:eq(0)').find('.chkSubMenuModify').each(
+                    function () {
+                        if (this.checked == false)
+                            flag = false;
+                    }
+                );
+                $(this).parents('fieldset:eq(0)').find('.chkMenuModify').prop('checked', flag);
+            }
+
+        });
+
+        //clicking the parent checkbox should check or uncheck all child checkboxes
+        $(document).on('click', ".chkMenuDelete", function () {
+            $(this).parents('fieldset:eq(0)').find('.chkSubMenuDelete').prop('checked', this.checked);
+        });
+        //clicking the last unchecked or checked checkbox should check or uncheck the parent checkbox
+        $(document).on('click', ".chkSubMenuDelete", function () {
+            if ($(this).parents('fieldset:eq(0)').find('.chkMenuDelete').prop('checked') == true && this.checked == false)
+                $(this).parents('fieldset:eq(0)').find('.chkMenuDelete').prop('checked', false);
+            if (this.checked == true) {
+                var flag = true;
+                $(this).parents('fieldset:eq(0)').find('.chkSubMenuDelete').each(
+                    function () {
+                        if (this.checked == false)
+                            flag = false;
+                    }
+                );
+                $(this).parents('fieldset:eq(0)').find('.chkMenuDelete').prop('checked', flag);
+            }
+
+        });
+
+        $("#btnSubmit").click(function () {
+            document.getElementById("btnSubmit").disabled = true;
+            var roleId = $("#Roles").val();
+            var appDetail;
+            var flag = false;
+            $('input:checkbox').each(function () {
+                var sThisVal = (this.checked ? $(this).val() : "");
+                if (sThisVal == 'on') {
+                    if (appDetail != 'undefined') {
+                        flag = true;
+                        appDetail = appDetail + ',' + $(this).attr("id") + "_IsCheckedTrue";
+                    }
+                }
+                else {
+                    if (appDetail != 'undefined')
+                        appDetail = appDetail + ',' + $(this).attr("id") + "_IsCheckedFalse";
+                }
+            });
+            if (flag == false) {
+                alert("Please select atleast one menu or submenu.");
+                return false;
+            }
+
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ appDetail: appDetail, roleId: roleId }),
+                url: '/MenuMapping/SaveMenuMapping',
+                success: function (result) {
+                    if (result == true)
+                        alert("Record added succssfully");
+                    window.location.href = '@Url.Action("ManageRoles", "ManageRoles")';
+                    //document.getElementById("btnSubmit").disabled = false;
+                },
+                error: function (obj) {
+                    alert("Error Ocurred while updating.");
+                }
+            });
+        });
+
+    });
+
+    $("#btnBack").click(function () {
+        window.location.href = '@Url.Action("ManageRoles", "ManageRoles")';
+    });
+
+    $("#Roles").change(function () {
+        var roleId;
+        var selsectedUserLevelId = $("#Roles").val();
+        if (selsectedUserLevelId == 0)
+            roleId = $("#roleId").val();
+        else
+            roleId = selsectedUserLevelId;
+        var appID = $("#applicationId").val();
+        $.ajax({
+            dataType: 'json',
+            type: 'Post',
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify({ roleId: roleId, appID: appID }),
+            url: '/MenuMapping/MenuBind',
+            success: function (result) {
+                if (result != null) {
+                    $("#dvRaw").html('');
+                    $("#dvDdl").html(result.htmlString);
+                }
+            },
+            error: function (obj) {
+
+            }
+        });
+    }).change();
+
+    function ApplicationRoleChangeEvent() {
+        var _ApplicationId = $("#ApplicationId").val();
+        var _RoleId = $("#RoleId").val();
+        if (_RoleId != undefined && _RoleId != "") {
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ ApplicationId: _ApplicationId, RoleId: _RoleId }),
+                url: '/Admin/Organization/GetMenuListByApplicationRoleAsHtmlContent',
+                success: function (result) {
+                    if (result != null) {
+                        $("#dvDdl").html('');
+                        $("#dvDdl").html(result.MenuInHtml);
+                    }
+                },
+                error: function (ajaxRequest) {
+
+                }
+            });
+        }
+    }
+
+</script>
+
+

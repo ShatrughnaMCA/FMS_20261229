@@ -1,0 +1,124 @@
+﻿
+@{
+    ViewBag.Title = "Cheque Dispatch";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .row{
+        margin:0;
+    }
+    .k-datepicker, .k-picker-wrap{
+        border-radius:0;
+    }
+    span{
+        min-height:27px !important;
+    }
+</style>
+<div class="content-area page-spcaing" id="DispatchChequeIssuedForRTGS">
+    <div class="col-12 pl-0 pr-0">
+        <div class="row">
+            <div class="col-12 pl-0 pr-0">
+                <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3">Dispatch Issued Cheque For RTGS</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 pl-0 pr-0">
+        <div class="row" style="margin-left:-15px;margin-right:-15px;">
+            <div class="col-md-3">
+                <label class="">Voucher Number</label>
+                <input type="text" readonly data-bind="value:DispatchVM().VoucherNumber" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3">
+                <label class="">Lock ID</label>
+                <input type="text" readonly data-bind="value:DispatchVM().LockID" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3">
+                <label class="">Pay Mode</label>
+                <span readonly type="text" data-bind="text:DispatchVM().PayMode()" class="form-control rounded-0 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Party Type</label>
+                <span readonly type="text" data-bind="text:DispatchVM().PayForType()" class="form-control rounded-0 text-left"></span>
+            </div>
+            <div class="col-md-6" data-bind="css: DispatchVM().PayModeId() == 31 ? 'di-none' : ''">
+                <label class="">Party Name</label>
+                <span readonly id="spn-party-name" type="text" class="form-control rounded-0 text-left"></span>
+            </div>
+            <div class="col-md-6" data-bind="css: DispatchVM().PayModeId() == 31 ? 'di-none' : ''">
+                <label class="">Party Address</label>
+                <span readonly id="spn-party-address" type="text" class="form-control rounded-0 text-left"></span>
+            </div>
+            <div class="col-md-3" data-bind="css: DispatchVM().PayModeId() == 31 ? 'di-none' : ''">
+                <label class="">Mobile No</label>
+                <span readonly id="spn-party-mobileno" type="text" class="form-control rounded-0 text-left"></span>
+            </div>
+            <div class="col-md-3" data-bind="css: DispatchVM().PayModeId() == 31 ? 'di-none' : ''">
+                <label class="">Party Code</label>
+                <span readonly id="spn-party-code" type="text" class="form-control rounded-0 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Bank Name</label>
+                <span readonly id="spn-bank-name" type="text" class="form-control rounded-0 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Branch Name</label>
+                <span readonly id="spn-branch-name" type="text" class="form-control rounded-0 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Bank Branch Code</label>
+                <span readonly type="text" data-bind="text:DispatchVM().BankBranchCode()" class="form-control rounded-0 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Cheque Amount </label>
+                <input type="text" readonly data-bind="value:DispatchVM().ChequeAmount" class="form-control rounded-0 mb-1 text-right">
+            </div>
+            <div class="col-md-3">
+                <label class="required">Cheque Number </label>
+                <input type="text" maxlength="50" min="1" data-bind="value:DispatchVM().ChequeNumber" class="form-control rounded-0 mb-1 text-right validate[required]">
+            </div>
+            <div class="col-md-3">
+                <label class="required">Cheque Date</label>
+                <div class="validate[required]" data-bind="value:DispatchVM().ChequeDate">
+                    <input onchange="this.focus()" class="full-width setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: DispatchVM().ChequeDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="required">Description</label>
+                <textarea colspan="8" rowspan="8" data-bind="value:DispatchVM().Description" class="form-control rounded-0 mb-1 text-left validate[required]" style="height:30px;"></textarea>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-12 text-center moveRight pl-0 pr-0">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _dispatch.CancelData" />
+                <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _dispatch.DispatchCheque" />
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/ChequeDispatchKOVM.js"></script>
+<script type="text/javascript">
+    var cd = new Date();
+    var nd = new Date(cd.setDate(cd.getDate() - 30));
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(nd),
+        max: new Date()
+    };
+
+    var lockId = '@ViewBag.Id' != '' ? '@ViewBag.Id' : '';
+    var _dispatch = new ChequeIssueRTGSDispatch();
+    ko.applyBindings(_dispatch, document.getElementById('DispatchChequeIssuedForRTGS'));
+    _dispatch.GetChequeIssueRTGSDispatch(lockId);
+
+    $(document).ready(function () {
+        $("#updateDispatchChequeIssuedForRTGS").validationEngine('attach');
+    });
+</script>

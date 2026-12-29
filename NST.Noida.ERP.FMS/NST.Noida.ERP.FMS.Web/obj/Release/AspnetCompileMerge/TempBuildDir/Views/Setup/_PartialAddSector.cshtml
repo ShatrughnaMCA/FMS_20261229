@@ -1,0 +1,78 @@
+﻿<style type="text/css">
+    .topSpace {
+        padding-top: 2%;
+    }
+
+    .leftMargin {
+        margin-left: 7%;
+    }
+
+    .centerMargin {
+        margin-left: 59.5%;
+    }
+
+    .widthVal {
+        width: 94%;
+    }
+
+    .newLeftMargin {
+        margin-left: 45px;
+    }
+
+    .oldMarginLeft {
+        margin-left: 30px;
+    }
+</style>
+<form id="SectorPartial">
+    <div class="row pr-0 ml-0 mr-0 pl-0 pr-0">
+        <div class="col-md-4 pl-0 pr-0 oldMarginLeft" data-bind="css : SectorVM.IsUpdate() == true ? '' : 'di-none'">
+            <label class="required">Sector Name</label>
+            <div class="validate[required]" data-bind="value: SectorVM.SectorData().SectorId">
+                <input class="form-control widthVal w-100" readonly disabled maxlength="30" data-bind="kendoComboBox: { data: SectorVM.SectorNameCombo, dataTextField  :'SectorName', dataValueField  :'SectorId', value: SectorVM.SectorData().SectorId, selectedOptions: '--Select Sector--'}, event:{change: SectorVM.SectorSelect}" />
+            </div>
+        </div>
+        <div class="col-md-4 pl-0 pr-0 newLeftMargin">
+            <label class="required">New Sector Name</label>
+            <input class="form-control validate[required]" data-bind="value: SectorVM.SectorData().NewSectorName" />
+        </div>
+    </div>
+    <div style="padding-left:200px" class="col-md-6 mt-2 leftMargin">
+        <label class="required">Status</label> @*Active/In-Active*@
+        <div class="form-group mt-2">
+            <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                <label class="chk-inr-cont">
+                    <input type="radio" name="flavorGroup" value="true" data-bind="checked: SectorVM.SectorData().IsActive" />
+                    <span class="circmark"></span>
+                </label>
+                <label style="vertical-align: middle;" for="Normal">Active</label>
+            </div>
+            <div class="rdio-inr-cont">
+                <label class="chk-inr-cont">
+                    <input type="radio" name="flavorGroup" value="false" data-bind="checked: SectorVM.SectorData().IsActive" />
+                    <span class="circmark"></span>
+                </label>
+                <label style="vertical-align: middle;" for="Normal">In-Active</label>
+            </div>
+        </div>
+    </div>
+    <div class="row topSpace">
+        <div class="col-md-5 pl-0">
+            <div class="col-12 text-center centerMargin">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: SectorVM.Cancel" />
+                <input type="submit" value="Submit" class="btn btn-custom btn-submit text-uppercase" data-bind="click: SectorVM.SaveData" />
+            </div>
+        </div>
+    </div>
+</form>
+<script src="~/Scripts/Custom/Setup/PartialSectorKOVM.js"></script>
+<script type="text/javascript">
+    var SectorVM = new PartialSectorVM();
+    ko.applyBindings(SectorVM, document.getElementById('SectorPartial'));
+
+    $(document).ready(function () {
+        //SectorVM.SectorData().IsActive("true");
+        //BankAccountVM.GetBankNameData();
+    });
+
+    $("#SectorPartial").validationEngine('attach');
+</script>

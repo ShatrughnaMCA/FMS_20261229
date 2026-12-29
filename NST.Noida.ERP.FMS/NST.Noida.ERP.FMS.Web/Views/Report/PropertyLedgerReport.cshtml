@@ -1,0 +1,126 @@
+﻿@using Kendo.Mvc.UI
+@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+
+@{
+    ViewBag.Title = "Property Ledger Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-dropdown, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+    input{
+        border-radius:0 !important;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block">
+            <h2 class="blue sub-title di-blck text-uppercase pb-2 mb-3">Property Ledger Report</h2>
+        </div>
+    </div>
+    <div class="col-12 mb-3 p-0">
+        @using (Html.BeginForm("PropertyLedgerReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "PropertyLedgerForm" }))
+        {
+            <div class="row">
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+            </div>
+            <div class="row">
+                <div class="col-md-12 mt-2">
+                    <label class="required font-weight-bold">Report Type</label>
+                    <div class="form-group">
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.Normal, htmlAttributes: new { @class = "", @checked = true, @id = "Normal" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Head Wise</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.Group, htmlAttributes: new { @class = "", @id = "Group" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Challan/Bank Wise</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3" id="divRID">
+                    <label class=" font-weight-bold">RID</label>
+                    @Html.TextBoxFor(m => m.Regid, new { @class = "form-control round-0", @maxlength = "8" })
+                    @Html.ValidationMessageFor(model => model.Regid, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-3" id="divStartDate">
+                    <label class=" font-weight-bold">Sector</label>
+                    @Html.TextBoxFor(m => m.Sector, new { @class = "form-control", @maxlength = "100" })
+                    @Html.ValidationMessageFor(model => model.Sector, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divEndDate">
+                    <label class=" font-weight-bold">Block</label>
+                    @Html.TextBoxFor(m => m.Block, new { @class = "form-control", @maxlength = "100" })
+                    @Html.ValidationMessageFor(model => model.Block, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divPlotNo">
+                    <label class=" font-weight-bold">Plot No</label>
+                    @Html.TextBoxFor(m => m.PlotNo, new { @class = "form-control", @maxlength = "100" })
+                    @Html.ValidationMessageFor(model => model.PlotNo, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-2 mt-4">
+                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel w-100" />
+                </div>
+                <div class="col-2 mt-4">
+                    <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit w-100" />
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+
+
+    function DateChange() {
+        var month = $("#DDMonth").val();
+        var currentDate = month
+        $("#hiddMonth").val(currentDate);
+    }
+    $(document).ready(function () {
+        DateChange()
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    $("#btnSave").click(function () {
+        var _startDate = $("#LedgerDate").val();
+        var _endDate = $("#EndDate").val();
+
+        if (_startDate == "") {
+            Common.DisplayError("start date is required.");
+            return false;
+        }
+
+        if (_endDate == "") {
+            Common.DisplayError("end date is required.");
+            return false;
+        }
+
+
+        $("#PropertyLedgerForm").submit();
+    })
+
+</script>

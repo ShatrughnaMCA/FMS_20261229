@@ -1,0 +1,254 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    ViewBag.Title = "PAYMENT PENDENCY";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .cheque-printed {
+        background: #649aef;
+        color: #fff;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .cheque-not-printed {
+        background: #83f87a;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .td-dispatched {
+        color: #fff;
+        background-color: forestgreen;
+        border: 0.5px solid #f8f9fa !important;
+    }
+
+    .td-not-dispatched {
+        color: #000;
+        background-color: yellow;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .td-rejected, .td-delayed{
+        color: #fff;
+        background-color: #000;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .col-md-3.col-20 {
+        width: 20% !important;
+        flex: 20% !important;
+    }
+
+    .search-div {
+        border: 1px solid #d0bfbf !important;
+    }
+</style>
+
+<div class="content-area page-spcaing" id="ChequeIssueRTGSDispatch">
+    <div class="col-12 bdr-btm-green pl-0 pr-0">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Payment Pendency Report</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 search-div">
+        <div class="row m-0 mb-3">
+            <div class="col-md-3 col-20">
+                <label class="full-width">Division</label>
+                <input id="DivisionDropDownList" class="form-control rounded-0 setWidth full-width" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">Bank Name</label>
+                <input id="BankDropDownList" class="form-control rounded-0 setWidth full-width" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">From Date</label>
+                <input id="StartDate" class="form-control rounded-0 setWidth full-width" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">To Date</label>
+                <input id="EndDate" class="form-control rounded-0 setWidth full-width" />
+            </div>
+            <div class="col-md-3 col-20 text-right">
+                <label class="full-width" style="visibility:hidden;">Search RTGS</label>
+                <input id="btn-seach-rtgs" type="button" class="btn btn-sm btn-custom btn-success btn-submit text-uppercase" value="Search" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-3 p-0">
+        <div class="k-content">
+            @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.VUPaymentVoucherSummaryVM>()
+                                    .Name("PaymentKendoGrid")
+                                    .Columns(columns =>
+                                    {
+                                        columns.Bound(c => c.ExVoucherNo).Width(160).Title("ExVoucher No").ClientTemplate("<a href='/Payment/ExpenseVoucherDetail?Id=#=ExVoucherCode# && flag=null'>#=ExVoucherNo#</a>");
+                                        columns.Bound(c => c.ExVoucherDate).Width(120).Title("Lock Date").Format("{0:dd-MMM-yyyy}").HtmlAttributes(new { @class = "text-center" });
+                                        columns.Bound(c => c.GrossAmount).Width(150).Title("Amount (Rs.)").Format("{0:n}").HtmlAttributes(new { @class = "text-right", style = "text-align:right" });
+                                        columns.Bound(c => c.Division).Width(160).Title("Division").HtmlAttributes(new { @class = "text-center" });
+                                        columns.Bound(c => c.PyVoucherNo).Width(160).Title("PyVoucher No");
+                                        columns.Bound(c => c.PyVoucherDate).Width(120).Title("Pay Date").Format("{0:dd-MMM-yyyy}").HtmlAttributes(new { @class = "text-center" });
+                                        columns.Bound(c => c.PaymentMode).Width(110).Title("Pay Mode").HtmlAttributes(new { @class = "text-center" });
+                                        //columns.Bound(c => c.IsPyDispatched).Width(100).Title("Status").ClientTemplate("#if(IsRTGS_Dispatched){#<span>Paid</span>#}else if(IsExApproved==false){# <span>Rejected</span> #}else if(PaymentModeId==29 && PyChequeNo != null){# <span>Paid</span> #}else{#<span>Not Paid</span>#}#").HtmlAttributes(new { @class = "#if(IsExApproved == false){# td-rejected text-center #}else if(IsPyDispatched){# td-dispatched text-center #}else{# td-not-dispatched text-center #}#" });
+                                        columns.Bound(c => c.PayStatus).Width(100).Title("Status").HtmlAttributes(new { @class = "#if(IsExApproved == false){# td-rejected text-center #}else if(IsPyDispatched){# td-dispatched text-center #}else{# td-not-dispatched text-center #}#" });
+                                        columns.Bound(c => c.PyBankName).Width(150).Title("Bank Name");
+                                        columns.Bound(c => c.LockId).Width(110).Title("Lock Id").HtmlAttributes(new { @class = "text-center" });
+                                        //columns.Bound(c => c.PyChequeNo).Width(110).Title("Cheque No").ClientTemplate("#if(PaymentModeId==31){# <span>#=RTGS_ChequeNo#</span> #}else{# <span>#=PyChequeNo#</span> #}#").HtmlAttributes(new { @class = "text-center" });
+                                        columns.Bound(c => c.PayChequeNo).Width(110).Title("Cheque No").HtmlAttributes(new { @class = "text-center" });
+                                        //columns.Bound(c => c.PyChequeDate).Width(150).Title("Cheque Date").ClientTemplate("#if(PaymentModeId==31){# <span> #= kendo.toString(RTGS_ChequeDate, \"dd-MMM-yyyy\")#</span> #}else if(PaymentModeId==29){# <span> #= kendo.toString(PyChequeDate, \"dd-MMM-yyyy\")#</span> #}else{# -- #}#");
+                                        columns.Bound(c => c.PaymentDate).Width(150).Title("Cheque Date").Format("{0:dd-MMM-yyyy}").HtmlAttributes(new { @class = "text-center" });
+                                        columns.Bound(c => c.ExUserFullName).Width(150).Title("Ex Username");
+                                        columns.Bound(c => c.PyUserFullName).Width(150).Title("Py Username");
+                                        //columns.Bound(c => c.IsPyDispatched).Width(70).Title("Action").ClientTemplate("#if(IsPyDispatched){# Paid #}else{# Not Paid #}#").Filterable(false).Sortable(false);
+                                        columns.Bound(c => c.PyPendency).Width(70).Title("PyP").HtmlAttributes(new { @class = "text-center" }).Sortable(false);
+                                        columns.Bound(c => c.PayDelayed).Width(70).Title("PyD").HtmlAttributes(new { @class = "#if(PayDelayed>=10){# text-center td-delayed #}else{# text-center #}#" }).Sortable(false);
+                                    })
+                                    .Scrollable().Sortable().Filterable()
+                                    .Pageable(pageable =>
+                                    {
+                                        pageable.Refresh(true);
+                                        pageable.PageSizes(new[] { 10, 50, 100, 500, 1000 });
+                                        pageable.PreviousNext(true);
+                                        pageable.ButtonCount(5);
+                                        pageable.Input(true);
+                                        pageable.Numeric(true);
+                                    })
+                                    .DataSource(source =>
+                                    {
+                                        source.Custom()
+                                        .ServerFiltering(true).ServerPaging(true).PageSize(10)
+                                        .Type("aspnetmvc-ajax")
+                                        .Transport(transport => { transport.Read(read => read.Action("GetPaymentPendencyReportAsDataSource", "Report").Data("FilterByFinancialYearCode")); })
+                                        .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                        .Sort(s => s.Add(x => x.ExVoucherCode).Descending());
+                                    })
+            //.Events(e=>e.DataBound("GridDataBoundColumnAutofitEvent"))
+            )
+        </div>
+
+    </div>
+</div>
+
+<script>
+    $('#StartDate').kendoDatePicker({ format: "yyyy-MM-dd" });
+    $('#EndDate').kendoDatePicker({ format: "dd/MM/yyyy"});
+
+    //$("#datepicker").kendoDatePicker({
+    //    format: "yyyy/MM/dd"
+    //});
+
+    $("#FinancialYearDropDownList").kendoDropDownList({
+        dataTextField: "FYYearCode",
+        dataValueField: "FYYearCode",
+        dataSource: {
+            transport: {
+                read: {
+                    type: "GET",
+                    dataType: "json",
+                    url: '/Payment/GetFinancialYearList'
+                }
+            }
+        },
+        filter: "contains",
+        index: 4,
+        change: FinancialYearChangeEvent
+    });
+
+    jQuery("#DivisionDropDownList").kendoDropDownList({
+        //"change": self.SearchPaymentChecklist,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": { "read": { "url": "/Report/GetDepartmentsDivisionAsDataSource" } },
+            "pageSize": 999, "page": 0, "total": 0,
+            "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Division",
+        "filter": "contains",
+        "height": 290,
+        "minLength": 3,
+        "dataValueField": "DivisionId",
+        "optionLabel": "--select--"
+    });
+
+    $("#BankDropDownList").kendoDropDownList({
+        "change": FinancialYearChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": { "read": { "url": "/Payment/GetBankListAsDataSource", "data": FilterByFinancialYearCode } },
+            "pageSize": 999, "page": 0, "total": 0,
+            "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "bankName",
+        "dataValueField": "bankId",
+        "filter": "contains",
+        "optionLabel": "--select--",
+        "height": 290,
+        "minLength": 3
+    });
+
+    $('#btn-seach-rtgs').click(function () {
+        jQuery("#PaymentKendoGrid").data("kendoGrid").dataSource.read();
+    });
+
+    function FinancialYearChangeEvent(e) {
+        jQuery("#PaymentKendoGrid").data("kendoGrid").dataSource.read();
+    }
+
+    function FilterByFinancialYearCode() {
+        var fycode = $("#FinancialYearDropDownList").data("kendoDropDownList").value();
+        return {
+            FinancialYearCode: (fycode == "" || fycode == undefined) ? "2023-24" : fycode,
+            DivisionId: $("#DivisionDropDownList").data("kendoDropDownList").value(),
+            BankID: $("#BankDropDownList").data("kendoDropDownList").value(),
+            StartDate: $('#StartDate').data("kendoDatePicker").value(),
+            EndDate: $('#EndDate').data("kendoDatePicker").value()
+        }
+    }
+
+    function GridDataBoundColumnAutofitEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+</script>
+

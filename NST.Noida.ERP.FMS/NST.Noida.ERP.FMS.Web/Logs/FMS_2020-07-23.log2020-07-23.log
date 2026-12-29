@@ -1,0 +1,156 @@
+2020-07-23 16:48:04,627 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Challan for Action GetTempChallanCharges for User  - sort :- 
+group :- 
+aggregate :- HeadAmount-sum~Amount-sum
+filter :- 
+Rid :- 10001729
+ConsumerNumber :- 10001729
+ActionType :- 3
+ChallanTypeId :- 3
+IsGSTNo :- false
+IsAllotteeGST :- false
+FilterType :- GA
+
+System.OverflowException: Value was either too large or too small for a Decimal.
+   at System.Decimal.FCallMultiply(Decimal& d1, Decimal& d2)
+   at System.Decimal.op_Multiply(Decimal d1, Decimal d2)
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.CalculateAmount(List`1 PaymentSchedulelstlst, Int32 allocationId) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 765
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetAllottedPropertyDetails(Int32 allocationId, Int32 PropPayUID, Int32 Checking, Nullable`1 dtFfrom, Nullable`1 dtTo) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 474
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetDuesDetailForGAChallanById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 380
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetGAPropertyDuesById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 367
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 241
+   at NST.Noida.ERP.FMS.Web.Controllers.ChallanController.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ChallanController.cs:line 105
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-07-23 16:50:28,478 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Challan for Action GetTempChallanCharges for User  - sort :- 
+group :- 
+aggregate :- HeadAmount-sum~Amount-sum
+filter :- 
+Rid :- 10001729
+ConsumerNumber :- 10001729
+ActionType :- 3
+ChallanTypeId :- 3
+IsGSTNo :- false
+IsAllotteeGST :- false
+FilterType :- GA
+
+System.OverflowException: Value was either too large or too small for a Decimal.
+   at System.Decimal.FCallMultiply(Decimal& d1, Decimal& d2)
+   at System.Decimal.op_Multiply(Decimal d1, Decimal d2)
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.CalculateAmount(List`1 PaymentSchedulelstlst, Int32 allocationId) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 765
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetAllottedPropertyDetails(Int32 allocationId, Int32 PropPayUID, Int32 Checking, Nullable`1 dtFfrom, Nullable`1 dtTo) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 474
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetDuesDetailForGAChallanById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 380
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetGAPropertyDuesById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 367
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 241
+   at NST.Noida.ERP.FMS.Web.Controllers.ChallanController.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ChallanController.cs:line 105
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-07-23 16:53:04,952 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Challan for Action GetTempChallanCharges for User  - sort :- 
+group :- 
+aggregate :- HeadAmount-sum~Amount-sum
+filter :- 
+Rid :- 10001729
+ConsumerNumber :- 10001729
+ActionType :- 3
+ChallanTypeId :- 3
+IsGSTNo :- false
+IsAllotteeGST :- false
+FilterType :- GA
+
+System.OverflowException: Value was either too large or too small for a Decimal.
+   at System.Decimal.FCallMultiply(Decimal& d1, Decimal& d2)
+   at System.Decimal.op_Multiply(Decimal d1, Decimal d2)
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.CalculateAmount(List`1 PaymentSchedulelstlst, Int32 allocationId) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 765
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetAllottedPropertyDetails(Int32 allocationId, Int32 PropPayUID, Int32 Checking, Nullable`1 dtFfrom, Nullable`1 dtTo) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 474
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetDuesDetailForGAChallanById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 380
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetGAPropertyDuesById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 367
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 241
+   at NST.Noida.ERP.FMS.Web.Controllers.ChallanController.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ChallanController.cs:line 105
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+2020-07-23 16:57:01,659 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Challan for Action GetTempChallanCharges for User  - sort :- 
+group :- 
+aggregate :- HeadAmount-sum~Amount-sum
+filter :- 
+Rid :- 10001729
+ConsumerNumber :- 10001729
+ActionType :- 3
+ChallanTypeId :- 3
+IsGSTNo :- false
+IsAllotteeGST :- false
+FilterType :- GA
+
+System.OverflowException: Value was either too large or too small for a Decimal.
+   at System.Decimal.FCallMultiply(Decimal& d1, Decimal& d2)
+   at System.Decimal.op_Multiply(Decimal d1, Decimal d2)
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.CalculateAmount(List`1 PaymentSchedulelstlst, Int32 allocationId) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 765
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetAllottedPropertyDetails(Int32 allocationId, Int32 PropPayUID, Int32 Checking, Nullable`1 dtFfrom, Nullable`1 dtTo) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 474
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetDuesDetailForGAChallanById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 380
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetGAPropertyDuesById(ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 367
+   at NST.Noida.ERP.FMS.Service.Challan.FMSChallanService.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Challan\FMSChallanService.cs:line 241
+   at NST.Noida.ERP.FMS.Web.Controllers.ChallanController.GetTempChallanCharges(DataSourceRequest request, ChallanViewModel model) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ChallanController.cs:line 105
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)

@@ -1,0 +1,172 @@
+﻿@using NST.Noida.ERP.FMS.Common.Helpers
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    var roleType = userinfo.RoleType;
+    var userlist = new List<int> { 1231, 1613, 1241, 1373, 1167, 1409 };
+}
+<style>
+    .tiles li {
+        margin: 0px 3px 3px 0px !important;
+    }
+</style>
+<div class="content-area">
+    <div class="col-12 mb-2 page-spcaing">
+        <div class="page-title d-block mb-1 bdr-btm-green">
+            <h1 class="page-title text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-0 pb-2">Setup</h1>
+        </div>
+        <div class="col-12 pl-0 pr-0">
+            <ul class="tiles mb-0">
+                <li>
+                    <a href='@Url.Action("FinancialYear","Setup")' class="">
+                        <span>Manage Financial Year</span>
+                        <img src="~/Content/Custom/images/manageFinancialyear.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("DocumentNumberingScheme","Setup")' class="">
+                        <span>Manage DNS</span>
+                        <img src="~/Content/Custom/images/ManageDNS.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("ManageBankAccount","Setup")' class="">
+                        <span>Manage Bank Account</span>
+                        <img src="~/Content/Custom/images/Manage-Bank-Branch.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("ManageSector","Setup")' class="">
+                        <span>Manage Sector</span>
+                        <img src="~/Content/Custom/images/sector-svg.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("ManageBlock","Setup")' class="">
+                        <span>Manage Block</span>
+                        <img src="~/Content/Custom/images/manage_Block.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("ManageWorkCircle","Setup")' class="">
+                        <span>Manage Work Cirlce</span>
+                        <img src="~/Content/Custom/images/manageworlcircle.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("ManageWorkCode","Setup")' class="">
+                        <span>Manage Work Code</span>
+                        <img src="~/Content/Custom/images/ManageWorkCode.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("ManagePartyMaster","Setup")' class="">
+                        <span>Manage Party</span>
+                        <img src="~/Content/Custom/images/ManageParty.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("DARatesMaster66","Setup")' class="">
+                        <span>Manage D.A. Rates (6th- 6th Payroll Arrears)</span>
+                        <img src="~/Content/Custom/images/icon_DA_6th-6th.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("ManageGrossPay66","Setup")' class="">
+                        <span>Manage Gross Pay Payout (6th- 6th Payroll Arrears)</span>
+                        <img src="~/Content/Custom/images/GP-6TH-6TH.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("DARatesMaster","Setup")' class="">
+                        <span>Manage D.A. Rates (6th- 7th Payroll Arrears)</span>
+                        <img src="~/Content/Custom/images/icon_DA_6th-7th.PNG" width="103" height="95" />
+                    </a>
+                </li>
+
+                <li>
+                    <a href='@Url.Action("MapRoleAppovalAmount","Setup")' class="">
+                        <span>Role ID and Department Mapping</span>
+                        <img src="~/Content/Custom/images/Id_Department.PNG" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("ManageUserWorkCircle","Setup")' class="">
+                        <span>Manage User Work Circle Mapping</span>
+                        <img src="~/Content/Custom/images/User_Workcircle.PNG" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("FADericiationEntry","Setup")' class="">
+                        <span>Manage Fixed Asset Depriciation Rate</span>
+                        <img src="~/Content/Custom/images/Fixed_asset_rate.PNG" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("WorkCodeLedgerMapping","Setup")' class="">
+                        <span>Workcode And Ledger Mapping</span>
+                        <img src="~/Content/Custom/images/ManageWorkCode.png" width="103" height="95" />
+                    </a>
+                </li>
+
+                @{
+                    if (userlist.Contains(userinfo.UserID))
+                    {
+                        <li>
+                            <a href='/Setup/ManageReceiptHead' class="">
+                                <span>Manage Receipt Head</span>
+                                <img src="~/Content/Custom/images/manageFinancialyear.png" width="103" height="95" />
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href='/Setup/GSTReceipt' class="">
+                                <span>Receipt GST Enablement</span>
+                                <img src="~/Content/Custom/images/manageFinancialyear.png" width="103" height="95" />
+                            </a>
+                        </li>
+                    }
+
+                    if (userinfo.UserID == 1613)
+                    {
+                        <li>
+                            <a href='/Setup/PartyMaster' class="">
+                                <span>Party Master</span>
+                                <img src="~/Content/Custom/images/manageworlcircle.png" width="103" height="95" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href='/Setup/ManagePropertySector' class="">
+                                <span>Property Sectors</span>
+                                <img src="~/Content/Custom/images/manageworlcircle.png" width="103" height="95" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href='/Setup/ManagePropertyBlock' class="">
+                                <span>Property Blocks</span>
+                                <img src="~/Content/Custom/images/manageworlcircle.png" width="103" height="95" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href='/Setup/ManageDivision' class="">
+                                <span>Manage Division</span>
+                                <img src="~/Content/Custom/images/manageworlcircle.png" width="103" height="95" />
+                            </a>
+                        </li>
+                    }
+                }
+
+                <li>
+                    <a href="/Home/ChangePassword" class="">
+                        <span>Change Password</span>
+                        <img src="~/Content/Custom/images/ManageWorkCode.png" width="103" height="95" />
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

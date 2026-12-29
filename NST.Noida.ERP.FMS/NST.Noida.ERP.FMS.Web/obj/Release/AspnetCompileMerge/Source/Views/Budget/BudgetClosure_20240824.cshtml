@@ -1,0 +1,124 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.BudgetClosureVM
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "BudgetClosure";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<form id="budget-container" class="content-area page-spcaing">
+
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Budget Closure</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        <input id="DDLFinancialYearList" class="form-control rounded-0 setWidth" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        @{
+            if (Model.ClosureStatus == null)
+            {
+                <div class="row" id="InitiateProcess">
+                    <div class="col-md-12">
+                        <h2 class="blue sub-title di-blck text-uppercase pb-2 mb-3  text-center"> Do you want to initiate the <span class="mid-head">Budget Closure</span> process?</h2>
+                        <input type="button" id="InitiateBtnYes" value="Yes" class="btn btn-custom btn-submit text-uppercase" data-bind="click: budgetClosureKOVM.InitiateBtnYes" />
+                        <input type="button" id="InitiateBtnNo" value="No" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: budgetClosureKOVM.InitiateBtnNo" />
+                    </div>
+                </div>
+            }
+        }
+        @{
+            if (Model.ClosureStatus == true)
+            {
+                <div class="row" id="InitiateProcess">
+                    <div class="col-md-12">
+                        <h2 class="blue sub-title di-blck text-uppercase pb-2 mb-3  text-center">
+                            <span class="mid-head">Budget Closure</span> process has been completed. Budget for Financial year @Html.DisplayFor(m => m.ClosureYear) has been closed.
+                        </h2>
+                        <h2 class="blue sub-title di-blck text-uppercase pb-2 mb-3">Budget Closure Date: @Html.DisplayFor(m => m.ClosureDate)  </h2>
+                        <input type="button" id="btnCancel" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: budgetClosureKOVM.InitiateBtnNo" />
+                    </div>
+                </div>
+            }
+        }
+
+    </div>
+
+    <div class="col-12 p-0">
+        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BudgetMasterVM>()
+                            .Name("BudgetGridClosure")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(e => e.FinancialYear).Title("Department").Width(130);
+                                columns.Bound(e => e.Division).Width(130);
+                                columns.Bound(e => e.BudgetType).Width(130);
+                                columns.Bound(e => e.WorkCode).Width(130);
+                                columns.Bound(e => e.WorkCodeDescription);
+                                columns.Bound(e => e.WorkCodeProposedBudget).Title("Approved Budget").Width(130);
+                                columns.Bound(e => e.WorkCodeBudgetAmount).Title("Revised Budget").Width(130);
+                                columns.Bound(e => e.WorkCodeExpenseAmount).Title("Budget Expnese").Width(130);
+                                columns.Bound(e => e.WorkCodeBalanceAmount).Title("Budget Balance").Width(130);
+                            })
+                            .Scrollable().Sortable().Filterable()
+                            .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100, 1000 }))
+                            .DataSource(dataSource => dataSource
+                                .Ajax()
+                                .ServerOperation(false)
+                                .Read(read => read.Action("GetBudgetClosureReportAsDataSource", "Budget").Data("FilterFinancialYear"))
+                            )
+        )
+
+
+    </div>
+    <div class="col-md-12 mt-3 text-center">
+        <input type="button" id="InitiateBtnYes" value="Close Budget" class="btn btn-custom btn-submit text-uppercase" data-bind="click: budgetClosureKOVM.CloseBudget" />
+        <input type="button" id="InitiateBtnNo" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: budgetClosureKOVM.InitiateBtnNo" />
+    </div>
+</form>
+
+<script src="~/Scripts/Custom/Budget/BudgetClosureKOVM.js"></script>
+<script type="text/javascript">
+
+    var _vvm = new BudgetClosureVVM();
+    ko.applyBindings(_vvm, document.getElementById('budget-container'));
+
+    $("#DDLFinancialYearList").kendoDropDownList({
+        dataTextField: "FYYearCode",
+        dataValueField: "FYYearCode",
+        dataSource: {
+            transport: {
+                read: {
+                    type: "GET",
+                    dataType: "json",
+                    url: '/Payment/GetFinancialYearList'
+                }
+            }
+        },
+        index: 3,
+        change: FinancialYearChangeEvent
+    });
+
+    function FinancialYearChangeEvent(e) {
+        jQuery("#BudgetGridClosure").data("kendoGrid").dataSource.read();
+    }
+
+    function FilterFinancialYear() {
+        return { Id: jQuery("#BudgetGridClosure").data("kendoGrid").value() };
+    }
+
+    $(document).ready(function () {
+        if ('@Model.ClosureStatus' == 'False')
+            $('#BudgetGridClosure').data('kendoGrid').dataSource.read();
+    });
+</script>

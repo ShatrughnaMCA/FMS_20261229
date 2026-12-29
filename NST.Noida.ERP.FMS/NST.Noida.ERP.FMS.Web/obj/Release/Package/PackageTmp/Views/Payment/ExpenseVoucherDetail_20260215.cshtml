@@ -1,0 +1,583 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    var UserId = ViewBag.UserId;
+    var UserName = ViewBag.UserName;
+    ViewBag.Title = "Expense Voucher Detail";
+}
+<style>
+    .action .text-custom {
+        margin-top: 5px;
+        vertical-align: top;
+    }
+
+    .text-custom {
+        color: #7dc34a;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .spaceFromTop {
+        padding-top: 2%;
+    }
+
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    .unsetLPadding {
+        padding-left: unset;
+    }
+
+    .unsetRPadding {
+        padding-right: unset;
+    }
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    /*.col-md-3.col-20 {
+        width: 20% !important;
+        flex: 0 0 20% !important;
+        max-width: 20% !important;
+    }*/
+</style>
+<!-- inner content wrapper starts here  -->
+<form class="content-area page-spcaing" id="ExpenseVoucher">
+    <div class="col-12 bdr-btm-green p-0">
+        <div class="row m-0">
+            <div class="col-md-6 p-0">
+                <h1 class="page-title text-uppercase mb-0 p-0 pl-0">Expense Voucher</h1>
+            </div>
+            <div class="col-md-6 p-0 text-right">
+                <label style="font-size:20px; font-weight:bold;margin-bottom:0;">VOUCHER NO:  <span style="font-size:20px; color:blue;font-weight:bold;" data-bind="text: _vvm.VoucherMasterVM().VoucherNumber"></span></label>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div data-bind="" class="col-md-3">
+                <label>Invoice Code</label>
+                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value: _vvm.VoucherMasterVM().ReferenceNumber" />
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label>Division</label>
+                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value: _vvm.VoucherMasterVM().SubDepartment" />
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label>Voucher Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input readonly id="voucherDate" class="form-control full-width rounded-0 setWidth" onkeydown="event.preventDefault()"
+                           data-bind="kendoDatePicker:{ value: _vvm.VoucherMasterVM().VoucherDate, format: 'dd-MMM-yyyy' },enable:false" />
+                </div>
+            </div>
+
+            <div class="col-md-3" data-bind="">
+                <label class="required">Division Register No</label>
+                <input maxlength="8" type="number" class="form-control rounded-0 mb-1 validate[required] text-right" data-bind="value: _vvm.VoucherMasterVM().DivisionRegisterNo">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3" data-bind="">
+                <label class="">Order Type</label>
+                <input type="text" readonly class="form-control rounded-0 mb-1 validate[required]" data-bind="value: _vvm.ProjectVM().OrderType">
+            </div>
+            <div class="col-md-6" data-bind="">
+                <label class="">Contract Bond No</label>
+                <input type="text" readonly class="form-control rounded-0 mb-1 validate[required]" data-bind="value: _vvm.ProjectVM().BondNo">
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="">Bill No</label>
+                <input type="text" readonly class="form-control rounded-0 mb-1 validate[required]" data-bind="value: _vvm.ProjectVM().OrderTypeId">
+            </div>
+            <div class="col-md-12" data-bind="">
+                <label class="">Work Name</label>
+                <input type="text" readonly class="form-control rounded-0 mb-1 validate[required]" data-bind="value: _vvm.ProjectVM().Description">
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-3">
+        <div class="row">
+            <div class="col-12">
+                <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green ">Contractor / Party Details</h6>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label>Contractor/Party Name</label>
+                <label class="form-control rounded-0 mb-1" data-bind="text: _vvm.ProjectVM().PartyName"></label>
+            </div>
+            <div class="col-md-3">
+                <label>Party Code</label>
+                <label class="form-control rounded-0 mb-1" data-bind="text: _vvm.ProjectVM().PartyCode"></label>
+            </div>
+            <div class="col-md-6">
+                <label>Contractor/Party Address</label>
+                <label class="form-control rounded-0 mb-1" data-bind="text: _vvm.ProjectVM().PartyAddress"></label>
+            </div>
+
+            <div class="col-md-3">
+                <label>Bank Name</label>
+                <label class="form-control rounded-0 mb-1" data-bind="text: _vvm.ProjectVM().BankName() ==null ? '-':_vvm.ProjectVM().BankName"></label>
+            </div>
+            <div class="col-md-6">
+                <label>Branch Address</label>
+                <label class="form-control rounded-0 mb-1" style="min-height:27px;" data-bind="text: _vvm.ProjectVM().BranchAddress"></label>
+            </div>
+            <div class="col-md-3">
+                <label>Account No</label>
+                <label class="form-control rounded-0 mb-1" data-bind="text: _vvm.ProjectVM().AccountNo() ==null ? '-':_vvm.ProjectVM().AccountNo"></label>
+            </div>
+            <div class="col-md-3">
+                <label>IFSC Code</label>
+                <label class="form-control rounded-0 mb-1" data-bind="text: _vvm.ProjectVM().IFSC() ==null ? '-':_vvm.ProjectVM().IFSC"></label>
+            </div>
+            <div class="col-md-3">
+                <label>Mobile No.</label>
+                <label class="form-control rounded-0 mb-1" data-bind="text: _vvm.ProjectVM().GSTNo() ==null ? '-':_vvm.ProjectVM().MobileNo"></label>
+            </div>
+
+            <div class="col-md-3">
+                <label>GST No.</label>
+                <label class="form-control rounded-0 mb-1" data-bind="text: _vvm.ProjectVM().GSTNo() ==null ? '-':_vvm.ProjectVM().GSTNo"></label>
+            </div>
+            <div class="col-md-3">
+                <label>PAN No.</label>
+                <label class="form-control rounded-0 mb-1" data-bind="text: _vvm.ProjectVM().PAN() ==null ? '-':_vvm.ProjectVM().PAN"></label>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rdoWithWorkCode" type="radio" name="sourceWorkCode" value="1" data-bind="checked :_vvm.IsWorkCode">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rdoWithWorkCode">Work Code</label>
+                </div>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rdoWithoutWorkCode" type="radio" name="sourceWorkCode" value="0" data-bind="checked :_vvm.IsWorkCode">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rdoWithoutWorkCode">Without Work Code</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green">Work Code Details</h6>
+            </div>
+            <div class="col-12 mb-3">
+                <div class="k-content">
+                    <div id="WorkCodeGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                         data: _vvm.VoucherWorkCodeList,
+                          columns: [
+                                { field:'WorkCodeId()', title: 'Work Code', width: '13%'},
+                                { field:'WorkCodeDescription()', title: 'Description', width: '48%'},
+                                { field:'WorkCodeBudget()', title: 'Budget', width: '13%'},
+                                { field:'Balance()', title: 'Balance', width: '13%'},
+                                { field:'ExpenseAmount()', title: 'Expenses', width: '13%'},
+                          ],
+                          noRecords: {template: 'No Records Found.'},
+                          rowTemplate: 'workCodeTmpl',
+                          useKOTemplates: true ,
+                          scrollable: true
+                         }"></div>
+
+                    <script id="workCodeTmpl" type="text/html">
+                        <tr class="header">
+                            <td class="">
+                                <span data-bind="text: WorkCodeId"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: WorkCodeDescription"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: WorkCodeBudget"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: Balance"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: ExpenseAmount"></span>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-3">
+        <div class="row">
+            <div class="col-12">
+                <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green">Expense Details</h6>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" data-bind="">
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rdoIGST" type="radio" onclick="EnabledGridColumns(this)" name="sourceType1" value="1" data-bind="checked :_vvm.CheckTaxType">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rdoIGST">CGST/SGST</label>
+                </div>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rdoSGST" type="radio" onclick="EnabledGridColumns(this)" name="sourceType1" value="2" data-bind="checked :_vvm.CheckTaxType">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rdoSGST">IGST</label>
+                </div>
+            </div>
+            <div class="col-12 k-content">
+                <div id="ExpenseGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                         data: _vvm.VoucherDetailsList,
+                          columns: [
+                                  { field:'LedgerName()', title: 'Account', width:'23%'},
+                                  { field:'Amount()', title: 'Taxable Amt.', width:'12%'},
+                                  { field:'ITSection()', title: 'IT Section',width:'20%'},
+                                  { field:'IGST()', title: 'IGST',width:'20%'},
+                                  { field:'CGST()', title: 'CGST',width:'20%'},
+                                  { field:'SGST()', title: 'SGST',width:'20%'},
+                                  {field: 'PayableAmount()', title: 'Net Payable', width:'13%'}
+                         ],
+                         noRecords: {template: 'No Records Found.'},
+                         rowTemplate: 'expenseTmpl',
+                         useKOTemplates: true ,
+                         scrollable: true
+                         }"></div>
+                <script id="expenseTmpl" type="text/html">
+                    <tr class="header">
+                        <td class="forrelative">
+                            <span data-bind="text: LedgerName"></span>
+                        </td>
+                        <td class="forrelative">
+                            <span data-bind="text:Amount"></span>
+                        </td>
+                        <td class="forrelative">
+                            <span id="txtTDSPercentage" class="rounded-0" style="width:12%; float:left; padding-left:1%;" type="text" data-bind="text:TDSPercentage"></span>
+                            <div data-bind="" style="width:14%; margin-left:1%; float:left;">(%)</div>
+
+                            <div data-bind="" style="width:14%; margin-left:3%; float:left;">(Rs.)</div>
+                            <span id="txtTDSAmount" class="rounded-0" style="width:48%; float:left;" type="text" data-bind="text:TDS"></span>
+                        </td>
+                        <td style="width:15%" data-bind="css : parseInt(_vvm.CheckTaxType()) == 2 ? '' : 'di-none'">
+                            <span data-bind="text:IGSTPercentage" style="width:auto; float:left; padding-left:1%;"></span>
+                            <div data-bind="" style="width:14%; margin-left:2%; float:left;">(%)</div>
+                            <div data-bind="" style="width:14%; margin-left:5%; float:left;">(Rs.)</div>
+                            <span data-bind="text:IGST" style="width:auto; margin-left:2%; float:left;"></span>
+                        </td>
+
+                        <td style="width:15%" data-bind="css : parseInt(_vvm.CheckTaxType()) == 1 ? '' : 'di-none'">
+                            <span data-bind="text:CGSTPercentage" style="width:auto; float:left; padding-left:1%;"></span>
+                            <div data-bind="" style="width:14%; margin-left:2%; float:left;">(%)</div>
+                            <div data-bind="" style="width:14%; margin-left:5%; float:left;">(Rs.)</div>
+                            <span data-bind="text:CGST" style="width:auto; margin-left:2%; float:left;"></span>
+
+                        </td>
+                        <td style="width:15%;" data-bind="css : parseInt(_vvm.CheckTaxType()) == 1 ? '' : 'di-none'">
+                            <span data-bind="text:SGSTPercentage" style="width:auto; float:left; padding-left:1%;"></span>
+                            <div data-bind="" style="width:auto; margin-left:2%; float:left;">(%)</div>
+                            <div data-bind="" style="width:auto; margin-left:5%; float:left;">(Rs.)</div>
+                            <span data-bind="text:SGST" style="width:auto; margin-left:2%; float:left;"></span>
+                        </td>
+
+                        <td>
+                            <span data-bind="text:PayableAmount"></span>
+                        </td>
+                    </tr>
+                </script>
+            </div>
+            <div class="col-12">
+                <div class="row" data-bind="css: _vvm.VoucherMasterVM().ProjectOrderTypeId() == 7 ? '' : 'di-none'">
+                    <div class="col-md-3">
+
+                    </div>
+                    <div class="col-md-2">
+                        <label>EPF</label>
+                        <input id="txt-epf" name="EPF" type="number" min="0" max="99999999" maxlength="8" class="form-control rounded-0 text-right mb-1" data-bind="value: _vvm.EPF">
+                    </div>
+                    <div class="col-md-2">
+                        <label>ESI</label>
+                        <input id="txt-esi" type="number" min="0" max="99999999" maxlength="8" class="form-control rounded-0 text-right mb-1" data-bind="value: _vvm.ESI">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label>Employer Commision</label>
+                        <div class="full-width text-right">
+                            <div style="width:100%;">
+                                <input id="txt-commission-rate" type="text" maxlength="6" class="form-control rounded-0 text-right" style="width:26%; float:left; padding-left:1%;" data-bind="value: _vvm.EmployerPercent" />
+                                <div data-bind="" style="width:10%; margin-left:2%; float:left;">(%)</div>
+
+                                <div data-bind="" style="width:10%; margin-left:2%; float:left;">Rs.</div>
+                                <input id="txt-employer-commission" type="number" maxlength="15" class="form-control rounded-0 text-right" style="width:50%; float:left;" data-bind="value: _vvm.EmployerCommission" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Gross Amount</label>
+                        <input readonly id="GrossAmount" type="number" class="form-control rounded-0 text-right mb-1" data-bind="value: _vvm.ExpDetailGrossAmount">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-3">
+        <div class="row">
+            <div class="col-12">
+                <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green">Deduction Details</h6>
+            </div>
+        </div>
+
+        <div class="row m-0">
+            <div id="DeductionGrid" class="col-md-12 p-0 custom-grid colorwhite" data-bind="kendoGrid: {
+                data: _vvm.VoucherDeductionList,
+                columns: [
+                    { field:'DeductionMasterId()', title: 'Deduction Type', width:'28%'},
+                    { field:'Reason()', title: 'Description',width:'60%'},
+                    { field:'Amount()', title: 'Amount', width:'12%'}
+                ],
+                noRecords: {template: 'No Records Found.'},
+                rowTemplate: 'deductionTmpl',
+                useKOTemplates: true ,
+                scrollable: true
+                }">
+            </div>
+            <script id="deductionTmpl" type="text/html">
+                <tr class="header">
+                    <td class="forrelative">
+                        <span data-bind="text: DeductionName"></span>
+                    </td>
+                    <td>
+                        <span data-bind="text: Reason"></span>
+                    </td>
+                    <td class="forrelative text-right">
+                        <span data-bind="text:DeductionAmount"></span>
+                    </td>
+                </tr>
+            </script>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-3">
+        <div class="row">
+            <div class="col-md-3 col-20">
+                <label>Gross Amount</label>
+                <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: _vvm.VoucherMasterVM().GrossAmount">
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Taxable Value</label>
+                <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: _vvm.VoucherMasterVM().Amount">
+            </div>
+            <div class="col-md-3 col-20">
+                <label>GST Amount</label>
+                <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: _vvm.VoucherMasterVM().TotalGST">
+            </div>
+            <div class="col-md-3 col-20">
+                <label>TDS Amount</label>
+                <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: _vvm.VoucherMasterVM().TDSTotal">
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Other Deduction</label>
+                <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: _vvm.VoucherMasterVM().OtherDeductionTotal">
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Net Amount</label>
+                <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: _vvm.VoucherMasterVM().NetPayable">
+            </div>
+        </div>
+        <div class="row mt-3 mb-2">
+            <div class="description-sec input-group">
+                <div class="col-6">
+                    <div class="input-group mb-2">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Description</div>
+                        </div>
+                        <input readonly type="text" class="form-control rounded-0 " maxlength="500" data-bind="value: _vvm.VoucherMasterVM().Description">
+                    </div>
+                </div>
+                <div class="col-6" data-bind="">
+                    <div class="input-group mb-2">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Status</div>
+                        </div>
+                        <label data-bind="text: (_vvm.VoucherMasterVM().IsApproved() == 0) ? 'Rejected' : ((_vvm.VoucherMasterVM().IsApproved() == 1) ? 'Approved' : 'Send For Approval')" class="form-control"></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 text-center mt-4 mb-5">
+        <div class="btn-wrap pb-3">
+            <input type="button" class="btn btn-custom btn-cancel text-uppercase" value="Back" data-bind="click: _vvm.CancelData" />
+            <input type="button" class="btn btn-custom btn-success text-uppercase" value="Approve" data-bind="click: _vvm.ApproveExpenseVoucher, css: (_vvm.VoucherMasterVM().IsApproved() == 2)? '' : 'di-none'" />
+            <input type="button" class="btn btn-custom btn-success text-uppercase" value="Reject" data-bind="click: _vvm.RejectExpenseVoucher, css: (_vvm.VoucherMasterVM().IsApproved() == 2)? '' : 'di-none'" />
+            @*<a href='/Report/PrintPaymentVoucher?voucherCode=@ViewBag.ExpenseId' class="btn btn-sm btn-custom btn-success text-uppercase" data-bind="css: (_vvm.VoucherMasterVM().IsApproved() == 1)? '' : 'di-none'">Download Voucher</a>*@
+            <a href='/Report/PrintPaymentVoucher?voucherCode=@ViewBag.ExpenseId' class="btn btn-sm btn-custom btn-success text-uppercase" data-bind="">Download Voucher</a>
+            @*<input type="button" class="btn btn-custom btn-success text-uppercase" value="Reject" data-bind="click: _vvm.RejectExpenseVoucher" />*@
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="modal fade" id="SetRemarkPopUp" role="dialog" style="padding-top: 13%; padding-right: 13%">
+            <div class="modal-dialog modal-md">
+                <div class="modal-content">
+                    <div class="modal-header" style="padding-left: 32%;">
+                        <h4 class="modal-title" id="headerRemark">ADD REMARK</h4>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body" style="overflow: unset;">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="s-label font-weight-bold">Remarked by : </label>
+                                <label class="l-label d-block pb-1 full-width">@UserName</label>
+                            </div>
+                            <div class="col-md-6">
+
+                            </div>
+                            <div class="col-md-3">
+                                <label class="s-label font-weight-bold required">Central Account Register No : </label>
+                                <input type="number" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.VoucherMasterVM().CentralAccountRegisterNo" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="s-label font-weight-bold required">Remark : </label><br />
+                                <textarea id="txtRemark" class="form-control full-width rounded-0 mb-1 validate[required]" type="text" data-bind="value: _vvm.VoucherMasterVM().Remarks"></textarea>
+                            </div>
+                        </div>
+                        <div class="row mx-0 mt-3">
+                            <div class="col-12 text-center">
+                                <div class="btn-wrap pb-3">
+                                    <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-dismiss="modal" />
+                                    <input type="button" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _vvm.SaveExpenseVoucherStatus" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+
+<script type="text/javascript">
+    var approved = '@NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_APPROVED';
+    var rejected = '@NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_REJECTED';
+    var sent_for_approval = '@NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_WAITING';
+    var UserId = '@ViewBag.UserId';
+    var InvoiceDocumentPath = '@NST.Noida.ERP.FMS.Common.FMSConstant.INVOICE_DOCUMENT_PATH'; 
+
+</script>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/ExpenseVoucherDetail.js"></script>
+
+<script type="text/javascript">
+    var VoucherCode = '@ViewBag.ExpenseId';
+
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2000, 1, 1)//,
+        //max: new Date(2015, 11, 31)
+    }
+    var _vvm = new ExpenseVoucherVVM();
+    ko.applyBindings(_vvm, document.getElementById('ExpenseVoucher'));
+    $("#ExpenseVoucher").validationEngine('attach');
+    $(document).ready(function () {
+        //_vvm.GetAllExpenseVoucherData(VoucherCode);
+        //_vvm.GetExpenseVoucherDetailByVoucherCode(VoucherCode);
+        _vvm.InitializeExpenseVoucher(VoucherCode);
+    });
+
+    $('#SetRemarkPopUp').on('hidden.bs.modal', function () {
+        _vvm.VoucherMasterVM().IsApproved(parseInt(sent_for_approval));
+        $("#txtRemark").val("");
+    });
+    
+    function EnableDisableGSTs() {
+        if (parseInt(_vvm.CheckTaxType()) == 2) {
+            _vvmVoucherMasterVM().TaxApplicableType('IGST');
+            _vvmTaxApplicableType('IGST');
+
+            $("#ExpenseGrid").data("kendoGrid").hideColumn(4);
+            $("#ExpenseGrid").data("kendoGrid").hideColumn(5);
+            $("#ExpenseGrid").data("kendoGrid").showColumn(3);
+        }
+        else {
+            _vvmVoucherMasterVM().TaxApplicableType('SGST'); 
+            _vvmTaxApplicableType('SGST');
+            $("#ExpenseGrid").data("kendoGrid").hideColumn(3);
+
+            $("#ExpenseGrid").data("kendoGrid").showColumn(4);
+            $("#ExpenseGrid").data("kendoGrid").showColumn(5);
+            //$("#ExpenseGrid").data("kendoGrid").hideColumn("SGST");
+        }
+    }
+
+
+    function EnabledGridColumns(obj, event) {
+        if (parseInt(obj.value) == 2) {
+            _vvm.VoucherMasterVM().TaxApplicableType('IGST');
+            _vvm.TaxApplicableType('IGST');
+            $("#ExpenseGrid").data("kendoGrid").hideColumn(4);
+            $("#ExpenseGrid").data("kendoGrid").hideColumn(5);
+            $("#ExpenseGrid").data("kendoGrid").showColumn(3);
+        }
+        else {
+            _vvm.VoucherMasterVM().TaxApplicableType('SGST');
+            _vvm.TaxApplicableType('SGST');
+            $("#ExpenseGrid").data("kendoGrid").hideColumn(3);
+            $("#ExpenseGrid").data("kendoGrid").showColumn(4);
+            $("#ExpenseGrid").data("kendoGrid").showColumn(5);
+            //$("#ExpenseGrid").data("kendoGrid").hideColumn("SGST");
+        }
+    }
+
+    $("#ExpenseVoucher").submit(function (evt) {
+        evt.preventDefault();
+        var parentId = $("#ParentID").val();
+        var folderName = $("#FolderName").val();
+        var formData = new FormData($(this)[0]);
+        formData.append("ParentId", parseInt(parentId));
+        formData.append("folderName", folderName.toString());
+        if (formData != null) {
+            $.ajax({
+                url: '/Common/UploadDataFiles',
+                type: "POST",
+                data: formData,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    if (response != null && response != '') {
+                    }
+                }
+        });
+        }
+        return false;
+    });
+    
+</script>

@@ -1,0 +1,191 @@
+﻿@{
+    ViewBag.Title = "Budget Allocation Detail";
+    var YearId = ViewBag.YearId;
+    var budgetGridIds = ViewBag.BudgetGridId;
+    var RoleId = ViewBag.RoleId;
+}
+<style>
+
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .moveCenter {
+        padding-left: 40%;
+        padding-top: 2%;
+    }
+
+    .spaceFromTop {
+        padding-top: 2%;
+    }
+
+    .widthHead {
+        width: 650px;
+    }
+
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+    .s-label{
+        font-size: 0.9rem !important;
+    }
+    .l-label{
+        padding-top:5px !important;
+        text-align:right;
+    }
+
+</style>
+
+<!-- inner content wrapper starts here  -->
+<form id="BudgetAllocate" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0">
+        <div class="page-title d-block bdr-btm-green">
+            <h1 class="page-title text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 pull-left">BUDGET DETAIL &nbsp;[<span style="color: blue;" data-bind="text: _vvm.BudgetVM().WorkCode() + ' :- ' + _vvm.BudgetVM().WorkCodeDescription()"></span>]</h1>
+        </div>
+    </div>
+
+    <div class="col-12 pl-0 pr-0">
+        <div class="row m-0">
+            <div class="col-md-3 pl-0 pr-0 bdr-btm-grey">
+                <label class="s-label font-weight-bold">Financial Year</label>
+            </div>
+            <div class="col-md-7 pl-0 pr-0 bdr-btm-grey">
+
+            </div>
+            <div class="col-md-2 pl-0 pr-0 bdr-btm-grey">
+                <label id="FYear" class="l-label d-block full-width" data-bind="text: _vvm.BudgetVM().FinancialYear() , attr: {title: _vvm.BudgetVM().FinancialYear()}"></label>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3 pl-0 pr-0 bdr-btm-grey">
+                <label class="s-label font-weight-bold">Budget Type</label>
+            </div>
+            <div class="col-md-9 pl-0 pr-0 bdr-btm-grey">
+                <label id="PCode" class="l-label d-block pb-1 full-width" data-bind="text: _vvm.BudgetVM().BudgetType() , attr: {title: _vvm.BudgetVM().BudgetType()}, style: { paddingTop: _vvm.BudgetVM().BudgetType() == '' ? '20px' : '' }"></label>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3 pl-0 pr-0 bdr-btm-grey">
+                <label class="s-label font-weight-bold">Work Code</label>
+            </div>
+            <div class="col-md-7 pl-0 pr-0 bdr-btm-grey">
+                <label id="PCode" class="l-label d-block pb-1 full-width" data-bind="text: _vvm.BudgetVM().WorkCodeDescription() , attr: {title: _vvm.BudgetVM().WorkCodeDescription()}, style: { paddingTop: _vvm.BudgetVM().WorkCodeDescription() == '' ? '20px' : '' }"></label>
+            </div>
+            <div class="col-md-2 pl-0 pr-0 bdr-btm-grey">
+                <label id="WCode" class="l-label d-block pb-1 full-width" data-bind="text: _vvm.BudgetVM().WorkCode() , attr: {title: _vvm.BudgetVM().WorkCode()}"></label>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3 pl-0 pr-0 bdr-btm-grey">
+                <label class="s-label font-weight-bold">Work Code Approved Budget (in Rs.)</label>
+            </div>
+            <div class="col-md-7 pl-0 pr-0 bdr-btm-grey">
+
+            </div>
+            <div class="col-md-2 pl-0 pr-0 bdr-btm-grey">
+                <label id="OBalance" class="l-label d-block pb-1 full-width" data-bind="text: _vvm.AmountFormatted(_vvm.BudgetVM().ApprovedAmount())"></label>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3 pl-0 pr-0 bdr-btm-grey">
+                <label class="s-label font-weight-bold">Work Code Revised Budget (in Rs.)</label>
+            </div>
+            <div class="col-md-7 pl-0 pr-0 bdr-btm-grey">
+
+            </div>
+            <div class="col-md-2 pl-0 pr-0 bdr-btm-grey">
+                <label id="OBalance" class="l-label d-block pb-1 full-width" data-bind="text: _vvm.AmountFormatted(_vvm.BudgetVM().RevisedAmount())"></label>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3 pl-0 pr-0 bdr-btm-grey">
+                <label class="s-label font-weight-bold">Work Code Budget Expense (in Rs.)</label>
+            </div>
+            <div class="col-md-7 pl-0 pr-0 bdr-btm-grey">
+
+            </div>
+            <div class="col-md-2 pl-0 pr-0 bdr-btm-grey">
+                <label id="OBalance" class="l-label d-block pb-1 full-width" data-bind="text: _vvm.AmountFormatted(_vvm.BudgetVM().BudgetExpense())"></label>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3 pl-0 pr-0 bdr-btm-grey">
+                <label class="s-label font-weight-bold">Work Code Budget Balance</label>
+            </div>
+            <div class="col-md-7 pl-0 pr-0 bdr-btm-grey">
+
+            </div>
+            <div class="col-md-2 pl-0 pr-0 bdr-btm-grey">
+                <label id="WCode" class="l-label d-block pb-1 full-width" data-bind="text:  _vvm.AmountFormatted(_vvm.BudgetVM().BudgetBalance())"></label>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3 pl-0 pr-0 bdr-btm-grey">
+                <label class="s-label font-weight-bold">Work Code Estimated Expense</label>
+            </div>
+            <div class="col-md-7 pl-0 pr-0 bdr-btm-grey">
+
+            </div>
+            <div class="col-md-2 pl-0 pr-0 bdr-btm-grey">
+                <label id="WCode" class="l-label d-block pb-1 full-width" data-bind="text:  _vvm.AmountFormatted(_vvm.BudgetVM().EstimatedExpense())"></label>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3 pl-0 pr-0 bdr-btm-grey">
+                <label class="s-label font-weight-bold">Work Code Estimated Balance</label>
+            </div>
+            <div class="col-md-7 pl-0 pr-0 bdr-btm-grey">
+
+            </div>
+            <div class="col-md-2 pl-0 pr-0 bdr-btm-grey">
+                <label id="WCode" class="l-label d-block pb-1 full-width" data-bind="text:  _vvm.AmountFormatted(_vvm.BudgetVM().EstimatedBalance())"></label>
+            </div>
+        </div>
+        <div class="row m-0 mb-3">
+            <div class="col-md-3 pl-0 pr-0 bdr-btm-grey">
+                <input type="button" class="btn btn-primary" value="WorkCode Expense Detail" data-bind="click: _vvm.DisplayWorkCodeExpenseDetail" />
+            </div>
+            <div class="col-md-7 pl-0 pr-0 bdr-btm-grey">
+
+            </div>
+            <div class="col-md-2 pl-0 pr-0 bdr-btm-grey">
+
+            </div>
+        </div>
+
+    </div>
+
+</form>
+<!-- inner content wrapper ends here  -->
+<!-- include javascript files -->
+<script src="~/Scripts/Custom/Budget/BudgetAllocationKOVM.js"></script>
+
+<script>
+
+    var _vvm = new BudgetAllocationVVM();
+    ko.applyBindings(_vvm, document.getElementById('BudgetAllocate'));
+
+    var _RefId = '@ViewBag.RefId' != '' ? '@ViewBag.RefId' : '';
+    var _YearId = '@ViewBag.YearId' != '' ? '@ViewBag.YearId' : '';
+
+    $(document).ready(function () {
+
+        var _budget = { Id: _RefId, FinancialYearId: _YearId };
+
+        _vvm.InitializeAllocationDetailPage(_budget);
+
+    });
+
+    $("#BudgetAllocate").validationEngine('attach');
+
+</script>

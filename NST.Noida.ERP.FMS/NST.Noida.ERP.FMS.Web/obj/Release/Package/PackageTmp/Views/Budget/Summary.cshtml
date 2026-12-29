@@ -1,0 +1,244 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Budget Summary";
+    var YearId = ViewBag.YearId;
+    ISessionProvider iSession = new SessionProvider();
+    var _userinfo = iSession.SessionCurrentUserDetail;
+}
+<style>
+    .topSpace {
+        padding-top: 2%;
+    }
+
+    .leftSpace {
+        padding-left: 7%;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .colorExp {
+        color: blue;
+    }
+
+    .hiddendiv {
+        display: none;
+    }
+
+    .lbl-view {
+        cursor: pointer;
+        color: blue;
+    }
+
+    .k-grid > .lbl-view > .k-icon {
+        font-size: 14px;
+    }
+
+    .k-grid a {
+        color: blue;
+    }
+
+    .k-icon.k-icon-24 {
+        font-size: 22px; /* Sets icon size to 32px */
+    }
+
+    .btn.a-btn {
+        /*background: #356cac !important;*/
+        background: #7dc34a !important;
+        color: #ffffff !important;
+        padding: 3px 8px;
+        border-radius: 0;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+
+    .col-md-3.col-30 {
+        width: 30% !important;
+    }
+
+    .col-md-3.col-40 {
+        width: 40% !important;
+    }
+
+    .col-md-3.col-70 {
+        width: 70% !important;
+    }
+
+    .k-dropdown, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+
+<form id="budget-summary-container" class="page-spcaing">
+    <div class="col-12 bdr-btm-green pl-0 pr-0">
+        <div class="row ml-0 mr-0">
+            <div class="col-md-6 pl-0">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Budget Summary</h1>
+            </div>
+            <div class="col-md-2 text-right">
+                @{
+                    if (_userinfo.UserID == 1613)
+                    {
+                        @*<a href="#" class="btn a-btn btn-submit" data-toggle="modal" data-target="#myModal" style="border-radius:0;padding:2px 8px;min-width:150px;margin-top:8px;">Add Budget</a>*@
+                    }
+                }
+
+            </div>
+            <div class="col-md-4 pr-0">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="DDLFinancialYearList" class="form-control rounded-0 setWidth" data-bind="kendoDropDownList: { data: _vvm.FinancialYearList, dataTextField   :'FinancialYear', dataValueField  :'FinancialYear', value: _vvm.BudgetSummaryVM().FinancialYear, optionLabel : ' -- Select --', filter: 'contains'}" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-12 pl-0 pr-0">
+        <div class="row ml-0 mr-0">
+            <div class="col-12 k-content pl-0 pr-0">
+                <div id="AllocatedBudged"></div>
+                <script type="x/kendo-template" id="page-template">
+                    <div class="page-template">
+                        <div class="header">
+                            <div style="float: right">Page #: pageNum # of #: totalPages #</div>
+                            BUDGET SUMMARY
+                        </div>
+                        <div class="footer">
+                            Page #: pageNum # of #: totalPages #
+                        </div>
+                    </div>
+                </script>
+
+                <style>
+                    .page-template {
+                        font-family: "DejaVu Sans", "Arial", sans-serif;
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        top: 0;
+                        left: 0;
+                    }
+
+                        .page-template .header {
+                            position: absolute;
+                            top: 30px;
+                            left: 30px;
+                            right: 30px;
+                            border-bottom: 1px solid #888;
+                            color: #888;
+                        }
+
+                        .page-template .footer {
+                            position: absolute;
+                            bottom: 30px;
+                            left: 30px;
+                            right: 30px;
+                            border-top: 1px solid #888;
+                            text-align: center;
+                            color: #888;
+                        }
+                </style>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="popupwindow" class="container">
+        <div class="row" style="margin-left:0;margin-right:0;">
+            <div class="col-md-3 col-30">
+                <label class="required">Financial Year</label>
+                <div class="validate[required]" data-bind="value: _vvm.BudgetSummaryVM().FinancialYearId">
+                    <input id="FYId" class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: _vvm.FinancialYearList, dataTextField   :'FinancialYear', dataValueField  :'FinancialYear', value: _vvm.BudgetSummaryVM().FinancialYear, optionLabel : ' -- Select --', filter: 'contains'}" />
+                </div>
+            </div>
+            <div class="col-md-7 col-70 text-right">
+                <label class="" style="visibility:hidden;width:100%;">Budget Type</label>
+                <ul class="nav nav-tabs" data-bind="foreach: BudgetTypeList" style="border-bottom:0;float:right;">
+                    <li>
+                        <input type="radio" name="BudgetType" data-bind="value: Name,checked: _vvm.BudgetSummaryVM().BudgetType" />&nbsp;<b><label data-bind="text:Name"></label></b>&nbsp;&nbsp;&nbsp;
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="row" style="margin-left:0;margin-right:0;flex-wrap:nowrap;">
+            <div class="col-md-3 col-30">
+                <label class="required">Department</label>
+                <div class="validate[required]" data-bind="value: _vvm.BudgetSummaryVM().DepartmentId">
+                    <input id="DepartmentId" class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: _vvm.DepartmentDropDown, dataTextField   :'Department', dataValueField  :'DepartmentId', value: _vvm.BudgetSummaryVM().DepartmentId, optionLabel : ' -- Select --', filter: 'contains'}" />
+                </div>
+            </div>
+            <div class="col-md-3 col-30">
+                <label class="required">Division</label>
+                <div class="" data-bind="value: _vvm.BudgetSummaryVM().DivisionId">
+                    <input id="DeptConfigId" class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: _vvm.DivisionDropDown, dataTextField   :'Division', dataValueField  :'DivisionId', value: _vvm.BudgetSummaryVM().DivisionId, optionLabel : ' -- Select --', filter: 'contains'}" />
+                </div>
+            </div>
+            <div class="col-md-3 col-40" data-bind="css: _vvm.BudgetSummaryVM().BudgetType() == 'Proposed' ? '' : 'di-none'">
+                <label class="required">Proposed Budget Amount</label>
+                <div data-bind="value: _vvm.BudgetSummaryVM().ProposedAmount">
+                    <input class="form-control text-right rounded-0 validate[required, custom[price]]" data-bind="value: _vvm.BudgetSummaryVM().ProposedAmount" />
+                </div>
+
+            </div>
+            <div class="col-md-3 col-40" data-bind="css: _vvm.BudgetSummaryVM().BudgetType() == 'Revised' ? '' : 'di-none'">
+                <label class="required">Revised Budget Amount</label>
+                <input class="form-control text-right rounded-0 validate[required, custom[price]]" data-bind="value: _vvm.BudgetSummaryVM().RevisedAmount" />
+            </div>
+        </div>
+        <div class="row mt-3" style="padding-top: 0.5%;margin-left:0;margin-right:0;" data-bind="">
+            <div class="col-md-12 text-center" style="padding:0;">
+                <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="" />
+                <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase ml-2" data-bind="click: _vvm.SaveBudgetSummary" />
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script src="~/Scripts/lib/knockout/knockout.mapping-latest.js"></script>
+<script src="~/Scripts/Custom/Budget/BudgetSummary.js"></script>
+
+<script type="text/javascript">
+    var _vvm = new BudgetAllocationVVM();
+    ko.applyBindings(_vvm, document.getElementById('budget-summary-container'));
+    _vvm.InitializeSummaryPage();
+
+
+    $(document).ready(function () {
+        $('#popupwindow').kendoWindow({
+            modal: true,
+            title: "ADD BUDGET SUMMARY",
+            visible: false,
+            position: {
+                top: 60, // or "100px"
+                left: "15%"
+            },
+            width: "70%",
+            height: "40%"
+        });
+
+        $('.a-btn').click(function () {
+            //alert("show pop up modal");
+            $("#popupwindow").data("kendoWindow").center().open();
+        });
+
+        //_vvm.DisplayBasicData(2);
+    });
+
+</script>
+

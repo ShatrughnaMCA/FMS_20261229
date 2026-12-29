@@ -1,0 +1,212 @@
+﻿@using Kendo.Mvc.UI
+@using Kendo.Mvc.Extensions
+
+@{
+    ViewBag.Title = "Nomenclature";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+       
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .btn.btn-49 {
+        min-width: 49% !important;
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+    .col-md-3.col-20 {
+        width: 20% !important;
+        max-width: 20% !important;
+        flex: 20% !important;
+    }
+    .col-md-9.col-80 {
+        width: 80% !important;
+        max-width: 80% !important;
+        flex: 80% !important;
+    }
+    .btn-custom {
+        border-radius: 0;
+        padding: 6px 15px;
+        color: #fff;
+        font-size: .85rem;
+    }
+</style>
+<form id="document-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:72%;flex:72% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Nomenclature</h1>
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:28%;flex:28% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 validate[required]" data-bind="value: _vvm.DocumentVM().FinancialYear">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.DocumentVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3 col-20">
+                <label class="required">Module Name</label>
+                <input type="text" maxlength="50" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.DocumentVM().ModuleName" />
+            </div>
+           
+            <div class="col-md-3 col-20">
+                <label class="required">Start Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.DocumentVM().StartDate">
+                    <input id="StartDate" class="full-width rounded-0 setWidth" data-bind="kendoDatePicker:{ value: _vvm.DocumentVM().StartDate, format: 'dd-MMM-yyyy' }" onkeydown="event.preventDefault()" />
+                </div>
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="">End date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.DocumentVM().EndDate">
+                    <input id="EndDate" class="full-width rounded-0 setWidth" data-bind="kendoDatePicker:{ value: _vvm.DocumentVM().EndDate, format: 'dd-MMM-yyyy' }"  onkeydown="event.preventDefault()"/>
+                </div>
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="required">Prefix</label>
+                <input type="text" maxlength="4" class="form-control rounded-0 mb-1 text-left validate[required]" data-bind="value:DocumentVM().Prefix" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="">Suffix</label>
+                <input type="text" maxlength="10" class="form-control rounded-0 mb-1 text-left" data-bind="value:DocumentVM().Suffix" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-20">
+                <label class="required">Body Length </label><label><small>&nbsp;(max length 8)</small></label>
+                <input type="number" maxlength="1" max="8" min="1" class="form-control rounded-0 mb-1 text-right validate[required]" data-bind="value:_vvm.DocumentVM().BodyLength" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="required">Start No.</label>
+                <input type="number" class="form-control rounded-0 mb-1 text-right validate[required]" data-bind="value:DocumentVM().StartingNo" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="required">End No.</label>
+                <input type="number" class="form-control rounded-0 mb-1 text-right validate[required]" data-bind="value:DocumentVM().EndingNo" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="required">Current No.</label>
+                <input type="number" class="form-control rounded-0 mb-1 text-right validate[required]" data-bind="value:DocumentVM().CurrentNo" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="required">Numbering Style</label>
+                <input id="ModuleType" class="form-control full-width rounded-0" data-bind="value: _vvm.DocumentVM().ModuleType" readonly />
+            </div>
+            
+        </div>
+        <div class="row">
+            <div class="col-md-9 col-80">
+                <label class="required">Description</label>
+                <input type="text" class="form-control rounded-0 mb-1 text-left validate[required]" data-bind="value:DocumentVM().Description" />
+            </div>
+            <div class="col-md-3 col-20 text-right">
+                <label style="visibility:hidden;width:100%;">Save Button</label>
+                @*<input type="button" value="Clear" class="btn btn-custom btn-success btn-cancel text-uppercase btn-49" data-bind="click: _vvm.ButtonClearAction" />*@
+                <input type="button" value="Save" class="btn btn-primary btn-49" data-bind="click: _vvm.ButtonAddClickAction" />
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-12">
+                <div id="document-k-grid" class="col-md-12 p-0 custom-grid colorwhite" data-bind="kendoGrid: {
+                    data: _vvm.DocumentList,
+                    columns: [
+                        { field:'ModuleName()', title: 'Module', width:'16%'},
+                        { field:'StartDate()', title: 'Start Date',width:'12%'},
+                        { field:'EndDate()', title: 'End Date', width:'12%'},
+                        { field:'Prefix()', title: 'Prefix', width:'8%'},
+                        { field:'Suffix()', title: 'Suffix', width:'8%'},
+                        { field:'BodyLength()', title: 'Length', width:'8%'},
+                        { field:'StartingNo()', title: 'Start No', width:'8%'},
+                        { field:'EndingNo()', title: 'End No', width:'8%'},
+                        { field:'CurrentNo()', title: 'CurrentNo', width:'8%'},
+                        { title:' ', width:'5%'}
+                    ],
+                    noRecords: {template: 'No Records Found.'},
+                    rowTemplate: 'documentTemplate',
+                    useKOTemplates: true ,
+                    scrollable: true
+                    }">
+                </div>
+                <script id="documentTemplate" type="text/html">
+                    <tr class="header">
+                        <td class="forrelative">
+                            <label class="rounded-0 full-width" data-bind="text:ModuleName" ></label>
+                        </td>
+                        <td>
+                            <label class="rounded-0 full-width text-center" data-bind="text:moment(StartDate()).format('DD-MMM-YYYY')"></label>
+                        </td>
+                        <td class="forrelative text-center">
+                            <label class="rounded-0 full-width text-center" data-bind="text:moment(EndDate()).format('DD-MMM-YYYY')"></label>
+                        </td>                                      
+                        <td class="forrelative text-center">        
+                            <label class="rounded-0 full-width text-center" data-bind="text:Prefix"></label>
+                        </td>                                       
+                        <td class="forrelative text-center">       
+                            <label class="rounded-0 full-width text-center" data-bind="text:Suffix"></label>
+                        </td>                                       
+                        <td class="forrelative text-center">        
+                            <label class="rounded-0 full-width text-center" data-bind="text:BodyLength"></label>
+                        </td>                                       
+                        <td class="forrelative text-center">        
+                            <label class="rounded-0 full-width text-center" data-bind="text:StartingNo"></label>
+                        </td>                                       
+                        <td class="forrelative text-center">        
+                            <label class="rounded-0 full-width text-center" data-bind="text:EndingNo"></label>
+                        </td>                                       
+                        <td class="forrelative text-center">        
+                            <label class="rounded-0 full-width text-center" data-bind="text:CurrentNo"></label>
+                        </td>
+                        <td class="action" style="vertical-align: middle;" data-bind="">
+                            <div style="width:49%; float:left; text-align:center;">
+                                <a href="#" class="clear" title="Delete" data-icon="clear" data-bind="click: _vvm.RemoveDocumentDetail, "></a>
+                            </div>
+                        </td>
+                    </tr>
+                </script>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12 text-center">
+                <label style="visibility:hidden;width:100%;">Submit Button</label>
+                @*<input type="button" value="Cancel" class="btn btn-custom btn-success btn-cancel text-uppercase" data-bind="click: _vvm.ButtonCancelAction" />*@
+                <input type="button" value="Submit" class="btn btn-submit" data-bind="click: _vvm.SaveNomenclatureDetail" />
+            </div>
+        </div>
+    </div>
+
+    
+
+</form>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Setup/NomenclatureKOVM.js"></script>
+<script type="text/javascript">
+
+    var _nomenclatureId = '@ViewBag.NomenclatureId';
+
+    var _vvm = new DocumentNomenclatureVVM();
+    ko.applyBindings(_vvm, document.getElementById('document-container'));
+    $("#document-container").validationEngine('attach');
+    _vvm.InitializeNomenclaturePage(_nomenclatureId);
+
+    
+
+</script>
+
+

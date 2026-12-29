@@ -1,0 +1,228 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    ViewBag.Title = "RTGS PAYMENT";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var culture = System.Threading.Thread.CurrentThread.CurrentCulture.ToString();
+}
+
+<style>
+    .cheque-printed {
+        background: #649aef;
+        color: #fff;
+        border: 1px solid #f8f9fa !important;
+        cursor: pointer;
+    }
+
+    .cheque-not-printed {
+        background: #83f87a;
+        border: 1px solid #f8f9fa !important;
+        cursor : pointer;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .td-dispatched {
+        color: #fff;
+        background-color: #28a745;
+        border: 0.5px solid #f8f9fa !important;
+    }
+
+    .td-not-dispatched {
+        color: #fff;
+        background-color: #dc3545;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .col-md-3.col-20 {
+        width: 20% !important;
+        flex: 20% !important;
+    }
+
+    .search-div {
+        border: 1px solid #d0bfbf !important;
+    }
+</style>
+
+<div class="content-area page-spcaing" id="manage-rtgs-container">
+    <div class="col-12 bdr-btm-green pl-0 pr-0">
+        <div class="row m-0">
+            <div class="col-md-12 p-0 d-block">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Manage RTGS Payment</h1>
+                @{
+                    if (userinfo.MenuMaster.Where(m => m.MenuId == 211).FirstOrDefault().IsWrite == true)
+                    {
+                        <div class="text-right d-inline-block float-right">
+                            @Html.ActionLink("Lock RTGS", "RTGS", "", htmlAttributes: new { @class = "btn btn-success btn-sm btn-submit text-uppercase pull-right" })
+                            @Html.ActionLink("Add/Remove Vouchers", "LockedRTGS", "", htmlAttributes: new { @class = "btn btn-success btn-sm btn-submit text-uppercase pull-right" })
+                        </div>
+                    }
+                }
+
+            </div>
+
+        </div>
+    </div>
+    <div class="col-12 p-0 search-div">
+        <div class="row m-0 mb-3">
+            <div class="col-md-3 col-20">
+                <label class="full-width">Financial Year</label>
+                <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.RTGSVM().FinancialYearCode" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">Bank Name</label>
+                <div class="" data-bind="">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _vvm.BankDropdownList, dataTextField   :'bankName', dataValueField  :'bankId', value: _vvm.RTGSVM().BankId, optionLabel : ' -- Select --', filter: 'contains'}" />
+                </div>
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">From Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="StartDate" class="form-control full-width rounded-0 setWidth" data-bind="kendoDatePicker:{ value: _vvm.RTGSVM().StartDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">To Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="EndDate" class="form-control full-width rounded-0 setWidth" data-bind="kendoDatePicker:{ value: _vvm.RTGSVM().EndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3 col-20 text-right">
+                <label class="full-width" style="visibility:hidden;">Search RTGS</label>
+                <input id="btn-seach-rtgs" type="button" class="btn btn-sm btn-custom btn-success btn-submit text-uppercase" value="Search" data-bind="click: _vvm.ReadRTGSPaymentKendoGrid"/>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-3 p-0">
+        <div class="k-content">
+            @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.RTGSPaymentViewModel>()
+                    .Name("RTGSKendoGrid")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.RTGS_VoucherNo).Width(160).Title("Voucher No");
+                        columns.Bound(c => c.CreatedOn).Width(120).Title("Lock Date").Format("{0:dd-MMM-yyyy}").HtmlAttributes(new { @class = "text-center" });
+                        columns.Bound(c => c.RTGS_LockId).Width(110).Title("Lock Id").HtmlAttributes(new { @class = "text-center" });
+                        columns.Bound(c => c.RTGS_ChequeNo).Width(110).Title("Cheque No").HtmlAttributes(new { @class = "text-center" });
+                        columns.Bound(c => c.RTGS_ChequeAmount).Width(150).Title("Amount (Rs.)").Format("{0:n}").HtmlAttributes(new { @class = "text-right", style = "text-align:right" });
+                        columns.Bound(c => c.RTGS_ChequeDate).Width(150).Title("Cheque Date").ClientTemplate("#= kendo.toString(RTGS_ChequeDate==null?'':RTGS_ChequeDate, \"dd-MMM-yyyy\") #");
+                        columns.Bound(c => c.BankName).Width(150).Title("Bank Name");
+                        columns.Bound(c => c.BankCode).Width(110).Title("Bank Code").HtmlAttributes(new { @class = "text-center" });
+                        columns.Bound(c => c.DispatchNo).Width(110).Title("Dispatch No").HtmlAttributes(new { @class = "text-center" }).Sortable(false);
+                        columns.Bound(c => c.DispatchDate).Width(120).Title("Dispatched").Format("{0:dd-MMM-yyyy}").HtmlAttributes(new { @class = "text-center" }).Sortable(false);
+                        columns.Bound(c => c.Is_RTGS_Dispatched).Width(130).Title("Status").ClientTemplate("#if(Is_RTGS_Dispatched){#<span>Dispatched</span>#}else{#<span>Not Dispatched</span>#}#").HtmlAttributes(new { @class = "#if(Is_RTGS_Dispatched){# td-dispatched text-center #}else{# td-not-dispatched text-center #}#" });
+                        columns.Bound(c => c.IsChequePrinted).Width(100).Title("Cheque").ClientTemplate("#if(IsChequePrinted){#<span  onclick='ChequePrintAction(#=Id#)'>Printed</span>#}else{#<span onclick='ChequePrintAction(#=Id#)'>Not Printed</span>#}#").HtmlAttributes(new { @class = "#if(IsChequePrinted == true){# cheque-printed text-center #}else{# cheque-not-printed text-center #}#" });
+                        columns.Bound(c => c.Id).Width(70).Title("Action").ClientTemplate("<a href='/Payment/RTGSDetail?Id= #=Id#'><i class='fa fa-paper-plane'></i> #if(Is_RTGS_Dispatched == false){#<i class='fa fa-edit'></i>#}# </a>").Filterable(false).Sortable(false);
+                    })
+                    .HtmlAttributes(new { style = "height: auto;" })
+                    .Scrollable().Sortable().Filterable()
+                    .Pageable(pageable =>
+                    {
+                        pageable.Refresh(true);
+                        pageable.PageSizes(new[] { 10, 50, 100, 500, 1000 });
+                        pageable.PreviousNext(true);
+                        pageable.ButtonCount(5);
+                        pageable.Input(true);
+                        pageable.Numeric(true);
+                    })
+                    .DataSource(source =>
+                    {
+                        source.Custom()
+                        .ServerFiltering(true).ServerPaging(true).PageSize(10)
+                        .Type("aspnetmvc-ajax")
+                        //.Transport(transport => { transport.Read(read => read.Action("GetRTGSChequeDispatchAsDataSource", "Payment").Data("FilterByFinancialYearCode")); })
+                        .Transport(transport => { transport.Read(read => read.Action("GetRTGSLockIdListAsDataSource", "Payment").Data("FilterParameterForRTGSKendoGrid")); })
+                        .Schema(schema => { schema.Data("Data").Total("Total"); })
+                        .Sort(s => s.Add(x => x.Id).Descending());
+                    })
+                    //.Events(e=>e.DataBound("GridDataBoundColumnAutofitEvent"))
+            )
+        </div>
+
+    </div>
+</div>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/RTGSPaymentKOVM.js"></script>
+
+<script>
+      kendo.culture("@culture");
+    var _vvm = new RTGSKOVM();
+    ko.applyBindings(_vvm, document.getElementById('manage-rtgs-container'));
+    _vvm.InitializeManageRTGSPage();
+
+    $(document).ready(function () {
+
+    });
+
+    function ChequePrintAction(id) {
+        alertify.confirm('CHEQUE PRINT STATUS', 'Are you sure to change cheque print status!', function () { SaveChequePrintStatus(id) } , function () { alertify.error('Thanks!') });       
+    }
+
+    function SaveChequePrintStatus(id) {
+        if (id != undefined && id != null && id != "" && id > 0) {
+            $.ajax({
+                url: '/Payment/SaveRTGSChequeStatusInfo',
+                type: 'POST',
+                dataType: 'json',
+                data: { Id: id, ActionType: "PRINT_STATUS" },
+                success: function (result) {
+                    if (result != null && result.Message == "SUCCESS") {
+                        $("#RTGSKendoGrid").data("kendoGrid").dataSource.read();
+                    }
+                    else {
+                        alertify.error("Provider failed to update.");
+                        //return false;
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    //alert(respText);
+                    return false;
+                }
+            });
+        }
+    }
+
+    function FilterParameterForRTGSKendoGrid() {
+        return {
+            FinancialYearCode: _vvm.RTGSVM().FinancialYearCode(),
+            BankId: _vvm.RTGSVM().BankId(),
+            StartDate: _vvm.RTGSVM().StartDate(),
+            EndDate: _vvm.RTGSVM().EndDate()
+        }
+    }
+
+    function GridDataBoundColumnAutofitEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+</script>

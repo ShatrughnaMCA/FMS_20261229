@@ -1,0 +1,79 @@
+﻿
+<style type="text/css">
+    .topSpace {
+        padding-top: 2%;
+    }
+
+    .leftMargin {
+        margin-left: 7%;
+    }
+
+    .centerMargin {
+        margin-left: 59.5%;
+    }
+
+    .widthVal {
+        width: 94%;
+    }
+
+    .newLeftMargin {
+        margin-left: 45px;
+    }
+
+    .oldMarginLeft {
+        margin-left: 30px;
+    }
+</style>
+<form id="BlockPartial">
+    <div class="row pr-0 ml-0 mr-0 pl-0 pr-0">
+        <div class="col-md-4 pl-0 pr-0 oldMarginLeft" data-bind="css : BlockVM.IsUpdate() == true ? '' : 'di-none'">
+            <label class="required">Block Name</label>
+            <div class="validate[required]" data-bind="value: BlockVM.BlockData().BlockId">
+                <input class="form-control widthVal w-100" readonly disabled maxlength="30" data-bind="kendoComboBox: { data: BlockVM.BlockNameCombo, dataTextField  :'BlockName', dataValueField  :'BlockId', value: BlockVM.BlockData().BlockId, selectedOptions: '--Select Block--'}, event:{change: BlockVM.BlockSelect}" />
+            </div>
+        </div>
+        <div class="col-md-4 pl-0 pr-0 newLeftMargin">
+            <label class="required">New Block Name</label>
+            <input class="form-control validate[required]" data-bind="value: BlockVM.BlockData().NewBlockName" />
+        </div>
+    </div>
+    <div style="padding-left:200px" class="col-md-6 mt-2 leftMargin">
+        <label class="required">Status</label> @*Active/In-Active*@
+        <div class="form-group mt-2">
+            <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                <label class="chk-inr-cont">
+                    <input type="radio" name="flavorGroup" value="true" data-bind="checked: BlockVM.BlockData().IsActive" />
+                    <span class="circmark"></span>
+                </label>
+                <label style="vertical-align: middle;" for="Normal">Active</label>
+            </div>
+            <div class="rdio-inr-cont">
+                <label class="chk-inr-cont">
+                    <input type="radio" name="flavorGroup" value="false" data-bind="checked: BlockVM.BlockData().IsActive" />
+                    <span class="circmark"></span>
+                </label>
+                <label style="vertical-align: middle;" for="Normal">In-Active</label>
+            </div>
+        </div>
+    </div>
+    <div class="row topSpace">
+        <div class="col-md-5 pl-0">
+            <div class="col-12 text-center centerMargin">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: BlockVM.Cancel" />
+                <input type="submit" value="Submit" class="btn btn-custom btn-submit text-uppercase" data-bind="click: BlockVM.SaveData" />
+            </div>
+        </div>
+    </div>
+</form>
+<script src="~/Scripts/Custom/Setup/PartialBlockKOVM.js"></script>
+<script type="text/javascript">
+    var BlockVM = new PartialBlockVM();
+    ko.applyBindings(BlockVM, document.getElementById('BlockPartial'));
+
+    $(document).ready(function () {
+        //BlockVM.BlockData().IsActive("true");
+        //BankAccountVM.GetBankNameData();
+    });
+
+    $("#BlockPartial").validationEngine('attach');
+</script>

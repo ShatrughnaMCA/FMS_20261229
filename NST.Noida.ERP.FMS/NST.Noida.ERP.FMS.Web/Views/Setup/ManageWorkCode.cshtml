@@ -1,0 +1,223 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+
+@{
+    ViewBag.Title = "Manage Work Code";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    var roleType = userinfo.RoleType;
+    var userlist = new List<int> { 1231, 1613, 1241, 1373, 1167, 1409 };
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+    .tr-not-active {
+        background: #ff0000 !important;
+        border-bottom: 1px solid #28a745 !important;
+        color: #fff !important;
+    }
+
+    .wc-not-active {
+        background: #000000;
+        color: #fff;
+        border: 1px solid #fff !important;
+        text-align: center !important;
+    }
+
+    .wc-active {
+        background: #245feb;
+        color: #fff;
+        border: 1px solid #000 !important;
+        text-align: center !important;
+    }
+
+    .k-dropdown-wrap, .k-picker-wrap {
+        border-radius: 0;
+        border-color: #939393 !important;
+    }
+   .k-grid{
+       font-size: 12px !important;
+   }
+    .font-10 {
+        font-size: 10px !important;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0">
+        <div class="d-block bdr-btm-green pb-1  bdr-btm-green">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2 px-0">Manage Work Code</h2>
+            <div class="text-right d-inline-block float-right">
+                @{
+                    if (userlist.Contains(userinfo.UserID))
+                    {
+                        <a class="btn btn-primary pull-right" href="/Setup/WorkCode" target="_blank">Add Work Code</a>
+                    }
+                }
+
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0" style="border: 1px solid #b7adad">
+        <div class="row m-0 pb-2">
+            <div class="col-md-3">
+                <label>Division</label>
+                @(Html.Kendo().DropDownList()
+                            .Name("Division")
+                            .Filter("contains")
+                            .DataTextField("Division")
+                            .DataValueField("DivisionId")
+                            .OptionLabel("---select---")
+                            .Enable(true)
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                .Transport(transport => { transport.Read(read => read.Action("GetDivisionListAsDataSource", "Setup")); })
+                                .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                .PageSize(100);
+                            })
+                            //.Events(events => { events.Change("ChangeRegistrationIdEvent"); })
+                            .HtmlAttributes(new { @class = "col-custom", style = "width:100%; " })
+                )
+            </div>
+            <div class="col-md-3">
+                <label>Primary Budget</label>
+                @(Html.Kendo().DropDownList()
+                            .Name("PrimaryBudget")
+                            .Filter("contains")
+                            .DataTextField("BudgetTypeName")
+                            .DataValueField("BudgetTypeId")
+                            .OptionLabel("---select---")
+                            .Enable(true)
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                .Transport(transport => { transport.Read(read => read.Action("GetPrimaryBudgetTypeAsDataSource", "Setup")); })
+                                .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                .PageSize(100);
+                            })
+                            .HtmlAttributes(new { @class = "col-custom", style = "width:100%; " })
+                )
+            </div>
+            <div class="col-md-3">
+                <label>Budget Type</label>
+                @(Html.Kendo().DropDownList()
+                                    .Name("BudgetType")
+                                    .Filter("contains")
+                                    .DataTextField("BudgetTypeName")
+                                    .DataValueField("BudgetTypeId")
+                                    .OptionLabel("---select---")
+                                    .Enable(true)
+                                    .DataSource(source =>
+                                    {
+                                        source.Custom()
+                                        .ServerFiltering(true)
+                                        .ServerPaging(true)
+                                        .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                        .Transport(transport => { transport.Read(read => read.Action("GetBudgetTypeMasterAsDataSource", "Setup")); })
+                                        .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                        .PageSize(100);
+                                    })
+                                    .CascadeFrom("PrimaryBudget")
+                                    .CascadeFromField("RefId")
+                                    .HtmlAttributes(new { @class = "col-custom", style = "width:100%; " })
+                )
+            </div>
+            <div class="col-md-3 text-right">
+                <label class="full-width" style="visibility:hidden">Workcode Type</label>
+                <input id="btn-workcode-search" type="button" class="btn btn-submit text-uppercase" value="Search" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 k-content">
+        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.WorkCodeViewModel>()
+                .Name("WorkCodeGrid")
+                .Columns(columns =>
+                {
+                    columns.Bound(e => e.WorkId).Hidden(true);
+                    //if (userinfo.UserID == 1613)
+                    //{
+                    //    columns.Bound(e => e.WorkId).Title("Id").Width(100);
+                    //    //columns.Bound(e => e.BudgetType).Title("Primary Budget Type").Width(250);
+                    //    columns.Bound(e => e.PrefixCode).Title("Prefix").Width(250);
+                    //    columns.Bound(e => e.PrimaryCode).Title("Type").Width(250);
+                    //    columns.Bound(e => e.DerivedCode).Title("Work").Width(250);
+                    //    columns.Bound(e => e.SuffixCode).Title("Suffix").Width(250);
+                    //}
+                    columns.Bound(e => e.WorkCodeId).Title("Work Code").Width(130).Filterable(true);
+                    columns.Bound(e => e.Division).Title("Division").Width(130).Filterable(true);
+                    columns.Bound(e => e.WorkCodeType).Title("Budget Type").Width(250).HtmlAttributes(new { @class = "font-10" });
+                    columns.Bound(e => e.WorkCodeDescription).Title("Description").Width(500).HtmlAttributes(new { @class="font-10"});
+                    columns.Bound(e => e.LedgerName).Title("Account Head").Width(250).HtmlAttributes(new { @class = "font-10" }); ;
+                    columns.Bound(e => e.WorkType).Title("Type").Width(120);
+                    columns.Bound(c => c.IsActive).Title("Status").Width(100).HtmlAttributes(new { @class = "#if(IsActive == true){# wc-active #}else{# wc-not-active #}#" }).ClientTemplate("#if(IsActive){# Active #} else {# InActive #}#").Filterable(false);
+                    if (userlist.Contains(userinfo.UserID))
+                    {
+                        if(userinfo.UserID == 1613)
+                        {
+                            columns.Bound(e => e.WorkId).Title("Edit").Width(50).HtmlAttributes(new { @class = "text-center" }).ClientTemplate("<a  href='/Setup/WorkCodeInfo/#=WorkId#'><i class='fa fa-edit'></i></a>").Filterable(false).Sortable(false);
+                        }
+                        else
+                        {
+                            columns.Bound(e => e.WorkId).Title("Edit").Width(50).HtmlAttributes(new { @class = "text-center" }).ClientTemplate("<a  href='/Setup/WorkCode/#=WorkId#'><i class='fa fa-edit'></i></a>").Filterable(false).Sortable(false);
+                        }
+                    }
+                })
+
+                .Sortable().Filterable().Scrollable()
+                .Reorderable(r => r.Columns(true)).ColumnMenu()
+                .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100, 500 }).ButtonCount(5).Input(true))
+                .DataSource(source =>
+                {
+                    source.Custom()
+                    .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                    .ServerFiltering(true)
+                    .ServerPaging(true)
+                    .Transport(transport => { transport.Read(read => read.Action("GetWorkCodeListAsDataSource", "Setup").Data("FilterWorkCodeByType")); })
+                    .Schema(schema => { schema.Data("Data").Total("Total"); })
+                    .Sort(s => s.Add(o => o.WorkId).Descending())
+                    .Group(g=>g.Add(a=>a.BudgetType))
+                    .PageSize(10);
+                })
+                .Events(e => e.DataBound("AutofitKendoGridColumnWidth"))
+        )
+    </div>
+
+</div>
+<script type="text/javascript">
+    
+    function AutofitKendoGridColumnWidth(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+
+        var ptr = $('.wc-not-active').parent();
+        ptr.addClass("tr-not-active");
+    }
+
+    function FilterWorkCodeByType() {
+        return {
+            WorkDepartmentId: $('#Division').val(),
+            BudgetTypeRefId: $('#PrimaryBudget').val(),
+            WorkCodeTypeId: $('#BudgetType').val()
+        }
+    }
+
+    $('#btn-workcode-search').click(function () {
+        $('#WorkCodeGrid').data("kendoGrid").dataSource.read();
+    });
+
+</script>

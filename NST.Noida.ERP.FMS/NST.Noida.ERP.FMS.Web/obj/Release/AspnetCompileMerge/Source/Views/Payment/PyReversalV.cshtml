@@ -1,0 +1,189 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "PyReversalV";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+
+    .k-dropdown-wrap, .k-datepicker, .k-picker-wrap, .form-control {
+        border-radius: 0 !important;
+    }
+
+
+    label {
+        font-weight: bold !important;
+    }
+
+    .file-form-control {
+        padding: 0px !important;
+        font-size: .85rem;
+        color: #5c5c5c;
+        border-color: #939393;
+    }
+</style>
+
+
+<form id="form-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2" data-bind="">Payment Reversal</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0">Voucher</div>
+                        </div>
+                        <input id="VoucherNumber" name="VoucherNumber" class="form-control rounded-0 setWidth" data-bind="value: _vvm.VoucherVM().VoucherNumber" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 jumbotron">
+        <div class="row m-0">
+            <div class="col-3" data-bind="">
+                <label>Expense Voucher</label>
+                <input id="ExVoucherNo" name="ExVoucherNo" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.VoucherVM().ExVoucherNo" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Ex Voucher Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.VoucherVM().ExVoucherDate">
+                    <input readonly id="ExVoucherDate" name="ExVoucherDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _vvm.VoucherVM().ExVoucherDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-3" data-bind="">
+                <label class="required">Division</label>
+                <input readonly id="Division" name="Division" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.VoucherVM().Division" />
+            </div>
+            <div class="col-md-3">
+                <label>Division Register No</label>
+                <input readonly id="DivisionRegisterNo" name="DivisionRegisterNo" type="number" class="form-control rounded-0 text-right" data-bind="value: _vvm.VoucherVM().DivisionRegisterNo" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-3" data-bind="">
+                <label>Payment Voucher</label>
+                <input readonly id="PyVoucherNo" name="PyVoucherNo" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.VoucherVM().PyVoucherNo" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Py Voucher Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.VoucherVM().PyVoucherDate">
+                    <input readonly id="VoucherDate" name="VoucherDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _vvm.VoucherVM().PyVoucherDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Cheque Number</label>
+                <input readonly id="ChequeNo" name="ChequeNo" type="number" class="form-control rounded-0 text-right" data-bind="value: _vvm.VoucherVM().ChequeNo" />
+            </div>
+            <div class="col-md-3">
+                <label>Central Account Reg No</label>
+                <input readonly id="CentralAccountRegNo" name="CentralAccountRegNo" type="number" class="form-control rounded-0 text-right" data-bind="value: _vvm.VoucherVM().CentralAccountRegNo" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-4" data-bind="">
+                <label>Party/Contractor</label>
+                <input readonly id="PartyName" name="PartyName" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.VoucherVM().PartyName" />
+            </div>
+            <div class="col-md-2">
+                <label>Party Code</label>
+                <input readonly id="PartyCode" name="PartyCode" type="text" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.VoucherVM().PartyCode" />
+            </div>
+            <div class="col-md-6">
+                <label>Party Address</label>
+                <input readonly id="PartyAddress" name="PartyAddress" type="text" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.VoucherVM().PartyAddress" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-3" data-bind="">
+                <label>Party Account No</label>
+                <input readonly id="AccountNo" name="AccountNo" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.VoucherVM().AccountNo" />
+            </div>
+            <div class="col-md-3">
+                <label>Bank Name</label>
+                <input readonly id="BankName" name="BankName" type="text" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.VoucherVM().BankName" />
+            </div>
+            <div class="col-md-6">
+                <label>Branch Address</label>
+                <input readonly id="BranchAddress" name="BranchAddress" type="text" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.VoucherVM().BranchAddress" />
+            </div>
+        </div>
+
+        <div class="row m-0">
+            <div class="col-md-2">
+                <label class="required">Taxable Amount</label>
+                <input id="TaxableAmount" name="TaxableAmount" type="number" class="form-control text-right validate[required]" data-bind="value: _vvm.VoucherVM().TaxableAmount" />
+            </div>
+            <div class="col-md-2">
+                <label class="required">GST Amount</label>
+                <input id="GSTAmount" name="GSTAmount" type="number" class="form-control text-right validate[required]" data-bind="value: _vvm.VoucherVM().GSTAmount" />
+            </div>
+            <div class="col-md-2" data-bind="">
+                <label class="">TDS</label>
+                <input id="TDSAmount" name="TDSAmount" type="number" class="form-control text-right" data-bind="value: _vvm.VoucherVM().TDSAmount" />
+            </div>
+            <div class="col-md-2" data-bind="">
+                <label class="">Payable Amount</label>
+                <input id="PayableAmount" name="PayableAmount" type="number" class="form-control text-right" data-bind="value: _vvm.VoucherVM().PayableAmount" />
+            </div>
+            <div class="col-md-2" data-bind="">
+                <label class="">Total Deduction</label>
+                <input id="DeductionAmount" name="DeductionAmount" type="number" class="form-control text-right" data-bind="value: _vvm.VoucherVM().DeductionAmount" />
+            </div>
+            <div class="col-md-2">
+                <label class="required">Gross Amount</label>
+                <input id="GrossAmount" name="GrossAmount" type="number" class="form-control text-right validate[required]" data-bind="value: _vvm.VoucherVM().GrossAmount" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-9">
+                <label class="required">Description</label>
+                <input id="Description" name="Description" maxlength="200" type="text" class="form-control validate[required]" data-bind="value: _vvm.VoucherVM().Description" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Approver</label>
+                <input id="ApproverName" name="ApproverName" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.VoucherVM().Approver" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-9">
+                <label class="required">Narration</label>
+                <input id="Narration" name="Narration" maxlength="200" type="text" class="form-control validate[required]" data-bind="value: _vvm.VoucherVM().Narration" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Reversal Voucher</label>
+                <input id="ReVoucherNo" name="ReVoucherNo" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.VoucherVM().ReVoucherNo" />
+            </div>
+        </div>
+        <div class="row m-0 pb-3">
+            <div class="col-md-3" data-bind="">
+                <label class="full-width hdn-visibility">Download Button</label>
+                <input id="btn-download-invoice" type="button" class="btn btn-primary w-100" value="Download" data-bind="click: _vvm.DownloadInvoiceDocument" />
+            </div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3" data-bind="">
+
+            </div>
+        </div>
+
+    </div>
+</form>
+
+<script src="~/Scripts/Custom/Payment/ReversePyVoucherKOVM.js"></script>
+<script>
+     var _VoucherId = '@ViewBag.VoucherCode';
+
+    var _vvm = new ReversalPaymentVoucherVVM();
+    ko.applyBindings(_vvm, document.getElementById('form-container'));
+    $("#form-container").validationEngine('attach');//to do
+    _vvm.InitializePyReversalVPage(_VoucherId);
+
+</script>
+

@@ -1,0 +1,144 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Bank Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ISessionProvider iSession = new SessionProvider();
+    var _UserInfo = iSession.SessionCurrentUserDetail;
+}
+<style type="text/css">
+    .fa.fa-edit {
+        color: darkblue !important;
+    }
+
+    .td-inactive {
+        background-color: black;
+        color: #fff;
+    }
+
+    td.td-inactive {
+        border-bottom: 1px solid #fff;
+    }
+</style>
+<form id="account-content" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 px-0">Manage Bank Account</h2>
+            <div class="text-right d-inline-block float-right">
+                @*<a class="btn btn-success btn-sm btn-submit text-uppercase pull-right" href="#" >Add/Update Bank</a>*@
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Bank Name</label>
+                <div class="validate[required]" data-bind="value: _vvm.AccountVM().Bankd">
+                    <input id="BankNameComboBoxList" class="form-control w-100 rounded-0" maxlength="30" data-bind="value: _vvm.AccountVM().BankId" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">IFSC Code</label>
+                <input maxlength="50" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.AccountVM().IFSC" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Account No.</label>
+                <input maxlength="25" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.AccountVM().AccountNo" />
+            </div>
+            <div class="col-md-3">
+                <label>Bank Account Code</label>
+                <input class="form-control form-control rounded-0" maxlength="10" data-bind="value: _vvm.AccountVM().BankAccountCode" />
+            </div>
+
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-6">
+                <label class="required">Branch Address</label>
+                <input id="BranchAddress" class="form-control full-width rounded-0" data-bind="value: _vvm.AccountVM().BranchAddress" />
+            </div>
+            <div class="col-md-3">
+                <label class="required full-width">Status</label>
+                <div class="form-group">
+                    <div class="rdio-inr-cont p-0 m-0">
+                        <label class="chk-inr-cont">
+                            <input type="radio" name="account-status" value="TRUE" data-bind="checked: _vvm.AccountVM().IsBranchActive" />
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">Active</label>
+                    </div>
+                    <div class="rdio-inr-cont p-0 m-0" style="">
+                        <label class="chk-inr-cont">
+                            <input type="radio" name="account-status" value="FALSE" data-bind="checked: _vvm.AccountVM().IsBranchActive" />
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">In-Active</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 text-right">
+                <label class="full-width hdn-visibility">Action Button</label>
+                <input type="button" value="Clear" class="btn btn-cancel" data-bind="click: _vvm.ClearAccountInfo" />
+                <input type="submit" value="Submit" class="btn btn-submit" data-bind="click: _vvm.SaveBankAccount" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BankAccountViewModel>()
+                        .Name("BankAccountKendoGrid")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.BankId).Title("Id").Width(100).Hidden(true);
+                            columns.Bound(c => c.AccountNo).Title("Account No");
+                            columns.Bound(c => c.BankName).Title("Bank Name");
+                            columns.Bound(c => c.IFSC).Title("IFSC");
+                            columns.Bound(c => c.BranchAddress).Title("Branch Address");
+                            columns.Bound(c => c.IsBranchActive).Title("Status").Width(110).ClientTemplate("#if(IsBranchActive==true){# ACTIVE #}else{# INACTIVE #}#").HtmlAttributes(new { @class = "#if(IsBranchActive==false){# td-inactive #}#  text-center" });
+                            if (_UserInfo.UserID == 1613)
+                            {
+                                columns.Bound(c => c.BankType).Title("Type").Width(110);
+                                columns.Bound(e => e.BranchId).Title("").Width(50).ClientTemplate("<a onclick='javascript: EditBankAccountById(#=BranchId#)'><i class='fa fa-edit'></i></a>").HtmlAttributes(new { @class="text-center"}).Filterable(false).Sortable(false);
+                            }
+                        })
+                        .Sortable().Filterable().Scrollable().Resizable(resize => resize.Columns(true))
+                        .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100, 500 }).ButtonCount(5).Input(true))
+                        .DataSource
+                        (
+                            dataSource => dataSource
+                            .Ajax().ServerOperation(true)
+                            .Model(model => model.Id(p => p.BankId))
+                            .Read(read => read.Action("GetBankAccountListAsDataSource", "Setup").Data("FilterBankAccount"))
+                            .Sort(s => s.Add(c => c.BankId))
+                            .PageSize(10)
+                        )
+        )
+    </div>
+</form>
+<script src="~/Scripts/Custom/Setup/BankAccountKOVM.js"></script>
+<script type="text/javascript">
+    var _vvm = new BankAccountVVM();
+    ko.applyBindings(_vvm, document.getElementById('account-content'));
+
+
+    $(document).ready(function () {
+        //_vvm.AccountVM().IsActive("true");
+        //_vvm.GetBankNameData();
+        _vvm.InitializeBankAccountPage();
+    });
+
+    //$("#BankAccountPartial").validationEngine('attach');
+
+    function FilterBankAccount() {
+        //return ko.toJS(_vvm.AccountVM());
+        return { BankId: _vvm.AccountVM().BankId() };
+    }
+
+    function EditBankAccountById(id) {
+        _vvm.BindBankAccountDetail(id);
+    }
+</script>

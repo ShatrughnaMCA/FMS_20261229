@@ -1,0 +1,177 @@
+﻿
+@{
+    ViewBag.Title = "Budget Transfer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<form id="BudgetTrasfer">
+    <div class="row m-0">
+        <div class="col-12 page-spcaing">
+            <div class="d-block mb-2 pr-3 bdr-btm-green">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Budget Transfer</h1>
+            </div>
+        </div>
+    </div>
+    <div class="row m-0" id="DivBudgetTransfer">
+        <div class="col-12 page-spcaing">
+            <div class="row p-0">
+                <div class="col-md-4">
+                    <label class="required">Account Head</label>
+                    <div class="validate[required]" data-bind="value: budgetTransfer.budgetAllocationData().AccountHeadId">
+                        <input class="form-control full-width rounded-0 setWidth"
+                               data-bind="kendoComboBox: { data: budgetTransfer.AccountHeadCombo, dataTextField  :'LedgerName', dataValueField  :'LedgerId', value: budgetTransfer.budgetAllocationData().AccountHeadId, selectedOptions: '--Select--'}" />
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4 ">
+                <div class="col-md-6">
+                    <div class="col-12 card pl-0 pr-0 pb-3">
+                        <div class="card-header  pt-1 pb-1 pl-3" style="font-size:14px;">Source Work Code </div>
+                        <div class="row ml-0 mr-0 mt-2">
+                            <div class="col-12">
+                                <label class="required">Source Work Code </label> &nbsp; <label data-bind="text: FilterdWorkCodeDescription" style="font-weight:bold" class=""></label>
+                                <div class="validate[required,funcCall[checkWorkCode[WorkCodeSource]]]" data-bind="value: budgetTransfer.budgetAllocationData().WorkCodeId_Source, attr: { id: 'WorkCodeSource_' + budgetTransfer.budgetAllocationData().WorkCodeId_Source() }">
+                                    <input class="form-control full-width rounded-0 setWidth" data-bind="kendoComboBox: { data: budgetTransfer.WorkCodeDropDown, dataTextField   :'WorkCodeId', dataValueField  :'WorkId', value: budgetTransfer.budgetAllocationData().WorkCodeId_Source, optionLabel : ' -- Select--'}" />
+                                </div>
+
+                            </div>
+                            <div class="col-6">
+                                <label class="">Source Work Code Budget:</label>
+                                <input class="form-control full-width rounded-0 setWidth" disabled data-bind="value:budgetTransfer.budgetAllocationData().BudgetAmount_Source()" />
+                            </div>
+                            <div class="col-6">
+                                <label class="">Source Work Code Balance:</label>
+                                <input class="form-control full-width rounded-0 setWidth" disabled data-bind="value:budgetTransfer.budgetAllocationData().BudgetBalance_Source()" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="col-12 card pl-0 pr-0 pb-3">
+                        <div class="card-header  pt-1 pb-1 pl-3" style="font-size:14px;">Destination Work Code </div>
+                        <div class="row ml-0 mr-0 mt-2">
+                            <div class="col-12 Correspondence_tootlip">
+                                <label class="required">Destination Work Code </label>&nbsp; <label data-bind="text: FilterdWorkCodeDescriptionDestination" style="font-weight:bold" class=""></label>
+                                <div class="validate[required]" data-bind="value: budgetTransfer.budgetAllocationData().WorkCodeId_Destination">
+                                    <input class="form-control full-width rounded-0 setWidth" data-bind="kendoComboBox: { data: budgetTransfer.WorkCodeDropDown, dataTextField   :'WorkCodeId', dataValueField  :'WorkId', value: budgetTransfer.budgetAllocationData().WorkCodeId_Destination, optionLabel : ' -- Select --'}" />
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label class="">Destination Work Code Budget:</label>
+                                <input class="form-control full-width rounded-0 setWidth" disabled data-bind="value:budgetTransfer.budgetAllocationData().BudgetAmount_Destination()" />
+                            </div>
+                            <div class="col-6">
+                                <label class="">Destination Work Code Balance:</label>
+                                <input class="form-control full-width rounded-0 setWidth" disabled data-bind="value:budgetTransfer.budgetAllocationData().BudgetBalance_Destination()" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div class="row mt-1">
+                    <div class="col-12 d-flex justify-content-center">
+                                <div class="p-2 flex-fill">
+                                    <div class="row">
+                                        <div class="col-12 mt-2">
+                                            <label class="required">Transfer Amount</label>
+                                            <input maxlength="15" min="1" type="text" data-bind="value:budgetTransfer.budgetAllocationData().BudgetTransferAmount" class="form-control rounded-0 mb-1 text-right validate[required]" style="width:250px;">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-2 flex-fill">
+                                    <div class="row">
+                                        <div class="col-12 mt-2">
+                                            <label class="required">Transfer Reason / Narration</label>
+                                            <input type="text" maxlength="500" data-bind="value:budgetTransfer.budgetAllocationData().TransferNarration" class="form-control rounded-0 mb-1 text-left validate[required]" style="width:250px;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-2 flex-fill">
+                                    <div class="row">
+                                        <div class="col-12 mt-3">
+                                            <span data-icon="" data-toggle="tooltip" title="Add Source and Add Destination" class="pl-0" data-bind="click:budgetTransfer.addWorkCodeData">
+                                                <i class="fa fa-plus-circle text-custom" style="margin-top:24px;"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                    </div>
+                </div>
+                <div class="col-12 topSpace mt-2 pl-0 pr-0" data-bind="css: budgetTransfer.WorkCodeGrid().length > 0 ? '' : 'di-none'">
+                    <div class="k-content">
+                        <div id="BudgetAllocationGrid" class="custom-grid" data-bind="kendoGrid: {
+                         data: budgetTransfer.WorkCodeGrid,
+                          columns: [
+                                  { field:'WorkCodeIdSource()', title: 'Source Work Code '},
+                                  { field:'WorkCodeIdDestination()', title: 'Destination Work Code '},
+                                  { field:'TransferAmount()', title: 'Transfer Amount'},
+                                  { field:'TransferNarration()', title: 'Transfer Reason'},
+                                  {title: 'Action'}
+                         ],
+                        noRecords: {
+                        template: 'No Records Found.'
+                        },
+                         rowTemplate: 'BudgetTransferTmpl',
+                         useKOTemplates: true ,
+                         scrollable: true,
+                         filterable: true,
+                         sortable: true
+                         }"></div>
+                    </div>
+                </div>         
+            <div class="row mx-0 mt-2 pb-2">
+                <div class="col-12 text-center pb-2">
+                    <input type="button" value="Back" data-bind="click:budgetTransfer.Back" class="btn btn-custom btn-cancel text-uppercase" />
+                    <input type="submit" value="Transfer" class="btn btn-custom btn-submit text-uppercase" data-bind="click: budgetTransfer.TransferBudget" />
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script id="BudgetTransferTmpl" type="text/html">
+    <tr class="header">
+        <td>
+            <span data-bind="text: WorkCodeSourceName"></span>
+        </td>
+        <td>
+            <span data-bind="text: WorkCodeDestinationName"></span>
+        </td>
+        <td>
+            <span data-bind="text:TransferAmount"></span>
+        </td>
+        <td>
+            <span data-bind="text:TransferNarration"></span>
+        </td>
+        <td class="action">
+            <i title="Remove Work Code" class="fa fa-window-close font-weight-normal cursur colorExp" data-icon="clear" data-bind="click:budgetTransfer.removeWorkCode" style="color:red;"></i>
+        </td>
+    </tr>
+</script>
+
+<script src="~/Scripts/Custom/Budget/BudgetTransfer.js"></script>
+<script type="text/javascript">
+    var financialYearId ='@ViewBag.FinancialYearId';
+    var budgetTransfer = new BudgetTransfer();
+    budgetTransfer.budgetAllocationData().AccountCategoryId(5);
+    ko.applyBindings(budgetTransfer, document.getElementById('DivBudgetTransfer'));
+
+    $(document).ready(function () {
+        $("#BudgetTransfer").validationEngine('attach');
+    })
+
+    var checkWorkCode = function (field, rules, i, options) {
+        var name = (field[0].id).split('_');
+        if (name != '' && name.length > 0) {
+            var WorkCode_Source = name[2] != undefined ? parseInt(name[2]) : null;
+            var WorkCode_Destination = name[1] != undefined ? parseInt(name[1]) : null;
+
+            if (!isNaN(WorkCode_Source) && !isNaN(WorkCode_Destination)) {
+                if (WorkCode_Source == WorkCode_Destination) {
+                    return "source and destination should be different.";
+                }
+            }
+        }
+    }
+</script>

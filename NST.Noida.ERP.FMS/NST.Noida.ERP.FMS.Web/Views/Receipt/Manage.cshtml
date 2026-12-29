@@ -1,0 +1,293 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReceiptDetailModelVM
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@using NST.Noida.ERP.FMS.Common.Constants;
+
+@{
+    ISessionProvider iSession = new SessionProvider();
+    var _userinfo = iSession.SessionCurrentUserDetail;
+    ViewBag.Title = "Manage Receipt";
+}
+
+<style>
+    .shift_left {
+        margin-left: -11%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .moveRight {
+        margin-left: 3.5%;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+
+    #div-receipt-search-grid {
+        display: none;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<form id="ReceiptForm" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-inline-block" style="max-width:70%;flex:70% !important;">
+                <div class="float-left" style="width:50%;flex:50% !important">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Manage Receipt Voucher</h1>
+                </div>
+                <div class="text-right float-right" style="width:50%;flex:50% !important">
+                    <a href="/Receipt/CREntry" class="btn btn-success btn-sm btn-submit text-uppercase">Add New Receipt</a>
+                </div>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value:  _vvm.ReceiptVM().FinancialYearId" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 pb-3 bdr-btm-green">
+        <div class="row">
+            <div class="col-md-3">
+                <label>Challan No.</label>
+                <input id="ChallanId" type="number" max="999999999" maxlength="9" class="form-control rounded-0 mb-1" data-bind="value: _vvm.ReceiptVM().ChallanId">
+            </div>
+            <div class="col-md-3">
+                <label class="">Department</label>
+                <input id="DepartmentId" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().DepartmentId" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="">Bank Name</label>
+                <input id="BankId" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().BankId" />
+            </div>
+            <div class="col-md-3">
+                <label class="">Bank Branch Code</label>
+                <input id="BranchId" class="form-control full-width rounded-0 setWidth" data-bind="_vvm.ReceiptVM().BankCode" />
+            </div>
+
+            <div class="col-md-3">
+                <label>Receipt Date</label>
+                <div class="k-content">
+                    <input id="VoucherDate" data-role="datepicker"
+                           class="form-control full-width rounded-0 voucherDate" data-bind="kendoDatePicker:{ value: _vvm.ReceiptVM().VoucherDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Deposit Date</label>
+                <div class="k-content DepositeDate" data-provide="datepicker">
+                    <input id="DepositeDate"
+                           class="form-control full-width rounded-0" data-bind="kendoDatePicker:{ value: _vvm.ReceiptVM().DepositeDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">Payment Mode</label>
+                <input id="PaymentModeDropDownList" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().PaymentReceiveTypeId" />
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;"> Search Button</label>
+                <input type="button" value="Cancel" class="btn btn-secondary btn-sm btn-cancel" data-bind="click: _vvm.CancelData" style="width:49%; float:left;" />
+                <input type="button" value="Search" class="btn btn-success btn-sm btn-submit" data-bind="click: _vvm.SearchReceiptIncomeKendoGrid" style="width:49%; float:right;" />
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-12 pl-0 pr-0 tab-contnt-bdr-tp">
+        <div class="row m-0">
+            <div class="col-md-12 p-0 k-content">
+                @(Html.Kendo().Grid<ReceiptIncomeViewModel>()
+                            .Name("ReceiptIncomeKendoGrid")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(c => c.Id).Hidden().Lockable(false);
+                                columns.Bound(c => c.ReceiptIncomeId).Hidden().Lockable(false);
+                                columns.Bound(c => c.DepartmentId).Hidden().Lockable(false);
+                                columns.Bound(c => c.ChallanTypeId).Hidden().Lockable(false);
+                                columns.Bound(c => c.HtmlContent).Hidden().Lockable(false);
+                                columns.Bound(c => c.VoucherNo).Title("Receipt No").Width(200).Lockable(false).ClientTemplate("<a href='/Receipt/Detail/${ReceiptIncomeId}'>#=VoucherNo#</a>");
+                                columns.Bound(c => c.ChallanId).Title("Challan Id").Width(110).Lockable(true).ClientTemplate("<a  href='\\#' oncontextmenu='return false;' onclick='javascript:DisplayChallan(this)'>#=ChallanId#</a>");
+                                columns.Bound(c => c.VoucherDate).Title("Receipt Date").Width(110).Format("{0:dd-MMM-yyyy}").Lockable(false);
+                                columns.Bound(c => c.DepositeDate).Title("Deposit").Width(110).Format("{0:dd-MMM-yyyy}").Lockable(false);
+                                columns.Bound(c => c.ClearanceDate).Title("Clearance").Width(110).Format("{0:dd-MMM-yyyy}").Lockable(false);
+                                columns.Bound(c => c.Applicant).Title("Applicant/Allottee").Width(250).Lockable(false);
+                                columns.Bound(c => c.Department).Title("Department").Width(180).Lockable(false);
+                                columns.Bound(c => c.RegistrationId).Title("RId").Width(110).Lockable(false);
+                                columns.Bound(c => c.BankName).Title("Bank Name").Width(180).Lockable(false);
+                                columns.Bound(c => c.BranchAddress).Title("Branch Address").Width(180).Lockable(false);
+                                //columns.Bound(c => c.PaymentReceiveType).Title("Pay Type").Width(110).Lockable(false);
+                                columns.Bound(c => c.PaymentMode).Title("Challan Type").Width(190); //online or offline
+                                columns.Bound(c => c.PaymentReceiveType).Title("Pay Mode").Width(150).Lockable(false);
+                                if (_userinfo.UserID == 1613)
+                                {
+                                    columns.Bound(c => c.ChallanId).Title("Action").Width(80).ClientTemplate("<a href='/Receipt/Edit?id= #= ReceiptIncomeId #'>Edit</a>");
+                                    columns.Bound(c => c.FinancialYear).Title("Fin Year").Width(100);
+                                    columns.Bound(c => c.ChallanId).Title("Challan").Width(110).ClientTemplate("<a  href='\\#' oncontextmenu='return false;' onclick='javascript:DisplayOriginalChallan(this)'>#=ChallanId#</a>");
+                                }
+                            })
+                            .Scrollable().Filterable()//.AutoBind(false)//.Groupable()
+                            .Reorderable(r => r.Columns(true)).ColumnMenu()
+                            .Pageable(pageable => pageable.Enabled(true).Refresh(true).PageSizes(new[] { 10, 50, 100, 500, 1000 }).ButtonCount(5).Input(true))
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Transport(transport => { transport.Read(read => read.Action("GetReceiptIncomeListAsDataSource", "Receipt").Data("FilterSearchParameter")); })
+                                .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                .PageSize(10);
+                            })
+                )
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 kendo-popup-window" id="ChallanWindow" style="height:470px; overflow:auto;">
+        <div class="row form-group" style="overflow:auto">
+            <style>
+                .td-amount {
+                    padding-right: 30px;
+                }
+
+                #divChallanBody2 {
+                    padding: 20px;
+                    border: 1px solid black;
+                }
+            </style>
+            <div id="divChallanBody2"></div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-12" style="text-align:center">
+                <button type="button" class="btn btn-submit" style="width:100px;" data-bind="click: _vvm.PrintReceiptChallan">Print</button>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+
+<!-- inner content wrapper ends here  -->
+<script src="~/Scripts/Custom/Receipt/ManageReceiptKOVM.js"></script>
+
+<script type="text/javascript">
+    var _mismatchId = '@ReturnType.Mismatch'
+    var _fycode = 7;
+
+    var _vvm = new ReceiptIncomeVVM();
+    ko.applyBindings(_vvm, document.getElementById('ReceiptForm'));
+    _vvm.InitializeBasicData();
+
+    function FilterSearchParameter() {
+        return {
+            DepartmentId: $('#DepartmentId').val(),
+            ChallanId: $('#ChallanId').val(),
+            BankId: $('#BankId').val(),
+            BankCode: $('#BranchId').val(),
+            VoucherDate: $('#VoucherDate').val(),
+            DepositeDate: $('#DepositeDate').val(),
+            FinancialYearId: $('#FinancialYearDropDownList').val() == "" ? _fycode : $('#FinancialYearDropDownList').val()
+        };
+    }
+
+    function DisplayChallan(row) {
+        var tr = $(row).parent().parent();
+        var content = $(tr).children("td:eq(4)").text();
+        var chalId = $(tr).children("td:eq(6)").text();
+        var chalTypeId = $(tr).children("td:eq(3)").text();
+        if (chalTypeId == "4") {
+            $("#divChallanBody2").html($(tr).children("td:eq(2)").text());
+            $(".popup-window").data("kendoWindow").open();
+            $(".popup-window").data("kendoWindow").center();
+            $('.popup-window').animate({ scrollTop: "0px" });
+        }
+        else {
+            var model = { DisplayType: "View", ChallanId: chalId };
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ model: model }),
+                url: '/Receipt/GetChallanInfoDetailById',
+                success: function (result) {
+                    if (result != null) {
+                        if (result.ReturnTypeId == _mismatchId) {
+                            alertify.error("Record not Found.");
+                        }
+                        else {
+                            $("#divChallanBody2").html(result.HtmlContent);
+                            $(".kendo-popup-window").data("kendoWindow").open();
+                            $(".kendo-popup-window").data("kendoWindow").center();
+                            $('.kendo-popup-window').animate({ scrollTop: "0px" });
+                        }
+                    }
+                    else {
+                        alertify.error("Provider failed to create challan, try again.");
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    alertify.error("Network Error, please try again later.");
+                }
+            });
+        }
+    }
+    function DisplayOriginalChallan(row) {
+        var tr = $(row).parent().parent();
+        var content = $(tr).children("td:eq(2)").text();
+        var chalId = $(tr).children("td:eq(3)").text();
+        var chalTypeId = $(tr).children("td:eq(10)").text();
+
+        $("#divChallanBody2").html($(tr).children("td:eq(4)").text());
+        $(".kendo-popup-window").data("kendoWindow").open();
+        $(".kendo-popup-window").data("kendoWindow").center();
+        $('.kendo-popup-window').animate({ scrollTop: "0px" });
+    }
+
+</script>
+

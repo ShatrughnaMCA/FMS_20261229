@@ -1,0 +1,12 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="NST.Noida.ERP.FMS.Web.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="NST_Noida_ERP_FMS_Web_JALWebServiceReference_Bill_Details" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://108.60.209.117:8084/Bill_Details.asmx</Value>
+    </Setting>
+    <Setting Name="NST_Noida_ERP_FMS_Web_IDBIServiceReference_VanAcctService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://vas.idbibank.com/VASPRODUCTION/services/VanAcct</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

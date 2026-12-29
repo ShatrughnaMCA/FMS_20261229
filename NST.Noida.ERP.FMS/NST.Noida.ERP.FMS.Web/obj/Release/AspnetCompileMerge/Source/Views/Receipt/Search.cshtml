@@ -1,0 +1,236 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReceiptDetailModelVM
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@using NST.Noida.ERP.FMS.Common.Helpers
+
+@{
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    ViewBag.Title = "Search";
+}
+
+<style>
+    .shift_left {
+        margin-left: -11%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .moveRight {
+        margin-left: 3.5%;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+
+    #div-receipt-search-grid {
+        display: none;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+    .tr-cancel {
+        background: #ff0000 !important;
+        border-bottom: 1px solid #28a745 !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<form id="ReceiptForm" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2">Manage Receipt Voucher</h1>
+                @{
+                    if (userinfo.MenuMaster.Where(m => m.MenuId == 210).FirstOrDefault().IsWrite == true)
+                    {
+                        <div class="text-right d-inline-block float-right">
+                            <a href="/Receipt/CREntry" class="btn btn-success btn-sm btn-submit text-uppercase">Add New Receipt</a>
+                        </div>
+                    }
+                }
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 pl-0 pr-0 pb-3 bdr-btm-green">
+        <div class="row">
+            <div class="col-md-2">
+                <label>Challan No.</label>
+                <input id="ChallanNo" type="text" class="form-control rounded-0 mb-1" data-bind="value: _vvm.ReceiptVM().ChallanNo">
+            </div>
+            <div class="col-md-2">
+                <label class="">Department</label>
+                <input id="DepartmentId" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().DepartmentId" />
+            </div>
+            <div class="col-md-2">
+                <label>Deposit Date</label>
+                <div class="k-content DepositeDate" data-provide="datepicker">
+                    <input id="DepositeDate" onchange="this.focus()"
+                           class="form-control full-width rounded-0" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ReceiptVM().DepositeDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label>Receipt Date</label>
+                <div class="k-content">
+                    <input id="VoucherDate" onchange="this.focus()" data-role="datepicker"
+                           class="form-control full-width rounded-0" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ReceiptVM().VoucherDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+
+            <div class="col-md-2">
+                <label class="">Bank Name</label>
+                <input id="BankId" class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: _vvm.BankDropDownList, dataTextField   :'BankName', dataValueField  :'BankId', value: _vvm.ReceiptVM().BankId, optionLabel : ' -- Select --', filter: 'contains'}" />
+            </div>
+           
+            <div class="col-md-2">
+                <label class="full-width" style="visibility:hidden;"> Search Button</label>
+                <input type="button" value="Search" class="btn btn-submit" data-bind="click: _vvm.SearchReceiptIncomeData" id="btn-search-grid" style="width:49%; float:right;" />
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-12 pl-0 pr-0">
+        <div class="row m-0">
+            <div class="col-md-12 pl-0 pr-0 k-content">
+                @(Html.Kendo().Grid<ReceiptIncomeVVM>()
+                            .Name("ReceiptKendoGrid")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(e => e.VoucherNo).Title("Receipt No").Width(130).ClientTemplate("<a href='/Receipt/History/${ReceiptIncomeId}'>#=VoucherNo#</a>");
+                                columns.Bound(e => e.VoucherDate).Title("Receipt Date").Width(130).Format("{0:dd-MMM-yyyy}");//.ClientTemplate("#= kendo.toString(VoucherDate=='01/01/0001'?'':VoucherDate, \"dd-MMM-yyyy\") #");
+                                columns.Bound(e => e.DepositeDate).Title("Deposit Date").Width(130).Format("{0:dd-MMM-yyyy}");//.ClientTemplate("#= kendo.toString(DepositeDate=='01/01/0001'?'':DepositeDate, \"dd-MMM-yyyy\") #");
+                                columns.Bound(e => e.ClearanceDate).Title("Clearence Date").Width(130).Format("{0:dd-MMM-yyyy}");
+                                columns.Bound(e => e.ChallanNo).Title("Challan No").Width(130);
+                                columns.Bound(e => e.ApplicantName).Title("Allottee/Applicant").Width(250);
+                                columns.Bound(e => e.RegId).Title("RId").Width(130);
+                                columns.Bound(e => e.ChallanAmount).Title("Amount(₹)").Width(130).Format("{0:n}").HtmlAttributes(new { style = "text-align:right; " });
+                                columns.Bound(e => e.DepartmentName).Title("Department").Width(180);
+                                columns.Bound(e => e.BankName).Title("Bank Name").Width(180);
+                                columns.Bound(e => e.PaymentReceivedType).Title("Payment Mode").Width(130);
+                                columns.Bound(e => e.SourceReferenceNo).Title("Cheque/DD/RTGS No").Width(130);
+                                columns.Bound(e => e.OldChallanId).Title("Ex Challan").Width(130);
+                                columns.Bound(e => e.CanEditReceipt).Title("Status").Width(110).ClientTemplate("#if(CanEditReceipt){#<span>Active</span>#}else{#<span>Cancelled</span>#}#").HtmlAttributes(new { @class = "#if(CanEditReceipt==false){#td-cancel#}#" });
+                                //columns.Bound(e => e.ReceiptIncomeId).Title("Action").Width(110).ClientTemplate("#if(CanEditReceipt){#<a href='/Receipt/History/${ReceiptIncomeId}'>View</a>#}#").Width(110).Filterable(false);
+                            })
+                            .Sortable().AutoBind(true)
+                            .Pageable(pageable =>
+                            {
+                                pageable.Refresh(true);
+                                pageable.PageSizes(new[] { 10, 50, 100, 500 });
+                                pageable.Input(true).ButtonCount(5);
+                            })
+                            .Scrollable().Filterable()
+                            .Events(e => e.DataBinding("ReceiptGridDataBindingEvent").DataBound("AutoFitColumnDataBoundEvent"))
+                            .DataSource(dataSource =>
+                            {
+                                dataSource.Ajax().ServerOperation(true)
+                                        .Read(read => read.Action("ReadReceiptIncomeAsDataSource", "Receipt").Data("FilterSearchParameter"))
+                                        .Model(m => m.Id(n => n.ReceiptIncomeId))
+                                        .PageSize(10);
+                            })
+                            .Resizable(resize => resize.Columns(true))
+                            .Excel(excel => excel.FileName("ReceiptList.xlsx").AllPages(true).Filterable(true))
+                            .ToolBar(toolsExcel => toolsExcel.Excel())
+                )
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/Scripts/Custom/Receipt/ReceiptSearchKOVM.js"></script>
+
+<script type="text/javascript">
+    //ko.bindingHandlers.kendoDatePicker.options = {
+    //    min: new Date(2000, 1, 1)//,
+    //    //max: new Date(2015, 11, 31)
+    //}
+
+    var _vvm = new ReceiptIncomeVVM();
+    ko.applyBindings(_vvm, document.getElementById('ReceiptForm'));
+    $("#ReceiptForm").validationEngine('attach');
+
+    _vvm.InitializeBasicInfo();
+
+    $(document).ready(function () {
+        
+    });
+    
+    function AutoFitColumnDataBoundEvent(e) {
+        var ptr = $('.td-cancel').parent();
+        ptr.addClass("tr-cancel");
+
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+
+    function ReceiptGridDataBindingEvent(e) {
+        if (e.items.length > 0) { $('#div-receipt-search-grid').show(); }
+        else { $('#div-receipt-search-grid').css("display", "none"); }
+    }
+
+    function FilterSearchParameter() {
+        return {
+            ChallanNo: _vvm.ReceiptVM().ChallanNo(),
+            DepositeDate: $('#DepositeDate').val(), //_vvm.ReceiptVM().DepositeDate(),
+            VoucherDate: $('#VoucherDate').val(), //_vvm.ReceiptVM().VoucherDate(),
+            BankId: _vvm.ReceiptVM().BankId(),
+            //BankCode: _vvm.ReceiptVM().BankCodeId(),
+            DepartmentId: _vvm.ReceiptVM().DepartmentId(),
+            FinancialYear: _vvm.ReceiptVM().FinancialYear()
+        };
+    }
+    
+    
+</script>
+

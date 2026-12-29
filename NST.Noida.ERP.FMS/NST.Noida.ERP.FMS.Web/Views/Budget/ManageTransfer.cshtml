@@ -1,0 +1,169 @@
+﻿
+@{
+    ViewBag.Title = "Budget Transfer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .btn {
+        padding: .290rem .75rem;
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .card {
+        border-radius: 0;
+    }
+
+    span.crc-rect {
+        padding: 2px 6px;
+        border: 1px solid #7dc34a;
+        border-radius: 8px;
+        border-top-left-radius: 17px;
+        border-bottom-left-radius: 17px;
+        border-top-right-radius: 17px;
+        border-bottom-right-radius: 17px;
+        cursor: pointer;
+        background: #7dc34a;
+        color: #fff;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .k-picker-wrap .k-select{
+        line-height:1.5em;
+    }
+    .col-md-3.col-22{
+        width:22% !important;
+        flex:22% !important;
+    }
+    .col-md-3.col-pc-12 {
+        width: 12% !important;
+        flex: 12% !important;
+    }
+    .k-grid,.k-grid-content{
+        overflow-x: auto;
+    }
+</style>
+
+<form id="BudgetTrasfer" class="content-area  page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0" style="margin-top:8px;">Manage Budget Transfer</h1>
+                <div class="text-right d-inline-block float-right">
+                    <a id="a-add-budget" href="/Budget/Transfer" target="_blank" class="btn btn-success btn-sm btn-submit text-uppercase">Transfer Budget</a>
+                </div>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="DDLFinancialYearList" class="form-control rounded-0 setWidth" data-bind="value: _transfer.WorkCodeBudget().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3 col-22">
+                <label class="required">Division</label>
+                <input id="DivisionDropDownList" class="form-control full-width" data-bind="value: _transfer.WorkCodeBudget().DivisionId" />
+            </div>
+            <div class="col-md-3 col-22">
+                <label class="required">Source Work Code </label>
+                <input id="WorkCodeDropDownList" class="form-control full-width" data-bind="value: _transfer.WorkCodeBudget().WorkCodeId" />
+            </div>
+            <div class="col-md-3 col-22">
+                <label class="required">Approval Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="ApprovalDate" class="full-width rounded-0 setWidth form-control" style="height:27px;"
+                           data-bind="kendoDatePicker:{ value: _transfer.WorkCodeBudget().ApprovalDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3 col-22">
+                <label class="required">Letter/Reference No</label>
+                <input id="ReferenceNoComboBox" data-bind="value:_transfer.WorkCodeBudget().ReferenceNo" class="form-control rounded-0 full-width">
+            </div>
+            <div class="col-md-3 col-pc-12">
+                <label class="full-width" style="visibility:hidden">Search Button</label>
+                <input type="button" value="Search" class="btn btn-block btn-custom btn-submit text-uppercase" data-bind="click: _transfer.ReadTransferedBudget">
+            </div>
+        </div>
+        
+        <div class="row m-0">
+            <div class="col-12 topSpace mt-2 pl-0 pr-0 k-content" data-bind="css: _transfer.WorkCodeGrid().length > 0 ? '' : 'di-none'">
+                <div id="BudgetAllocationGrid" class="custom-grid" data-bind="kendoGrid: {
+                         data: _transfer.WorkCodeGrid,
+                          columns: [
+                                { field:'WorkCode()', title: 'Workcode', width: 100},
+                                { field:'WorkCodeDescription()', title: 'Description', width: 500},
+                                { field:'DebitAmount()', title: 'Debit Amount',width:100},
+                                { field:'CreditAmount()', title: 'Credit Amount',width:100},
+                                {title: '',width:50}
+                         ],
+                         noRecords: { template: 'No Records Found.' },
+                         rowTemplate: 'BudgetTransferTmpl',
+                         useKOTemplates: true ,
+                         scrollable: true
+                         }"></div>
+            </div>
+        </div>
+
+        <div class="row m-0 mb-3 mt-4">
+            <div class="col-md-12 p-0 k-content">
+                <div id="TransferedBudget"></div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script id="BudgetTransferTmpl" type="text/html">
+    <tr class="header">
+        <td>
+            <span data-bind="text: WorkCode"></span>
+        </td>
+        <td>
+            <span data-bind="text: WorkCodeDescription"></span>
+        </td>
+
+        <td>
+            <span data-bind="text:DebitAmount"></span>
+        </td>
+        <td>
+            <span data-bind="text:CreditAmount"></span>
+        </td>
+        <td class="action">
+            <i title="Remove Work Code" class="fa fa-window-close font-weight-normal cursur colorExp" data-icon="clear" data-bind="click: _transfer.removeWorkCode" style="color:red;"></i>
+        </td>
+    </tr>
+</script>
+
+<script src="~/Scripts/Custom/Budget/TransferKOVM.js"></script>
+<script type="text/javascript">
+    var financialYearId = '@ViewBag.FinancialYearId';
+
+    var _transfer = new BudgetTransfer();
+    ko.applyBindings(_transfer, document.getElementById('BudgetTransfer'));
+    _transfer.InitializeManageTransferPage();
+    
+
+    $(document).ready(function () {
+        $("#BudgetTransfer").validationEngine('attach');
+    })
+    
+</script>

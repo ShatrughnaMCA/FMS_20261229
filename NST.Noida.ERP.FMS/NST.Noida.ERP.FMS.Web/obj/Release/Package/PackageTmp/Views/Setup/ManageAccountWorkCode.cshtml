@@ -1,0 +1,142 @@
+﻿@using Kendo.Mvc.UI;
+@using NST.Noida.ERP.FMS.ViewModel;
+
+@{
+    ViewBag.Title = "Manage Work Code";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+    .k-dropdown, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+
+    .btn {
+        min-width: 110px !important;
+        height: 31px !important;
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+</style>
+<form id="work-code-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row">
+            <div class="col-md-6 d-block pb-1">
+                <h2 class="sub-title d-inline-block text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2 px-0">Manage Work Code</h2>
+                <div class="text-right d-inline-block float-right">
+
+                </div>
+            </div>
+            <div class="col-md-6 d-block pb-1">
+                <div class="text-right d-inline-block float-right">
+                    <label class="rdio-inr-cont">
+                        Add Work Code
+                        <input type="radio" value="ADD" data-bind="checked: _vvm.ActionType" />
+                        <span class="circmark"></span>
+                    </label>
+                    <label class="rdio-inr-cont">
+                        Update Work Code
+                        <input type="radio" value="UPDATE" data-bind="checked: _vvm.ActionType" />
+                        <span class="circmark"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3" data-bind="css: _vvm.ActionType()=='ADD' ? 'di-none' : ''">
+                <label class="required">Work Code</label>
+                <div class="validate[required]" data-bind="value: WorkCodeVM().WorkCodeId, css: _vvm.ActionType()=='ADD' ? 'validate[required]' : ''">
+                    <input id="WorkCodeComboBox" data-bind="value:WorkCodeVM().WorkCodeId" class="form-control full-width rounded-0">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Department</label>
+                <div class="validate[required]" data-bind="value: WorkCodeVM().DepartmentId">
+                    <input id="DepartmentComboBox" class="form-control full-width rounded-0" data-bind="value: WorkCodeVM().DepartmentId" />
+                </div>
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="required">Division</label>
+                <div class="" data-bind="value: WorkCodeVM().WorkDepartmentId,css:{'validate[required]':IsWorkCircleEnable()}">
+                    <input id="DivisionComboBox" class="form-control full-width rounded-0" data-bind="value: WorkCodeVM().WorkDepartmentId" />
+                </div>
+            </div>
+            <div class="col-md-3"  data-bind="css: _vvm.ActionType()=='ADD' ? '' : 'di-none'">
+                <label class="required">Work Code</label>
+                <input type="text" maxlength="50" data-bind="value:WorkCodeVM().WorkCodeId" class="form-control rounded-0 mb-1 text-left validate[required]">
+            </div>
+            <div class="col-md-3" style="text-align:center;">
+                <label class="required">Status</label>
+                <div class="row">
+                    <div class="col-12" style="text-align:right;">
+                        <label class="rdio-inr-cont">
+                            Active
+                            <input type="radio" data-bind="checked: WorkCodeVM().IsActive, checkedValue: true" />
+                            <span class="circmark"></span>
+                        </label>
+                        <label class="rdio-inr-cont">
+                            In Active
+                            <input type="radio" data-bind="checked: WorkCodeVM().IsActive, checkedValue: false" />
+                            <span class="circmark"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Account Category</label>
+                <div class="validate[required]" data-bind="value: _vvm.AccountCategoryId">
+                    <input id="AccountCategoryId" class="form-control full-width rounded-0" data-bind="kendoComboBox: { data: AccountCategoryList, dataTextField   :'AccountCategory', dataValueField  :'AccountCategoryId', value: _vvm.AccountCategoryId, filter: 'contains', placeholder : ' -- Select --'}" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Account Head</label>
+                <div class="validate[required]" data-bind="value: WorkCodeVM().LedgerId">
+                    <input class="form-control full-width rounded-0" data-bind="kendoComboBox: { data: WorkAccountCodeList, dataTextField   :'LedgerName', dataValueField  :'LedgerId', value: WorkCodeVM().LedgerId, filter: 'contains', placeholder : ' -- Select --', cascadeFrom:'AccountCategoryId',cascadeFromField:'AccountCategoryId'}" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="required">Description</label>
+                <textarea colspan="8" rowspan="4" maxlength="250" style="height:28px;" data-bind="value:WorkCodeVM().WorkCodeDescription" class="form-control rounded-0 mb-1 text-left validate[required]"></textarea>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-9">
+                <span style="font-size:small;color:blue;" data-bind="text:AccountHeadBreadCrumb(),css:{'pt-4':AccountHeadBreadCrumb()==''}"></span>
+            </div>
+            <div class="col-md-3 text-right mt-2">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _vvm.CancelData" />
+                <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _vvm.SaveData" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mt-2 mb-3">
+        <div class="row m-0">
+            <div id="WorkcodeKendoGrid" class="col-md-12 p-0"></div>
+        </div>
+    </div>
+</form>
+
+<script src="~/Scripts/Custom/Setup/ManageAccountWorkCodeKOVM.js"></script>
+<script type="text/javascript">
+    
+    var _vvm = new WorkCodeKOVM();
+    ko.applyBindings(_vvm, document.getElementById('work-code-container'));
+
+    $(document).ready(function () {
+        $("#work-code-container").validationEngine('attach');
+        _vvm.InitializeBasicData();
+    });
+
+</script>
+

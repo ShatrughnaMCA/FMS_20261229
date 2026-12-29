@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a8c6a2d9411a4ba891be452edbf8b0d4" Name="Diagram1" ZoomLevel="25">
+        <EntityTypeShape EntityType="NoidaFMSModel.InvoiceHeader" Width="1.5" PointX="3" PointY="39" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.pro_ApprovedLogHistory" Width="1.5" PointX="30.75" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ProjectMileStone" Width="1.5" PointX="12" PointY="14.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ProjectOverViewImage" Width="1.5" PointX="12.75" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ProjectRisk" Width="1.5" PointX="14.25" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ProjectSubCategory" Width="1.5" PointX="11.25" PointY="39.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ProjectTask" Width="1.5" PointX="14.25" PointY="20.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.RECEIPT_SUB_HEAD" Width="1.5" PointX="28" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AllocationPenalty" Width="1.5" PointX="23.5" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AllocationPenaltyRequest" Width="1.5" PointX="30.75" PointY="30.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AllocationPropertyPayment" Width="1.5" PointX="23.5" PointY="17.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AllocationPropertyRentRequest" Width="1.5" PointX="32.75" PointY="20.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AllotteDetail" Width="1.5" PointX="19" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.CategoryMaster" Width="1.5" PointX="16.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.IntermediatoryCostCenter" Width="1.5" PointX="5.75" PointY="18.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.LandMaster" Width="1.5" PointX="19" PointY="16.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ManageVendor" Width="1.5" PointX="32.75" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentSchedule" Width="1.5" PointX="28.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentSchedule_Challan" Width="1.5" PointX="32.75" PointY="30.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentSchedule_ChallanDeleted" Width="1.5" PointX="33.75" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentScheduleDetail" Width="1.5" PointX="15.75" PointY="34.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.Penalty" Width="1.5" PointX="17.75" PointY="34.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.Policy" Width="1.5" PointX="23.5" PointY="26.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropertyAllocation" Width="1.5" PointX="21.25" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropertyCancellationDetail" Width="1.5" PointX="23.5" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropertyCategory" Width="1.5" PointX="21.75" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropertyRule" Width="1.5" PointX="21.75" PointY="34.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropertyType" Width="1.5" PointX="19" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropPayment" Width="1.5" PointX="26.5" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropPaymentRequest" Width="1.5" PointX="23.75" PointY="34.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptAmountTran" Width="1.5" PointX="17.25" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptHead" Width="1.5" PointX="12.75" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.SchemeMaster" Width="1.5" PointX="8" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.SchemeNotification" Width="1.5" PointX="10.25" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.SubCategory" Width="1.5" PointX="25.75" PointY="23.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.UserMaster" Width="1.5" PointX="19" PointY="19.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.UserRoleMapping" Width="1.5" PointX="21.25" PointY="23.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NoidaFMSModel.WorkCodeDetail" Width="1.5" PointX="32.75" PointY="34.625" IsExpanded="true" />
+        <AssociationConnector Association="NoidaFMSModel.FK__ProjectTa__tas_m__656C112C" ManuallyRouted="false" />
+        <AssociationConnector Association="NoidaFMSModel.FK_AllocationPenalty_PropertyAllocation" ManuallyRouted="false" />
+        <AssociationConnector Association="NoidaFMSModel.FK_Table_1_PropertyAllocation_AllocationID" ManuallyRouted="false" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PropertyAllocation_AllotteDetails_Customer_UID" ManuallyRouted="false" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PropPayment_AllotteDetails_CustomerID" ManuallyRouted="false" />
+        <AssociationConnector Association="NoidaFMSModel.fk_PropTypeCat" ManuallyRouted="false" />
+        <AssociationConnector Association="NoidaFMSModel.FK_953" ManuallyRouted="false" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PropertyCancellationDetails_PropertyAllocation" ManuallyRouted="false" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PropPayment_PropertyAllocation_AllocationID" ManuallyRouted="false" />
+        <AssociationConnector Association="NoidaFMSModel.FK_ReceiptAmountTrans_ReceiptHead" ManuallyRouted="false" />
+        <AssociationConnector Association="NoidaFMSModel.FK_881" ManuallyRouted="false" />
+        <AssociationConnector Association="NoidaFMSModel.FK_890" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentTermMaster" Width="1.5" PointX="7.375" PointY="10.5" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentVoucherOtherDetail" Width="1.5" PointX="18.625" PointY="35.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentVoucherOtherMaster" Width="1.5" PointX="16.375" PointY="35.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.RECIEPT_HEAD" Width="1.5" PointX="25.75" PointY="7.5" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PaymentVoucherOtherDetails_PaymentVoucherOtherMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_RECIEPT_HEAD_RECEIPT_SUB_HEAD_RECEIPT_CODE" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptSubHead" Width="1.5" PointX="15" PointY="4" />
+        <AssociationConnector Association="NoidaFMSModel.FK_ReceiptAmountTrans_ReceiptSubHead" />
+        <AssociationConnector Association="NoidaFMSModel.FK_RECIEPT_HEAD_RECEIPT_SUB_HEAD_RECEIPT_CODE1" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AllocationPropertyRent" Width="1.5" PointX="26.5" PointY="14.625" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropertyDetail" Width="1.5" PointX="23.5" PointY="42.375" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropertyMaster" Width="1.5" PointX="21.25" PointY="16" />
+        <AssociationConnector Association="NoidaFMSModel.FK_Table_1_PropertyMaster_PropertyId" />
+        <AssociationConnector Association="NoidaFMSModel.FK_AllocationPropertyRent_PropertyAllocation" />
+        <AssociationConnector Association="NoidaFMSModel.FK_AllocationPropertyRent_PropertyMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PropertyMaster_CategoryMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_845" />
+        <AssociationConnector Association="NoidaFMSModel.FK_858" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PropertyDetail_PropertyMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_974" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PropertyMaster_PropertyType" />
+        <EntityTypeShape EntityType="NoidaFMSModel.DARateMaster" Width="1.5" PointX="28.375" PointY="26.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AccountTransactionOther" Width="1.5" PointX="29.375" PointY="14.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropertyMaster_FMS" Width="1.5" PointX="7.5" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptDueDetail" Width="1.5" PointX="38.625" PointY="17.25" />
+        <EntityTypeShape EntityType="NoidaFMSModel.DocumentNumberingScheme" Width="1.5" PointX="6" PointY="54.5" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentVoucherVendorDetail" Width="1.5" PointX="5.25" PointY="43.875" />
+        <EntityTypeShape EntityType="NoidaFMSModel.Village" Width="1.5" PointX="11.625" PointY="47.25" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BasicPayDetail" Width="1.5" PointX="14.375" PointY="15.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PayrollDetail" Width="1.5" PointX="30.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PayrollReferenceEndDate" Width="1.5" PointX="5.375" PointY="6.375" />
+        <EntityTypeShape EntityType="NoidaFMSModel.DepartmentMaster" Width="1.5" PointX="10" PointY="42.625" />
+        <EntityTypeShape EntityType="NoidaFMSModel.TDSCategoryA" Width="1.5" PointX="24.375" PointY="1.375" />
+        <EntityTypeShape EntityType="NoidaFMSModel.InvoiceDetail" Width="1.5" PointX="31.25" PointY="44.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.DARateMaster66" Width="1.5" PointX="18.375" PointY="29.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.GrossPayPayout66" Width="1.5" PointX="20.375" PointY="29.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BasicPayDetails66" Width="1.5" PointX="5.375" PointY="35.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BasicPayDetails77" Width="1.5" PointX="22.375" PointY="29.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PayrollDetails66" Width="1.5" PointX="30.375" PointY="37.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PayrollDetails77" Width="1.5" PointX="32.375" PointY="37.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PayrollReferenceEndDate66" Width="1.5" PointX="24.375" PointY="30.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PayrollReferenceEndDate77" Width="1.5" PointX="30.375" PointY="26.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.Block" Width="1.5" PointX="32.375" PointY="26.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.Sector" Width="1.5" PointX="26.375" PointY="31" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AccountTransaction" Width="1.5" PointX="32.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.UserWorkCircleMaster" Width="1.5" PointX="14.5" PointY="50.25" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ChequeIssueRTGSDispatch" Width="1.5" PointX="5.25" PointY="1.375" />
+        <AssociationConnector Association="NoidaFMSModel.FK_SchemeMaster_DepartmentMaster" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VoucherApprovalHierarchy" Width="1.5" PointX="8.375" PointY="17.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ExpenseVoucherHistory" Width="1.5" PointX="3" PointY="28.625" />
+        <EntityTypeShape EntityType="NoidaFMSModel.FinancialYear" Width="1.5" PointX="3.75" PointY="56.625" />
+        <AssociationConnector Association="NoidaFMSModel.FK_DocumentNumberingScheme_FinancialYear" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PrimaryBudgetEstimationDetail" Width="1.5" PointX="19.25" PointY="41.75" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PrimaryBudgetEstimationDetails_DepartmentMaster" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PrimaryBudget" Width="1.5" PointX="6" PointY="49.875" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PrimaryBudget_FinancialYear" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptDue" Width="1.5" PointX="36.375" PointY="14.875" />
+        <AssociationConnector Association="NoidaFMSModel.FK_ReceiptDueDetails_ReceiptIncome" />
+        <EntityTypeShape EntityType="NoidaFMSModel.Configuration" Width="1.5" PointX="39.375" PointY="44.25" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AccountClosure" Width="1.5" PointX="6" PointY="65.25" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AccountClosureTran" Width="1.5" PointX="8.25" PointY="65.5" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AssetReceivableDetail" Width="1.5" PointX="6.75" PointY="61.125" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AssetReceivableMaster" Width="1.5" PointX="9" PointY="57.25" />
+        <EntityTypeShape EntityType="NoidaFMSModel.FinancialYearOpeningBalance" Width="1.5" PointX="17" PointY="46" />
+        <AssociationConnector Association="NoidaFMSModel.FK_AccountClosure_AccountClosure_FinancialYear" />
+        <AssociationConnector Association="NoidaFMSModel.FK_AccountClosureTran_AccountClosureTran_AccountClosure" />
+        <AssociationConnector Association="NoidaFMSModel.FK_AssetReceivableMaster_AssetReceivableDetails" />
+        <AssociationConnector Association="NoidaFMSModel.FK_AssetReceivableMaster_FinancialYear" />
+        <AssociationConnector Association="NoidaFMSModel.FK_FinancialYearOpeningBalance_FinancialYearOpeningBalance_FinanacialYear" />
+        <EntityTypeShape EntityType="NoidaFMSModel.JalConsumer" Width="1.5" PointX="34.375" PointY="6" />
+        <EntityTypeShape EntityType="NoidaFMSModel.OriginalChallan" Width="1.5" PointX="26.375" PointY="19.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ClientRequest" Width="1.5" PointX="34.375" PointY="39.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptIncome" Width="1.5" PointX="35.375" PointY="30.125" />
+        <EntityTypeShape EntityType="NoidaFMSModel.APILog" Width="1.5" PointX="36.375" PointY="39.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.OnlinePaymentRefund" Width="1.5" PointX="40.375" PointY="33.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.Bank_DemandDraft" Width="1.5" PointX="41.375" PointY="17.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PrimaryAnnualBudget" Width="1.5" PointX="42.375" PointY="33.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptHeadMst" Width="1.5" PointX="36.375" PointY="42.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AuthorityProjectMst" Width="1.5" PointX="8.375" PointY="20.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BudgetHeadAccountMst" Width="1.5" PointX="8.375" PointY="24.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.vw_BudgetAllocationDetails" Width="1.5" PointX="42.375" PointY="42.875" />
+        <EntityTypeShape EntityType="NoidaFMSModel.viewWorkCodeBudgetBalance" Width="1.5" PointX="0.75" PointY="43.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptIncomeDetail" Width="1.5" PointX="37.625" PointY="32.125" />
+        <AssociationConnector Association="NoidaFMSModel.FK_ReceiptIncomeDetails_ReceiptIncome" />
+        <EntityTypeShape EntityType="NoidaFMSModel.Bank_UserMaster" Width="1.5" PointX="43.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.InvoiceDocument" Width="1.5" PointX="41.375" PointY="5.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ModifiedChallanTran" Width="1.5" PointX="39.5" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentMode" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ExpenseDeduction" Width="1.5" PointX="6" PointY="70.375" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VoucherViewDetail" Width="1.5" PointX="44.375" PointY="45.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.vw_PaymentVoucherSummary" Width="1.5" PointX="45.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BudgetAccountDetail" Width="1.5" PointX="45.375" PointY="5.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BudgetAccountTypeMst" Width="1.5" PointX="8.375" PointY="29.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AnnualBudgetMaster" Width="1.5" PointX="46.375" PointY="9.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ExpenseVoucherOrderDetail" Width="1.5" PointX="40.375" PointY="28.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentDispatchMaster" Width="1.5" PointX="46.375" PointY="16.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentVoucherVendorCancelledCheque" Width="1.5" PointX="49.875" PointY="33.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentVoucherVendorMaster" Width="1.5" PointX="52.875" PointY="33.125" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PaymentVoucherVendorCancelledCheque_ChequeIssueRTGSDispatch" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PaymentVoucherVendorMaster_ChequeIssueRTGSDispatch" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PaymentVoucherVendorDetails_PaymentVoucherVendorMaster" />
+        <EntityTypeShape EntityType="NoidaFMSModel.CancelledChequeMaster" Width="1.5" PointX="42.375" PointY="22.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ChangeRequestType" Width="1.5" PointX="42.375" PointY="29.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BudgetTransferMst" Width="1.5" PointX="18.75" PointY="52.125" />
+        <EntityTypeShape EntityType="NoidaFMSModel.UserChangeRequest" Width="1.5" PointX="43.375" PointY="9.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.DivisionMaster" Width="1.5" PointX="43.375" PointY="15.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BudgetTypeMaster" Width="1.5" PointX="44.375" PointY="29.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PrimaryBudgetAllocationDetail" Width="1.5" PointX="22.75" PointY="47.125" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PrimaryBudgetAllocationDetails_DepartmentMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PrimaryBudgetAllocationDetails_PrimaryBudget" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ContractBondDetail" Width="1.5" PointX="46.375" PointY="23.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptSubHeadMst" Width="1.5" PointX="42.375" PointY="38.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ExpenseVoucherDetail" Width="1.5" PointX="3" PointY="49.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ExpenseVoucherMaster" Width="1.5" PointX="0.75" PointY="44.625" />
+        <AssociationConnector Association="NoidaFMSModel.FK_ExpenseDeduction_ExpenseVoucherMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_ExpenseVoucherDetails_ExpenseVoucherMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_VoucherApprovalHistory_ExpenseVoucherMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PaymentVoucherVendorDetails_ExpenseVoucherMaster" />
+        <EntityTypeShape EntityType="NoidaFMSModel.JournalVoucherDetail" Width="1.5" PointX="49.625" PointY="2.125" />
+        <EntityTypeShape EntityType="NoidaFMSModel.JournalVoucherMaster" Width="1.5" PointX="47.375" PointY="1.125" />
+        <AssociationConnector Association="NoidaFMSModel.FK_JournalVoucherDetails_JournalVoucherMaster" />
+        <EntityTypeShape EntityType="NoidaFMSModel.EmployeeDesignation" Width="1.5" PointX="37.375" PointY="9.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ViewDivisionalWorkCodeBudgetBalance" Width="1.5" PointX="39.375" PointY="10.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PrimaryBudgetDetail" Width="1.5" PointX="25.375" PointY="47.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ServiceStatusMaster" Width="1.5" PointX="48.375" PointY="7.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUWorkCodeBudgetBalance" Width="1.5" PointX="8.375" PointY="48.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.JalPaymentMaster" Width="1.5" PointX="48.375" PointY="12.25" />
+        <EntityTypeShape EntityType="NoidaFMSModel.JalPaymentMasterTran" Width="1.5" PointX="50.625" PointY="15.375" />
+        <AssociationConnector Association="NoidaFMSModel.FK_JalPaymentMasterTrans_JalPaymentMaster" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ERPActionInformation" Width="1.5" PointX="48.375" PointY="22.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.CashVoucherDetail" Width="1.5" PointX="52.625" PointY="8.375" />
+        <EntityTypeShape EntityType="NoidaFMSModel.CashVoucherMaster" Width="1.5" PointX="50.375" PointY="8" />
+        <AssociationConnector Association="NoidaFMSModel.FK_CashVoucherDetails_CashVoucherMaster" />
+        <EntityTypeShape EntityType="NoidaFMSModel.MCLR" Width="1.5" PointX="38.375" PointY="48.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.NoidaChallanDetail" Width="1.5" PointX="38.5" PointY="52.875" />
+        <EntityTypeShape EntityType="NoidaFMSModel.GSTMasterDetail" Width="1.5" PointX="27.375" PointY="48.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AllocationRentMaster" Width="1.5" PointX="10.75" PointY="50.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AllocationRentSchedule" Width="1.5" PointX="50.75" PointY="22.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AllotmentPenaltyDetail" Width="1.5" PointX="50.75" PointY="28.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AllottedPropertyPayment" Width="1.5" PointX="50.25" PointY="51.125" />
+        <EntityTypeShape EntityType="NoidaFMSModel.DemandLetterData" Width="1.5" PointX="46.75" PointY="50.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.GeneralCategoryMaster" Width="1.5" PointX="50.75" PointY="19.875" />
+        <EntityTypeShape EntityType="NoidaFMSModel.GeneralDataConfig" Width="1.5" PointX="52.75" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.GeneralPropertyAllotment" Width="1.5" PointX="52.75" PointY="22.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.GeneralPropertyMaster" Width="1.5" PointX="52.75" PointY="48.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.GeneralPropertyPayment" Width="1.5" PointX="12.75" PointY="53.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.GeneralSchemeMaster" Width="1.5" PointX="52.75" PointY="28.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropertyStatusMaster" Width="1.5" PointX="0.75" PointY="4.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PropertyTypeMaster" Width="1.5" PointX="53" PointY="20" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VendingZoneMaster" Width="1.5" PointX="52.75" PointY="4.75" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PropertyTypeByCategory" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ProjectInformation" Width="1.5" PointX="15.375" PointY="53.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ProjectInvoiceInfo" Width="1.5" PointX="21.375" PointY="53.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ProjectVariation" Width="1.5" PointX="23.375" PointY="53.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.WorkAndSupplyOrderInfo" Width="1.5" PointX="25.375" PointY="53.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ChallanExtension" Width="1.5" PointX="27.375" PointY="53.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ExpenseVoucherRefundDetail" Width="1.5" PointX="53.375" PointY="13.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentAccountDetail" Width="1.5" PointX="29.375" PointY="53.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptChallanAlteration" Width="1.5" PointX="41.375" PointY="54.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.TransactionMaster" Width="1.5" PointX="46.375" PointY="54.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUApplicationUser" Width="1.5" PointX="55.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUPropertyBlock" Width="1.5" PointX="13.375" PointY="31.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUPropertySector" Width="1.5" PointX="15.375" PointY="31.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ChallanMaster" Width="1.5" PointX="45.25" PointY="34.125" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ChallanTran" Width="1.5" PointX="47.5" PointY="63.25" />
+        <EntityTypeShape EntityType="NoidaFMSModel.EmployeeMaster" Width="1.5" PointX="55.375" PointY="12.75" />
+        <AssociationConnector Association="NoidaFMSModel.FK__ChallanMa__Depar__2B7F66B9" />
+        <AssociationConnector Association="NoidaFMSModel.FK__ChallanTr__Chall__2D67AF2B" />
+        <AssociationConnector Association="NoidaFMSModel.FK_ModifiedChallanTran_ChallanMaster" />
+        <EntityTypeShape EntityType="NoidaFMSModel.WorkCode" Width="1.5" PointX="16.5" PointY="23.625" />
+        <AssociationConnector Association="NoidaFMSModel.FK_BudgetTransferMst_WorkCode" />
+        <AssociationConnector Association="NoidaFMSModel.FK__WorkCode__Depart__54817C4C" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PrimaryBudgetAllocationDetails_WorkCode" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ExpenseVoucherWorkDetailsRelation" Width="1.5" PointX="3" PointY="45.375" />
+        <AssociationConnector Association="NoidaFMSModel.FK_ExpenseVoucherWorkDetailsRelation_ExpenseVoucherMaster" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUPropertyAllotmentSummary" Width="1.5" PointX="41.375" PointY="46.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.DivisionAreaMaster" Width="1.5" PointX="13.375" PointY="38.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUApplicationUserDetail" Width="1.5" PointX="38.375" PointY="22.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUContractBondPaymentSummary" Width="1.5" PointX="55.375" PointY="24.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUPaymentVoucherSummary" Width="1.5" PointX="55.375" PointY="33.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ChallanTransactionDetail" Width="1.5" PointX="55.375" PointY="6.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AuthorityEmployee" Width="1.5" PointX="26.375" PointY="34.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.EmployeePayscale" Width="1.5" PointX="55.375" PointY="45.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUOnlinePropertySchemeFormSummary" Width="1.5" PointX="55.375" PointY="52.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUPropertySchemeSummary" Width="1.5" PointX="15.375" PointY="40.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BudgetAllocationApproval" Width="1.5" PointX="7.375" PointY="35.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BudgetMaster" Width="1.5" PointX="43.375" PointY="56.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BudgetSummary" Width="1.5" PointX="35.375" PointY="24.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BankPaymentMode" Width="1.5" PointX="37.375" PointY="27.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.RTGSDispatchExtension" Width="1.5" PointX="52.375" PointY="56.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.RTGSDispatchMaster" Width="1.5" PointX="57.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUChequeDemandDraftReceiptDetail" Width="1.5" PointX="0.75" PointY="57.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ViewBudgetSummary" Width="1.5" PointX="38.375" PointY="37.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUPrimaryBudgetBalanceReport" Width="1.5" PointX="57.375" PointY="7.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUProjectBondSummary" Width="1.5" PointX="57.375" PointY="13.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUProjectPaymentSummary" Width="1.5" PointX="57.375" PointY="19.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BudgetEstimationDetail" Width="1.5" PointX="57.375" PointY="33.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ExpenseVoucherExtension" Width="1.5" PointX="57.375" PointY="48.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PrimaryReceiptType" Width="1.5" PointX="26.375" PointY="43.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptTypeMaster" Width="1.5" PointX="28.375" PointY="44.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.EmployeeBasicInfo" Width="1.5" PointX="11.375" PointY="58.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.EmployeeWorkProfile" Width="1.5" PointX="19.375" PointY="46.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUGeneralPropertySummary" Width="1.5" PointX="17.375" PointY="58.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptGSTEnablement" Width="1.5" PointX="57.375" PointY="40.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptHeadMaster" Width="1.5" PointX="57.375" PointY="56.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.DocumentNomenclature" Width="1.5" PointX="38.375" PointY="58.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.OverviewStatusDetail" Width="1.5" PointX="3.375" PointY="13.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.NomenclatureInfo" Width="1.5" PointX="0.75" PointY="17.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ChallanOnlineReceipt" Width="1.5" PointX="10.375" PointY="21.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReceiptIncomeOnline" Width="1.5" PointX="33.375" PointY="47.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ConfigurationMaster" Width="1.5" PointX="12.375" PointY="7.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.AdminApprovalRight" Width="1.5" PointX="15.375" PointY="7.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VoucherInvoiceMaster" Width="1.5" PointX="5.375" PointY="21.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.FMSConfiguration" Width="1.5" PointX="10.75" PointY="31.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PartyInfoMaster" Width="1.5" PointX="31.75" PointY="57.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUUserDepartmentDetail" Width="1.5" PointX="0.75" PointY="33.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PMSConfiguration" Width="1.5" PointX="7.375" PointY="6" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VoucherInvoicePartyDetail" Width="1.5" PointX="47.375" PointY="44" />
+        <EntityTypeShape EntityType="NoidaFMSModel.ReversePaymentVoucher" Width="1.5" PointX="59.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BudgetAllocationDetail" Width="1.5" PointX="49.375" PointY="43.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BlockMaster" Width="1.5" PointX="9.375" PointY="5.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.SectorMaster" Width="1.5" PointX="10.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentVoucherReversal" Width="1.5" PointX="59.375" PointY="11.25" />
+        <EntityTypeShape EntityType="NoidaFMSModel.TDSTypeMaster" Width="1.5" PointX="5.375" PointY="14.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PrimaryBudgetType" Width="1.5" PointX="0.75" PointY="25.25" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PartyMaster" Width="1.5" PointX="59.375" PointY="22.375" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PaymentVoucherVendorDetails_PartyMaster" />
+        <EntityTypeShape EntityType="NoidaFMSModel.COAAccountType" Width="1.5" PointX="0.75" PointY="7.875" />
+        <EntityTypeShape EntityType="NoidaFMSModel.COACategoryMaster" Width="1.5" PointX="0.75" PointY="11" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BankMaster" Width="1.5" PointX="0.75" PointY="30.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.NoidaChallan" Width="1.5" PointX="39.25" PointY="64.625" />
+        <AssociationConnector Association="NoidaFMSModel.FK__ChallanMa__Bank___28A2FA0E" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PaymentVoucherVendorCancelledCheque_BankMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PaymentVoucherVendorMaster_BankMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK__NoidaChallanDetail__NoidaChallan" />
+        <EntityTypeShape EntityType="NoidaFMSModel.BranchMaster" Width="1.5" PointX="3" PointY="20.5" />
+        <AssociationConnector Association="NoidaFMSModel.FK_BankMaster_BranchMaster_bankId" />
+        <AssociationConnector Association="NoidaFMSModel.FK__ChallanMa__Branc__2A8B4280" />
+        <AssociationConnector Association="NoidaFMSModel.FK_ChequeIssueRTGSDispatch_BranchMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PaymentVoucherVendorCancelledCheque_BranchMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_PaymentVoucherVendorMaster_BranchMaster" />
+        <EntityTypeShape EntityType="NoidaFMSModel.COALedgerDetail" Width="1.5" PointX="3" PointY="8.375" />
+        <AssociationConnector Association="NoidaFMSModel.FK_COALedgerDetails_COASegmentMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_COALedgerDetails_COACategoryMaster" />
+        <AssociationConnector Association="NoidaFMSModel.FK_WorkCode_COALedger_LedgerId" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PendingChallanInfo" Width="1.5" PointX="36.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PaymentVoucherPartyDetail" Width="1.5" PointX="35.375" PointY="48.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PIMSChallanExtension" Width="1.5" PointX="12.375" PointY="42.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PIMSChallanOnlineReceipt" Width="1.5" PointX="59.375" PointY="34.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.PIMSChallanMaster" Width="1.5" PointX="35.375" PointY="55.75" />
+        <EntityTypeShape EntityType="NoidaFMSModel.VUWorkCodePMSBudgetBalance" Width="1.5" PointX="51.375" PointY="41.75" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

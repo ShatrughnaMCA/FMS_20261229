@@ -1,0 +1,121 @@
+﻿
+@{
+    ViewBag.Title = "WorkCode Ledger Mapping";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    #WorkCodeGrid.k-grid {
+        overflow-x: auto !important;
+        font-size: 11px !important;
+    }
+    
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+    .k-list-scroller ul li {
+        font-size: 11px !important;
+    }
+    label {
+        margin-bottom: 0 !important;
+        font-weight: bold !important;
+    }
+</style>
+
+<form id="wc-mapping-area" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <h2 class="blue sub-title di-blck text-uppercase" style="vertical-align:middle;">Workcode Ledger Mapping</h2>
+    </div>
+    <div class="col-12 pl-0 pr-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Division</label>
+                <div class="validate[required]" data-bind="value: _vvm.WorkCodeVM().WorkDepartmentId">
+                    <input id="DivisionComboBoxList" class="form-control full-width rounded-0" data-bind="value: _vvm.WorkCodeVM().WorkDepartmentId" />
+                </div>
+            </div>
+            <div class="col-md-2">
+
+            </div>
+            <div class="col-md-3">
+                <label class="required">Status</label>
+                <div class="row">
+                    <div class="col-3">
+                        <label class="rdio-inr-cont">
+                            Active
+                            <input type="radio" data-bind="checked: _vvm.WorkCodeVM().IsActive, checkedValue: true" />
+                            <span class="circmark"></span>
+                        </label>
+                    </div>
+                    <div class="col-6">
+                        <label class="rdio-inr-cont">
+                            In Active
+                            <input type="radio" data-bind="checked: _vvm.WorkCodeVM().IsActive, checkedValue: false" />
+                            <span class="circmark"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Work Code</label>
+                <div class="validate[required]" data-bind="value: _vvm.WorkCodeVM().WorkId">
+                    <input id="WorkCodeComboBoxList" data-bind="value:_vvm.WorkCodeVM().WorkId" class="form-control full-width">
+                </div>
+            </div>
+            <div class="col-md-9 positionleft">
+                <label class="required">Work Code Description</label>
+                <input type="text" maxlength="250"  data-bind="value:_vvm.WorkCodeVM().WorkCodeDescription" class="form-control rounded-0 mb-1 text-left validate[required]" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2">
+                <label class="required">Account Type</label>
+                <div class="validate[required]" data-bind="value: _vvm.WorkCodeVM().AccountTypeId">
+                    <input id="AccountTypeComboBoxList" data-bind="value:_vvm.WorkCodeVM().AccountTypeId" class="form-control full-width">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Ledger Account</label>
+                <div class="validate[required]" data-bind="value: _vvm.WorkCodeVM().LedgerId">
+                    <input id="LedgerComboBoxList" data-bind="value:_vvm.WorkCodeVM().LedgerId" class="form-control full-width">
+                </div>
+            </div>
+            <div class="col-md-7">
+                <label>Account Descendants</label>
+                <input readonly class="form-control full-width rounded-0 " data-bind="value: _vvm.AccountLedgerDescending" />
+            </div>
+        </div>
+        <div class="row mx-0 mt-3">
+            <div class="col-12 p-0 text-right">
+                <input type="button" value="Cancel" class="btn btn-cancel text-uppercase" data-bind="click: _vvm.CancelData" />
+                <input type="submit" value="Save" class="btn btn-submit text-uppercase" data-bind="click: _vvm.SaveData" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 pl-0 pr-0">
+        <div class="row m-0 mt-3">
+            <div id="WorkCodeGrid" class="col-md-12 p-0 k-grid"></div>
+        </div>
+    </div>
+</form>
+
+<script src="~/Scripts/Custom/common.js"></script>
+<script src="~/Scripts/Custom/Setup/WorkCodeLedgerMappingKOVM.js"></script>
+<script type="text/javascript">
+    var workCodeId = '@ViewBag.WorkCodeId' != '' ? '@ViewBag.WorkCodeId' : '';
+    var _vvm = new WorkCodeKOVM();
+    ko.applyBindings(_vvm, document.getElementById('wc-mapping-area'));
+
+    $(document).ready(function () {
+        $("#wc-mapping-area").validationEngine('attach');
+        if (workCodeId != '') {
+            _vvm.EditWorkCodeData(workCodeId);
+        }
+        else {
+            _vvm.InitializeBasicData();
+        }
+    });
+
+</script>

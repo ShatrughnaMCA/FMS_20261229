@@ -1,0 +1,357 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    ViewBag.Title = "Manage Payment Voucher";
+    var UserId = ViewBag.UserId;
+    var UserName = ViewBag.UserName;
+    var Type = ViewBag.Type;
+    var FromAmountAuthorize = ViewBag.FromAmountAuthorize;
+    var ToAmountAuthorize = ViewBag.ToAmountAuthorize;
+}
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .textalign {
+        text-align: right;
+    }
+
+    /*.k-pager-wrap a[aria-label]{
+        display:none !important;
+    }*/
+    .k-link.k-pager-nav.k-state-disabled {
+        pointer-events: all !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .col-not-dispatch {
+        /*background: #7dc34a;*/
+        color: #fff;
+        background-color: #dc3545;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="row m-0 bdr-btm-green">
+        <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Manage Payment Voucher</h1>
+            @{
+                if (userinfo.MenuMaster.Where(m => m.MenuId == 211).FirstOrDefault().IsWrite == true)
+                {
+                    <div class="text-right d-inline-block float-right">
+                        <a href="/Payment/PayExpenseVoucher" target="_blank" class="btn btn-success btn-sm btn-submit w-100 text-uppercase">Add Payment Voucher</a>
+                    </div>
+                }
+            }
+
+        </div>
+        <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+            <div class="financial-year input-group">
+                <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                    <div class="input-group-prepend rounded-0">
+                        <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                    </div>
+                    <input id="DDLFinancialYearList" class="form-control rounded-0 setWidth" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row m-0" id="">
+        <div class="col-md-3 pl-0">
+            <label>Division</label>
+            @(Html.Kendo().DropDownList()
+                            .Name("ddlDivision")
+                            .DataTextField("Text")
+                            .DataValueField("Id")
+                            .HtmlAttributes(new { style = "width:100%" })
+                            .Filter(FilterType.Contains)
+                            .OptionLabel("--select--")
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true).ServerPaging(true).PageSize(100)
+                                .Type("aspnetmvc-ajax")
+                                //.Transport(transport => { transport.Read("GetDropDownDivisionListAsDataSource", "Payment"); })
+                                .Transport(transport => { transport.Read(read => read.Action("GetDropDownDivisionListAsDataSource", "Payment").Data("FilterDivision")); })
+                                .Schema(schema => { schema.Data("Data").Total("Total"); });
+                            })
+            )
+        </div>
+        <div class="col-md-3 pl-0">
+            <label>Voucher Date</label>
+            <div class="k-content" data-provide="datepicker">
+                @(Html.Kendo().DatePicker().Name("txtVoucherDate").Format("MMM-dd-yyyy").Max(DateTime.Now.ToString("dd-MMM-yyyy")).HtmlAttributes(new { style = "width: 100%", title = "datepicker" }))
+            </div>
+        </div>
+        <div class="col-md-4 pl-0">
+            <label>Contractor/Vendor Name</label>
+            <div class="col-sm-12 pl-0">
+                @(Html.Kendo().ComboBox()
+                            .Name("PartyNameData")
+                            .DataTextField("PartyWithCode")
+                            .DataValueField("PartyId")
+                            .MinLength(3)
+                            .HtmlAttributes(new { style = "width:100%" })
+                            //.Template("#= PartyName #")
+                            .Height(290)
+                            .Filter(FilterType.Contains)
+                            .Placeholder("Select Party")
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true).ServerPaging(true).PageSize(80)
+                                .Type("aspnetmvc-ajax")
+                                .Transport(transport => { transport.Read("GetExpensePartyDetails", "Receipt"); })
+                                .Schema(schema => { schema.Data("Data").Total("Total"); });
+                            })
+                )
+            </div>
+        </div>
+
+        <div class="col-md-2 pl-0 pr-0">
+            <label class="full-width" style="visibility:hidden">Search Button</label>
+            <input title="Search" id="btnSearch" type="button" value="Search" class="btn btn-success btn-sm btn-submit w-100 text-uppercase" />
+        </div>
+    </div>
+
+    <div class="row m-0">
+        <div class="col-md-12 my-3 pl-0 pr-0">
+            @(Html.Kendo().Grid<VoucherMasterViewModel>()
+                            .Name("PaymentVoucherKendoGrid")
+                            .ToolBar(tools => { tools.Excel(); tools.Pdf(); })
+                            .Excel(excel => excel.FileName("PaymentVoucher.xlsx").Filterable(true))
+                            .Pdf(pdf => pdf
+                                .AvoidLinks()
+                                .PaperSize("Letter")
+                                .Scale(0.6)
+                                .Margin("2cm", "1cm", "1cm", "1cm")
+                                .Landscape()
+                                .RepeatHeaders()
+                                .FileName("PaymentVoucher.pdf")
+                            )
+                            .Columns(columns =>
+                            {
+                                columns.Bound(c => c.VoucherCode).Hidden(true);
+                                columns.Bound(c => c.DivisionName).Width(120).Title("Division");
+                                columns.Bound(c => c.VoucherNumber).Width(150).Title("Voucher Number");
+                                columns.Bound(c => c.VoucherDate).Width(120).Title("Voucher Date").ClientTemplate("#= kendo.toString(VoucherDate==null?'':VoucherDate, \"dd-MMM-yyyy\") #");
+                                columns.Bound(c => c.ContractorVendorName).Width(150).Title("Vendor Name");
+                                columns.Bound(c => c.BankName).Width(150).Title("Bank");
+                                columns.Bound(c => c.BranchName).Width(150).Title("Branch");
+                                //columns.Bound(c => c.PayableAmount).Width(120).Title("Amount (Rs.)").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" });
+                                columns.Bound(c => c.PaidAmount).Width(130).Title("Paid Amount").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" });
+                                columns.Bound(c => c.IsDispatched).Width(120).Title("Status").ClientTemplate("#if(IsDispatched == true){#<span>Dispatched</span>#}else{# Not Dispatched #}#").HtmlAttributes(new { @class = "#if(IsDispatched == true){# col-dispatch #}else{# col-not-dispatch #}#" });
+                                //columns.Bound(c => c.AllStatusHistory).Width(150).Title("Status");
+                            })
+                            .HtmlAttributes(new { style = "height: auto;" })
+                            .Scrollable().Sortable().Filterable()
+                            .ClientDetailTemplateId("template1")
+                            .Pageable(pageable =>
+                            {
+                                pageable.Refresh(true);
+                                pageable.PageSizes(new[] { 5, 10, 50, 100, 500, 1000 });
+                                pageable.PreviousNext(true);
+                                pageable.ButtonCount(5);
+                                pageable.Input(true);
+                                pageable.Numeric(true);
+                            })
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true).ServerPaging(true)
+                                .Type("aspnetmvc-ajax")
+                                .Transport(transport => { transport.Read(read => read.Action("GetPaymentVoucherMasterAsDataSource", "Payment").Data("AdditionalData")); })
+                                .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                .Sort(s => s.Add(x => x.VoucherCode).Descending()).PageSize(10);
+                            })
+            //.Events(e=>e.DataBound("GridDataBoundEvent"))
+            )
+
+        </div>
+    </div>
+</div>
+
+<script id="template1" type="text/kendo-tmpl">
+    @(Html.Kendo().Grid<VoucherMasterViewModel>()
+            .Name("grid1_#=VoucherCode#") // template expression, to be evaluated in the master context
+            .Columns(columns =>
+            {
+                columns.Bound(c => c.ExVoucherCode).Hidden(true);
+                columns.Bound(c => c.VoucherNumber).Title("Exp Voucher No").Width(150);
+                columns.Bound(c => c.DivisionName).Title("Division").Width(110);
+                columns.Bound(c => c.GrossAmount).Title("Gross Amount").Width(110);
+                columns.Bound(c => c.PayableAmount).Title("Payable Amount").Width(110);
+                columns.Bound(c => c.PaidAmount).Title("Paid Amount").Width(100);
+                columns.Bound(c => c.TDSTotal).Title("TDS").Width(120);
+                columns.Bound(c => c.OtherDeductionTotal).Title("ODT").Width(120);
+                columns.Bound(c => c.TotalGST).Title("GST").Width(120);
+                columns.Bound(c => c.MiscellaneousDeposit).Title("Miscel").Width(120);
+            })
+            .ClientDetailTemplateId("template2")
+            .AutoBind(true)
+            .DataSource(dataSource => dataSource
+                .Ajax().Read(read => read.Action("GetPaymentVoucherDetailsAsDataSource", "Payment", new { VoucherCode = "#=VoucherCode#" }))
+            )
+            .ToClientTemplate()
+    )
+</script>
+
+<script id="template2" type="text/kendo-tmpl">
+    @(Html.Kendo().Grid<VoucherMasterViewModel>()
+            .Name("grid2_#=ExVoucherCode#") // template expression, to be evaluated in the master context
+            .Columns(columns =>
+            {
+                columns.Bound(c => c.VoucherCode).Hidden(true);
+                //columns.Bound(c => c.VoucherNumber).Title("Voucher Number").Width(150);
+                columns.Bound(c => c.GrossAmount).Title("Gross Amount").Width(110);
+                columns.Bound(c => c.NetPayable).Title("Net Payable").Width(100);
+                columns.Bound(c => c.CGSTAmount).Title("CGST").Width(110);
+                columns.Bound(c => c.SGSTAmount).Title("SGST").Width(120);
+                columns.Bound(c => c.IGSTAmount).Title("IGST");
+                columns.Bound(c => c.TDSAmount).Title("TDS");
+                columns.Bound(c => c.LedgerName).Title("Head");//.Width(120).ClientTemplate("#if(IsPropertyAllotted==true){#<label>Allotted</label>#}else{#<label>Not Allotted</label>#}#");
+                columns.Bound(c => c.ITSectionCode).Title("IT");
+            })
+            .ClientDetailTemplateId("template3")
+            .AutoBind(true)
+            .DataSource(dataSource => dataSource
+                .Ajax().Read(read => read.Action("GetExpenseVoucherDetailByPaymentVoucherAsDataSource", "Payment", new { ExVoucherCode = "#=ExVoucherCode#" }))
+            )
+            .ToClientTemplate()
+    )
+</script>
+
+<script id="template3" type="text/kendo-tmpl">
+    @(Html.Kendo().Grid<VoucherMasterViewModel>()
+            .Name("grid3_#=VoucherCode#") // template expression, to be evaluated in the master context
+            .Columns(columns =>
+            {
+                columns.Bound(c => c.VoucherCode).Hidden(true);
+                columns.Bound(c => c.DeductionAmount).Title("Deduction");
+                columns.Bound(c => c.DeductionName).Title("Name");
+                columns.Bound(c => c.Reason).Title("Reason");
+            })
+            //.ClientDetailTemplateId("template2")
+            .AutoBind(true)
+            .DataSource(dataSource => dataSource
+                .Ajax().Read(read => read.Action("GetVoucherDeductionDetailByExpenseVoucherAsDataSource", "Payment", new { ExVoucherCode = "#=VoucherCode#" }))
+            )
+            .ToClientTemplate()
+    )
+</script>
+
+<script type="text/javascript">
+    function dataBound() {
+        this.expandRow(this.tbody.find("tr.k-master-row").first());
+    }
+
+    $("#DDLFinancialYearList").kendoDropDownList({
+        dataTextField: "FYYearCode",
+        dataValueField: "FYYearCode",
+        dataSource: {
+            transport: {
+                read: {
+                    type: "GET",
+                    dataType: "json",
+                    url: '/Payment/GetFinancialYearList'
+                }
+            }
+        },
+        index: 3,
+        change: FinancialYearChangeEvent
+    });
+    function FinancialYearChangeEvent(e) {
+        jQuery("#PaymentVoucherKendoGrid").data("kendoGrid").dataSource.read();
+    }
+
+    function FilterDivision() {
+        return {
+            RefId: $('#ddlDepartment').val() == "" ? 0 : $('#ddlDepartment').val()
+        }
+    }
+
+    function AdditionalData() {
+
+        var txtDivisionCode = $("#ddlDivision").val();
+        var txtVoucherDate = $("#txtVoucherDate").val();
+        var txtVendorId = $("#PartyNameData").data("kendoComboBox").value();
+        var YearCode = $("#DDLFinancialYearList").data("kendoDropDownList").value();
+        return {
+            VoucherDate: txtVoucherDate,
+            DivisionCode: txtDivisionCode,
+            PartyId: txtVendorId,
+            FinancialYearCode: (YearCode == "" || YearCode == undefined) ? "2022-23" : YearCode
+        };
+    }
+
+    $("#btnSearch").click(function () {
+        $('#PaymentVoucherKendoGrid').data('kendoGrid').dataSource.read();
+
+    });
+    $("#btnClear").click(function () {
+        /// $('#PaymentVoucherKendoGrid').data('kendoGrid').dataSource.read();
+        $("#txtVoucherNumber").val('');
+        $("#txtVoucherDate").val('');
+    });
+
+    //var result = window.location.hash.substring(1);
+    //if (result != null) {
+    //    var resultArray = result.split("$");
+
+    //    if (resultArray[2] == 2) {
+    //        if (resultArray[0]) {
+    //            Common.DisplaySuccess('Expense Voucher ' + resultArray[1] + ' generated successfully.');
+    //        }
+    //    }
+    //    else if (resultArray[2] != 2) {
+    //        if (resultArray[2] == 0) {
+    //            Common.DisplaySuccess('Expense Voucher ' + resultArray[1] + ' rejected successfully.');
+    //        }
+    //        else if (resultArray[2] == 1) {
+    //            Common.DisplaySuccess('Expense Voucher ' + resultArray[1] + ' approved successfully.');
+    //        }
+    //        else if (resultArray[2] == 3) {
+    //            Common.DisplayError('Duplicate Data cannot be saved.');
+    //        }
+    //    }
+    //}
+
+
+    //$('.k-pager-wrap')[0].children[0].remove();
+
+    function GridDataBoundEvent() {
+        var grid = $('#PaymentVoucherKendoGrid').data('kendoGrid');
+        //$('.k-pager-wrap')[0].children[5].remove();
+        //$('.k-pager-wrap')[0].children[4].remove();
+    }
+</script>

@@ -1,0 +1,370 @@
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Challan.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Challan.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Challan.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csc.exe
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csc.exe.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csc.rsp
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csi.exe
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csi.exe.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csi.rsp
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.Managed.Core.targets
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.AppContext.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Collections.Immutable.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Console.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.Compression.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.FileSystem.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.Pipes.AccessControl.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.Pipes.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Reflection.Metadata.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.AccessControl.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Claims.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Principal.Windows.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.ValueTuple.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.XmlDocument.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.XPath.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\vbc.exe
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\vbc.exe.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\vbc.rsp
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\VBCSCompiler.exe
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\VBCSCompiler.exe.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Antlr3.Runtime.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.SqlServer.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Cors.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Host.SystemWeb.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.OAuth.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Web.Infrastructure.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Newtonsoft.Json.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Repository.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Common.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.ViewModel.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Owin.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Net.Http.Formatting.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Runtime.CompilerServices.Unsafe.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Cors.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Helpers.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.WebHost.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Mvc.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Optimization.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Razor.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Deployment.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Razor.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Abstractions.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Container.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.WebApi.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\WebGrease.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Entity.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Model.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\log4net.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EPPlus.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Repository.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Repository.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Common.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Common.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.ViewModel.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.SqlServer.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Cors.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Host.SystemWeb.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.OAuth.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Net.Http.Formatting.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Runtime.CompilerServices.Unsafe.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Newtonsoft.Json.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Helpers.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.WebHost.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Mvc.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Optimization.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Razor.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Deployment.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Razor.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Abstractions.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Container.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Antlr3.Runtime.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Entity.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Entity.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Model.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Model.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\log4net.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EPPlus.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.csprojAssemblyReference.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.csproj.CoreCompileInputs.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.csproj.CopyComplete
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Newtonsoft.Json.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Challan.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Challan.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Challan.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csc.exe
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csc.exe.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csc.rsp
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csi.exe
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csi.exe.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csi.rsp
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CSharp.Core.targets
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.Managed.Core.targets
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.VisualBasic.Core.targets
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.AppContext.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Collections.Immutable.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Console.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Diagnostics.StackTrace.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.Compression.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.FileSystem.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.FileSystem.Primitives.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.Pipes.AccessControl.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.Pipes.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Reflection.Metadata.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.AccessControl.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Claims.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.Encoding.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.Primitives.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Principal.Windows.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Text.Encoding.CodePages.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.ValueTuple.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.ReaderWriter.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.XmlDocument.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.XPath.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.XPath.XDocument.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\vbc.exe
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\vbc.exe.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\vbc.rsp
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\VBCSCompiler.exe
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\VBCSCompiler.exe.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Antlr3.Runtime.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.SqlServer.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\log4net.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Cors.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Host.SystemWeb.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.OAuth.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Web.Infrastructure.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Newtonsoft.Json.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Repository.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Common.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.ViewModel.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Owin.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Net.Http.Formatting.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Runtime.CompilerServices.Unsafe.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Cors.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Helpers.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.WebHost.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Mvc.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Optimization.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Razor.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Deployment.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Razor.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Abstractions.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Container.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.WebApi.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\WebGrease.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Entity.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Model.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EPPlus.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Repository.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Repository.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Common.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Common.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.ViewModel.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.SqlServer.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\log4net.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Cors.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Host.SystemWeb.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.OAuth.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Newtonsoft.Json.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Net.Http.Formatting.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Runtime.CompilerServices.Unsafe.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Helpers.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.WebHost.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Mvc.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Optimization.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Razor.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Deployment.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Razor.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Abstractions.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Container.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Antlr3.Runtime.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Entity.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Entity.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Model.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Model.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EPPlus.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.csprojAssemblyReference.cache
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.csproj.CoreCompileInputs.cache
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.csproj.CopyComplete
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Challan.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Challan.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Challan.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csc.exe
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csc.exe.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csc.rsp
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csi.exe
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csi.exe.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\csi.rsp
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.Managed.Core.targets
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.AppContext.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Collections.Immutable.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Console.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.Compression.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.FileSystem.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.Pipes.AccessControl.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.IO.Pipes.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Reflection.Metadata.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.AccessControl.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Claims.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Security.Principal.Windows.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.ValueTuple.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.XmlDocument.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.XPath.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\vbc.exe
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\vbc.exe.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\vbc.rsp
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\VBCSCompiler.exe
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\roslyn\VBCSCompiler.exe.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Antlr3.Runtime.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.SqlServer.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\log4net.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Cors.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Host.SystemWeb.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.OAuth.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Web.Infrastructure.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Newtonsoft.Json.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Repository.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Common.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.ViewModel.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Owin.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Net.Http.Formatting.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Runtime.CompilerServices.Unsafe.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Cors.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Helpers.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.WebHost.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Mvc.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Optimization.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Razor.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Deployment.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Razor.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Abstractions.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Container.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.WebApi.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\WebGrease.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Entity.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Model.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EPPlus.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Repository.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.API.Repository.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Common.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Common.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.ViewModel.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EntityFramework.SqlServer.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\log4net.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Cors.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Host.SystemWeb.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.Owin.Security.OAuth.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Newtonsoft.Json.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Net.Http.Formatting.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Runtime.CompilerServices.Unsafe.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Helpers.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Http.WebHost.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Mvc.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Optimization.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.Razor.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Deployment.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\System.Web.WebPages.Razor.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Abstractions.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Unity.Container.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Antlr3.Runtime.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Entity.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Entity.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Model.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\NST.Noida.ERP.FMS.Model.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\bin\EPPlus.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.csprojAssemblyReference.cache
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.csproj.CoreCompileInputs.cache
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.csproj.CopyComplete
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Challan\obj\Release\NST.Noida.ERP.FMS.API.Challan.pdb

@@ -1,0 +1,205 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Jal Receipt Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var culture = System.Threading.Thread.CurrentThread.CurrentCulture.ToString();
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <h2 class="blue sub-title di-blck text-uppercase">Jal Receipt Report</h2>
+    </div>
+    <div class="col-12 p-0">
+        @using (Html.BeginForm("GetJalReceiptReport", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "ReceiptForm" }))
+        {
+            <div class="row">
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="required font-weight-bold">Report Type</label>
+                    <div class="form-group mt-2" style="margin-bottom:3px;">
+                        <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.Normal, htmlAttributes: new { @class = "", @checked = true, @id = "Normal" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Receipt Detail</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.Group, htmlAttributes: new { @class = "", @id = "Summary" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Summary [Receipt by Division]</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.All, htmlAttributes: new { @class = "", @id = "All" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Download Challan</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-3" id="divStartDate">
+                    <label class="required font-weight-bold mb-2">Start Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.StartDate).Format("{0:dd-MM-yyyy}").HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divEndDate">
+                    <label class="required font-weight-bold mb-2">End Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.EndDate).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divDepartment">
+                    <label class=" font-weight-bold mb-2">Division</label>
+                    @(Html.Kendo().DropDownListFor(m => m.DivisionId)
+                                                        .Name("DivisionId")
+                                                        .HtmlAttributes(new { style = "width:100%" })
+                                                        .OptionLabel("--select--")
+                                                        .DataTextField("Division")
+                                                        .DataValueField("DivisionId")
+                                                        //.DataSource(source => source.Read(read => read.Action("GetDepartments", "Report"))
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Custom()
+                                                                .ServerFiltering(true)
+                                                                .ServerPaging(true)
+                                                                .PageSize(100)
+                                                                .Type("aspnetmvc-ajax") 
+                                                                .Transport(transport =>
+                                                                {
+                                                                    transport.Read(read=>read.Action("GetDivisionListAsDataSource", "Common").Data("FilterDivision"));
+                                                                })
+                                                                .Schema(schema =>schema.Data("Data").Total("Total"));
+                                                        })
+                    )
+                    @Html.ValidationMessageFor(model => model.DepartmentId, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divBank">
+                    <label class=" font-weight-bold mb-2">Receipt Head</label>
+                    @(Html.Kendo().DropDownListFor(m => m.ReceiptHeadId)
+                                                        .Name("ReceiptHeadId")
+                                                        .HtmlAttributes(new { style = "width:100%" })
+                                                        .OptionLabel("--select--")
+                                                        .Filter("contains")
+                                                        .DataTextField("Text")
+                                                        .DataValueField("Id")
+                                                        //.DataSource(source => source.Read(read => read.Action("GetReceiptHead", "Report"))
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Custom()
+                                                                .ServerFiltering(true)
+                                                                .ServerPaging(true)
+                                                                .PageSize(100)
+                                                                .Type("aspnetmvc-ajax")
+                                                                .Transport(transport =>
+                                                                {
+                                                                    transport.Read(read=>read.Action("GetChallanReceiptSubHeadAsDataSource", "Common").Data("FilterReceiptHead"));
+                                                                })
+                                                                .Schema(schema => schema.Data("Data").Total("Total"));
+                                                        })
+                    )
+                    @Html.ValidationMessageFor(model => model.ReceiptHeadId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6"></div>
+                <div class="col-md-3">
+                    <label class="full-width" style="visibility:hidden">Download Button</label>
+                    @*<input type="button" class="btn btn-submit btn-sm text-uppercase" id="btn-download-challan" value="Download Challan" />*@
+                </div>
+                <div class="col-md-3">
+                    <label class="full-width" style="visibility:hidden">Search Button</label>
+                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel" style="width:49%;" />
+                    <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit" style="width:49%;" />
+                </div>
+
+            </div>
+        }
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+      kendo.culture("@culture");
+
+    function FilterDivision() {
+        return {DepartmentId: 94};
+    }
+    function FilterReceiptHead() {
+        return {id: 10};
+    }
+
+    function FilterBankId() {
+        return { bankId: $("#BankID").val() };
+    }
+
+    $(document).ready(function () {
+
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    $("#btnSave").click(function () {
+        //var _startDate = $("#LedgerDate").val();
+        //var _endDate = $("#EndDate").val();
+
+        //$("#BankName").val($("#BankID").data("kendoDropDownList").text());
+        //$("#BranchName").val($("#BranchID").data("kendoDropDownList").text());
+        //$("#ReceiptHeadName").val($("#ReceiptHeadId").data("kendoDropDownList").text());
+        //$("#DepartmentName").val($("#DepartmentId").data("kendoDropDownList").text());
+
+        //if (_startDate == "") {
+        //    Common.DisplayError("start date is required.");
+        //    return false;
+        //}
+
+        //if (_endDate == "") {
+        //    Common.DisplayError("end date is required.");
+        //    return false;
+        //}
+
+        //if (DateRangeValidation(_startDate, _endDate) == true)
+        $("#ReceiptForm").submit();
+    });
+
+    $('#btn-download-challan').click(function () {
+        if ($('#DivisionId').val() == "" || $('#DivisionId').val() == undefined) {
+            alertify.error("Please select Division");
+            return false;
+        }
+        else if ($('#StartDate').val() == "" || $('#StartDate').val() == undefined) {
+            alertify.error("Please select Start Date");
+            return false;
+        }
+        else if ($('#EndDate').val() == "" || $('#EndDate').val() == undefined) {
+            alertify.error("Please select End Date");
+            return false;
+        }
+        else {
+            window.location.href = "/Report/DownloadChallanReceiptReport?fycode=4" + "&departmentid=" + $('#DivisionId').val() + "&sdate=" + $('#StartDate').val() + "&edate=" + $('#EndDate').val();
+        }
+
+    });
+
+</script>

@@ -1,0 +1,74 @@
+﻿@using NST.Noida.ERP.FMS.Common.Constants
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Financial Year";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        min-width: 110px !important;
+        height: 31px !important;
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+    .txt-rt{
+        text-align:right !important;
+    }
+    .k-datepicker .k-picker-wrap{
+        border-radius:0 !important;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <h2 class="blue sub-title di-blck text-uppercase">Financial Year</h2>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        <form id="addEditDocument">
+            <div class="row m-0">
+                <div class="col-md-3 pl-0">
+                    <label class="required">Financial Year Code</label>
+                    <div class="validate[required]" data-bind="value: _fy.FinancialYearVM().FYYearCode">
+                        <input class="form-control full-width rounded-0" data-bind="value: _fy.FinancialYearVM().FYYearCode" />
+                    </div>
+                </div>
+                <div class="col-md-3 pl-0">
+                    <label class="required">Start Date</label>
+                    <div class="k-content FYStartDate validate[required]" data-provide="datepicker" data-bind="value: _fy.FinancialYearVM().FYStartDate">
+                        <input onchange="this.focus()"
+                               class="form-control full-width rounded-0" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _fy.FinancialYearVM().FYStartDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+                <div class="col-md-3 pl-0">
+                    <label class="required">End Date</label>
+                    <div class="k-content FYEndDate validate[required]" data-provide="datepicker" data-bind="value: _fy.FinancialYearVM().FYEndDate">
+                        <input onchange="this.focus()"
+                               class="form-control full-width rounded-0" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _fy.FinancialYearVM().FYEndDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+                <div class="col-md-3 txt-rt pl-0 pr-0">
+                    <label class="full-width" style="visibility:hidden">Button</label>
+                    <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _fy.CancelData" />
+                    <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _fy.SaveData" />
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        <div id="FinancialYearGrid" class=""></div>
+    </div>
+</div>
+<script type="text/javascript">
+    var _duplicateRecord = '@ReturnType.Exist';
+</script>
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Setup/FinancialYearKOVM.js"></script>
+<script type="text/javascript">
+
+    var documentId = '@ViewBag.DocumentId' != '' ? '@ViewBag.DocumentId' : '';
+    var _fy = new FinancialYearKOVM();
+    ko.applyBindings(FinancialYear, document.getElementById('addEditDocument'));
+    _fy.BindFinancialYearGrid();
+
+</script>

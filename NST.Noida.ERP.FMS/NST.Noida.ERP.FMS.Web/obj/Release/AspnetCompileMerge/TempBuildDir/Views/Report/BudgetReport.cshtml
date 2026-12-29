@@ -1,0 +1,241 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Budget Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .k-picker-wrap, .k-dropdown-wrap {
+        border-radius: 0 !important;
+        border-color: #939393 !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="page-title d-block mb-1 pr-0">
+            <h1 class="page-title text-uppercase pb-2">Budget Report</h1>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        @using (Html.BeginForm("BudgetReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "BudgetForm" }))
+        {
+            <div class="row">
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+
+                @Html.HiddenFor(m => m.FinancialYearCode)
+                @Html.HiddenFor(m => m.DepartmentName)
+                @Html.HiddenFor(m => m.AccountHeadName)
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="required font-weight-bold">Report Type</label>
+                    <div class="form-group mt-2">
+                        <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportDataTypeId, (int)ReportFilterType.Normal, htmlAttributes: new { @class = "", @checked = true, @id = "Department" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Summary</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportDataTypeId, (int)ReportFilterType.Group, htmlAttributes: new { @class = "", @id = "AccountHead" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Budget Type</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportDataTypeId, (int)ReportFilterType.All, htmlAttributes: new { @class = "", @id = "WorkCode" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Division</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3" id="divFinancialYear">
+                    <label id="" class="required font-weight-bold mb-2">Financial Year</label>
+                    @(Html.Kendo().DropDownListFor(m => m.FinancialYearId)
+                            .Filter("contains")
+                            .DataTextField("FYYearCode")
+                            .DataValueField("Id")
+                            .OptionLabel("-- Select --")
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Type("aspnetmvc-ajax")
+                                .Transport(transport => transport.Read(read => read.Action("GetFinancialYearListAsDataSource", "Report")))
+                                .Schema(schema => schema.Data("Data").Total("Total"))
+                                .PageSize(100);
+                            })
+                            .HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                    )
+                    @Html.ValidationMessageFor(model => model.FinancialYearId, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divAccountHead">
+                    <label class="mb-2">Budget Type</label>
+                    @(Html.Kendo().DropDownListFor(m => m.AccountHeadId)
+                            .Filter("contains")
+                            .DataTextField("BudgetTypeName")
+                            .DataValueField("BudgetTypeId")
+                            .OptionLabel("-- Select --")
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Type("aspnetmvc-ajax")
+                                .Transport(transport => transport.Read(read => read.Action("GetBudgetTypeMasterAsDataSource", "Budget")))
+                                .Schema(schema => schema.Data("Data").Total("Total"))
+                                .PageSize(100);
+                            })
+                            .HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                    )
+                    @Html.ValidationMessageFor(model => model.AccountHeadId, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divDepartment">
+                    <label id="lblDepartment" class="required font-weight-bold mb-2">Department</label>
+                    @(Html.Kendo().DropDownListFor(m => m.DepartmentId)
+                            .Filter("contains")
+                            .DataTextField("Division")
+                            .DataValueField("DivisionId")
+                            .OptionLabel("-- Select --")
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Type("aspnetmvc-ajax")
+                                .Transport(transport => transport.Read(read => read.Action("GetDivisionListAsDataSource", "Common")))
+                                .Schema(schema => schema.Data("Data").Total("Total"))
+                                .PageSize(100);
+                            })
+                            .HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                    )
+                    @Html.ValidationMessageFor(model => model.DepartmentId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mx-0 mt-3 col-md-3 pl-0 pr-0">
+                <div class="col-6 pl-0">
+                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel w-100" />
+                </div>
+                <div class="col-6 pl-0">
+                    <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit w-100" />
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        var _reportDataTypeId = $("input:radio[name='ReportDataTypeId']:checked").val();
+        ClearValues(_reportDataTypeId);
+        if (_reportDataTypeId == '@((int)ReportFilterType.Normal)') {
+            $("#divDepartment").show();
+            $("#divAccountHead").hide();
+            $("#lblDepartment").attr("class", "font-weight-bold mb-2");
+        }
+        else if (_reportDataTypeId == '@((int)ReportFilterType.Group)') {
+            $("#divAccountHead").show();
+             $("#divDepartment").hide();
+        }
+        else if (_reportDataTypeId == '@((int)ReportFilterType.All)') {
+            $("#divAccountHead").hide();
+             $("#divDepartment").show();
+        }
+        else {
+            $("#divAccountHead").hide();
+             $("#divDepartment").show();
+        }
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+     $("input:radio[name='ReportDataTypeId']").change(function () {
+         ClearValues(this.value);
+         $("#lblDepartment").attr("class", "required font-weight-bold mb-2");
+         if (this.checked && this.value == '@((int)ReportFilterType.Normal)') {
+             $("#divDepartment").show();
+             $("#divAccountHead").hide();
+             $("#lblDepartment").attr("class", "font-weight-bold mb-2");
+        }
+         else if (this.checked && this.value == '@((int)ReportFilterType.Group)') {
+             $("#divAccountHead").show();
+             $("#divDepartment").hide();
+        }
+             else if (this.checked && this.value == '@((int)ReportFilterType.All)') {
+             $("#divDepartment").show();
+             $("#divAccountHead").hide();
+        }
+         else {
+             $("#divAccountHead").hide();
+             $("#divDepartment").show();
+        }
+    })
+
+    function ClearValues(reportDataTypeId) {
+        var _reportDataTypeId = reportDataTypeId;
+        if (reportDataTypeId > 0) {
+            if (_reportDataTypeId == '@((int)ReportFilterType.Group)') {
+                $("#DepartmentId").data("kendoDropDownList").value('');
+            } else { $("#AccountHeadId").data("kendoDropDownList").value('');}
+        }
+    }
+    
+    function FnCategory() {
+        return { CategoryId: parseInt(5) };
+    }
+
+    $("#btnSave").click(function () {
+        var _FinancialYear = $("#FinancialYearId").data("kendoDropDownList").value();
+        var _DepartmentId = $("#DepartmentId").data("kendoDropDownList").value();
+        var _accountHeadId = $("#AccountHeadId").data("kendoDropDownList").value();
+         var _reportDataTypeId = $("input:radio[name='ReportDataTypeId']:checked").val();
+        if ( _reportDataTypeId == '@((int)ReportFilterType.All)') {
+
+            if (_DepartmentId == "" || _DepartmentId == null || _DepartmentId == undefined || _DepartmentId == "0") {
+                Common.DisplayError("Deaprtment is required.");
+                return false;
+            }           
+        } 
+
+        $("#DepartmentName").val($("#DepartmentId").data("kendoDropDownList").text());
+
+        if (_reportDataTypeId == '@((int)ReportFilterType.Group)') {
+            if (_accountHeadId == "" || _accountHeadId == null || _accountHeadId == undefined || _accountHeadId == "0") {
+                Common.DisplayError("Budget Type is required.");
+                return false;
+            }
+            $("#AccountHeadName").val($("#AccountHeadId").data("kendoDropDownList").text());
+        } else { $("#AccountHeadId").data("kendoDropDownList").value(''); }
+
+        if (_FinancialYear == "" || _FinancialYear == null || _FinancialYear == undefined || _FinancialYear == "0") {
+            Common.DisplayError("Financial year is required.");
+            return false;
+        }
+        $("#FinancialYearCode").val($("#FinancialYearId").data("kendoDropDownList").text());
+
+
+        $("#BudgetForm").submit();
+    })
+
+</script>

@@ -1,0 +1,171 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Demand Draft";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    var culture = System.Threading.Thread.CurrentThread.CurrentCulture.ToString();
+}
+
+<style>
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+    .col-md-3.col-20{
+        width:20% !important;
+        flex:20% !important;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<form id="ReceiptForm" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2">Manage Receipt (Demand Draft)</h1>                
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 " data-bind="value: _vvm.ChallanVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 pl-0 pr-0 pb-3 bdr-btm-green">
+        <div class="row">
+            <div class="col-md-3 col-20">
+                <label>Challan No.</label>
+                <input id="ChallanNo" type="number" min="100000000" max="999999999999" class="form-control rounded-0 mb-1" data-bind="value: _vvm.ChallanVM().ChallanId">
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Start Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="StartDate" onchange="this.focus()" onkeydown="event.preventDefault()"
+                           class="form-control full-width rounded-0" data-bind="kendoDatePicker:{ value: _vvm.ChallanVM().StartDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3 col-20">
+                <label>End Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="EndDate" onchange="this.focus()" onkeydown="event.preventDefault()"
+                           class="form-control full-width rounded-0" data-bind="kendoDatePicker:{ value: _vvm.ChallanVM().EndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-20">
+                <label class="">Bank Name</label>
+                <div class="" data-bind="value: _vvm.ChallanVM().BankId">
+                    <input id="BankDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.ChallanVM().BankId" />
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-20">
+                <label class="full-width" style="visibility:hidden;"> Search Button</label>
+                <input type="button" value="Search" class="btn btn-success btn-sm btn-submit" data-bind="click: _vvm.SearchDemandDraftKendoGrid" id="btn-search-grid" style="width:49%; float:right;" />
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-12 pl-0 pr-0">
+        <div class="row m-0">
+            <div class="col-md-12 pl-0 pr-0 k-content">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.DemandDraftViewModel>()
+                        .Name("ReceiptKendoGrid")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(e => e.ChallanId).Title("Challan No").Width(130);
+                            columns.Bound(e => e.Department).Title("Department").Width(130);
+                            columns.Bound(e => e.DepositeDate).Title("Deposit").Width(130).Format("{0:dd-MMM-yyyy}");//.ClientTemplate("#= kendo.toString(DepositeDate=='01/01/0001'?'':DepositeDate, \"dd-MMM-yyyy\") #");
+                            columns.Bound(e => e.ClearanceDate).Title("Clearence").Width(130).Format("{0:dd-MMM-yyyy}");
+                            columns.Bound(e => e.EntryDate).Title("Entry Date").Width(130).Format("{0:dd-MMM-yyyy}");
+                            columns.Bound(e => e.DemandDraftNo).Title("DD No").Width(130);
+                            columns.Bound(e => e.BankName).Title("Bank Name").Width(250);
+                            columns.Bound(e => e.ChallanAmount).Title("Amount(₹)").Width(130).Format("{0:n}").HtmlAttributes(new { style = "text-align:right; " });
+                            columns.Bound(e => e.PaymentMode).Title("Pay Mode").Width(130);
+                            columns.Bound(e => e.DDStatus).Title("DD Status").Width(130);
+                            columns.Bound(e => e.IsDDActive).Title("Receipt Status").Width(110).ClientTemplate("#if(IsDDActive){#<span>Active</span>#}else{#<span>Pending</span>#}#");
+                            columns.Bound(e => e.FinancialYear).Title("Fin Year").Width(120);
+                            //columns.Bound(e => e.IsReceiptActive).Title("Action").Width(110).ClientTemplate("#if(IsReceiptActive){#<a href=''>View</a>#}#").Width(110).Filterable(false);
+                            //columns.Bound(e => e.IsReceiptActive).Title("Action").Width(110).ClientTemplate("#if(IsReceiptActive){#<a href='/Receipt/History/${ReceiptIncomeId}'>View</a>#}#").Width(110).Filterable(false);
+                        })
+                        .Sortable().AutoBind(true)
+                        .Pageable(pageable =>
+                        {
+                            pageable.Refresh(true);
+                            pageable.PageSizes(new[] { 10, 50, 100, 500 });
+                            pageable.Input(true).ButtonCount(5);
+                        })
+                        .Scrollable().Filterable()
+                        .Events(e => e.DataBinding("ReceiptGridDataBindingEvent").DataBound("AutoFitColumnDataBoundEvent"))
+                        .DataSource(dataSource =>
+                        {
+                            dataSource.Ajax().ServerOperation(true)
+                                    .Read(read => read.Action("GeChequeDemandDrafttReceiptAsDataSource", "Receipt").Data("FilterSearchParameter"))
+                                    .Model(m => m.Id(n => n.Id))
+                                    .PageSize(10);
+                        })
+                        .Resizable(resize => resize.Columns(true))
+                        .Excel(excel => excel.FileName("DemandDraftList.xlsx").AllPages(true).Filterable(true))
+                        .ToolBar(toolsExcel => toolsExcel.Excel())
+                )
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<script src="~/Scripts/Custom/Receipt/DemandDraftKOVM.js"></script>
+
+<script type="text/javascript">
+     kendo.culture("@culture");
+    var _vvm = new DemandDraftVVM();
+    ko.applyBindings(_vvm, document.getElementById('ReceiptForm'));
+    $("#ReceiptForm").validationEngine('attach');
+
+    _vvm.InitializeDemandDraftPage();
+    
+
+    function AutoFitColumnDataBoundEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+
+    function ReceiptGridDataBindingEvent(e) {
+        //if (e.items.length > 0) { $('#div-receipt-search-grid').show(); }
+        //else { $('#div-receipt-search-grid').css("display", "none"); }
+    }
+
+    //function FilterSearchParameter() {
+    //    return ko.toJS(self.ReceiptVM);
+    //}
+
+    function FilterSearchParameter() {
+        return {
+            ChallanId: _vvm.ChallanVM().ChallanId(),
+            StartDate: _vvm.ChallanVM().StartDate(),
+            EndDate: _vvm.ChallanVM().EndDate(),
+            BankId: _vvm.ChallanVM().BankId(),
+            FinancialYear: _vvm.ChallanVM().FinancialYear()
+        };
+    }
+
+</script>
+
+

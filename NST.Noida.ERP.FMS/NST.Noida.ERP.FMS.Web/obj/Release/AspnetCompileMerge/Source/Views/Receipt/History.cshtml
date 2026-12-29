@@ -1,0 +1,345 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReceiptChallanViewModel
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+
+@{
+    ViewBag.Title = "Receipt History";
+
+    ISessionProvider iSession = new SessionProvider();
+    var _userinfo = iSession.SessionCurrentUserDetail;
+}
+
+<style>
+    .shift_left {
+        margin-left: -11%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .moveRight {
+        margin-left: 3.5%;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+
+    .tdwidth {
+        width: 10%;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    h2.sub-title {
+        font-size: 1rem !important;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<form id="ReceiptForm" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green page-title d-block">
+        <div class="row m-0">
+            <div class="col-md-6 pl-0">
+                <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0 pr-0">Challan Receipt Voucher</h1>
+            </div>
+            <div class="col-md-6 pr-0 text-right">
+                <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0 pr-0">  Challan No [ @Model.ChallanId ]</h1>
+            </div>
+        </div>
+        
+    </div>
+    <div class="col-12 p-0">
+        <div class="row ml-0 mr-0 bdr-btm-green"> 
+            <div class="page-title d-block">
+                <h2 class="blue sub-title di-blck text-uppercase pt-2">APPLICANT DETAILS</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label>Challan No.</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.ChallanId" readonly>
+            </div>
+            <div class="col-md-3">
+                <label>Registration Id</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.RegistrationId" readonly>
+            </div>
+            <div class="col-md-3">
+                <label class="">Department</label>
+                <div class="validate[required]">
+                    <input class="form-control full-width rounded-0 setWidth" value="@Model.Department" readonly>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">Division</label>
+                <div class="validate[required]">
+                    <input class="form-control full-width rounded-0 setWidth" value="@Model.Division" readonly>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Sector</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.Sector" readonly>
+            </div>
+            <div class="col-md-3">
+                <label>Block</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.Block" readonly>
+            </div>
+            <div class="col-md-3">
+                <label>Plot No.</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.PlotNo" readonly>
+            </div>
+            <div class="col-md-3">
+                <label>PAN No.</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.PAN" readonly>
+            </div>
+            <div class="col-md-6">
+                <label>Applicant Name</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.Applicant" readonly>
+            </div>
+            <div class="col-md-6">
+                <label>Address</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.Address" readonly>
+            </div>
+            <div class="col-md-3">
+                <label>Mobile No.</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.MobileNo" readonly>
+            </div>
+            <div class="col-md-3">
+                <label>Email Id</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.Email" readonly>
+            </div>
+            <div class="col-md-3">
+                <label>GST No.</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.GSTNo" readonly>
+            </div>
+            <div class="col-md-3">
+                <label>Challan Date</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.ChallanDate.Value.ToShortDateString()" readonly>
+            </div>
+            <div class="col-md-6">
+                <label>Depositor</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.Depositor" readonly>
+            </div>
+            @{
+                if (Model.DepartmentId == 94)
+                {
+                    <div class="col-md-3">
+                        <label>Consumer No.</label>
+                        <input type="text" class="form-control rounded-0 mb-1" value="@Model.ConsumerNumber" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Connection Type</label>
+                        <input type="text" class="form-control rounded-0 mb-1" value="@Model.ConnectionType" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Bill Period</label>
+                        <input type="text" class="form-control rounded-0 mb-1" value="@Model.BillPeriod" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Jal Challan Id</label>
+                        <input type="text" class="form-control rounded-0 mb-1" value="@Model.OldChallanId" readonly>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="col-12 p-0 pt-3">
+        <div class="row ml-0 mr-0 bdr-btm-green">
+            <div class="page-title d-block">
+                <h6 class="blue sub-title di-blck text-uppercase pt-2">Receipt Amount Details</h6>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="k-content table-responsive" style="overflow:inherit; overflow-x:auto;">
+                    <table class="custom-grid table  table-bordered table-sm" id="deposit-Challan">
+                        <colgroup>
+                            <col />
+                            <col />
+                        </colgroup>
+                        <thead class="table-primary  small text-white" style="background-color:#006cac">
+                            <tr>
+                                <th>Account Head</th>
+                                <th style="width: 40%;">Receipt Head</th>
+                                <th class="text-right">Debit</th>
+                                <th class="text-right">Credit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.ReceiptTransactionList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="k-group">
+                                            <label type="text" class="form-control rounded-0 mb-1" readonly>@item.AccountHead</label>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="k-group">
+                                            <label type="text" class="form-control rounded-0 mb-1" readonly>@item.ReceiptSubHead</label>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group">
+                                            <label type="text" style="min-height:27px;" class="form-control rounded-0 mb-1 text-right" readonly>@item.DebitAmount</label>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group">
+                                            <label type="text" class="form-control rounded-0 mb-1 text-right" readonly>@item.CreditAmount</label>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row ml-0 mr-0 bdr-btm-green">
+            <div class="page-title d-block">
+                <h2 class="blue sub-title di-blck text-uppercase pt-2">Payment DETAILS</h2>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label>Voucher No. / Receipt Id</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.ReceiptRefId" readonly>
+            </div>
+
+            <div class="col-md-3">
+                <label>Bank Transaction Id</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.ReferenceId" readonly>
+            </div>
+            <div class="col-md-3">
+                <label>Receipt Date</label>
+                <div class="k-content voucherDate">
+                    <input class="full-width pl-1" data-role="datepicker" value="@Model.ReceiptDate.Value.ToShortDateString()" readonly>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Receipt Mode</label>
+                <div class="k-content">
+                    <input id="description" class="form-control full-width rounded-0" value="@Model.Description" readonly>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Bank Name</label>
+                <div class="validate[required]">
+                    <input class="form-control full-width rounded-0 setWidth" value="@Model.BankName" readonly>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">Branch Name</label>
+                <div class="validate[required]">
+                    <input class="form-control full-width rounded-0 setWidth" value="@Model.BranchName" readonly>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">IFSC Code</label>
+                <div class="validate[required]">
+                    <input class="form-control full-width rounded-0 setWidth" value="@Model.IFSCCode" readonly>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">Account No</label>
+                <div class="validate[required]">
+                    <input class="form-control full-width rounded-0 setWidth" value="@Model.AccountNo" readonly>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label>Deposit Date</label>
+                <div class="k-content DepositeDate">
+                    <input class="full-width pl-1" data-role="datepicker" value="@Model.DepositDate.Value.ToShortDateString()" readonly>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Clearance Date</label>
+                <div class="k-content DepositeDate">
+                    <input class="full-width" data-role="datepicker" value="@Model.ClearanceDate.Value.ToShortDateString()" readonly>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label>Total Amount(Rs.)</label>
+                <input type="text" class="form-control rounded-0 mb-1 text-right" value="@Model.TotalAmount" readonly>
+            </div>
+            <div class="col-md-3">
+                <label>Payment Mode</label>
+                <input type="text" class="form-control rounded-0 mb-1" value="@Model.PaymentMode" readonly>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row mt-3 mb-3">
+            <div class="col-12 text-center">
+                <div class="btn-wrap pb-3 mb-3">
+                    <input type="button" value="Back" class="btn btn-custom btn-cancel" onclick="onClick()" />
+
+                    @if (Model.IsReceiptEditable == true)
+                    {
+                        if (_userinfo.UserID == 1613 || _userinfo.UserID == 1241 || _userinfo.UserID == 1373)
+                        {
+                            <input type="button" value="Cancel Receipt" class="btn btn-custom btn-success" onclick="onCancel()" />
+                        }
+                        else
+                        {
+                            if (Model.Description != "Through API")
+                            {
+                                <input type="button" value="Cancel Receipt" class="btn btn-custom btn-success" onclick="onCancel()" />
+                            }
+                        }
+                    }
+                    @{
+                        var vcode = ViewBag.ReceiptIncomeId;
+                        if (vcode != null && vcode > 0)
+                        {
+                            <a class="btn btn-sm btn-submit" href='/Report/DownloadChallanReceiptByChallanId?id=@vcode' style="float: right;">Download Receipt</a>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- inner content wrapper ends here  -->
+
+<script>
+    function onClick() {
+        window.location.href = "@Url.Action("Search", "Receipt")";
+    }
+    function onCancel() {
+        var url = "@Url.Action("CancelReceipt", "Receipt")";
+        var obj = { Id: @Model.ReceiptId };
+        var dataToPost = ko.toJSON(obj);
+        Common.Ajax('POST', url, dataToPost, 'application/json; charset=utf-8', successAccountSaveHandler);
+    }
+    function successAccountSaveHandler(response) {
+        Common.DisplaySuccess('Receipt cancelled successfully. ');
+        setTimeout(function () {
+            window.location.href = "/Receipt/Search";
+        }, 1000);
+    }
+</script>
+
+

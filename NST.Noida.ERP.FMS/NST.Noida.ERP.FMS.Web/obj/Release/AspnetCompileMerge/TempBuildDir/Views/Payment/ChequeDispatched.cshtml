@@ -1,0 +1,333 @@
+﻿
+@{
+    ViewBag.Title = "Dispatched Cheque";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .row{
+        margin:0;
+    }
+    span.form-control{
+        min-height:25px;
+    }
+    .td-dispatched {
+        color: #fff;
+        background-color: #28a745;
+        border: 0.5px solid #f8f9fa !important;
+    }
+
+    .td-not-dispatched {
+        color: #fff;
+        background-color: #dc3545;
+        border: 1px solid #f8f9fa !important;
+    }
+</style>
+<div class="content-area page-spcaing" id="ViewDispatchChequeIssuedForRTGS">
+    <div class="col-12 pl-0 pr-0">
+        <div class="row" style="margin:0;">
+            <div class="col-12 pl-0 pr-0">
+                <div class="d-block bdr-btm-green pb-1  bdr-btm-green">
+                    <h2 class="sub-title d-inline-block text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2 px-0">Dispatched Cheque</h2>
+                    <div class="text-right d-inline-block float-right">
+                        <a data-bind="attr:{'href':'/Report/GetRTGSReport/'+DispatchVM().ID() }" class="btn btn-success btn-sm btn-submit text-uppercase pull-right">Download Payment List</a>
+                        @*<a data-bind="attr:{'href':'/Payment/DownloadNoidaRTGSChequeUsingRDLC/'+DispatchVM().ID() }" class="btn btn-success btn-sm btn-submit text-uppercase pull-right">Noida Cheque</a>
+                        <a data-bind="attr:{'href':'/Payment/DownloadDispatchedChequeUsingRDLC/'+DispatchVM().ID() }" class="btn btn-success btn-sm btn-submit text-uppercase pull-right">Printable Cheque</a>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 pl-0 pr-0">
+        <div class="row" style="margin-left:-15px;margin-right:-15px;">
+            <div class="col-md-3">
+                <label class="">Voucher Number</label>
+                <span readonly type="text" data-bind="text:DispatchVM().VoucherNumber()" class="form-control rounded-0 mb-1 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Lock ID</label>
+                <span readonly data-bind="text:DispatchVM().LockID()" class="form-control rounded-0 mb-1 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Pay Mode</label>
+                <span readonly type="text" data-bind="text:DispatchVM().PayMode()" class="form-control rounded-0 mb-1 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Party Type</label>
+                <span readonly type="text" data-bind="text:DispatchVM().PayForType()" class="form-control rounded-0 mb-1 text-left"></span>
+            </div>
+            <div class="col-md-6" data-bind="css: DispatchVM().PayModeId() == 31 ? 'di-none' : ''">
+                <label class="">Party Name</label>
+                <span readonly id="spn-party-name" type="text" class="form-control rounded-0 mb-1 text-left"></span>
+            </div>
+            <div class="col-md-6" data-bind="css: DispatchVM().PayModeId() == 31 ? 'di-none' : ''">
+                <label class="">Party Address</label>
+                <span readonly id="spn-party-address" type="text" class="form-control rounded-0 mb-1 text-left"></span>
+            </div>
+            <div class="col-md-3" data-bind="css: DispatchVM().PayModeId() == 31 ? 'di-none' : ''">
+                <label class="">Mobile No</label>
+                <span readonly id="spn-party-mobileno" type="text" class="form-control rounded-0 mb-1 text-left"></span>
+            </div>
+            <div class="col-md-3" data-bind="css: DispatchVM().PayModeId() == 31 ? 'di-none' : ''">
+                <label class="">Party Code</label>
+                <span readonly id="spn-party-code" type="text" class="form-control rounded-0 mb-1 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Bank Name</label>
+                <span readonly id="spn-bank-name" type="text" class="form-control rounded-0 mb-1 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Branch Name</label>
+                <span readonly id="spn-branch-name" type="text" class="form-control rounded-0 mb-1 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Bank Branch Code</label>
+                @*<span readonly type="text" data-bind="text: PyVoucherMasterVM().BranchCode()" class="form-control rounded-0 mb-1 text-left"></span>*@
+                <span readonly type="text" data-bind="text: DispatchVM().BankBranchCode()" class="form-control rounded-0 mb-1 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Cheque Number </label>
+                <span readonly data-bind="text:DispatchVM().ChequeNumber(),css:{'pt-4':DispatchVM().ChequeNumber()==undefined}" class="form-control rounded-0 mb-1 text-right"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Cheque Amount </label>
+                <span id="span-total-amount" readonly data-bind="text:DispatchVM().ChequeAmount(),css:{'pt-4':DispatchVM().ChequeAmount()==undefined}" class="form-control rounded-0 mb-1 text-right"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Cheque Date</label>
+                <span readonly data-bind="text:DispatchVM().ChequeDate()!=undefined? moment(DispatchVM().ChequeDate()).format('DD-MMM-YYYY'):DispatchVM().ChequeDate(),css:{'pt-4':DispatchVM().ChequeDate()==undefined}" class="form-control rounded-0 mb-1 text-right"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="">Description</label>
+                <textarea readonly colspan="8" rowspan="8" data-bind="value:DispatchVM().Description" class="form-control rounded-0 mb-1 text-left" style="height:25px;"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 pl-0 pr-0">
+        <div class="row mt-3">
+            <div class="col-md-12 k-content pl-0 pr-0">
+                <div id="ChequeIssueRTGSDispatchGrid" class="custom-grid" data-bind="kendoGrid: {
+                    data: _dispatch.PaymentVoucherVendorMasters,
+                    columns: [
+                        { field:'VoucherNumber()', title: 'Voucher Number'},
+                        { field:'VoucherDate()', title: 'Voucher Date'},
+                        { field:'BankCode()', title: 'Amount', filterable:false},
+                        { field:'BankCode()', title: 'Bank'},
+                        { field:'BranchCode()', title: 'Branch'},
+                        { field:'UniqueTransactionNumber()', title: 'UTR No.'},
+                        { field:'IsDispatch()', title: 'Status',width: '10%'}
+                    ],
+                    noRecords: { template: '!No Records Found.' },
+                    rowTemplate: 'PaymentVoucherTmpl',
+                    useKOTemplates: true ,
+                    scrollable: true,
+                    filterable: true,
+                    sortable: true
+                    }"></div>
+            </div>
+        </div>
+        <div class="row mt-3 mb-4">
+            <div class="col-12 text-center">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _dispatch.CancelData" />
+                <input type="submit" value="Update" class="btn btn-custom btn-submit text-uppercase ml-2" data-bind="click: _dispatch.UpdateData, visible: IsDispatchVal() == true" />
+                <input type="button" value="Print" class="btn btn-custom btn-submit text-uppercase ml-2" onclick="DisplayCheque()" />
+            </div>
+        </div>
+    </div>
+
+    <div id="divPrintPartyCheque" style="min-height:250px;">
+        <div class="col-md-12" id="divChequeContent" style="margin:0;padding:0;">
+            <table style="width:100%; font-family:Arial;font-size:12px;">
+                <tr style="height: 36px;margin-top:12px;">
+                    <td colspan="10" style="text-align:center;margin-top:12px;"><b><span style="padding-left:20px;">A/c Payable</span></b></td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10" style="text-align:right;"><b><span style="padding-right:40px;">@DateTime.Now.ToString("dd-MMM-yyyy")</span></b></td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10">
+                        <label style="font:bold;"> <span class="spn-bearer" style="font:bold;text-transform:uppercase"><b>YOUR SELF (FOR RTGS LIST ENCLOSE)******</b></span></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10" style="padding-left:70px;word-wrap:normal;">
+                        <label><b>&nbsp;&nbsp;<span class="span-amount-in-word" style="font:bold;text-transform:uppercase">TWO CRORE FIFTY LACS ONLY</span></b></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10" style="text-align:right;">
+                        <b><label class="lbl-amount" style="padding-right:35px;">Rs: 25000000.00</label></b>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10">
+                        <label style="display:none;"><b>&nbsp;&nbsp;&nbsp;<span class="span-account-no">12345678901</span></b></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    @*<td colspan="4" style="font:bold;text-transform:uppercase;text-align:right;width:30%;">
+                        <label style="padding-right:0px;"><b>Central Account</b></label>
+                    </td>*@
+                    <td colspan="10" style="font:bold;text-transform:uppercase;text-align:right;width:100%;">
+                        <label class="lbl-nda" style="margin-left:0px; padding-right:35px;"><b>New Okhla Industrial Development Authority</b></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="5" style="width:50%;"></td>
+                    <td colspan="5" style="font:bold;text-transform:uppercase;width:50%;">
+                        <label class="lbl-cfao" style="float:left;padding-left:100px;"><b>cfao</b></label>
+                        <label class="lbl-fc" style="float:right;padding-right:80px;"><b>fc</b></label>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="col-md-12" style="text-align: center;margin:10px 0 0 0;padding:0;border-top:1px solid #808080">
+            <button type="submit" id="btnPrintDiv" class="k-button" data-dismiss="modal" onclick="PrintChequeContentDiv();" style="min-width:100px;margin-top:8px;border-radius:0;text-transform:uppercase;">Print</button>
+        </div>
+    </div>
+</div>
+
+
+
+<script id="PaymentVoucherTmpl" type="text/html">
+    <tr class="header">
+        <td>
+            <span data-bind="text: VoucherNumber()"></span>
+        </td>
+        <td>
+            <span data-bind="text: VoucherDate()!=undefined? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>
+        </td>
+        <td>
+            <span data-bind="text:_dispatch.calculateAmount(PaymentVoucherVendorDetails())"></span>
+        </td>
+        <td>
+            <span data-bind="text: BankMaster.bankName()"></span>
+        </td>
+        <td>
+            <span data-bind="text: BranchMaster.branchName()"></span>
+        </td>
+        <td>
+            <span data-bind="text: UniqueTransactionNumber(), visible:IsDispatch()==false"></span>
+            <input type="text" data-bind="value: UniqueTransactionNumber, visible:IsDispatch()==true" />
+        </td>
+        <td data-bind="css:IsDispatch()==true ? 'td-dispatched' : 'td-not-dispatched'">
+            <span data-bind="if: IsDispatch()==true"><span class="">Dispatched</span></span>
+            <span data-bind="if: IsDispatch()==false"><span class="">Not Dispatched</span></span>
+        </td>
+    </tr>
+</script>
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/ChequeDispatchKOVM.js"></script>
+<script type="text/javascript">
+    var lockId = '@ViewBag.Id' != '' ? '@ViewBag.Id' : '';
+    var _dispatch = new ChequeIssueRTGSDispatch();
+    ko.applyBindings(_dispatch, document.getElementById('ViewDispatchChequeIssuedForRTGS'));
+    _dispatch.GetChequeIssueRTGSDispatch(lockId);
+
+    $(document).ready(function () {
+        $('#divPrintPartyCheque').kendoWindow({
+            modal: true,
+            title: "Cheque Print",
+            visible: false,
+            position: {
+                top: 60, // or "100px"
+                left: "30%"
+            },
+            width: "768"
+        });
+    })
+    
+    
+    function DisplayCheque() {
+        //alert(lockId);
+        $.ajax({
+            url: '/Report/PrintPartyCheque',
+            type: 'POST',
+            dataType: 'json',
+            data: { id: lockId },
+            success: function (result) {
+                if (result != null) {
+                    //result[result.length - 1]
+                    //$('.span-amount-in-word').html(result[result.length - 1].AmountInWords);
+                    //$('.lbl-amount').html("Rs: " + $('#span-total-amount').html());
+                    var ta = result[result.length - 1].TotalAmount;
+                    $('.span-amount-in-word').html(result[result.length - 1].TotalAmountInWords + " ONLY");
+                    //$('.lbl-amount').html(" *****" + result[result.length - 1].TotalAmount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + ".00");
+                    $('.lbl-amount').html(" *****" + result[result.length - 1].TotalAmount.toLocaleString('en-IN') + ".00");
+                    //$('.span-account-no').html(result[result.length - 1].PartyAccountNumber);
+                    if (ta > 10000000) {
+                        $('.lbl-fc').html("FC");
+                        $('.lbl-cfao').html("CFAO");
+                    }
+                    else {
+                        $('.lbl-fc').html("CFAO");
+                        $('.lbl-cfao').html("AO");
+                    }
+
+                    $("#divPrintPartyCheque").data("kendoWindow").center().open();
+                }
+                else {
+                    alertify.error("Form fee not paid.");
+                }
+            },
+            error: function (ajaxRequest, strError) {
+                var respText = ajaxRequest.responseText;
+                //alert(respText);
+            }
+        });
+
+    }
+
+    function PrintChequeContentDiv() {
+        var contents = document.getElementById("divChequeContent").innerHTML;
+        var frame1 = document.createElement('iframe');
+        frame1.name = "frame1";
+        frame1.style.position = "absolute";
+        document.body.appendChild(frame1);
+        var frameDoc = frame1.contentWindow ? frame1.contentWindow : frame1.contentDocument.document ? frame1.contentDocument.document : frame1.contentDocument;
+        frameDoc.document.open();
+        frameDoc.document.write('<html><head><title></title>');
+        frameDoc.document.write('<style>.spn-bearer{padding-left: 70px;} .span-amount-in-word{padding-left: 40px;}</style>');
+        frameDoc.document.write('</head><body style="width: 768px; height: 350px; transform: rotateZ(-90deg);padding:0px 180px 240px 0px; ">');
+        frameDoc.document.write(contents);
+        frameDoc.document.write('</body></html>');
+        frameDoc.document.close();
+
+        //var cheque = UpdateCheque(contents);
+        setTimeout(function () {
+            window.frames["frame1"].focus();
+            window.frames["frame1"].print();
+            document.body.removeChild(frame1);
+            $("#divPrintPartyCheque").data("kendoWindow").center().close();
+        }, 500);
+
+        return false;
+    }
+
+    function UpdateCheque(cheque) {
+        $.ajax({
+            url: '/Payment/SavePrintedRTGSChequeStatus',
+            type: 'POST',
+            dataType: 'json',
+            data: { ID: lockId },
+            success: function (result) {
+                if (result != null && result.IsChequePrinted == true) {
+                    return true;
+                }
+                else {
+                    //alertify.error("Cheque not saved.");
+                    return false;
+                }
+            },
+            error: function (ajaxRequest, strError) {
+                var respText = ajaxRequest.responseText;
+                //alert(respText);
+                return false;
+            }
+        });
+    }
+</script>

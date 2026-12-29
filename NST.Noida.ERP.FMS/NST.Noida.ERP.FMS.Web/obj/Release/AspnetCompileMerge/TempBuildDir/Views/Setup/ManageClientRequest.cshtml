@@ -1,0 +1,54 @@
+﻿@using Kendo.Mvc.UI;
+@using NST.Noida.ERP.FMS.ViewModel;
+@{
+    ViewBag.Title = "Manage Client Request";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0">
+        <div class="d-block bdr-btm-green pb-1  bdr-btm-green">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 px-0">Manage Client Request</h2>
+            <div class="text-right d-inline-block float-right">
+                @*<a class="btn btn-success btn-sm btn-submit text-uppercase pull-right" href="#">Client Request</a>*@
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-12 mb-3 mt-2 p-0">
+                @(Html.Kendo().Grid<ClientServiceViewModel>()
+                    .Name("gridClientService")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.RegistrationId).Title("RId").Width(120);
+                        columns.Bound(c => c.SectorName).Title("Sector").Width(100);
+                        columns.Bound(c => c.BlockName).Title("Block").Width(100);
+                        columns.Bound(c => c.PlotNo).Title("Plot No").Width(110);
+                        columns.Bound(c => c.Applicant).Title("Applicant");
+                        columns.Bound(c => c.MobileNo).Title("Mobile").Width(110);
+                        columns.Bound(c => c.ServiceName).Title("Service");
+                        columns.Bound(c => c.StatusId).Title("Status").ClientTemplate("#=Status#").Width(100);
+                    })
+                        .Sortable().Filterable().Resizable(resize => resize.Columns(true)).Scrollable()
+                        .Pageable(pageable => pageable.Enabled(true).Refresh(true).PageSizes(new[] { 10, 20, 50, 100 }).ButtonCount(5).Input(true))
+                        .DataSource
+                        (
+                            dataSource => dataSource
+                            .Ajax().ServerOperation(true)
+                            .Model(model => model.Id(p => p.Id))
+                            .Read(read => read.Action("GetClientRequestListAsDataSource", "Setup"))
+                            .Sort(s => s.Add(o => o.Id).Descending())
+                            .PageSize(10)
+                        )
+                )
+            </div>
+        </div>
+    </div>
+</div>
+

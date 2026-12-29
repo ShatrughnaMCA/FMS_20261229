@@ -1,0 +1,99 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    var userId = ViewBag.ApproverId;
+    var adminId = ViewBag.AdminId;
+}
+
+<!-- inner content wrapper starts here  -->
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0">
+        <div class="page-title d-block">
+            <h1 class="page-title text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Budget & Accounts</h1>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <ul class="tiles">
+            <li>
+                <a href="/Budget/Annual" class="">
+                    <span>Annual Budget</span>
+                    <img src="~/Content/Custom/images/budget-large-icon.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Budget/Summary" class="">
+                    <span>Budget Summary</span>
+                    <img src="~/Content/Custom/images/budget-large-icon.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                @*<a href="/Budget/AllocationGrid" class="">
+                <span>Budget Allocation</span>
+                <img src="~/Content/Custom/images/budget-allocation-icon.png" width="103" height="95" />
+            </a>*@
+                <a href="/Budget/Manage" class="">
+                    <span>Budget Allocation</span>
+                    <img src="~/Content/Custom/images/budget-allocation-icon.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Budget/ManageTransfer" class="">
+                    <span>Budget Transfer</span>
+                    <img src="~/Content/Custom/images/budget-transfericon.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Budget/ManageEstimation" class="">
+                    <span>Budget Estimation</span>
+                    <img src="~/Content/Custom/images/budget-allocation-icon.png" width="103" height="95" />
+                </a>
+            </li>
+            <li id="closureLi" class="">
+                <a href="/Budget/BudgetBalance" class="">
+                    <span>Budget Balance</span>
+                    <img src="~/Content/Custom/images/budget-allocation-icon.png" width="103" height="95" />
+                </a>
+            </li>
+            <li id="closureLi" class="">
+                <a href="/Budget/BudgetClosure" class="">
+                    <span>Budget Closure</span>
+                    <img src="~/Content/Custom/images/budget-allocation-icon.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Budget/ChartOfAccount" class="">
+                    <span>Chart Of Accounts</span>
+                    <img src="~/Content/Custom/images/budget-large-icon.png" width="103" height="95" />
+                </a>
+            </li>
+
+            <li>
+                <a href="/Budget/ManageProposal" class="">
+                    <span>Budget Book</span>
+                    <img src="~/Content/Custom/images/budget-allocation-icon.png" width="103" height="95" />
+                </a>
+            </li>
+            @*<li>
+                <a href="/Budget/PartA" class="">
+                    <span>Budget Part-A</span>
+                    <img src="~/Content/Custom/images/budget-allocation-icon.png" width="103" height="95" />
+                </a>
+            </li>*@
+            <li>
+                <a href="/Budget/ManageAllocation" class="">
+                    <span>Manage Allocation</span>
+                    <img src="~/Content/Custom/images/budget-allocation-icon.png" width="103" height="95" />
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        if ('@userId' != '@adminId') {
+            $("#closureLi").addClass("di-none");
+        }
+    });
+</script>
+<!--inner content wrapper ends here-->

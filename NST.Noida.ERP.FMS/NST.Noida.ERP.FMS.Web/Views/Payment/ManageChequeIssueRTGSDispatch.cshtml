@@ -1,0 +1,84 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    ViewBag.Title = "MANAGE RTGS PAYMENT";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+</style>
+<div class="content-area page-spcaing" id="ChequeIssueRTGSDispatch">
+    <div class="col-12 pl-0 pr-0">
+        <div class="d-block bdr-btm-green pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2 px-0">Manage RTGS Payment</h2>
+            @{
+                if (userinfo.MenuMaster.Where(m => m.MenuId == 211).FirstOrDefault().IsWrite == true)
+                {
+                    <div class="text-right d-inline-block float-right">
+                        @Html.ActionLink("Generate Lock ID", "BankWiseRTGS", "", htmlAttributes: new { @class = "btn btn-success btn-sm btn-submit text-uppercase pull-right" })
+                        @Html.ActionLink("Add/Remove Vouchers", "AddRemoveVouchers", "", htmlAttributes: new { @class = "btn btn-success btn-sm btn-submit text-uppercase pull-right" })
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mb-3">
+        <div class="k-content">
+            @(Html.Kendo().Grid<BankWiseRTGSVM>()
+                    .Name("RTGSGrid")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.VoucherNumber).Width(180).Title("Voucher Number");
+                        columns.Bound(c => c.LockID).Width(120).Title("Lock Id");
+                        columns.Bound(c => c.ChequeNumber).Width(150).Title("Cheque No");
+                        columns.Bound(c => c.ChequeAmount).Width(150).Title("Amount (Rs.)").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" });
+                        columns.Bound(c => c.ChequeDate).Width(150).Title("Cheque Date").ClientTemplate("#= kendo.toString(ChequeDate==null?'':ChequeDate, \"dd-MMM-yyyy\") #");
+                        //columns.Bound(c => c.PaymentVoucherVendorMasters[0].BankMaster.bankName).Width(150).Title("Bank");
+                        columns.Bound(c => c.BranchMaster.Bank_BranchCode).Width(150).Title("Bank Code");
+                        columns.Bound(c => c.IsDispatch).Width(120).Sortable(false).Title("Status").ClientTemplate("#if(IsDispatch){#<span class='badge badge-success'>Dispatched</span>#}else{#<span class='badge badge-danger'>Not Dispatched</span>#}#");
+                        columns.Bound(c => c.ID).Width(80).Title("Action").Filterable(false).Sortable(false)
+                        .ClientTemplate("#if(IsDispatch == false){#<a href='/Payment/ViewChequeIssueRTGSDispatch?Id= #=ID#'><i class='fa fa-eye'></i></a> |  <a href='/Payment/DispatchChequeIssuedForRTGS?Id= #=ID#'><i class='fa fa-edit'></i></a>#}else{#<a href='/Payment/ViewChequeIssueRTGSDispatch?Id= #=ID#'><i class='fa fa-eye'></i></a>#}#");                 
+                    })
+                    .HtmlAttributes(new { style = "height: auto;" })
+                    .Scrollable().Sortable().Filterable()
+                    .Pageable(pageable =>
+                    {
+                        pageable.Refresh(true);
+                        pageable.PageSizes(new[] { 5, 10, 20, 50, 100 });
+                        pageable.PreviousNext(true);
+                        pageable.ButtonCount(5);
+                        pageable.Input(true);
+                        pageable.Numeric(true);
+                    })
+                    .DataSource(source =>
+                    {
+                        source.Custom()
+                        .ServerFiltering(true).ServerPaging(true).PageSize(10)
+                        .Type("aspnetmvc-ajax")
+                        .Transport(transport => { transport.Read(read => read.Action("GetChequeIssueRTGSDispatch", "Payment")); })
+                        .Schema(schema => { schema.Data("Data").Total("Total"); })
+                        .Sort(s => s.Add(x => x.ID).Descending());
+                    })
+                    //.Events(e=>e.DataBound("GridDataBoundEvent"))
+            )
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/BankWiseRTGS.js"></script>
+<script type="text/javascript">
+    var bankWiseRTGSKOVM = new BankWiseRTGSKOVM();
+    ko.applyBindings(bankWiseRTGSKOVM, document.getElementById('ChequeIssueRTGSDispatch'));
+    //bankWiseRTGSKOVM.GetChequeIssueRTGSDispatch();
+
+
+</script>

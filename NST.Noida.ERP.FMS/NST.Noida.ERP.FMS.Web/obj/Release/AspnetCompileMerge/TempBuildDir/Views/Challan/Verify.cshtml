@@ -1,0 +1,143 @@
+﻿
+@{
+    ViewBag.Title = "Verify Challan";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    
+
+    /*@@media all {
+        .watermark {
+            display: none;
+            background-image: url(/Content/Custom/images/logo.png);
+            float: right;
+            opacity: 0.3;
+        }
+
+        .pagebreak {
+            display: none;
+        }
+    }*/
+
+/*@@media print {
+  .watermark {
+    display: block;
+  }
+
+  .pagebreak {
+    display: block;
+    page-break-after: always;
+  }
+}*/
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-6 pl-0 d-block" style="max-width:55%;flex:55% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Verify Challan</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Challan No</label>
+                        <input id="ChallanNo" type="text" pattern="\d*" class="form-control rounded-0 setWidth text-right" maxlength="10" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 pr-0 text-right" style="max-width: 15%;flex:15%;">
+                <input id="btn-verify-challan" type="button" class="btn btn-success text-uppercase btn-sm mt-1" value="Verify challan" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 bdr-btm-green" style="">
+        <div class="row">
+            <div class="col-md-8" style="max-height:450px;overflow-y:auto">
+                <div id="challan-content" style="border:1px solid black;"></div>
+            </div>
+            <div class="col-md-4">
+                <ul class="mt-3">
+                    <li>
+                        <label style="font-size:medium;font-weight:800;padding-left:3px;">Deposit Date:-</label>&nbsp;&nbsp;
+                        <label id="lbl-deposit-date" style="font-size:medium;font-weight:800;"></label>
+                    </li>
+                    <li>
+                        <label style="font-size:medium;font-weight:800;padding-left:3px;">Clearance Date:-</label>&nbsp;&nbsp;
+                        <label id="lbl-clearance-date" style="font-size:medium;font-weight:800;"></label>
+                    </li>
+                    <li>
+                        <label style="font-size:medium;font-weight:800;padding-left:3px;">Status:-</label>&nbsp;
+                        <label id="lbl-status" style="font-size:medium;font-weight:800;"></label>
+                    </li>
+
+                </ul>
+                <div class="d-block">
+                    <label style="font-size:medium;font-weight:800;">Note: This challan verfication used as approval by the NOIDA employee liable to infringe the law and working process.</label>
+                </div>
+                <div class="d-block float-right">
+                    <input id="btn-cancel" type="button" class="btn btn-danger btn-sm text-uppercase" style="min-width:120px;margin-right:4px;" value="Cancel" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    @*<div class="watermark"></div>*@
+</div>
+
+
+<script src="~/Scripts/Custom/common.js"></script>
+<script>
+    //$('img.watermark').watermark({
+    //      text: 'GOOGLE.COM',
+    //      textWidth: 100
+    //});
+
+
+
+    $("#btn-cancel").click(function () {
+        $('#ChallanNo').val('')
+        $('#challan-content').html('');
+        $('#lbl-deposit-date').html('');
+        $('#lbl-clearance-date').html('');
+        $('#lbl-status').html('');
+    });
+    $("#btn-verify-challan").click(function () {
+        Common.Ajax('GET', '/Challan/VerifyChallanAndReceipt', { ChallanNo: $('#ChallanNo').val() }, 'json', ChallanSuccessResponse);
+    });
+
+    function ChallanSuccessResponse(response) {
+        if (response.HtmlContent != null) {
+            $('#challan-content').html(response.HtmlContent);
+            //$('#authorityChallan').addClass("watermark");
+            $('#lbl-status').html(response.ReturnType);
+            if (response.DepositDate != null && response.DepositDate != "" && response.DepositDate != undefined) {
+                var depositdate = new Date(parseInt(response.DepositDate.substr(6)));
+                $('#lbl-deposit-date').html(depositdate.getDate() + "-" + (depositdate.getMonth()+1) + "-" + depositdate.getFullYear());
+            }
+            else {
+                $('#lbl-deposit-date').html('');
+            }
+
+            if (response.ClearanceDate != null && response.ClearanceDate != "" && response.ClearanceDate != undefined){
+                var clearancedate = new Date(parseInt(response.ClearanceDate.substr(6)));
+                //$('#lbl-clearance-date').html(clearancedate);
+                $('#lbl-clearance-date').html(clearancedate.getDate() + "-" + (clearancedate.getMonth()+1) + "-" + clearancedate.getFullYear());
+            }
+            else {
+                $('#lbl-clearance-date').html('');
+            }
+           
+        }
+        else {
+            $('#challan-content').html('');
+            $('#lbl-deposit-date').html('');
+            $('#lbl-clearance-date').html('');
+            $('#lbl-status').html(response.ReturnType);
+            alertify.error("Challan does not exist");
+        }
+    }
+</script>

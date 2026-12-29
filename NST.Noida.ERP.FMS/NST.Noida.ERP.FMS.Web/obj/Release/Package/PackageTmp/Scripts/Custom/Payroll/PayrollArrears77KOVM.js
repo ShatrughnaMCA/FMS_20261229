@@ -1,0 +1,364 @@
+﻿var PayrollSaveData = function () {
+    var self = this;
+    self.EmployeeId = ko.observable();
+    //self.StartDate = ko.observable();
+    self.EndDate = ko.observable();
+    self.ReferenceNum = ko.observable();
+    self.ReferenceDate = ko.observable();
+}
+
+var PayrollBasics = function () {
+    var self = this;
+    self.BasicId = ko.observable();
+    self.EmployeeId = ko.observable();
+    self.PayDateValue = ko.observable();
+    self.BasicPayDr = ko.observable();
+
+    self.BasicPayDu = ko.observable();
+    self.IsActive = ko.observable(true);
+    self.ReferenceNum = ko.observable();
+}
+
+//Added on 17 May 2019
+var EmployeeIncomeTax = function () {
+    var self = this;
+    self.EmployeeId = ko.observable();
+    self.EmpIncomeTax = ko.observable();
+}
+
+var PayrollArrearsFunVM = function () {
+    var self = this;
+
+    self.PayrollGridDataVM = ko.observableArray([]);
+    self.OldPayrollGridDataVM = ko.observableArray([]);
+    self.EmployeeName = ko.observable();
+    self.EmployeeDepartment = ko.observable();
+    self.EmployeeDesignation = ko.observable();
+    self.EmployeePanNo = ko.observable();
+    self.PayrollSaveDataVM = ko.observable(new PayrollSaveData());
+    self.EmployeeDropDown = ko.observableArray([]);
+
+    self.EmpIncomeTaxVM = ko.observable(new EmployeeIncomeTax());
+
+    self.BasicsPayrollVM = ko.observableArray([new PayrollBasics(null)]);
+    self.DeltedBasicPayrollVM = ko.observableArray([]);
+    self.ViewPayrollButton = ko.observable(true);
+    self.ViewPrintButton = ko.observable(false);
+    self.MaxDateForPayroll = ko.observable();
+    self.RefErenceNumberDuplicate = ko.observable(false);
+
+    self.ReferenceNumberArray = ko.observableArray([]);
+
+    self.PassedForPaymentA = ko.observable();
+
+    self.TBasicPayDr = ko.observable();
+    self.TDAAmountDr = ko.observable();
+    self.TGrossPayDr = ko.observable();
+
+    self.TBasicPayDu = ko.observable();
+    self.TDAAmountDu = ko.observable();
+    self.TGrossPayDu = ko.observable();
+    self.TGrossPayDifference = ko.observable();
+
+    //Employee Data Noida Staff get
+    Common.Ajax('GET', '/Payroll/GetEmployeeDetailsData', {}, 'json', EmployeeGetSuccessHandler);
+    function EmployeeGetSuccessHandler(response) {
+        ko.mapping.fromJS(response, {}, self.EmployeeDropDown);
+    }
+
+    self.addBasics = function () {
+        self.BasicsPayrollVM.push(new PayrollBasics());
+        self.PayrollGridDataVM.removeAll();
+        self.PayrollSaveDataVM().EndDate('');
+    };
+
+    self.isaddBasics = function (index) {
+        //if (self.BasicsPayrollVM().length != 0)
+        //    return false;
+        if (self.BasicsPayrollVM().length == 1 || self.BasicsPayrollVM().length == (index + 1))
+            return true;
+        return false;
+    }
+
+    self.deleteBasics = function (basicPay) {
+        basicPay.IsActive(false);
+        self.DeltedBasicPayrollVM.push(basicPay);
+        self.BasicsPayrollVM.remove(basicPay);
+        self.PayrollGridDataVM.removeAll();
+        self.PayrollSaveDataVM().EndDate('');
+    }
+
+    self.CheckDuplicateRef = function (obj, event) {
+        var RefNum = obj.PayrollSaveDataVM().ReferenceNum();
+        if (RefNum != undefined && RefNum != "") {
+            Common.Ajax('GET', '/Payroll/CheckRefNumDuplicacy77', { ReferenceNum: RefNum.toString() }, 'json', DuplicateRefCheckSuccessHandler);
+            function DuplicateRefCheckSuccessHandler(response) {
+                if (response) {
+                    self.RefErenceNumberDuplicate(true);
+                    Common.DisplayError("* Current Reference No. Already Exists. Choose Another.");
+                }
+                else {
+                    self.RefErenceNumberDuplicate(false);
+                }
+            }
+        }
+    }
+
+    self.GetPayrollData = function () {
+        if ($("#PayrollView").validationEngine('validate', { validateNonVisibleFields: false })) {
+            if (self.RefErenceNumberDuplicate() == false) {
+                //if (self.MaxDateForPayroll() == null || self.PayrollSaveDataVM().EndDate() > self.MaxDateForPayroll()) {
+                    self.BasicsPayrollVM.push.apply(self.BasicsPayrollVM, self.DeltedBasicPayrollVM());
+                    var IsLess = false;
+                    $.each(self.BasicsPayrollVM(), function (index, val) {
+                        val.EmployeeId(self.PayrollSaveDataVM().EmployeeId());
+                        val.ReferenceNum(self.PayrollSaveDataVM().ReferenceNum());
+                        if (val.PayDateValue() == undefined) {
+                            IsLess = true;
+                            return false;
+                        }
+                        if (new Date(val.PayDateValue()) == "Invalid Date") {
+                            val.PayDateValue(new Date(parseInt(val.PayDateValue().replace(/(^.*\()|([+-].*$)/g, ''))));
+
+                        }
+                    });
+
+                    var IsLess = false;
+                    $.each(self.BasicsPayrollVM(), function (index, val) {
+                        if (new Date(val.PayDateValue()) < new Date(2006, 00, 01) || val.PayDateValue() == undefined) {
+                            IsLess = true;
+                            return false;
+                        }
+                    });
+                    if (IsLess == false) {
+                        self.EmpIncomeTaxVM().EmployeeId(self.PayrollSaveDataVM().EmployeeId());
+                        var url = '/Payroll/GetPayrollDetails77Data';
+                        var dataToPost = ko.toJSON({
+                            EmpIncomeTaxVM: self.EmpIncomeTaxVM(),
+                            payrollDataVM: self.PayrollSaveDataVM(),
+                            basicDetailsDataVM: self.BasicsPayrollVM()
+                        });
+
+                        //var dataToPost = ko.toJSON(self.PayrollSaveDataVM());
+                        Common.Ajax('POST', url, dataToPost, 'application/json; charset=utf-8', PayrollDetailsGetVMSuccessHandler);
+                        function PayrollDetailsGetVMSuccessHandler(response) {
+                            if (response.BasicDetailsDataVal.length > 0) {
+                                ko.mapping.fromJS(response.BasicDetailsDataVal, {}, self.BasicsPayrollVM);
+                                self.DeltedBasicPayrollVM.removeAll();
+                            }
+                            if (response.PayrollDetailsVal.length > 0) {
+                                ko.mapping.fromJS(response.PayrollDetailsVal, {}, self.PayrollGridDataVM);
+
+                                Common.DisplaySuccess("Data Loaded Successfully.");
+                                self.ViewPrintButton(true);
+                                Common.Ajax('GET', '/Payroll/GetReferenceNumberForEmployee77', { EmployeeId: parseInt(self.PayrollSaveDataVM().EmployeeId()) }, 'json', ReferenceNumGetSuccessHandler);
+                                function ReferenceNumGetSuccessHandler(response) {
+                                    ko.mapping.fromJS(response, {}, self.ReferenceNumberArray);
+                                }
+                                self.CalculatePayrollData();
+
+                                var totalAmtA = Number(Math.round((Payroll.TGrossPayDifference()), 0).toFixed(2));
+                                var wordsA = self.convertNumberToWords(totalAmtA);
+                                self.PassedForPaymentA(wordsA);
+                            }
+                            else {
+                                Common.DisplaySuccess("No Data Found.");
+                                self.ViewPrintButton(false);
+                            }
+                        }
+                    }
+                    else {
+                        Common.DisplayError("Pay Date Cannot be less than 1st January 2016");
+                    }
+                //}
+                //else {
+                //    Common.DisplayError("Arrear on or before Given 'Arrear Till Date' already Exists.");
+                //}
+            }
+            else {
+                Common.DisplayError("* Current Reference No. Already Exists. Choose Another.");
+            }
+        }
+        else {
+            $("#PayrollView").validationEngine({});
+            self.ViewPrintButton(false);
+        }
+    }
+
+    self.SetEmployeeDetails = function (obj, event) {
+        self.PayrollGridDataVM.removeAll();
+        obj.PayrollSaveDataVM().EmployeeId.subscribe(function (item) {
+            $.each(self.EmployeeDropDown(), function (index, val) {
+                if (val.EMP_ID() == item) {
+                    self.EmployeeName(val.EMP_FULLNAME());
+                    self.EmployeeDepartment(val.DEPT_NAME());
+                    self.EmployeeDesignation(val.DESIGNATION());
+                    self.EmployeePanNo(val.PANNO());
+                    self.EmpIncomeTaxVM().EmpIncomeTax(val.INCOMETAX());
+                    return false;
+                }
+            });
+            if (item != undefined && item != null && item != "" && !isNaN(item)) {
+                $("#RefNumber").val("Noida/Pers/Rev VII Pay/2018/");
+                Common.Ajax('GET', '/Payroll/GetReferenceNumberForEmployee77', { EmployeeId: parseInt(item) }, 'json', ReferenceNumGetSuccessHandler);
+                function ReferenceNumGetSuccessHandler(response) {
+                    ko.mapping.fromJS(response, {}, self.ReferenceNumberArray);
+                    var MaxDate = null;
+                    $.each(self.ReferenceNumberArray(), function (index, val) {
+                        if (MaxDate == null)
+                            MaxDate = val.ReferenceEndDate();
+                        else if (MaxDate < val.ReferenceEndDate())
+                            MaxDate = val.ReferenceEndDate();
+                    });
+                    if (MaxDate != null)
+                        self.MaxDateForPayroll(new Date(parseInt(MaxDate.replace(/(^.*\()|([+-].*$)/g, ''))));
+                    else
+                        self.MaxDateForPayroll(null);
+                }
+            }
+            else
+                self.ClearData();
+        });
+    }
+
+    self.convertNumberToWords = function (amount) {
+        var words = new Array();
+        words[0] = '';
+        words[1] = 'One';
+        words[2] = 'Two';
+        words[3] = 'Three';
+        words[4] = 'Four';
+        words[5] = 'Five';
+        words[6] = 'Six';
+        words[7] = 'Seven';
+        words[8] = 'Eight';
+        words[9] = 'Nine';
+        words[10] = 'Ten';
+        words[11] = 'Eleven';
+        words[12] = 'Twelve';
+        words[13] = 'Thirteen';
+        words[14] = 'Fourteen';
+        words[15] = 'Fifteen';
+        words[16] = 'Sixteen';
+        words[17] = 'Seventeen';
+        words[18] = 'Eighteen';
+        words[19] = 'Nineteen';
+        words[20] = 'Twenty';
+        words[30] = 'Thirty';
+        words[40] = 'Forty';
+        words[50] = 'Fifty';
+        words[60] = 'Sixty';
+        words[70] = 'Seventy';
+        words[80] = 'Eighty';
+        words[90] = 'Ninety';
+        amount = amount.toString();
+        var atemp = amount.split(".");
+        var number = atemp[0].split(",").join("");
+        var n_length = number.length;
+        var words_string = "";
+        if (n_length <= 9) {
+            var n_array = new Array(0, 0, 0, 0, 0, 0, 0, 0, 0);
+            var received_n_array = new Array();
+            for (var i = 0; i < n_length; i++) {
+                received_n_array[i] = number.substr(i, 1);
+            }
+            for (var i = 9 - n_length, j = 0; i < 9; i++ , j++) {
+                n_array[i] = received_n_array[j];
+            }
+            for (var i = 0, j = 1; i < 9; i++ , j++) {
+                if (i == 0 || i == 2 || i == 4 || i == 7) {
+                    if (n_array[i] == 1) {
+                        n_array[j] = 10 + parseInt(n_array[j]);
+                        n_array[i] = 0;
+                    }
+                }
+            }
+            value = "";
+            for (var i = 0; i < 9; i++) {
+                if (i == 0 || i == 2 || i == 4 || i == 7) {
+                    value = n_array[i] * 10;
+                } else {
+                    value = n_array[i];
+                }
+                if (value != 0) {
+                    words_string += words[value] + " ";
+                }
+                if ((i == 1 && value != 0) || (i == 0 && value != 0 && n_array[i + 1] == 0)) {
+                    words_string += "Crores ";
+                }
+                if ((i == 3 && value != 0) || (i == 2 && value != 0 && n_array[i + 1] == 0)) {
+                    words_string += "Lakhs ";
+                }
+                if ((i == 5 && value != 0) || (i == 4 && value != 0 && n_array[i + 1] == 0)) {
+                    words_string += "Thousand ";
+                }
+                if (i == 6 && value != 0 && (n_array[i + 1] != 0 && n_array[i + 2] != 0)) {
+                    words_string += "Hundred and ";
+                } else if (i == 6 && value != 0) {
+                    words_string += "Hundred ";
+                }
+            }
+            words_string = words_string.split("  ").join(" ");
+        }
+        return words_string;
+    }
+
+    self.ClearData = function () {
+        self.PayrollSaveDataVM().EmployeeId('');
+        self.EmployeeName('');
+        self.EmployeeDesignation('');
+        self.EmployeeDepartment('');
+        self.EmployeePanNo('');
+        self.EmpIncomeTaxVM().EmpIncomeTax('');
+        self.PayrollSaveDataVM().EndDate('');
+        self.PayrollSaveDataVM().ReferenceNum('');
+        self.PayrollSaveDataVM().ReferenceDate('');
+        self.PayrollGridDataVM.removeAll();
+        self.ReferenceNumberArray.removeAll();
+        self.TBasicPayDr('');
+        self.TDAAmountDr('');
+        self.TGrossPayDr('');
+        self.TBasicPayDu('');
+        self.TDAAmountDu('');
+        self.TGrossPayDu('');
+        self.TGrossPayDifference('');
+        self.BasicsPayrollVM.removeAll();
+        self.BasicsPayrollVM([new PayrollBasics(null)]);
+        self.ViewPayrollButton(false);
+        self.ViewPrintButton(false);
+    }
+
+    self.CalculatePayrollData = function () {
+        var TBasicDr = 0; var TBasicDu = 0;
+        var TDADr = 0; var TDADu = 0;
+        var TGrossDr = 0; var TGrossDu = 0;
+        var TDifference = 0;
+
+        $.each(self.PayrollGridDataVM(), function (index, val) {
+            if (val.BasicPayDr() != null && val.BasicPayDr() != undefined && val.BasicPayDr() != "")
+                TBasicDr += parseFloat(val.BasicPayDr());
+            if (val.DAAmountDr() != null && val.DAAmountDr() != undefined && val.DAAmountDr() != "")
+                TDADr += parseFloat(val.DAAmountDr());
+            if (val.GrossPayDr() != null && val.GrossPayDr() != undefined && val.GrossPayDr() != "")
+                TGrossDr += parseFloat(val.GrossPayDr());
+            if (val.BasicPayDu() != null && val.BasicPayDu() != undefined && val.BasicPayDu() != "")
+                TBasicDu += parseFloat(val.BasicPayDu());
+            if (val.DAAmountDu() != null && val.DAAmountDu() != undefined && val.DAAmountDu() != "")
+                TDADu += parseFloat(val.DAAmountDu());
+            if (val.GrossPayDu() != null && val.GrossPayDu() != undefined && val.GrossPayDu() != "")
+                TGrossDu += parseFloat(val.GrossPayDu());
+            if (val.GrossPayDifference() != null && val.GrossPayDifference() != undefined && val.GrossPayDifference() != "")
+                TDifference += parseFloat(val.GrossPayDifference());
+        });
+
+
+        self.TBasicPayDr(TBasicDr.toFixed(2));
+        self.TDAAmountDr(TDADr.toFixed(2));
+        self.TGrossPayDr(TGrossDr.toFixed(2));
+
+        self.TBasicPayDu(TBasicDu.toFixed(2));
+        self.TDAAmountDu(TDADu.toFixed(2));
+        self.TGrossPayDu(TGrossDu.toFixed(2));
+        self.TGrossPayDifference(TDifference.toFixed(2));
+    }
+}

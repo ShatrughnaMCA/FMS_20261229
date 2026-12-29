@@ -1,0 +1,207 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "RTGS VOUCHERS LOCK";
+}
+
+<style>
+    .btn {
+        padding: .315rem .75rem !important;
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .col-md-2.col-20 {
+        max-width: 20% !important;
+        flex: 20% !important;
+    }
+    .search-div {
+        border: 1px solid #d0bfbf !important;
+    }
+    td.td-10 {
+        width: 10% !important;
+    }
+
+    td.td-15 {
+        width: 15% !important;
+    }
+
+    td.td-25 {
+        width: 25% !important;
+    }
+</style>
+
+<!-- inner content wrapper starts here  -->
+<form class="content-area page-spcaing" id="VoucherRTGS">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">RTGS Vouchers LOCK</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.PaymentVM().FinancialYearCode"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 pl-0 pr-0 search-div">
+        <div class="row m-0 mb-3">
+            <div class="col-md-2 col-20">
+                <label class="required">Bank Name</label>
+                <div class="validate[required]" data-bind="value: _vvm.PaymentVM().BankId">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _vvm.BankDropdownList, dataTextField   :'bankName', dataValueField  :'bankId', value: _vvm.PaymentVM().BankId, optionLabel : ' -- Select --', filter: 'contains'}" />
+                </div>
+            </div>
+            <div class="col-md-2 col-20">
+                <label class="required">Branch Address</label>
+                <div class="validate[required]" data-bind="value: _vvm.PaymentVM().BranchId">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _vvm.BranchDropdownList, dataTextField   :'branchName', dataValueField  :'branchId', value: _vvm.PaymentVM().BranchId, optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+            <div class="col-md-2 col-20">
+                <label class="required">From Date </label>
+                <div type="hidden" class="validate[required, custom[date]]" data-bind="value: _vvm.PaymentVM().StartDate()">
+                    <div class="k-content" data-provide="datepicker">
+                        <input id="voucherDate" onchange="this.focus()" onkeydown="event.preventDefault()"
+                               class="form-control full-width rounded-0 setWidth" data-bind="kendoDatePicker:{ value: _vvm.PaymentVM().StartDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-20">
+                <label class="required">To Date</label>
+                <div type="hidden" class="validate[required, custom[date]]" data-bind="value: _vvm.PaymentVM().EndDate()">
+                    <div class="k-content" data-provide="datepicker">
+                        <input onchange="this.focus()" id="voucherDate"
+                               class="form-control full-width rounded-0 setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.PaymentVM().EndDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-20 text-right">
+                <label class="full-width" style="visibility:hidden;">Search Button</label>
+                <input type="button" value="Search" class="btn btn-sm btn-success btn-custom btn-submit text-uppercase" data-bind="click:$root.SearchPaymentVouchers" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 pl-0 pr-0">
+        <div class="row  mb-3">
+            <div class="col-12 k-content">
+                <div id="PaymentVouchersKendoGrid" class="custom-grid" data-bind="kendoGrid: {
+                         data: _vvm.PaymentVoucherList,
+                          columns: [
+                                    { field:'VoucherNumber()', title: 'Voucher Number',width: '15%'},
+                                    { field:'VoucherDate()', title: 'PyV Date',width: '10%'},
+                                    { field:'PartyName()', title: 'Party Name',width: '25%'},
+                                    { field:'PartyCode()', title: 'Party Code',width: '10%'},
+                                    { field:'PaidAmount()', title: 'Amount', filterable:false,width: '10%'},
+                                    { field:'BankName()', title: 'Bank Name',width: '15%'},
+                                    { field:'BankCode()', title: 'Bank Code',width: '10%'},
+                                    {title: ' ',width: '5%'}
+                         ],
+                         noRecords: { template: 'No Records Found.'},
+                         rowTemplate: 'PaymentDetailsTmpl',
+                         useKOTemplates: true ,
+                         scrollable: true,
+                         filterable: true,
+                         sortable: true
+                         }"></div>
+
+                <script id="PaymentDetailsTmpl" type="text/html">
+                    <tr class="header">
+                        <td class="td-15 text-center">
+                            <span data-bind="text: VoucherNumber"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: moment(VoucherDate()).format('DD-MM-YYYY')"></span>
+                        </td>
+                        <td class="td-25">
+                            <span data-bind="text: PartyName"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: PartyCode"></span>
+                        </td>
+                        <td class="td-10 text-right">
+                            <span class="spn-amount" data-bind="text: kendo.toString(PaidAmount(),'##,#')"></span>
+                        </td>
+                        <td class="td-15 text-center">
+                            <span data-bind="text: BankName"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: BankCode"></span>
+                        </td>
+                        <td class="td-5 text-center">
+                            <input type="checkbox" data-bind="checked: IsDispatched" />
+                        </td>
+                    </tr>
+                </script>
+            </div>
+        </div>
+        <div class="row mx-0 mt-3 mb-5" data-bind="css: _vvm.IsCurrentFinancialYear() == true ? '' : 'di-none'">
+            <div class="col-12 text-center">
+                <input type="button" value="Back"  class="btn btn-sm btn-success btn-custom btn-cancel text-uppercase" data-bind="click:_vvm.CancelAction"/>
+                <input type="submit" value="Generate Lock" class="btn btn-sm btn-success btn-custom btn-submit text-uppercase" data-bind="click:_vvm.LockPaymentVouchers, enable: _vvm.IsCurrentFinancialYear" />
+            </div>
+        </div>
+    </div>
+</form>
+
+
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/RTGSPaymentKOVM.js"></script>
+<script type="text/javascript">
+
+    //var cd = new Date();
+    //var nd = new Date(cd.setDate(cd.getDate() - 30));
+    //ko.bindingHandlers.kendoDatePicker.options = {
+    //    min: new Date(nd),
+    //    max: new Date()
+    //};
+
+    var _vvm = new RTGSKOVM();
+    ko.applyBindings(_vvm, document.getElementById('VoucherRTGS'));
+
+    _vvm.InitializeRTGSVouchers();
+
+    $(document).ready(function () {
+        //$("#VoucherRTGS").validationEngine('attach');
+        //$('.spn-amount').digits();
+    });
+
+    //$.fn.digits = function () {
+    //    return this.each(function () {
+    //        $(this).text($(this).text().replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,"));
+    //    })
+    //}
+
+    //$("#DDLFinancialYearList").kendoDropDownList({
+    //    dataTextField: "FYYearCode",
+    //    dataValueField: "FYYearCode",
+    //    filter: "contains",
+    //    dataSource: {
+    //        transport: {
+    //            read: {
+    //                type: "GET",
+    //                dataType: "json",
+    //                url: '/Payment/GetFinancialYearList'
+    //            }
+    //        }
+    //    },
+    //    //index: 3,
+    //    change: FinancialYearChangeEvent
+    //});
+    //function FinancialYearChangeEvent(e) {
+    //    //_vvm.SearchPayments();
+    //}
+</script>

@@ -1,0 +1,178 @@
+﻿
+@{
+    ViewBag.Title = "RTGS PAYMENT";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-dropdown, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .col-md-2.col-20 {
+        width: 20% !important;
+        flex: 20% !important;
+        max-width: 20% !important;
+    }
+
+    /*.btn.btn-custom {
+        border-radius: 0;
+        padding: 4px 25px;
+        color: #fff;
+        font-size: .75rem;
+    }*/
+</style>
+<div id="rtgs-content-area" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="page-title d-block  pl-0 pr-0">
+            <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0">Manage RTGS Vouchers [Add/Remove]</h1>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-3 pl-0">
+                <label class="">Lock Id</label>
+                <div class="validate[required]" data-bind="value: ChequeIssueRTGSDispatchVM().ID">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: LockIDDropdownList, dataTextField   :'LockID', dataValueField  :'ID', value: ChequeIssueRTGSDispatchVM().ID, optionLabel : ' -- Select --',filter:'contains'}" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">Voucher Number</label>
+                <span readonly type="text" data-bind="text:ChequeIssueRTGSDispatchVM().VoucherNumber(),css:{'pt-4':ChequeIssueRTGSDispatchVM().ChequeAmount()==undefined}" class="form-control rounded-0 mb-1 pt-1 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Branch Address</label>
+                <span readonly type="text" data-bind="text:ChequeIssueRTGSDispatchVM().BranchMaster().BranchName(),css:{'pt-4':ChequeIssueRTGSDispatchVM().ChequeAmount()==undefined}" class="form-control rounded-0 mb-1 pt-1 text-left"></span>
+            </div>
+            <div class="col-md-3 pr-0">
+                <label class="">Cheque Amount </label>
+                <span readonly data-bind="text:ChequeIssueRTGSDispatchVM().ChequeAmount(),css:{'pt-4':ChequeIssueRTGSDispatchVM().ChequeAmount()==undefined}" class="form-control rounded-0 mb-1 text-right"></span>
+            </div>
+        </div>
+
+        <div class="row mx-0 mt-3 k-content">
+            <div id="ChequeIssueRTGSDispatchGrid" class="custom-grid" data-bind="kendoGrid: {
+                    data: addRemovePaymentVouchersKOVM.ChequeIssueRTGSDispatchVM().PaymentVoucherVendorMasters,
+                    columns: [
+                        { field:'VoucherNumber()', title: 'Voucher Number'},
+                        { field:'VoucherDate()', title: 'Voucher Date'},
+                        { field:'BankCode()', title: 'Bank Name'},
+                        { field:'BranchCode()', title: 'Branch Address'},
+                        { field:'IsDispatch()', title: 'Status',width: '10%'},
+                        {  title: 'Action',width: '7%'}
+                    ],
+                noRecords: {
+                template: 'No Records Found.'
+                },
+                    rowTemplate: 'ChequePaymentVoucherTmpl',
+                    useKOTemplates: true ,
+                    scrollable: true,
+                    filterable: true,
+                    sortable: true
+                    }"></div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0 mt-2">
+            <div class="col-12 p-0">
+                <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-2">Payment Voucher</h2>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3 pl-0 mb-2">
+                <label class="">Payment Voucher</label>
+                <div class="validate[required]" data-bind="value: ChequeIssueRTGSDispatchVM().PaymentId">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: PaymentVoucherDropdownList, dataTextField   :'VoucherNumber', dataValueField  :'VoucherCode', value: ChequeIssueRTGSDispatchVM().PaymentId, optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+        </div>
+        <div class="row m-0 k-content">
+            <div id="PaymentVoucherGrid" class="custom-grid" data-bind="kendoGrid: {
+                    data: addRemovePaymentVouchersKOVM.PaymentVoucherLst,
+                    columns: [
+                        { field:'VoucherNumber()', title: 'Voucher Number'},
+                        { field:'VoucherDate()', title: 'Voucher Date'},
+                        { field:'BankCode()', title: 'Bank Name'},
+                        { field:'BranchCode()', title: 'Branch Address'},
+                        {  title: 'Action',width: '7%'}
+                    ],
+                noRecords: {
+                template: 'No Records Found.'
+                },
+                    rowTemplate: 'PaymentVoucherTmpl',
+                    useKOTemplates: true ,
+                    scrollable: true,
+                    filterable: true,
+                    sortable: true
+                    }"></div>
+        </div>
+
+        <div class="row m-0">
+            <div class="col-12 text-center p-0 mt-3 mb-3">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: addRemovePaymentVouchersKOVM.CancelData" />
+                <input type="button" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: addRemovePaymentVouchersKOVM.SaveData" />
+            </div>
+        </div>
+    </div>
+    
+</div>
+<script id="ChequePaymentVoucherTmpl" type="text/html">
+    <tr class="header">
+        <td>
+            <span data-bind="text: VoucherNumber()"></span>
+        </td>
+        <td>
+            <span data-bind="text: VoucherDate()!=undefined? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>
+        </td>
+        <td>
+            <span data-bind="text: BankMaster.bankName()"></span>
+        </td>
+        <td>
+            <span data-bind="text: BranchMaster.branchName()"></span>
+        </td>
+        <td>
+            <span data-bind="if: IsDispatch()==true"><span class="badge badge-success">Dispatched</span></span>
+            <span data-bind="if: IsDispatch()==false"><span class="badge badge-danger">Not Dispatched</span></span>
+        </td>
+        <td>
+            <span data-bind="if: IsDispatch() == null && LockID() > 0">
+                <span data-bind="click:addRemovePaymentVouchersKOVM.undoVoucher"><i class="fa fa-undo"></i></span>
+            </span>
+            <span data-bind="ifnot: IsDispatch() == null && LockID() > 0 ">
+                <span data-bind="click:addRemovePaymentVouchersKOVM.removeVoucher"><i class="fa fa-trash"></i></span>
+            </span>
+        </td>
+    </tr>
+</script>
+<script id="PaymentVoucherTmpl" type="text/html">
+    <tr class="header">
+        <td>
+            <span data-bind="text: VoucherNumber()"></span>
+        </td>
+        <td>
+            <span data-bind="text: VoucherDate()!=undefined? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>
+        </td>
+        <td>
+            <span data-bind="text: BankMaster.bankName()"></span>
+        </td>
+        <td>
+            <span data-bind="text: BranchMaster.branchName()"></span>
+        </td>
+        <td>
+            <span data-bind="click:addRemovePaymentVouchersKOVM.addVoucher"><i class="fa fa-plus"></i></span>
+        </td>
+    </tr>
+</script>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/ChequeIssueRTGSDispatch.js"></script>
+<script type="text/javascript">
+    var lockId = '@ViewBag.Id' != '' ? '@ViewBag.Id' : '';
+    var addRemovePaymentVouchersKOVM = new AddRemovePaymentVouchers();
+    ko.applyBindings(addRemovePaymentVouchersKOVM, document.getElementById('rtgs-content-area'));
+    //addRemovePaymentVouchersKOVM.ChequeIssueRTGSDispatchVM().ID(parseInt(lockId));
+</script>

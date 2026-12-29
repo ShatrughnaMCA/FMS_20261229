@@ -1,0 +1,222 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.PropertyViewModel
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "General Admin Property";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+<style>
+    #PropertyKendoGridData .k-grid-content{
+        overflow-x: auto !important;
+    }
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+    .btn-custom{
+        padding: 4px 35px !important;
+    }
+    .k-dropdown, .k-dropdown-wrap{
+        border-radius: 0 !important;
+    }
+    .col-md-3.col-20{
+        max-width: 20% !important;
+        flex: 20% !important;
+    }
+    .col-md-6.col-40 {
+        max-width: 40% !important;
+        flex: 40% !important;
+    }
+</style>
+<form id="searchProperty" class="content-area page-spcaing" method="post" action="submit.action">
+
+    <div class="col-12 p-0 mb-3">
+        <div class="row m-0 bdr-btm-green">
+            <div class="col-12 p-0">
+                <div class="page-title d-block">
+                    <h1 class="page-title text-uppercase mb-0 pt-2 pb-2">General Admin Property</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3 col-20">
+                <label>Registration Id</label>
+                @Html.TextBoxFor(model => model.RegistrationId, htmlAttributes: new { @class = "form-control full-width rounded-0 mb-1", @maxlength = "10", style = "" })
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Sector</label>
+                @(Html.Kendo().DropDownListFor(model => model.SectorId)
+                            .DataTextField("Text")
+                            .DataValueField("Id")
+                            .Enable(true)
+                            .AutoBind(false)
+                            .Filter("contains")
+                            .OptionLabel("---select---")
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                .Transport(transport => transport.Read(read => read.Action("GetMasterSearchParameter", "Challan").Data("FilterSectorParameter")))
+                                .Schema(schema => schema.Data("Data").Total("Total"))
+                                .PageSize(100);
+                            })
+                            .HtmlAttributes(new { style = "width:100%; ", @class = "input-disabled" })
+                )
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Block</label>
+                @(Html.Kendo().DropDownListFor(m => m.BlockId)
+                                .Filter("contains")
+                                .DataTextField("Text")
+                                .DataValueField("Id")
+                                .AutoBind(false)
+                                .OptionLabel("---select---")
+                                .DataSource(source =>
+                                {
+                                    source.Custom()
+                                    .ServerFiltering(true)
+                                    .ServerPaging(true)
+                                    .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                    .Transport(transport => transport.Read(read => read.Action("GetMasterSearchParameter", "Challan").Data("FilterBlockParameter")))
+                                    .Schema(schema => schema.Data("Data").Total("Total"))
+                                    .PageSize(100);
+                                })
+                                .HtmlAttributes(new { @class = "input-disabled", style = "width:100%; " })
+                )
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Plot No</label>
+                @Html.TextBoxFor(model => model.PlotNo, htmlAttributes: new { @class = "form-control full-width rounded-0 mb-1", @maxlength = "10", style = "" })
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Mobile No</label>
+                @Html.TextBoxFor(model => model.MobileNo, htmlAttributes: new { @class = "form-control full-width rounded-0 mb-1", @maxlength = "10", style = "" })
+            </div>
+            <div class="col-md-3 col-20">
+                <label>General Category</label>
+                @(Html.Kendo().DropDownListFor(m => m.CategoryId)
+                            .Filter("contains")
+                            .DataTextField("Text")
+                            .DataValueField("Id")
+                            .AutoBind(false)
+                            .OptionLabel("---select---")
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                .Transport(transport => transport.Read(read => read.Action("GetGeneralPropertyCategoryAsDataSource", "Challan")))
+                                .Schema(schema => schema.Data("Data").Total("Total"))
+                                .PageSize(100);
+                            })
+                            .HtmlAttributes(new { @class = "input-disabled rounded-0", style = "width:100%; " })
+                )
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Property Type</label>
+                @(Html.Kendo().DropDownListFor(m => m.PropertyTypeId)
+                            .Filter("contains")
+                            .DataTextField("Text")
+                            .DataValueField("Id")
+                            .AutoBind(false)
+                            .OptionLabel("---select---")
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                .Transport(transport => transport.Read(read => read.Action("GetAllPropertyTypes", "Challan")))
+                                .Schema(schema => schema.Data("Data").Total("Total"))
+                                .PageSize(100);
+                            })
+                            .CascadeFrom("CategoryId")
+                            .CascadeFromField("RefId")
+                            .HtmlAttributes(new { @class = "input-disabled rounded-0", style = "width:100%; " })
+                )
+            </div>
+            <div class="col-md-6 col-40">
+                <label>Allottee Name</label>
+                @Html.TextBoxFor(model => model.PartyName, htmlAttributes: new { @class = "form-control full-width rounded-0 mb-1", @maxlength = "50", style = "" })
+            </div>
+            <div class="col-md-3 col-20  text-right btn-wrap p-0">
+                <label class="full-width" style="visibility:hidden;">Search Button</label>
+                <input type="button" value="SEARCH" class="btn btn-sm btn-success  btn-custom btn-submit" id="btnSearch" />
+            </div>
+        </div>
+    </div>
+
+    
+
+    <div class="col-12 p-0 mt-3 mb-3 k-content">
+        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.PropertyViewModel>()
+                                .Name("PropertyKendoGridData")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(c => c.RegistrationId).Title("Registration Id");
+                                    columns.Bound(c => c.Sector).Title("Sector");
+                                    columns.Bound(c => c.Block).Title("Block");
+                                    columns.Bound(c => c.PlotNo).Title("Plot No");
+                                    columns.Bound(c => c.PropertyType).Title("Property Type");
+                                    columns.Bound(c => c.Division).Title("Division");
+                                    columns.Bound(c => c.VendingZone).Title("Vending Zone");
+                                    columns.Bound(c => c.ControlNo).Title("Control No");
+                                    columns.Bound(c => c.PartyName).Title("Allottee");
+                                    columns.Bound(c => c.MobileNo).Title("Mobile No").Width(110);
+                                    columns.Bound(c => c.AddressI).Title("Address");
+                                    //columns.Bound(c => c.PAN).Title("PAN").Width(110);
+                                    //columns.Bound(c => c.GSTNo).Title("GST No").Width(130);
+                                })
+                                .Sortable().Filterable().Scrollable().Resizable(resize => resize.Columns(true)).AutoBind(false)
+                                 .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100, 500 }).ButtonCount(5).Input(true))
+                                .DataSource(dataSource => dataSource
+                                .Ajax().PageSize(10).ServerOperation(true)
+                                .Read(read => read.Action("GetGeneralAdminPropertyAsDataSource", "Challan").Data("FilterSearchParam"))
+                                ).Events(e => e.DataBound("AutoFitColumnDataBoundEvent"))
+        )
+    </div>
+</form>
+
+@*<script src="~/Scripts/Custom/Challan/PropertySearchKOVM.js"></script>*@
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#btnSearch").click(function () {
+            $("#PropertyKendoGridData").data("kendoGrid").dataSource.read();
+        });
+    });
+
+    function AutoFitColumnDataBoundEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+
+    function FilterSectorParameter() {
+        return {
+            ActionType: "Sector"
+        };
+    }
+    function FilterBlockParameter() {
+        return {
+            ActionType: "Block"
+        };
+    }
+
+    function FilterSearchParam() {      
+        return {
+            RegistrationId: $('#RegistrationId').val(),
+            SectorId: $('#SectorId').val(),
+            BlockId: $('#BlockId').val(),
+            PlotNo: $('#PlotNo').val(),
+            MobileNo: $('#MobileNo').val(),
+            CategoryId: $('#CategoryId').val(),
+            PropertyTypeId: $('#PropertyTypeId').val(),
+            PartyName: $('#PartyName').val()
+        };
+    }
+</script>

@@ -1,0 +1,60 @@
+﻿<style type="text/css">
+    .topSpace {
+        padding-top: 2%;
+    }
+
+    .leftMargin {
+        margin-left: 7%;
+    }
+
+    .centerMargin {
+        margin-left: 59.5%;
+    }
+
+    .widthVal {
+        width: 94%;
+    }
+
+    .newLeftMargin {
+        margin-left: 45px;
+    }
+
+    .oldMarginLeft {
+        margin-left: 30px;
+    }
+</style>
+<form id="UserWCPartial">
+    <div class="row pr-0 ml-0 mr-0 pl-0 pr-0">
+        <div class="col-md-4 pl-0 pr-0 oldMarginLeft">
+            <label class="required">User Name</label>
+            <div class="validate[required]" data-bind="value: umUserWCVM.UserWorkCircleData().UserId">
+                <input class="form-control widthVal w-100" maxlength="30" data-bind="kendoComboBox: { data: umUserWCVM.UserDropDown, dataTextField  :'UserName', dataValueField  :'UserRefId', value: umUserWCVM.UserWorkCircleData().UserId, selectedOptions: '--Select User--'}" />
+            </div>
+        </div>
+        <div class="col-md-4 pl-0 pr-0 newLeftMargin">
+            <label class="required">Work Circle</label>
+            <div class="validate[required]" data-bind="value: umUserWCVM.UserWorkCircleData().WorkCircleId">
+                <input class="form-control widthVal w-100" maxlength="30" data-bind="kendoComboBox: { data: umUserWCVM.WorkCircleDropDown, dataTextField  :'ConfigText', dataValueField  :'ConfigurationId', value: umUserWCVM.UserWorkCircleData().WorkCircleId, selectedOptions: '--Select Work Circle--'}" />
+            </div>
+        </div>
+    </div>
+    <div class="row topSpace">
+        <div class="col-md-5 pl-0">
+            <div class="col-12 text-center centerMargin">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: umUserWCVM.Cancel" />
+                <input type="submit" value="Submit" class="btn btn-custom btn-submit text-uppercase" data-bind="click: umUserWCVM.SaveData" />
+            </div>
+        </div>
+    </div>
+</form>
+<script src="~/Scripts/Custom/Setup/PartialUserWorkCircleKOVM.js"></script>
+<script type="text/javascript">
+    var umUserWCVM = new UserWorkCircleVM();
+    ko.applyBindings(umUserWCVM, document.getElementById('UserWCPartial'));
+
+    $(document).ready(function () {
+    });
+
+    $("#UserWCPartial").validationEngine('attach');
+</script>
+

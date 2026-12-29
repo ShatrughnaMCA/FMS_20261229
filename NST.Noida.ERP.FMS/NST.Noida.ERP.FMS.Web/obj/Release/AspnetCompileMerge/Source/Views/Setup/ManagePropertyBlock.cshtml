@@ -1,0 +1,127 @@
+﻿@using Kendo.Mvc.UI;
+@using NST.Noida.ERP.FMS.ViewModel;
+
+@{
+    ViewBag.Title = "Manage Block";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0">
+        <div class="d-block bdr-btm-green pb-1  bdr-btm-green">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 px-0">Manage Block</h2>
+            <div class="text-right d-inline-block float-right">
+                
+            </div>
+        </div>
+    </div>
+    <div id="block-content-area" class="col-12 p-0">
+        <div class="row m-0" style="border: 1px solid #e8c9c9">
+            <div class="col-md-3" data-bind="">
+                <label class="required"><b>Block Name</b></label>
+                <input class="form-control rounded-0 validate[required]" data-bind="value: _vvm.BlockVM().BlockName" />
+            </div>
+            <div class="col-md-5">
+                <label class="full-width" style="visibility:hidden">Block state</label>
+                <div class="form-group">
+                    <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                        <label class="chk-inr-cont">
+                            <input type="radio" name="flavorGroup" value="true" data-bind="checked: _vvm.BlockVM().IsActive" />
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">Active</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            <input type="radio" name="flavorGroup" value="false" data-bind="checked: _vvm.BlockVM().IsActive" />
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">In-Active</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 text-right">
+                <label class="full-width" style="visibility:hidden">submit button</label>
+                <input type="button" value="Cancel" class="btn btn-custom btn-sm btn-success btn-cancel text-uppercase" data-bind="click: _vvm.ClearData" />
+                <input type="submit" value="Submit" class="btn btn-custom btn-sm btn-success btn-submit text-uppercase" data-bind="click: _vvm.SaveBlock" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mb-3 p-0 tableoverflowhidden" id="blockGridData">
+        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.VUPropertyBlockVM>()
+                            .Name("BlockGrid")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(e => e.ERP_BlockId).Title("ERP_Block_Id");
+                                columns.Bound(e => e.ERP_BlockName).Title("ERP_Block");
+                                columns.Bound(e => e.PIMS_BlockId).Title("PIMS_Block_Id");
+                                columns.Bound(e => e.PIMS_BlockName).Title("PIMS_Block");
+                        //columns.Bound(e => e.IsActive).Title("Status").ClientTemplate("# if(IsActive == true){# <span class='badge badge-success white' >Active</span>#}else if(IsActive == null){#<span class='badge badge-success white' >Active</span> #}else{#<span class='badge badge-danger white' >Inactive</span> #}#");
+                        columns.Bound(e => e.ERP_BlockId).Title("Action").ClientTemplate("<a onclick='javascript: DisplayWindow(#=ERP_BlockId#)'><i class='fa fa-edit'></i></a>").Width(70).Filterable(false).Sortable(false);
+                            })
+                            .Sortable().Filterable().Resizable(resize => resize.Columns(true))
+                            .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 20, 50, 100, 500 }).ButtonCount(5).Input(true))
+                            .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .Sort(m => m.Add("ERP_BlockId").Ascending())
+                            .PageSize(10)
+                            .Read(read => read.Action("GetMappedPropertyBlockAsDataSource", "Setup"))
+                            )
+        )
+    </div>
+
+</div>
+
+<script>
+    var BlockPrototype = function () {
+        var self = this;
+        self.BlockId = ko.observable();
+        self.BlockName = ko.observable('');
+        self.IsActive = ko.observable("true");
+        self.NewBlockName = ko.observable();
+    }
+    var BlockVVM = function () {
+        var self = this;
+        self.BlockVM = ko.observable(new BlockPrototype());
+
+        self.ClearData = function () {
+            self.BlockVM(new BlockPrototype);
+        }
+        self.SaveBlock = function () {
+            if ($("#block-content-area").validationEngine('validate', { validateNonVisibleFields: false })) {
+                var url = '/Setup/SaveBlockData';
+
+                var dataToPost = ko.toJSON(self.BlockVM());
+                Common.Ajax('POST', url, dataToPost, 'application/json; charset=utf-8', self.SaveBlockSuccessResponse);
+            }
+            else {
+                $("#block-content-area").validationEngine({});
+            }
+        }
+        self.SaveBlockSuccessResponse = function (response) {
+            if (response == true) {
+                self.BlockVM(new BlockPrototype());
+                Common.DisplaySuccess('Data Saved successfully.');
+            }
+            else {
+                Common.DisplayError('Data is not saved, try again later.');
+            }
+        }
+    }
+
+    var _vvm = new BlockVVM();
+    ko.applyBindings(_vvm, document.getElementById('block-content-area'));
+
+
+    function DisplayWindow(blockid) {
+        var blok = $('#BlockGrid').data("kendoGrid").dataSource._data.find(x => x.ERP_BlockId == parseInt(blockid));
+        _vvm.BlockVM().BlockId(blockid);
+        _vvm.BlockVM().BlockName(blok.ERP_BlockName);
+    }
+</script>

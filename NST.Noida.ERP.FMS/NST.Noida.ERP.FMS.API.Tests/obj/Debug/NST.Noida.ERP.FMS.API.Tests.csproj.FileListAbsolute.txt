@@ -1,0 +1,45 @@
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.MSTest.TestAdapter.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.MSTestAdapter.PlatformServices.Interface.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.MSTestAdapter.PlatformServices.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\NST.Noida.ERP.FMS.API.Tests.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\NST.Noida.ERP.FMS.API.Tests.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\NST.Noida.ERP.FMS.API.Tests.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.csprojAssemblyReference.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.csproj.CoreCompileInputs.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.csproj.CopyComplete
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.MSTest.TestAdapter.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.MSTestAdapter.PlatformServices.Interface.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.MSTestAdapter.PlatformServices.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\NST.Noida.ERP.FMS.API.Tests.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\NST.Noida.ERP.FMS.API.Tests.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\NST.Noida.ERP.FMS.API.Tests.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.csprojAssemblyReference.cache
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.csproj.CoreCompileInputs.cache
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.csproj.CopyComplete
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.MSTest.TestAdapter.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.MSTestAdapter.PlatformServices.Interface.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.MSTestAdapter.PlatformServices.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\NST.Noida.ERP.FMS.API.Tests.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\NST.Noida.ERP.FMS.API.Tests.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\NST.Noida.ERP.FMS.API.Tests.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.csprojAssemblyReference.cache
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.csproj.CoreCompileInputs.cache
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.csproj.CopyComplete
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.API.Tests\obj\Debug\NST.Noida.ERP.FMS.API.Tests.pdb

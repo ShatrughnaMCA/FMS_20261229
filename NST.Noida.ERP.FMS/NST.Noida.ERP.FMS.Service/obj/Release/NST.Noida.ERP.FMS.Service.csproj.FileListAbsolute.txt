@@ -1,0 +1,207 @@
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Service.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Service.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Service.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\AutoMapper.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\CommonServiceLocator.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EntityFramework.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EPPlus.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Kendo.Mvc.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Common.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Model.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Repository.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.ViewModel.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.ValueTuple.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Abstractions.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Configuration.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Container.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.Configuration.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Mvc5.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.RegistrationByConvention.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.ServiceLocation.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\log4net.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Newtonsoft.Json.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Entity.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Http.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Microsoft.Web.Infrastructure.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Net.Http.Formatting.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Common.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Common.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Model.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Model.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Repository.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Repository.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.ViewModel.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\AutoMapper.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\AutoMapper.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\CommonServiceLocator.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EntityFramework.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EPPlus.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.ValueTuple.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Abstractions.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Configuration.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Container.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.Configuration.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.RegistrationByConvention.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.ServiceLocation.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\log4net.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Newtonsoft.Json.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Newtonsoft.Json.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Entity.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Entity.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Http.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Microsoft.Web.Infrastructure.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Net.Http.Formatting.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.csprojAssemblyReference.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.csproj.CoreCompileInputs.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.csproj.CopyComplete
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Mvc.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Mvc.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Dapper.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Dapper.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Net.Http.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.Algorithms.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.Encoding.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.Primitives.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.X509Certificates.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Service.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Service.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Service.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\AutoMapper.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\CommonServiceLocator.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Dapper.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EntityFramework.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EPPlus.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Kendo.Mvc.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Newtonsoft.Json.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Common.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Model.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Repository.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.ViewModel.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Net.Http.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.Algorithms.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.Encoding.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.Primitives.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.X509Certificates.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.ValueTuple.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Abstractions.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Configuration.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Container.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.Configuration.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Mvc5.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.RegistrationByConvention.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.ServiceLocation.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\log4net.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Mvc.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Net.Http.Formatting.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Entity.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Http.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Microsoft.Web.Infrastructure.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Common.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Common.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Model.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Model.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Repository.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Repository.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.ViewModel.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\AutoMapper.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\AutoMapper.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\CommonServiceLocator.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Dapper.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EntityFramework.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EPPlus.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Newtonsoft.Json.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Newtonsoft.Json.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.ValueTuple.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Abstractions.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Configuration.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Container.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.Configuration.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.RegistrationByConvention.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.ServiceLocation.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\log4net.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Mvc.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Net.Http.Formatting.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Entity.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Entity.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Http.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Microsoft.Web.Infrastructure.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.csprojAssemblyReference.cache
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.csproj.CoreCompileInputs.cache
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.csproj.CopyComplete
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Service.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Service.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Service.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\AutoMapper.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\CommonServiceLocator.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Dapper.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EntityFramework.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EPPlus.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Kendo.Mvc.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Newtonsoft.Json.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Common.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Model.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Repository.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.ViewModel.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Net.Http.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.Algorithms.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.Encoding.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.Primitives.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Security.Cryptography.X509Certificates.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.ValueTuple.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Abstractions.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Configuration.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Container.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.Configuration.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Mvc5.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.RegistrationByConvention.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.ServiceLocation.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\log4net.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Mvc.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Net.Http.Formatting.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Entity.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Http.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Microsoft.Web.Infrastructure.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Common.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Common.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Model.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Model.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Repository.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Repository.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.ViewModel.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\AutoMapper.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\AutoMapper.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\CommonServiceLocator.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Dapper.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EntityFramework.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\EPPlus.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Newtonsoft.Json.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Newtonsoft.Json.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.ValueTuple.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Abstractions.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Configuration.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Container.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.Interception.Configuration.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.RegistrationByConvention.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Unity.ServiceLocation.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\log4net.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Mvc.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Net.Http.Formatting.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Entity.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\NST.Noida.ERP.FMS.Entity.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\System.Web.Http.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\bin\Release\Microsoft.Web.Infrastructure.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.csprojAssemblyReference.cache
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.csproj.CoreCompileInputs.cache
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.csproj.CopyComplete
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\obj\Release\NST.Noida.ERP.FMS.Service.pdb

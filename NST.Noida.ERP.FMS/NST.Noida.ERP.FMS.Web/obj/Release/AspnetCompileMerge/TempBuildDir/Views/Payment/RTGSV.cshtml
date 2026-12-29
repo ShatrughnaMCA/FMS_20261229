@@ -1,0 +1,282 @@
+﻿@using Kendo.Mvc.UI
+@using Kendo.Mvc.Extensions
+@{
+    ViewBag.Title = "RTGS PAYMENT";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .col-md-3.col-20{
+        max-width:20% !important;
+        flex: 20% !important;
+    }
+    .col-md-3.col-40 {
+        max-width: 40% !important;
+        flex: 40% !important;
+    }
+    .col-md-9.col-80 {
+        max-width: 80% !important;
+        flex: 80% !important;
+    }
+    .td-dispatched {
+        color: #fff;
+        background-color: #28a745;
+        border: 0.5px solid #f8f9fa !important;
+        text-align: center !important;
+    }
+
+    .td-not-dispatched {
+        color: #fff;
+        background-color: #dc3545;
+        border: 1px solid #f8f9fa !important;
+        text-align: center !important;
+    }
+    .btn-print {
+        min-width: 110px !important;
+        height: 26px !important;
+        border-radius: 0 !important;
+        border-width: 0px;
+        border-style: outset;
+        border-color: #7dc34a;
+        padding: 3px 20px;
+        cursor: pointer;
+        color: #fff;
+        font-size: .85rem;
+        text-align: center;
+        text-transform: uppercase !important;
+        background: #7dc34a;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+</style>
+
+<form id="rtgs-form-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">RTGS PAYMENT</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.RTGSVM().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 P-0" style="border:1px solid #c19898">
+        <div class="row">
+            <div class="col-md-3 col-20">
+                <label class="">Lock Id</label>
+                <input id="LockIdDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.RTGSVM().Id" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="">Voucher No</label>
+                <input readonly type="text" class="form-control rounded-0 text-left" data-bind="value:_vvm.RTGSVM().RTGS_VoucherNo()" />
+            </div>
+            <div class="col-md-3 col-40">
+                <label class="">Bank Name</label>
+                <input readonly type="text" class="form-control rounded-0" data-bind="value:_vvm.RTGSVM().BankName()" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="">Bank Code</label>
+                <input readonly type="text" class="form-control rounded-0 text-left" data-bind="value:_vvm.RTGSVM().BankCode()" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3 col-20">
+                <label class="">Cheque Amount </label>
+                <input readonly type="number" class="form-control rounded-0 text-right" data-bind="value:_vvm.RTGSVM().RTGS_ChequeAmount()" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="">Cheque No </label>
+                <input readonly type="number" maxlength="50" min="1" class="form-control rounded-0" data-bind="value:_vvm.RTGSVM().RTGS_ChequeNo" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="">Dispatch No </label>
+                <input type="number" maxlength="5" min="1" class="form-control rounded-0 mb-1 text-right validate[required]" data-bind="value:_vvm.RTGSVM().DispatchNo,enable: _vvm.RTGSVM().IsChequePrinted()==true">
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="">Dispatch Date</label>
+                <div class="validate[required]" data-bind="value:_vvm.RTGSVM().DispatchDate">
+                    <input onchange="this.focus()" class="full-width form-control setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.RTGSVM().DispatchDate, format: 'dd-MMM-yyyy'}, enable: _vvm.RTGSVM().IsChequePrinted()==true" />
+                </div>
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="">Bank Clearance Date</label>
+                <div class="validate[required]" data-bind="value:_vvm.RTGSVM().BankClearanceDate">
+                    <input onchange="this.focus()" class="full-width form-control setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.RTGSVM().BankClearanceDate, format: 'dd-MMM-yyyy'}, enable: _vvm.RTGSVM().IsChequePrinted()==true" />
+                </div>
+            </div>
+        </div>
+        <div class="row mb-2">
+            <div class="col-md-9 col-80">
+                <label class="">Remarks</label>
+                <input type="text" maxlength="300" data-bind="value:_vvm.RTGSVM().Remarks" class="form-control full-width rounded-0 mb-1 text-left" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width" style="visibility:hidden">Button</label>
+                <input type="button" value="SAVE" class="btn btn-sm btn-success btn-custom btn-submit text-uppercase" data-bind="click: _vvm.SaveDispatchDetail,enable: _vvm.RTGSVM().IsChequePrinted()==true" style="padding:3px 35px;" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div id="RTGSDispatchGrid" class="custom-grid k-content" data-bind="kendoGrid: {
+                    data: _vvm.PaymentVoucherList,
+                    columns: [
+                        { field:'VoucherNumber()', title: 'Py Voucher No',width: '15%'},
+                        { field:'VoucherDate()', title: 'Py Date',width: '10%'},
+                        { field:'PartyCode()', title: 'Party Code',width: '10%'},
+                        { field:'PaidAmount()', title: 'Amount', filterable:false,width: '10%'},
+                        { field:'BankName()', title: 'Bank Name',width: '15%'},
+                        { field:'BankCode()', title: 'Bank Code',width: '10%'},
+                        { field:'TransactionRefNo()', title: 'UTR No.',width: '20%'},
+                        { field:'IsDispatched()', title: 'Status',width: '10%',width: '10%'}
+                    ],
+                    noRecords: { template: '!No Records Found.' },
+                    rowTemplate: 'PyVoucherTemplate',
+                    useKOTemplates: true ,
+                    scrollable: true,
+                    filterable: true,
+                    sortable: true
+                    }"></div>
+
+        <script id="PyVoucherTemplate" type="text/html">
+            <tr class="header">
+                <td class="td-15">
+                    <span data-bind="text: VoucherNumber()"></span>
+                </td>
+                <td class="td-10 text-center">
+                    <span data-bind="text: VoucherDate()!=undefined? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>
+                </td>
+                <td class="td-10 text-center">
+                    <span data-bind="text: PartyCode"></span>
+                </td>
+                <td class="td-10 text-right">
+                    <span data-bind="text: PaidAmount"></span>
+                </td>
+                <td class="td-15 text-center">
+                    <span data-bind="text: BankName()"></span>
+                </td>
+                <td class="td-10 text-center">
+                    <span data-bind="text: BankCode()"></span>
+                </td>
+                <td class="td-20">
+                    <span data-bind="text: TransactionRefNo(), visible:IsDispatched()==false"></span>
+                    <input type="text" class="form-control rounded-0 full-width" maxlength="50" data-bind="value: TransactionRefNo, visible:IsDispatched()==true" />
+                </td>
+                <td class="td-10" data-bind="css:IsDispatched()==true ? 'td-dispatched' : 'td-not-dispatched'">
+                    <span data-bind="if: IsDispatched()==true"><span class="">Dispatched</span></span>
+                    <span data-bind="if: IsDispatched()==false"><span class="">Not Dispatched</span></span>
+                </td>
+            </tr>
+        </script>
+    </div>
+
+    <div class="col-12 text-center mt-2 mb-4">
+        <input type="button" value="Cancel" class="btn btn-sm btn-success btn-custom btn-cancel text-uppercase" data-bind="click: _vvm.CancelData" />
+        <input type="button" value="Update UTR No" class="btn btn-sm btn-success btn-custom btn-submit text-uppercase ml-2" data-bind="click: _vvm.SaveTransactionRefNo" />
+        <input type="button" value="Print" class="btn btn-custom btn-submit text-uppercase ml-2" data-bind="click: _vvm.DisplayChequeApproverWindow, css:RTGSVM().IsChequePrinted()==false ? 'di-none' : 'di-none'" />
+    </div>
+
+    <div id="rtgslist-approver-window" style="min-height:200px;">
+        <div class="row m-0">
+            <div class="col-md-12 p-0 mt-2" id="option-container" style="min-height:100px;">
+                <label class="required font-weight-bold full-width">Select Approver</label>
+                <div class="rdio-inr-cont mt-2">
+                    <label class="chk-inr-cont">
+                        <input checked="True" class="" data-val="true" id="rtgs-fc-cfao" name="rtgs-approver-option" type="radio" value="FC">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="fc-cfao">CFAO -  FC </label>
+                </div>
+                <div class="rdio-inr-cont mt-2">
+                    <label class="chk-inr-cont">
+                        <input class="" id="rtgs-cfao-sfao" name="rtgs-approver-option" type="radio" value="CFAO">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="cfao-sfao">FAO/SFAO  -  CFAO</label>
+                </div>
+
+            </div>
+            <div class="col-md-12 p-0" style="text-align: center;margin:10px 0 0 0;">
+                <button class="btn-print" data-dismiss="modal" data-bind="click: _vvm.ApproverWindowAction">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="rtgs-cheque-popup-window" style="min-height:250px;">
+        <div class="col-md-12" id="divChequeContent" style="margin:0;padding:0;">
+            <table style="width:100%; font-family:Arial;font-size:12px;">
+                <tr style="height: 36px;margin-top:12px;">
+                    <td colspan="10" style="text-align:center;margin-top:12px;"><b><span style="padding-left:20px;">A/c Payable</span></b></td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10" style="text-align:right;"><b><span style="padding-right:40px;">@DateTime.Now.ToString("dd-MMM-yyyy")</span></b></td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10">
+                        <label style="font:bold;"> <span class="spn-bearer" style="font:bold;text-transform:uppercase"><b>YOUR SELF (FOR RTGS LIST ENCLOSE)******</b></span></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10" style="padding-left:70px;word-wrap:normal;">
+                        <label><b>&nbsp;&nbsp;<span class="span-amount-in-word" style="font:bold;text-transform:uppercase">TWO CRORE FIFTY LACS ONLY</span></b></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10" style="text-align:right;">
+                        <b><label class="lbl-amount" style="padding-right:35px;">Rs: 25000000.00</label></b>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10">
+                        <label style="display:none;"><b>&nbsp;&nbsp;&nbsp;<span class="span-account-no">12345678901</span></b></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="10" style="font:bold;text-transform:uppercase;text-align:right;width:100%;">
+                        <label class="lbl-nda" style="margin-left:0px; padding-right:35px;"><b>New Okhla Industrial Development Authority</b></label>
+                    </td>
+                </tr>
+                <tr style="height: 36px;">
+                    <td colspan="5" style="width:50%;"></td>
+                    <td colspan="5" style="font:bold;text-transform:uppercase;width:50%;">
+                        <label class="lbl-cfao" style="float:left;padding-left:100px;"><b>cfao</b></label>
+                        <label class="lbl-fc" style="float:right;padding-right:80px;"><b>fc</b></label>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="col-md-12" style="text-align: center;margin:10px 0 0 0;padding:0;border-top:1px solid #808080">
+            <button type="button" class="btn-print mt-2" data-dismiss="modal" data-bind="click: _vvm.PrintRTGSChequeContent">Print</button>
+        </div>
+    </div>
+</form>
+
+
+
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/RTGSUpdateKOVM.js"></script>
+<script type="text/javascript">
+    var lockId = '@ViewBag.Id' != '' ? '@ViewBag.Id' : '';
+    var _vvm = new RTGSPaymentVVM();
+    ko.applyBindings(_vvm, document.getElementById('rtgs-form-container'));
+    _vvm.InitializeBasicData();
+
+    $(document).ready(function () {
+        //$('#divPrintPartyCheque').kendoWindow({
+        //    modal: true,
+        //    title: "Cheque Print",
+        //    visible: false,
+        //    position: {
+        //        top: 60, // or "100px"
+        //        left: "30%"
+        //    },
+        //    width: "60%"
+        //});
+    })
+    
+</script>

@@ -1,0 +1,139 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Manage Receipt GST";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ISessionProvider _session = new SessionProvider();
+    var _userInfo = _session.SessionCurrentUserDetail;
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .td-inactive{
+        background: #000000;
+        color : #fff;
+        border-bottom: 1px solid #fff;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row">
+            <div class="col-md-7">
+                <h2 class="blue sub-title di-blck d-inline-block text-uppercase pt-2 pb-2 mb-0">Manage Receipt GST Enablement</h2>
+            </div>
+            <div class="col-md-5">
+                <div class="input-group pl-0 pr-0 pt-2 pb-2 full-width" style="">
+                    <div class="input-group-prepend" style="width:25%">
+                        <span class="input-group-text" style="border-radius:0;color:#fff;font-weight:600;background:#006cac;">Receipt Type:</span>
+                    </div>
+                    <div style="width:75%;">
+                        @(Html.Kendo().DropDownList()
+                                    .Name("DDLReceiptTypeId")
+                                    .Filter("contains")
+                                    .DataTextField("ReceiptHead")
+                                    .DataValueField("ReceiptId")
+                                    .OptionLabel("---select---")
+                                    .Enable(true)
+                                    .DataSource(source =>
+                                    {
+                                        source.Custom()
+                                        .ServerFiltering(true)
+                                        .ServerPaging(true)
+                                        .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                        .Transport(transport => { transport.Read(read => read.Action("GetReceiptHeadMasterAsDataSource", "Setup")); })
+                                        .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                        .PageSize(100);
+                                    })
+                                    .Events(events => { events.Change("ReceiptTypeChangeEvent"); })
+                                    .HtmlAttributes(new { @class = "col-custom", style = "width:100%; " })
+                        )
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-12 mb-3 mt-2 p-0" id="HeadSubheadGridData">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.ReceiptGSTEnablementVM>()
+                                            .Name("ReceiptKendoGrid")
+                                            .Columns(columns =>
+                                            {
+                                                columns.Bound(e => e.Id).Hidden(true);
+                                                if (_userInfo.UserID == 1613)
+                                                {
+                                                    columns.Bound(e => e.ReceiptRefId).Title("Id").Width(50);
+                                                }
+                                                columns.Bound(e => e.Description).Title("Receipt head");
+                                                columns.Bound(e => e.InInstitutional).Title("Inst").ClientTemplate("<input type='checkbox' #= InInstitutional ? checked='checked':'' # class='chkbx' />");
+                                                columns.Bound(e => e.InCommercial).Title("Comm").ClientTemplate("<input type='checkbox' #= InCommercial ? checked='checked':'' # class='chkbx' />");
+                                                columns.Bound(e => e.InResidential).Title("Res").ClientTemplate("<input type='checkbox' #= InResidential ? checked='checked':'' # class='chkbx' />");
+                                                columns.Bound(e => e.InIndustrial).Title("Ind").ClientTemplate("<input type='checkbox' #= InIndustrial ? checked='checked':'' # class='chkbx' />");
+                                                columns.Bound(e => e.InHousing).Title("Hous").ClientTemplate("<input type='checkbox' #= InHousing ? checked='checked':'' # class='chkbx' />");
+                                                columns.Bound(e => e.InGroupHousing).Title("GH").ClientTemplate("<input type='checkbox' #= InGroupHousing ? checked='checked':'' # class='chkbx' />");
+                                                columns.Bound(e => e.InGeneralAdmin).Title("GA").ClientTemplate("<input type='checkbox' #= InGeneralAdmin ? checked='checked':'' # class='chkbx' />");
+                                                columns.Bound(e => e.InSalaryAndBill).Title("SB").ClientTemplate("<input type='checkbox' #= InSalaryAndBill ? checked='checked':'' # class='chkbx' />");
+                                                columns.Bound(e => e.InJal).Title("JAL").ClientTemplate("<input type='checkbox' #= InJal ? checked='checked':'' # class='chkbx' />");
+                                                columns.Bound(e => e.InOther).Title("OT").ClientTemplate("<input type='checkbox' #= InOther ? checked='checked':'' # class='chkbx' />");
+                                                columns.Bound(e => e.IsActive).Title("Status").ClientTemplate("<span>#if(IsActive){# Active #}else{# Not Active #}#</span>").HtmlAttributes(new { @class="#if(IsActive){# td-active #}else{# td-inactive #}#"});
+                                            })
+                                            .Sortable().Filterable().Resizable(resize => resize.Columns(true))
+                                            .Pageable(p => p.Refresh(true).PageSizes(new[] { 10, 50, 100, 500 }).ButtonCount(5).Input(true))
+                                            .AutoBind(true)
+                                            .DataSource(dataSource => dataSource
+                                            .Ajax().Read(read => read.Action("GetReceiptGSTEnablementAsDataSource", "Setup").Data("FilterReceiptType"))
+                                            .Sort(m => m.Add(s => s.ReceiptRefId))
+                                            .PageSize(10)
+                                            )
+                )
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.kendo-popup-window').kendoWindow({
+            modal: true,
+            title: "Add Sector",
+            actions: ["Close"],
+            visible: false,
+            position: {
+                top: 60, // or "100px"
+                left: "30%"
+            },
+            width: "60%",// height: "35%"
+        });
+    });
+
+    function DisplayWindowNew() {
+        $('.kendo-popup-window').data("kendoWindow").open();
+        $('.kendo-popup-window').data("kendoWindow").center();
+    }
+
+    function DisplayWindow(SectorId) {
+        $('.kendo-popup-window').data("kendoWindow").open();
+        $('.kendo-popup-window').data("kendoWindow").center();
+    }
+
+
+    function ReceiptTypeChangeEvent(e) {
+        $('#ReceiptKendoGrid').data("kendoGrid").dataSource.read();
+    }
+
+    function FilterReceiptType() {
+        return { ReceiptRefId: $('#DDLReceiptTypeId').val()};
+    }
+
+</script>
+
+
+
+
+

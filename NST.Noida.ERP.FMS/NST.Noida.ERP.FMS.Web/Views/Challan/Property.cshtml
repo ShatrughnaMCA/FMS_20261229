@@ -1,0 +1,132 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Property";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="property-container page-spcaing">
+    <div class="col-md-12 p-0 bdr-btm-green">
+        <div class="row row-hdr">
+            <div class="col-md-9 page-title d-block">
+                <h1 class="page-title text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2">
+                    Property Info Summary
+                </h1>
+            </div>
+            <div class="col-md-3">
+                <div class="input-group pl-0 pr-0 pt-2 pb-2">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" id="basic-addon1" style="border-radius:0;color:#fff;font-weight:600;background:#006cac;">Type:</span>
+                    </div>
+                    <select class="selectpicker form-control"
+                            data-bind="options: _vvm.PropertyTypeDropDownList, optionsText: 'Text', optionsValue: 'Id', value: _vvm.PropertyVM().PropertyType"
+                            style="border-radius:0;"></select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 p-0">
+        <div class="row">
+            <div class="col-md-2">
+                <label class="required">Sector</label>
+                <div class="validate[required]" data-bind="value:  _vvm.PropertyVM().SectorId">
+                    <input id="SectorDropDownList" class="form-control rounded-0 mb-1 full-width" data-bind="value:  _vvm.PropertyVM().SectorId">
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="required">Block</label>
+                <div class="validate[required]" data-bind="value:  _vvm.PropertyVM().BlockId">
+                    <input id="BlockDropDownList" class="form-control full-width rounded-0 full-width" data-bind="value:  _vvm.PropertyVM().BlockId">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">Plot No</label>
+                <input id="PlotNo" type="text" maxlength="30" class="form-control rounded-0 mb-1" data-bind="value:  _vvm.PropertyVM().PlotNo">
+            </div>
+            <div class="col-md-2">
+                <label style="visibility:hidden">Search Button</label>
+                <input id="search-btn" type="button" class="btn btn-sm btn-custom btn-submit btn-success" data-bind="value: 'SEARCH', click: _vvm.PropertyVM().SearchPropertyDetail">
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label id="lbl-rid" data-bind="">Registration Id</label>
+                <input id="RegistrationId" type="text" class="form-control rounded-0 mb-1" data-bind="value:  _vvm.PropertyVM().RegistrationId">
+            </div>
+            <div class="col-md-3">
+                <label>Sector</label>
+                <input id="Sector" type="text" class="form-control rounded-0 mb-1" data-bind="value:  _vvm.PropertyVM().Sector">
+            </div>
+            <div class="col-md-3">
+                <label class="">Block</label>
+                <input id="Block" type="text" class="form-control rounded-0 mb-1" data-bind="value:  _vvm.PropertyVM().Block">
+            </div>
+            <div class="col-md-3">
+                <label>Department</label>
+                <input id="Department" type="text" class="form-control rounded-0 mb-1" data-bind="value:  _vvm.PropertyVM().Department">
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-md-3">
+                <label>Mobile No</label>
+                <input id="MobileNo" type="text" class="form-control rounded-0 mb-1" data-bind="value:  _vvm.PropertyVM().MobileNo">
+            </div>
+            <div class="col-md-3">
+                <label>Email.</label>
+                <input id="Email" type="text" class="form-control rounded-0 mb-1" data-bind="value:  _vvm.PropertyVM().Email">
+            </div>
+            <div class="col-md-3 col-pan" data-bind="">
+                <label>PAN</label>
+                <input id="PAN" type="text" class="form-control rounded-0 mb-1 text-right" data-bind="value:  _vvm.PropertyVM().PAN">
+            </div>
+            <div class="col-md-3">
+                <label class="lbl-gst-type">GST No</label>
+                <input id="GSTNO" type="text" class="form-control rounded-0 mb-1" data-bind="value:  _vvm.PropertyVM().GSTNo">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label class="">Applicant</label>
+                <input id="Applicant" type="text" class="form-control rounded-0 mb-1" data-bind="value:  _vvm.PropertyVM().PartyName">
+            </div>
+            <div class="col-md-6">
+                <label class="">Address</label>
+                <input id="Address" type="text" class="form-control rounded-0 mb-1" data-bind="value:  _vvm.PropertyVM().AddressI">
+            </div>
+        </div>
+
+        <div class="row row-emp" data-bind="">
+            <div class="col-md-3">
+                <label class="">Division</label>
+                <input id="Division" class="form-control rounded-0 mb-1 full-width" data-bind="value:  _vvm.PropertyVM().Division" />
+            </div>
+            <div class="col-md-3">
+                <label class="">VendingZone</label>
+                <input id="VendingZone" class="form-control rounded-0 mb-1 full-width" data-bind="value:  _vvm.PropertyVM().VendingZone" />
+            </div>
+            <div class="col-md-3">
+                <label class="">Control No</label>
+                <input id="ControlNo" name="ControlNo" type="text" class="form-control rounded-0 mb-1" data-bind="value:  _vvm.PropertyVM().ControlNo" />
+            </div>
+            <div class="col-md-3">
+                <label class="">Request No</label>
+                <input id="RequestNo" name="RequestNo" type="text" class="form-control rounded-0" data-bind="value:  _vvm.PropertyVM().ServiceRequestNo" />
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="~/Scripts/Custom/Challan/PropertyKOVM.js"></script>
+
+<script>
+    var _vvm = new PropertyVVM();
+    ko.applyBindings(_vvm, document.getElementById('property-container'));
+
+    _vvm.InitializePropertyPage();
+</script>

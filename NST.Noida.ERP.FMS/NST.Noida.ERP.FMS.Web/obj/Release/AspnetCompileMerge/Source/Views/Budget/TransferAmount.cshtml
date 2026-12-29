@@ -1,0 +1,273 @@
+﻿
+@{
+    ViewBag.Title = "Budget Transfer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .btn {
+        padding: .290rem .75rem;
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .card {
+        border-radius: 0;
+    }
+
+    span.crc-rect {
+        padding: 2px 6px;
+        border: 1px solid #7dc34a;
+        border-radius: 8px;
+        border-top-left-radius: 17px;
+        border-bottom-left-radius: 17px;
+        border-top-right-radius: 17px;
+        border-bottom-right-radius: 17px;
+        cursor: pointer;
+        background: #7dc34a;
+        color: #fff;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+</style>
+
+<form id="BudgetTrasfer" class="content-area  page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0" style="margin-top:8px;">Budget Transfer</h1>
+                <div class="text-right d-inline-block float-right">
+                    <a id="a-add-budget" href="/Report/WorkCodeBudgetTransferReport" target="_blank" class="btn btn-success btn-sm btn-submit text-uppercase">Budget Transfer Report</a>
+                </div>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="DDLFinancialYearList" class="form-control rounded-0 setWidth" data-bind="value: _transfer.WorkCodeBudget().FYYearId" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0" id="DivBudgetTransfer">
+        <div class="row mt-2 ">
+            <div class="col-md-6">
+                <div class="col-12 card pl-0 pr-0 pb-3">
+                    <div class="card-header  pt-1 pb-1 pl-3" style="font-size:14px;">Source Work Code </div>
+                    <div class="row ml-0 mr-0 mt-2">
+                        <div class="col-md-12 text-center">
+                            <label data-bind="text: _transfer.WorkCodeBudget().WorkCodeSourceDescription" style="font-weight:bold" class=""></label>
+                        </div>
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-md-6">
+                            <label class="required">Source Work Code </label> &nbsp;
+                        </div>
+                        <div class="col-md-6">
+                            <input id="SourceWorkCodeComboBox" class="form-control full-width" data-bind="value: _transfer.WorkCodeBudget().WorkCodeIdSource" />
+                        </div>
+                    </div>
+
+                    <div class="row m-0">
+                        <div class="col-6">
+                            <label class="">Source Work Code Budget:</label>
+                            <input class="form-control full-width rounded-0 setWidth" disabled data-bind="value:_transfer.WorkCodeBudget().WorkCodeBudgetSource()" />
+                        </div>
+                        <div class="col-6">
+                            <label class="">Source Work Code Balance:</label>
+                            <input class="form-control full-width rounded-0 setWidth" disabled data-bind="value:_transfer.SourceWorkCodeBudgetBalance()" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="col-12 card pl-0 pr-0 pb-3">
+                    <div class="card-header  pt-1 pb-1 pl-3" style="font-size:14px;">Destination Work Code </div>
+                    <div class="row ml-0 mr-0 mt-2">
+                        <div class="col-md-12 text-center">
+                            <label data-bind="text: _transfer.WorkCodeBudget().WorkCodeDestinationDescription" style="font-weight:bold" class=""></label>
+                        </div>
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-md-6">
+                            <label class="required">Destination Work Code </label>&nbsp;
+                        </div>
+                        <div class="col-md-6 Correspondence_tootlip">
+                            <input id="DestinationWorkCodeComboBox" class="form-control full-width" data-bind="value: _transfer.WorkCodeBudget().WorkCodeIdDestination" />
+                        </div>
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-6">
+                            <label class="">Destination Work Code Budget:</label>
+                            <input class="form-control full-width rounded-0 setWidth" disabled data-bind="value:_transfer.WorkCodeBudget().WorkCodeBudgetDestination()" />
+                        </div>
+                        <div class="col-6">
+                            <label class="">Destination Work Code Balance:</label>
+                            <input class="form-control full-width rounded-0 setWidth" disabled data-bind="value:_transfer.WorkCodeBudget().WorkCodeBudgetBalanceDestination()" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row m-0" style="border-left:1px solid #00ffff;border-right:1px solid #00ffff">
+            <div class="col-md-3">
+                <label class="required">Transfer Amount</label>
+                <input maxlength="15" min="1" type="text" data-bind="value:_transfer.WorkCodeBudget().TransferAmount" class="form-control rounded-0 mb-1 text-right validate[required]">
+            </div>
+            <div class="col-md-3">
+                <label class="required">Approval Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="ApprovalDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="form-control full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _transfer.TransferApprovalDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Approver</label>
+                <div class="validate[required]" data-bind="value: _transfer.BudgetTransferApprover">
+                    <input id="BudgetApprover" class="form-control full-width rounded-0 setWidth" data-bind="kendoComboBox: { data: _transfer.BudgetTransferApproverList, dataTextField   :'Approver', dataValueField  :'ApproverCode', value: _transfer.BudgetTransferApprover, optionLabel : ' -- Select--'}" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Letter/Reference No</label>
+                <input maxlength="15" min="1" type="text" data-bind="value:_transfer.TransferRefNo" class="form-control rounded-0 mb-1 text-right validate[required]">
+            </div>
+        </div>
+        <div class="row m-0" style="border-left:1px solid #00ffff;border-right:1px solid #00ffff;border-bottom:1px solid #00ffff">
+            <div class="col-md-10">
+                <label class="required">Transfer Reason / Narration</label>
+                <input type="text" maxlength="500" data-bind="value:_transfer.BudgetTransferNarration" class="form-control rounded-0 mb-1 text-left validate[required]" />
+            </div>
+            <div class="col-md-2 text-right" data-bind="css: _transfer.IsCurrentFinancialYear() == true ? '' : 'di-none'">
+                <label class="full-width" style="visibility:hidden;">Add button</label>
+                <span data-icon="" data-toggle="tooltip" title="Add Source and Add Destination" class="pl-0 crc-rect" data-bind="click: _transfer.addWorkCodeData">
+                    <i class="fa fa-plus-circle"></i>&nbsp;Add Amount
+                </span>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-12 topSpace mt-2 pl-0 pr-0 k-content" data-bind="css: _transfer.WorkCodeGrid().length > 0 ? '' : 'di-none'">
+                <div id="BudgetAllocationGrid" class="custom-grid" data-bind="kendoGrid: {
+                         data: _transfer.WorkCodeGrid,
+                          columns: [
+                                { field:'WorkCodeSourceName()', title: 'Source Work Code', width: 130},
+                                { field:'WorkCodeSourceDescription()', title: 'Source Description', width: 200},
+                                { field:'WorkCodeDestinationName()', title: 'Destination Work Code', width: 130},
+                                { field:'WorkCodeDestinationDescription()', title: 'Destination Description', width: 200},
+                                { field:'TransferAmount()', title: 'Transfer Amount',width:120},
+                                { field:'TransferNarration()', title: 'Transfer Reason', width: 250},
+                                {title: '',width:50}
+                         ],
+                        noRecords: { template: 'No Records Found.' },
+                         rowTemplate: 'BudgetTransferTmpl',
+                         useKOTemplates: true ,
+                         scrollable: true
+                         }"></div>
+            </div>
+        </div>
+
+        <div class="row mx-0 mt-2 mb-2" data-bind="css: _transfer.IsCurrentFinancialYear() == true ? '' : 'di-none'">
+            <div class="col-12 text-center pb-2">
+                <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _transfer.Back" style="min-width:110px;" />
+                <input type="submit" value="Transfer" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _transfer.TransferBudget" style="min-width:110px;" />
+            </div>
+        </div>
+
+        <div class="row m-0 mb-3 mt-2">
+            <div class="col-md-12 p-0 k-content">
+                <div id="TransferdBudget"></div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script id="BudgetTransferTmpl" type="text/html">
+    <tr class="header">
+        <td>
+            <span data-bind="text: WorkCodeSourceName"></span>
+        </td>
+        <td>
+            <span data-bind="text: WorkCodeSourceDescription"></span>
+        </td>
+        <td>
+            <span data-bind="text: WorkCodeDestinationName"></span>
+        </td>
+        <td>
+            <span data-bind="text: WorkCodeDestinationDescription"></span>
+        </td>
+        <td>
+            <span data-bind="text:TransferAmount"></span>
+        </td>
+        <td>
+            <span data-bind="text:TransferNarration"></span>
+        </td>
+        <td class="action">
+            <i title="Remove Work Code" class="fa fa-window-close font-weight-normal cursur colorExp" data-icon="clear" data-bind="click: _transfer.removeWorkCode" style="color:red;"></i>
+        </td>
+    </tr>
+</script>
+
+<script src="~/Scripts/Custom/Budget/TransferAmountKOVM.js"></script>
+<script type="text/javascript">
+    var financialYearId ='@ViewBag.FinancialYearId';
+    var _transfer = new BudgetTransfer();
+    //_transfer.WorkCodeBudget().AccountCategoryId(5);
+    _transfer.InitializeBasicData();
+    ko.applyBindings(_transfer, document.getElementById('DivBudgetTransfer'));
+
+
+
+    //$("#DDLFinancialYearList").kendoDropDownList({
+    //    dataTextField: "FYYearCode",
+    //    dataValueField: "FYYearCode",
+    //    dataSource: {
+    //        transport: {
+    //            read: {
+    //                type: "GET",
+    //                dataType: "json",
+    //                url: '/Budget/GetFinancialYearList'
+    //            }
+    //        }
+    //    },
+    //    index: 2//,
+    //    //change: FinancialYearChangeEvent
+    //});
+
+    //function FinancialYearChangeEvent(e) {
+    //    jQuery("#PaymentGrid").data("kendoGrid").dataSource.read();
+    //}
+
+    $(document).ready(function () {
+        $("#BudgetTransfer").validationEngine('attach');
+    })
+
+    var checkWorkCode = function (field, rules, i, options) {
+        var name = (field[0].id).split('_');
+        if (name != '' && name.length > 0) {
+            var WorkCode_Source = name[2] != undefined ? parseInt(name[2]) : null;
+            var WorkCode_Destination = name[1] != undefined ? parseInt(name[1]) : null;
+
+            if (!isNaN(WorkCode_Source) && !isNaN(WorkCode_Destination)) {
+                if (WorkCode_Source == WorkCode_Destination) {
+                    return "source and destination should be different.";
+                }
+            }
+        }
+    }
+</script>

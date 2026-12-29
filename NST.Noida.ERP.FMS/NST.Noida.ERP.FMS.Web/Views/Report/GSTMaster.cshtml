@@ -1,0 +1,25 @@
+﻿
+@{
+    ViewBag.Title = "GSTMaster";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="gst-ontainer" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-12 p-0 d-block">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">GST Updated Allottee</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mt-3 mb-3 p-0">
+        <div id="GSTGridContent"></div>
+    </div>
+</div>
+
+<script src="~/Scripts/Custom/Reports/GSTMasterKOVM.js"></script>
+<script>
+    var _vvm = new GSTMasterVVM();
+    ko.applyBindings(_vvm, document.getElementById('gst-ontainer'));
+    report.InitializeBasicData();
+</script>

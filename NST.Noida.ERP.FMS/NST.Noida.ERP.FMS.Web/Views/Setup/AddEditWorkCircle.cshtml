@@ -1,0 +1,167 @@
+﻿
+@{
+    if (ViewBag.WorkCircleId > 0) { ViewBag.Title = "Edit Work Circle"; }
+    else { ViewBag.Title = "Add Work Circle"; }
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="WorkCircle">
+    <div class="col-12 mb-3 page-spcaing ">
+        <div class="d-block bdr-btm-green pb-1 pr-3">
+            @{
+                if (ViewBag.WorkCircleId > 0)
+                { <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Edit Work Circle</h1> }
+                else
+                { <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Add Work Circle</h1> }
+            }
+        </div>
+    </div>
+    <div class="page-spcaing">
+        <div class="row" data-bind="css: workCircleKOVM.WorkCircleVM().length == 0 ? 'di-none' : ''">
+            <div class="col-4"><label class="required"> Department</label></div>
+            <div class="col-4"><label class="required">Work Circle / Division</label>&nbsp;<i class="fa fa-info-circle" data-toggle="tooltip" data-placement="top"  title="alphanumeric , space , '(' , ')' , '-' and ',' special characters allowed"></i></div>
+            <div class="col-3"><label class="required">Status</label></div>
+            <div class="col-1"><label>Action</label></div>
+        </div>
+    </div>
+    <div class="page-spcaing mt-1">
+        <form id="WorkCircleInputs">
+            <div class="row ">
+                <div class="col-md-4">
+                    <div class="k-content">
+                        <label type="hidden" class="full-width validate[required]" data-bind="value: workCircleKOVM.WorkCircleVM().WorkCircleMasterVM().ProjectCategory" />
+                        <input id="projectCatg" class="form-control full-width rounded-0  " data-bind="kendoDropDownList: { data: workCircleKOVM.ProjectCatList, dataTextField: 'DepartmentName', dataValueField: 'DepartmentId',value: workCircleKOVM.WorkCircleVM().WorkCircleMasterVM().ProjectCategory, filter:'contains',  optionLabel : 'Select Department'}" />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div data-bind="css: workCircleKOVM.WorkCircleVM().length == 0 ? 'di-none' : ''">
+                        <input class="form-control full-width rounded-0 validate[required,custom[onlyLetterWithSpCharForWorkCircle], maxSize[100]]" maxlength="50" type="text" data-bind="value:workCircleKOVM.WorkCircleVM().WorkCircleMasterVM().WorkCircle" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="rdio-inr-cont col-md-12">
+                                Active
+                                <input type="radio" data-bind="checked: workCircleKOVM.WorkCircleVM().WorkCircleMasterVM().IsActive, checkedValue: true" />
+                                <span class="circmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="rdio-inr-cont col-md-12">
+                                In Active
+                                <input type="radio" data-bind="checked: workCircleKOVM.WorkCircleVM().WorkCircleMasterVM().IsActive, checkedValue: false" />
+                                <span class="circmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <div class="action col-12 pl-0 pr-0">
+                        <span data-icon="" data-toggle="tooltip" title="Add sector / village" class="pl-0" data-bind="click:workCircleKOVM.addWorkCircle ">
+                            <i class="fa fa-plus-circle text-custom"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-condensed table-sm">
+                            <thead style="background-color:#006cac; color:white; font-size:14px; font-weight:600;">
+                                <tr>
+                                    <th>Sector</th>
+                                    <th>Select Sector / Village</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach:workCircleKOVM.WorkCircleVM().WorkCircleMasterVM().WorkCircleDetails_PMS()">
+                                <tr>
+                                    <td style="width:300px;">
+                                        <div class="row">
+                                            <div class="col-md-3 ">
+                                                <label class="rdio-inr-cont col-md-12">
+                                                    Village
+                                                    <input type="radio" data-bind="checked: IsVillage, checkedValue: true" />
+                                                    <span class="circmark"></span>
+                                                </label>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="rdio-inr-cont col-12">
+                                                    Sector
+                                                    <input type="radio" data-bind="checked: IsVillage, checkedValue: false" />
+                                                    <span class="circmark"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="col-12 pl-1" data-bind="visible:IsVillage()">
+                                            <div class="col-12 pl-0 pr-0" data-bind="value: VillageID,css:{'validate[required],funcCall[checkDuplicateVillageName[VillageName]]':IsVillage()}">
+                                                <input id="txtVillage" class="form-control full-width rounded-0 mb-1"
+                                                       type="text" data-bind="kendoDropDownList: { data: workCircleKOVM.VillageArray_Add, dataTextField  :'VillageName', dataValueField  :'VillageId', value: VillageID, filter:'contains', optionLabel : ' -- Select --'}" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 pl-1" data-bind="visible:!IsVillage()">
+                                            <div class="col-12 pl-0 pr-0" data-bind="value: SectorID,css:{'validate[required],funcCall[checkDuplicate[SectorName]]':!IsVillage()}">
+                                                <input id="txtSector" class="form-control full-width rounded-0 mb-1"
+                                                       type="text" data-bind="kendoDropDownList: { data: workCircleKOVM.SectorArray_Add, dataTextField  :'SectorName', dataValueField  :'SectorId', value: SectorID, filter: 'contains', optionLabel : ' -- Select --'}" />
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="width:300px;">
+                                        <div class="row">
+                                            <div class="col-md-3 ">
+                                                <label class="rdio-inr-cont">
+                                                    Active
+                                                    <input type="radio" data-bind="checked: IsActive, checkedValue: true" />
+                                                    <span class="circmark"></span>
+                                                </label>
+                                            </div>
+                                            <div class="col-md-6 ">
+                                                <label class="rdio-inr-cont">
+                                                    In Active
+                                                    <input type="radio" data-bind="checked: IsActive, checkedValue: false" />
+                                                    <span class="circmark"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="action">
+                                            <a href="#" class="clear" style="z-index:999" data-icon="clear" data-bind="visible:isVisible()==true,click:workCircleKOVM.removeWorkCircle"></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 mx-0 mt-2 mb-2">
+                <div class="row mx-0">
+                    <div class="col-12 text-center moveRight pl-0 pr-0">
+                        <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: workCircleKOVM.CancelData" />
+                        <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: workCircleKOVM.SaveData" />
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script src="~/Scripts/Custom/Setup/WorkCircleKOVM.js"></script>
+<script src="~/Scripts/Custom/Setup/WorkCircleFunctions.js"></script>
+<script type="text/javascript">
+      var workCircleId = '@ViewBag.WorkCircleId' != '' ? '@ViewBag.WorkCircleId' : '';
+    var workCircleKOVM = new WorkCircleKOVM();
+    ko.applyBindings(workCircleKOVM, document.getElementById('WorkCircle'));
+
+    $(document).ready(function () {
+        $("#WorkCircleInputs").validationEngine('attach');
+        if (workCircleId != '') { workCircleKOVM.EditWorkCircleData(workCircleId); }
+    });
+
+</script>

@@ -1,0 +1,137 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "GST Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var dateFormat = NST.Noida.ERP.FMS.Common.FMSConstant.DD_MM_YYYY;
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .k-dropdown, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap.k-state-default {
+        border-radius: 0 !important;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block">
+            <h2 class="blue sub-title di-blck text-uppercase pb-2 mb-3">GST Report</h2>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        @using (Html.BeginForm("GSTReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "GSTForm" }))
+        {
+            <div class="row">
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(x=>x.DepartmentId)
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    @*<label class="required font-weight-bold">Party Type</label>*@
+                    <div class="form-group mt-2">
+                        <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportDataTypeId, (int)ReportFilterType.Normal, htmlAttributes: new { @class = "", @checked = true, @id = "Normal" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">GST (PAYMENT)</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportDataTypeId, (int)ReportFilterType.Group, htmlAttributes: new { @class = "", @id = "Summary" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">GST (RECEIPT)</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" id="divSection">
+                    <label class="font-weight-bold mb-2">Division</label>
+                    @(Html.Kendo().DropDownListFor(m => m.DivisionId)
+                                        .HtmlAttributes(new { style = "width:100%" })
+                                        .OptionLabel("-- Select --")
+                                        .Filter("contains")
+                                        .DataTextField("Division")
+                                        .DataValueField("DivisionId")
+                                        .DataSource(source =>
+                                        {
+                                            source.Custom()
+                                            .ServerFiltering(true)
+                                            .ServerPaging(true)
+                                            .Type("aspnetmvc-ajax")
+                                            .Transport(transport => transport.Read(read => read.Action("GetDivisionListAsDataSource", "Common")))
+                                            .Schema(schema => schema.Data("Data").Total("Total"))
+                                            .PageSize(100);
+                                        })
+                                        .Events(ev=>ev.Change("DivisionDropDownListChangeEvent"))
+                    )
+                </div>
+                <div class="col-md-3" id="divStartDate">
+                    <label class="required font-weight-bold mb-2">Start Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.LedgerDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.LedgerDate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divEndDate">
+                    <label class="required font-weight-bold mb-2">End Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.EndDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-2">
+                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel w-100" />
+                </div>
+                <div class="col-2">
+                    <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit w-100" />
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+
+    function DivisionDropDownListChangeEvent(e) {
+        //alert("");//e.sender._cascadedValue
+        var _refId = e.sender._cascadedValue;
+        if (_refId != undefined && _refId != "" && _refId != null) {
+            var _division = e.sender.dataSource.data().find(x => x.DivisionId == e.sender._cascadedValue);
+            $('#DepartmentId').val(_division.DepartmentId);
+        }
+        else {
+            $('#DepartmentId').val('');
+        }
+    }
+
+    $(document).ready(function () {
+
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    $("#btnSave").click(function () {
+        var _startDate = $("#LedgerDate").val();
+        var _endDate = $("#EndDate").val();
+
+        if (_startDate == "") {
+            Common.DisplayError("start date is required.");
+            return false;
+        }
+
+        if (_endDate == "") {
+            Common.DisplayError("end date is required.");
+            return false;
+        }
+
+        if (DateRangeValidation(_startDate, _endDate) == true)
+            $("#GSTForm").submit();
+    })
+
+</script>

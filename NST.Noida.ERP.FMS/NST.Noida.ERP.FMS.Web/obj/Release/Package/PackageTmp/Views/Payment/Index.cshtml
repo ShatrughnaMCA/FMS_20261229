@@ -1,0 +1,206 @@
+﻿@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Payment Dashboard";
+
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    var roleType = userinfo.RoleType;
+    var _userlist = new List<int>() { 1657, 1747, 1660, 1352, 1373, 1382, 1231, 1613,1322,1368,1328,1351 }; //1747 RITA SAGAR
+    var _pmsAccountant = new List<int>() { 1241, 1373, 1352, 1231, 1613, 1322, 1328, 1216 }; 
+}
+
+<!-- inner content wrapper starts here  -->
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0">
+        <div class="page-title d-block">
+            <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0">PAYMENT</h1>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        <ul class="tiles">
+            <li>
+                <a href="/Payment/ManageExpenseVoucher" class="">
+                    <span style="padding-bottom:10px;">Expense Voucher <br /> (Authority Expenditure)</span>
+                    <img src="~/Content/Custom/images/Expense-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li style="display:none;">
+                <a href="/Payment/ProjectExpense" class="">
+                    <span style="padding-bottom:10px;">Booking Expense Voucher </span>
+                    <img src="~/Content/Custom/images/Expense-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            @{
+                if (_userlist.Contains(userinfo.UserID))
+                {
+                    <li>
+                        <a href="/Payment/ManageInvoice">
+                            <span style="padding-bottom:10px;">Manage Invoices<br /> (Salary Bill & Central Account)</span>
+                            <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                        </a>
+                    </li>
+
+                }
+            }
+
+            <li>
+                <a href="/Payment/ManageJournalVoucher" class="">
+                    <span style="padding-bottom:10px;">Journal Voucher <br /> (Expenses and Adjustments)</span>
+                    <img src="~/Content/Custom/images/Journal-voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/ManageCashVoucher" class="">
+                    <span style="padding-bottom:10px;"> CASH VOUCHER <br /> (Cash Expenditure)</span>
+                    <img src="~/Content/Custom/images/Journal-voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/PaymentVoucher" class="">
+                    <span style="padding-bottom:10px;">Payment Voucher <br /> (Process for Approved Expense Voucher)</span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/ManageChequeIssueRTGSDispatch" class="">
+                    <span style="padding-bottom:10px;">Manage RTGS Payment </span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/ManageRTGS" class="">
+                    <span style="padding-bottom:10px;">Manage RTGS Payment [NEW] </span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/ManageExVouchers">
+                    <span style="padding-bottom:10px;">Manage Voucher Entry <br /> (Land & Salary-Bill)</span>
+                    <img src="~/Content/Custom/images/Expense-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/ManagePaymentVoucher">
+                    <span style="padding-bottom:10px;">Manage Payment <br /> (Approval for Expense Voucher)</span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/ManagePartyChequeDispatch" class="">
+                    <span style="padding-bottom:10px;">Party Cheque Print</span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/ManagePyReversal" class="">
+                    <span style="padding-bottom:10px;">Reversal Payment</span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/ManageAuthorityChequeDispatch">
+                    <span style="padding-bottom:10px;">Manage Authority Cheque </span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/CancelCheque">
+                    <span style="padding-bottom:10px;">Cancel Cheque </span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/VoucherHistory">
+                    <span style="padding-bottom:10px;">Voucher History</span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/ChangeRequest">
+                    <span style="padding-bottom:10px;">Change Request</span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/CAReport">
+                    <span style="padding-bottom:10px;">Payment Report <br> (Chartered Accountant)</span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            <li>
+                <a href="/Payment/ManageContractBond">
+                    <span style="padding-bottom:10px;">Manage Contract Bond</span>
+                    <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                </a>
+            </li>
+            @{
+                if (userinfo.UserID == 1373 || userinfo.UserID == 1231 || userinfo.UserID == 1613)
+                {
+                    <li>
+                        <a href="/Payment/UpdateExpenseVoucher">
+                            <span style="padding-bottom:10px;">Update Expense Voucher</span>
+                            <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Payment/UpdatePaymentVoucher">
+                            <span style="padding-bottom:10px;">Update Payment Voucher</span>
+                            <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Payment/Cancellation">
+                            <span style="padding-bottom:10px;">Voucher Cancellation</span>
+                            <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                        </a>
+                    </li>
+                }
+            }
+            @{
+                if (userinfo.UserID == 1373 || userinfo.UserID == 1231 || userinfo.UserID == 1613 || userinfo.UserID == 1241)
+                {
+                    <li>
+                        <a href="/Payment/WorkCodeExpenseDetail">
+                            <span style="padding-bottom:10px;">Workcode Expense Detail</span>
+                            <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                        </a>
+                    </li>
+                }
+            }
+            @{
+                if (userinfo.UserID == 1613)
+                {
+
+
+                    <li>
+                        <a href="/Payment/CentralAccount" class="">
+                            <span style="padding-bottom:10px;">Expense Voucher <br /> (Central Account)</span>
+                            <img src="~/Content/Custom/images/Expense-Voucher.png" width="103" height="95" />
+                        </a>
+                    </li>
+                }
+            }
+
+
+
+            @{
+                if (_pmsAccountant.Contains(userinfo.UserID))
+                {
+                    <li>
+                        <a href="/Payment/ManageProjectInvoice">
+                            <span style="padding-bottom:10px;">Contract Bond Invoice</span>
+                            <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Payment/ManageWorkSupplyOrder">
+                            <span style="padding-bottom:10px;">Work/Supply Order Invoice</span>
+                            <img src="~/Content/Custom/images/Payment-Voucher.png" width="103" height="95" />
+                        </a>
+                    </li>
+                }
+            }
+        </ul>
+    </div>
+</div>
+<!--inner content wrapper ends here-->

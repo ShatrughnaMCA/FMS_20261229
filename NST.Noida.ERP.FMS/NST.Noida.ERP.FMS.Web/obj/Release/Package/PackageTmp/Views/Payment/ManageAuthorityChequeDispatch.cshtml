@@ -1,0 +1,170 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    ViewBag.Title = "Manage Payment for RTGS";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .cheque-printed {
+        background: #649aef;
+        color: #fff;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .cheque-not-printed {
+        background: #83f87a;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .td-dispatched {
+        color: #fff;
+        background-color: #28a745;
+        border: 0.5px solid #f8f9fa !important;
+    }
+
+    .td-not-dispatched {
+        color: #fff;
+        background-color: #dc3545;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+
+<div class="content-area page-spcaing" id="ChequeIssueRTGSDispatch">
+    <div class="col-12 bdr-btm-green pl-0 pr-0">
+        <div class="row ml-0 mr-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Manage Payment for RTGS</h1>
+                @{
+                    if (userinfo.MenuMaster.Where(m => m.MenuId == 211).FirstOrDefault().IsWrite == true)
+                    {
+                <div class="text-right d-inline-block float-right">
+                    @Html.ActionLink("Generate Lock ID", "LockVouchers", "", htmlAttributes: new { @class = "btn btn-success btn-sm btn-submit text-uppercase pull-right" })
+                    @Html.ActionLink("Add/Remove Vouchers", "ManageLockedVouchers", "", htmlAttributes: new { @class = "btn btn-success btn-sm btn-submit text-uppercase pull-right" })
+                </div>
+                    }
+                }
+                
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="DDLFinancialYearList" class="form-control rounded-0 setWidth" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-3 mt-2 pl-0 pr-0">
+        <div class="k-content">
+            @(Html.Kendo().Grid<ChequeDispatchViewModel>()
+                            .Name("RTGSGrid")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(c => c.VoucherNumber).Width(160).Title("Voucher No");
+                                columns.Bound(c => c.LockID).Width(120).Title("Lock Id");
+                                columns.Bound(c => c.ChequeNumber).Width(120).Title("Cheque No").HtmlAttributes(new { @class = "text-right" });
+                                columns.Bound(c => c.ChequeAmount).Width(170).Title("Amount (Rs.)").Format("{0:n}").HtmlAttributes(new { @class = "textalign", style = "text-align:right" });
+                                columns.Bound(c => c.ChequeDate).Width(150).Title("Cheque Date").ClientTemplate("#= kendo.toString(ChequeDate==null?'':ChequeDate, \"dd-MMM-yyyy\") #");
+                                columns.Bound(c => c.BankName).Width(150).Title("Bank");
+                                columns.Bound(c => c.IsDispatch).Width(130).Title("Status").ClientTemplate("#if(IsDispatch){#<span>Dispatched</span>#}else{#<span>Not Dispatched</span>#}#").HtmlAttributes(new { @class = "#if(IsDispatch){# td-dispatched text-center #}else{# td-not-dispatched text-center #}#" });
+                            //columns.Bound(c => c.IsChequePrinted).Width(120).Title("Cheque").ClientTemplate("#if(IsChequePrinted){#<span class='badge badge-success'>Printed</span>#}else{#<span class='badge badge-danger'>Not Printed</span>#}#");
+                            columns.Bound(c => c.IsChequePrinted).Width(100).Title("Cheque").ClientTemplate("#if(IsChequePrinted){#<span>Printed</span>#}else{#<span>Not Printed</span>#}#").HtmlAttributes(new { @class = "#if(IsChequePrinted == true){# cheque-printed text-center #}else{# cheque-not-printed text-center #}#" });
+                                columns.Bound(c => c.ID).Title("Action").Width(70).Filterable(false).Sortable(false)
+                                //.ClientTemplate("#if(VoucherCode == 0){##}else{# <a title='View Details' href='/Payment/ExpenseVoucher/?Id= #=VoucherCode# &flag=V'><i class='fa fa-eye font-weight-normal'></i></a>#if(IsApproved == 2 && IsPayment==false){# | <a title='Edit Details' href='/Payment/ExpenseVoucher/?Id= #=VoucherCode# &flag=E'><i class='fa fa-edit font-weight-normal'></i></a> #}else if(IsApproved == 1 && IsChildCreated==0 &&  IsPayment==false){#| <a title='Adjust/Reverse' href='/Payment/ExpenseVoucher/?Id= #=VoucherCode# &flag=R'><i class='fa fa-adjust'></i></a>#}##}#")
+                                .ClientTemplate("#if(IsDispatch == false){#<a href='/Payment/ChequeDispatched?Id= #=ID#'><i class='fa fa-eye'></i></a> |  <a href='/Payment/ChequeDispatch?Id= #=ID#'><i class='fa fa-edit'></i></a>#}else{#<a href='/Payment/ChequeDispatched?Id= #=ID#'><i class='fa fa-eye'></i></a>#}#");
+                            })
+                            .HtmlAttributes(new { style = "height: auto;" })
+                            .Scrollable().Sortable().Filterable()
+                            .Pageable(pageable =>
+                            {
+                                pageable.Refresh(true);
+                                pageable.PageSizes(new[] { 10, 50, 100, 500, 1000 });
+                                pageable.PreviousNext(true);
+                                pageable.ButtonCount(5);
+                                pageable.Input(true);
+                                pageable.Numeric(true);
+                            })
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true).ServerPaging(true).PageSize(10)
+                                .Type("aspnetmvc-ajax")
+                                //.Transport(transport => { transport.Read(read => read.Action("GetChequeIssueRTGSDispatch", "Payment")); })
+                                .Transport(transport => { transport.Read(read => read.Action("GetRTGSChequeDispatchAsDataSource", "Payment").Data("FilterByFinancialYearCode")); })
+                                .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                .Sort(s => s.Add(x => x.ID).Descending());
+                            })
+                    //.Events(e=>e.DataBound("GridDataBoundColumnAutofitEvent"))
+            )
+        </div>
+
+    </div>
+</div>
+
+<script>
+    $("#DDLFinancialYearList").kendoDropDownList({
+        dataTextField: "FYYearCode",
+        dataValueField: "FYYearCode",
+        dataSource: {
+            transport: {
+                read: {
+                    type: "GET",
+                    dataType: "json",
+                    url: '/Payment/GetFinancialYearList'
+                }
+            }
+        },
+        index: 3,
+        change: FinancialYearChangeEvent
+    });
+    function FinancialYearChangeEvent(e) {
+        jQuery("#RTGSGrid").data("kendoGrid").dataSource.read();
+    }
+
+    function FilterByFinancialYearCode() {
+        var fycode = $("#DDLFinancialYearList").data("kendoDropDownList").value();
+        return {
+            FinancialYearCode: (fycode == "" || fycode == undefined) ? "2021-22" : fycode
+        }
+    }
+
+    function GridDataBoundColumnAutofitEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+</script>

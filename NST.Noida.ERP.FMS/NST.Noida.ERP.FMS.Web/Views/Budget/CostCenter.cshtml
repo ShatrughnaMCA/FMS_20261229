@@ -1,0 +1,219 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+
+<style>
+    .k-grid tbody .k-grid .k-grid-header .k-header {
+        height: 0;
+        border-bottom-width: 0;
+        display: none;
+        overflow: hidden;
+    }
+
+    .SecondCost .k-grid-header {
+        padding: 0 !important;
+    }
+
+    .SecondCost .k-grid-content {
+        overflow-y: visible;
+    }
+
+    #grid .k-grid-header {
+        padding: 0 !important;
+    }
+
+    #grid .k-grid-content {
+        overflow-y: visible;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<form class="content-area" id="CostCenter">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="row mx-0">
+            <div class="col-8">
+                <div class="page-title d-block">
+                    <h1 class="page-title text-uppercase mb-0 p-15 pl-0 pt-2 pb-2">COST CENTER</h1>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="row">
+                    <div class="col-7">
+                        <div class="form-row">
+                            <label class="pt-1 col-form-label px-0">Total Available Budget(in Rs.)</label>
+                            <input type="text" class="form-control rounded-0 mb-1" disabled>
+                        </div>
+                    </div>
+                    <div class="col-5 pl-0">
+
+                        <div class="k-content date px-0">
+                            <label class="col-sm-12 pt-1 col-form-label px-0">Date</label>
+                            <input class="full-width" data-role="datepicker" />
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--<div class="page-title d-block">
+            <h1 class="page-title text-uppercase mb-0 p-15 pt-2 pb-2">Cost Center</h1>
+        </div>-->
+        <div class="col-12">
+            <div class="row mb-3">
+                <div class="col-12">
+                    <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Add Cost Center</h2>
+                </div>
+                <div class="col-12 mb-3">
+                    <div class="k-content mb-4">
+                        <table class="custom-grid" id="voucherEntry">
+                            <colgroup>
+                                <col />
+                                <col style="width:100px" />
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th></th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Allocated Budget</th>
+                                    @*<th>Action</th>*@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="k-content">
+                                            <div class="input-group validate[required]" data-bind="value: CostCenterMasterVM().Type">
+                                                <select id="primaryCostCenter" data-bind="options: $root.CostCenterTypes,
+                                                                            optionsText: 'text',
+                                                                            optionsValue: 'value',
+                                                                            value: CostCenterMasterVM().Type,
+                                                                            optionsCaption: 'Choose...'"
+                                                        class="form-control full-width rounded-0"></select>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="k-content" data-bind="css: CostCenterMasterVM().Type() == 'Intermediate Cost Center' ? '' : 'di-none'">
+                                            <div class="input-group validate[required]" data-bind="value: CostCenterMasterVM().ParentId">
+                                                <select id="typeSub" data-bind="options: $root.PrimaryCostCenterTypes,
+                                                                            optionsText: 'Name',
+                                                                            optionsValue: 'Id',
+                                                                            value: CostCenterMasterVM().ParentId,
+                                                                            optionsCaption: 'Choose...',
+                                                                            visible: $root.IsPrimaryCostCenterTypesVisible
+                                                    " class="form-control full-width rounded-0"></select>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group">
+                                            <input type="text" data-bind="value:CostCenterMasterVM().Name" class="form-control rounded-0 validate[required, custom[onlyLetterWithSpChar]]" value="Property Development" />
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group">
+                                            <textarea data-bind="value:CostCenterMasterVM().Description" class="form-control rounded-0 validate[required, custom[onlyLetterWithSpChar], maxSize[500]]"></textarea>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="input-group">
+                                            <input type="text" data-bind="value:CostCenterMasterVM().AllocatedBudget" class="form-control rounded-0 text-right validate[required, custom[price]]" value="10,00,00,000" />
+                                        </div>
+                                    </td>
+                                    @*<td class="action">
+                            <a href="#" class="clear" data-icon="clear"></a>
+                            <a href="#" data-bind="click:create" class="add" data-icon="add_circle"></a>
+                        </td>*@
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row mx-0 mt-3">
+                        <div class="col-12 text-center page-spacing">
+                            <div class="btn-wrap pb-3">
+                                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" />
+                                <input type="submit" value="SVAE" data-bind="click:create" class="btn btn-custom btn-submit text-uppercase" />
+
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    @(Html.Kendo().Grid<CostCenterMasterVM>()
+                                        .Name("grid")
+                                        .Columns(columns =>
+                                        {
+                                            columns.Bound(e => e.Type).Width(130);
+                                            columns.Bound(e => e.Name).Width(130);
+                                            columns.Bound(e => e.Description).Width(130);
+                                            columns.Bound(e => e.AllocatedBudget).Width(110);
+                                        })
+                                        .Sortable()
+                                        //.Pageable()
+                                        //.Scrollable()
+                                        .ClientDetailTemplateId("template")
+                                        .HtmlAttributes(new { style = "height:600px;" })
+                                        .DataSource(dataSource => dataSource
+                                            .Ajax()
+                                            //.PageSize(6)
+                                            .Read(read => read.Action("GetPrimaryCostCenterData", "Budget"))
+                                        )
+                                        .Events(events => events.DataBound("dataBound"))
+                    )
+
+                    <script id="template" type="text/kendo-tmpl">
+                        @(Html.Kendo().Grid<CostCenterMasterVM>()
+                                                                .Name("grid_#=Id#")
+                                                                .Columns(columns =>
+                                                                {
+                                                                    columns.Bound(o => o.Type).Width(258);
+                                                                    columns.Bound(o => o.Name).Width(267);
+                                                                    columns.Bound(o => o.Description).Width(267);
+                                                                    columns.Bound(o => o.AllocatedBudget).Width(300);
+                                                                })
+                                                                .DataSource(dataSource => dataSource
+                                                                    .Ajax()
+                                                                    //.PageSize(10)
+                                                                    .Read(read => read.Action("GetInterMediateCenter", "Budget", new { Id = "#=Id#" }))
+                                                                ).HtmlAttributes(new { @class = "SecondCost" })
+                                                                //.Pageable()
+                                                                //.Scrollable()
+                                                                .Sortable()
+                                                                .ToClientTemplate()
+                        )
+                    </script>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        
+    </div>
+</form>
+<!-- inner content wrapper ends here  -->
+<script src="~/Scripts/Custom/Budget/CostCenter.js"></script>
+<script>
+    var viewModel = new CostCenter();
+    ko.applyBindings(viewModel, document.getElementById('CostCenter'));
+    $(document).ready(function () {
+        //ko.validation.init({
+
+        //    registerExtenders: true,
+        //    messagesOnModified: true,
+        //    insertMessages: true,
+        //    parseInputAttributes: true,
+        //    errorClass: 'errorStyle',
+        //    messageTemplate: null
+
+        //}, true);
+        $("#CostCenter").validationEngine('attach');
+    });
+
+    function dataBound() {
+        this.expandRow(this.tbody.find("tr.k-master-row").first());
+    }
+</script>

@@ -1,0 +1,31 @@
+﻿@model MvcSiteMapProvider.Web.Html.Models.MenuHelperModel
+@using System.Web.Mvc.Html
+@using MvcSiteMapProvider.Web.Html.Models
+
+@helper  TopMenu(List<SiteMapNodeModel> nodeList)
+{
+    /**/
+
+    Dictionary<string, string> cssClass = new Dictionary<string, string>();
+    cssClass.Add("Home", "nav-tp-mnu-icn nav-icn-home");
+    cssClass.Add("RECEIPTS", "nav-tp-mnu-icn nav-icn-receipt");
+    cssClass.Add("PAYMENTS", "nav-tp-mnu-icn nav-icn-payment");
+    cssClass.Add("ACCOUNTS", "nav-tp-mnu-icn nav-icn-chartOfAc"); //CHART OF ACCOUNTS
+    cssClass.Add("BUDGET", "nav-tp-mnu-icn nav-icn-budget");
+    cssClass.Add("PAYROLL", "nav-tp-mnu-icn nav-icn-payroll");
+    cssClass.Add("REPORTS", "nav-tp-mnu-icn nav-icn-report");
+    cssClass.Add("SETUP", "nav-tp-mnu-icn nav-icn-setup");
+
+    <ul id="menu" class="navbar-nav">
+        @foreach (SiteMapNodeModel node in nodeList)
+        {
+            string url = node.IsClickable ? node.Url : "#";
+
+            <li class="nav-item R-ml-mr" parentlititle='@node.Title.ToLower()'>
+                <a class="nav-link link-space" href="@url"><span  class="@cssClass[node.Title]"></span><span class="nav-tp-txt">@node.Title</span></a>
+            </li>
+        }
+    </ul>
+}
+@TopMenu(Model.Nodes)
+

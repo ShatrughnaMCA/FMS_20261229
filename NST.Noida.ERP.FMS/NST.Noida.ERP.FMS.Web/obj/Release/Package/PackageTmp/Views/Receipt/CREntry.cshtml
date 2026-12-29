@@ -1,0 +1,269 @@
+﻿@using Kendo.Mvc.UI
+@using NST.Noida.ERP.FMS.Common.Constants
+@using Kendo.Mvc.Extensions
+@using NST.Noida.ERP.FMS.ViewModel
+@model NST.Noida.ERP.FMS.ViewModel.ReceiptDetailModelVM
+
+@{
+    ViewBag.Title = "Challan Receipt Entry";
+}
+
+<style>
+   
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+    
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+    .td-foot-lbl {
+        min-height: 26px !important;
+        background-color: #006cac !important;
+        color: #fff !important;
+        border: 1px solid #006cac !important;
+    }
+    tfoot td {
+        padding: 2px 2px !important;
+    }
+    .b-font{
+        font-weight:bold !important;
+    }
+</style>
+
+<!-- inner content wrapper starts here  -->
+<form id="ReceiptForm" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="full-width page-title">
+            <h2 class="blue sub-title di-blck text-uppercase b-font">Receipt Voucher</h2>
+        </div>
+    </div>
+    
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Challan No.</label>
+                <div class="validate[required]" data-bind="value: viewModel.ReceiptVM().ChallanNo">
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.ReceiptVM().ChallanNo">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Department</label>
+                <input class="form-control full-width rounded-0" disabled data-bind="value: viewModel.ReceiptVM().DepartmentName" />
+                @*<div class="validate[required]" data-bind="value: viewModel.ReceiptVM().DepartmentId">
+                <input class="form-control full-width rounded-0 setWidth" disabled data-bind="kendoDropDownList: { data: viewModel.DepartmentDropDownList, dataTextField   :'DepartmentName', dataValueField  :'DepartmentId', value: viewModel.ReceiptVM().DepartmentId, optionLabel : ' -- Select --'}" />
+            </div>*@
+            </div>
+            <div class="col-md-2">
+                <label>Sector</label>
+                <input type="text" class="form-control rounded-0 mb-1" disabled data-bind="value: viewModel.ReceiptVM().SectorName">
+                @*<div data-bind="visible: viewModel.DisabledField() == true ">
+                    <input class="form-control full-width rounded-0 setWidth" data-bind="kendoComboBox: { data: viewModel.SectorDropDownList, dataTextField   :'SectorName', dataValueField  :'SectorId', value: viewModel.ReceiptVM().SectorId,filter: 'contains', optionLabel : ' -- Select --'}" />
+                </div>*@
+            </div>
+            <div class="col-md-2">
+                <label>Block</label>
+                <input class="form-control rounded-0 mb-1" disabled data-bind="value: viewModel.ReceiptVM().BlockName">
+                @*<div data-bind="visible: viewModel.DisabledField() == true ">
+                    <input class="form-control full-width rounded-0 setWidth" data-bind="kendoComboBox: { data: viewModel.BlockDropDownList, dataTextField   :'BlockName', dataValueField  :'BlockId', value: viewModel.ReceiptVM().BlockId,filter: 'contains', optionLabel : ' -- Select --'}" />
+                </div>*@
+            </div>
+            <div class="col-md-2">
+                <label>Plot No.</label>
+                <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.ReceiptVM().PlotName">
+            </div>
+        </div>
+       
+        <div class="row">
+            <div class="col-md-6">
+                <label class="required">Applicant/Allottee</label>
+                <input type="text" class="form-control rounded-0 mb-1 validate[required]" data-bind="value: viewModel.ReceiptVM().ApplicantName,enable: viewModel.DisabledField">
+            </div>
+            <div class="col-md-6">
+                <label class="required">Applicant Address</label>
+                <input type="text" class="form-control rounded-0 mb-1 validate[required]" data-bind="value: viewModel.ReceiptVM().ApplicantAddress,enable: viewModel.DisabledField">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Bank Name</label>
+                <input class="form-control rounded-0 mb-1 validate[required]" disabled data-bind="value: viewModel.ReceiptVM().BankName">
+            </div>
+            <div class="col-md-3">
+                <label class="required">Branch Address</label>
+                <input type="hidden" class="form-control rounded-0 mb-1 validate[required]" disabled data-bind="value: viewModel.ReceiptVM().BankCode">
+                <input class="form-control rounded-0 mb-1 validate[required]" disabled data-bind="value: viewModel.ReceiptVM().BranchAddress">
+            </div>
+            <div class="col-md-3">
+                <label class="required">Payment type</label>
+                <div class="validate[required]" data-bind="value: viewModel.ReceiptVM().PaymentReceiveTypeId">
+                    <input class="form-control full-width rounded-0 setWidth"
+                           data-bind="kendoDropDownList: { data: viewModel.PaymentModeDropDownList, dataTextField  :'ConfigValue', dataValueField  :'ConfigId', value: viewModel.ReceiptVM().PaymentReceiveTypeId, optionLabel: '--Select--'}" />
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label class="required">CHEQUE/DD/REF No.</label>
+                <input type="text" class="form-control rounded-0 mb-1 validate[required]" data-bind="value: viewModel.ReceiptVM().SourceReferenceNo">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label>Registration Id</label>
+                <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.ReceiptVM().RegId">
+            </div>
+            <div class="col-md-3">
+                <label>GST No.</label>
+                <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.ReceiptVM().GSTNo">
+            </div>
+            <div class="col-md-3">
+                <label class="required">Deposit Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value:viewModel.ReceiptVM().DepositeDate">
+                    <input onchange="this.focus()" class="form-control full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: viewModel.ReceiptVM().DepositeDate, format: 'dd-MM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Clearance Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value:viewModel.ReceiptVM().ClearanceDate">
+                    <input onchange="this.focus()" class="full-width setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: viewModel.ReceiptVM().ClearanceDate, format: 'dd-MM-yyyy' }" />
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-12 mt-3">
+                <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 b-font">Receipt Transaction Detail</h6>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 k-content table-responsive" style="overflow:inherit;">
+                <table class="custom-grid table table-bordered table-sm" id="deposit-Challan">
+                    <thead class="table-primary small text-white" style="background-color:#006cac;">
+                        <tr>
+                            <th class="text-uppercase">ACCOUNT TYPE</th>
+                            <th class="text-uppercase">ACCOUNT HEAD</th>
+                            <th class="text-uppercase">RECEIPT HEAD</th>
+                            <th class="text-uppercase text-right">AMOUNT</th>
+                        </tr>
+                    </thead>
+                    <tbody data-bind="foreach: TransactionListVM">
+                        <tr>
+                            <td style="width:15%;">
+                                <div class="k-content ">
+                                    <select id="sourceType" class="form-control form-control-sm rounded-0" style="height:inherit;"
+                                            data-bind="options: $root.AccountHeadList,
+                                                    optionsText: 'AccountHead',
+                                                    optionsValue: 'AccountHeadId',
+                                                    value: DepositHeadId,
+                                                    optionsCaption: 'Choose...'"></select>
+                                </div>
+                            </td>
+                            <td style="width:35%;">
+                                <input type="text" data-bind="value: DepositSubHead" class="form-control rounded-0 mb-1">
+                            </td>
+                           
+                            <td style="width:30%;">
+                                <input type="text" data-bind="value:ReceiptSubhead" class="form-control rounded-0 mb-1">
+                            </td>
+                            <td class="tdwidth" style="width:20%;">
+                                <div class="input-group">
+                                    <input type="number" data-bind="value:TaxableAmount" class="form-control rounded-0 mb-1 text-right validate[required]">
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr style="background-color:#006cac;">
+                            <td colspan="3">
+                                <label class="mb-0 text-uppercase td-foot-lbl" data-bind="text: viewModel.AmountInWords()"></label>
+                            </td>
+                            <td class="text-right">
+                                <label class="mb-0 text-right td-foot-lbl" disabled data-bind="text: viewModel.IndianFormatAmount()" />
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        <div class="input-group">
+            <div class="input-group-prepend rounded-0">
+                <div class="blue-bg border-blue input-group-text rounded-0">Description</div>
+            </div>
+            <input type="text" class="form-control rounded-0 validate[required]" data-bind="value: viewModel.ReceiptVM().Description" />
+        </div>      
+    </div>
+    <div class="col-12 p-0">
+        <div class="row mx-0 mt-3">
+            <div class="col-12 text-center">
+                <div class="btn-wrap pb-3 mb-3">
+                    <input type="button" value="Cancel" class="btn btn-reject" data-bind="click: viewModel.CancelReceiptData" style="width:100px;" />
+                    <input type="button" value="Reset" class="btn btn-cancel" data-bind="click: viewModel.ResetReceiptData" style="width:100px;" />
+                    <input type="button" value="Save" class="btn btn-form-submit " data-bind="click: viewModel.SaveReceiptData" style="width:100px;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- inner content wrapper ends here  -->
+<script src="~/Scripts/Custom/Receipt/ReceiptKOVM.js"></script>
+<script src="~/Scripts/moment.js"></script>
+
+<script type="text/javascript">
+    //ko.bindingHandlers.kendoDatePicker.options = {
+    //    min: new Date(2000, 1, 1)//,
+    //    //max: new Date(2015, 11, 31)
+    //}
+    $(document).ready(function () {
+        //$("#OReceiptDate").attr("readonly", true);
+
+        //var receiptForm = new ReceiptForm(null);
+        //ko.applyBindings(receiptForm);
+    });
+
+    var viewModel = new ReceiptIncomeVVM();
+    ko.applyBindings(viewModel, document.getElementById('ReceiptForm'));
+    viewModel.InitializeBasicData();
+    $("#ReceiptForm").validationEngine('attach');
+
+    //function valueMapper(options) {
+    //    $.ajax({
+    //        url: "/Receipt/Party_ValueMapper",
+    //        data: convertValues(options.value),
+    //        success: function (data) {
+    //            options.success(data);
+    //        }
+    //    });
+    //}
+
+    //function convertValues(value) {
+    //    var data = {};
+    //    value = $.isArray(value) ? value : [value];
+    //    for (var idx = 0; idx < value.length; idx++) {
+    //        data["values[" + idx + "]"] = value[idx];
+    //    }
+    //    return data;
+    //}
+
+    //function onSelect(e) {
+    //        if (this.dataItem(e.item) != undefined) {
+    //            viewModel.ReceiptVM().PartyId(this.dataItem(e.item).PartyId);
+    //        }
+    //        else {
+    //            viewModel.ReceiptVM().PartyId("");
+    //            $("#PartyNameList").data("kendoComboBox").value("");
+    //        }
+    //    }
+</script>

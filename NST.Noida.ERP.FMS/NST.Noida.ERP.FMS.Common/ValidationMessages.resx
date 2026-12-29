@@ -1,0 +1,249 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccountNoExists" xml:space="preserve">
+    <value>Party Account Number already exists!..</value>
+  </data>
+  <data name="API_BankValid" xml:space="preserve">
+    <value>There is no Active Bank/Branch with your BankId.</value>
+  </data>
+  <data name="API_BlankData" xml:space="preserve">
+    <value>It can’t be blank.</value>
+  </data>
+  <data name="API_ClearanceDate" xml:space="preserve">
+    <value>Clearance Date: It should be equal or grater than Deposite Date.</value>
+  </data>
+  <data name="API_CurrentDate" xml:space="preserve">
+    <value>Clearance/Deposite Date: It should be smaller or equal to current Date.</value>
+  </data>
+  <data name="API_CurrentFY" xml:space="preserve">
+    <value>It should be current financial year.</value>
+  </data>
+  <data name="API_DDCancel" xml:space="preserve">
+    <value>DD has been cancelled successfully.</value>
+  </data>
+  <data name="API_DDClear" xml:space="preserve">
+    <value>DD has been cleared successfully</value>
+  </data>
+  <data name="API_DDDeposit" xml:space="preserve">
+    <value>DD has been deposited successfully.</value>
+  </data>
+  <data name="API_DDNotFound" xml:space="preserve">
+    <value>There is no deposited DD of this challan.</value>
+  </data>
+  <data name="API_DuplicateDD" xml:space="preserve">
+    <value>DD is already pending for this challan.</value>
+  </data>
+  <data name="API_DuplicateReceipt" xml:space="preserve">
+    <value>Receipt has already generated for this Challan.</value>
+  </data>
+  <data name="API_InvalidBank_Branch" xml:space="preserve">
+    <value>There is no Active Bank/Branch with your BankId.</value>
+  </data>
+  <data name="API_InvalidBank_Challan" xml:space="preserve">
+    <value>The challan you entered has no record of your bank.</value>
+  </data>
+  <data name="API_InvalidDD" xml:space="preserve">
+    <value>DD has already been cleared.</value>
+  </data>
+  <data name="API_InvalidEntry" xml:space="preserve">
+    <value>Invalid Entry.</value>
+  </data>
+  <data name="API_Mismatch" xml:space="preserve">
+    <value>Mismatch</value>
+  </data>
+  <data name="API_NotFound" xml:space="preserve">
+    <value>Not Found</value>
+  </data>
+  <data name="API_Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="API_Unauthorized" xml:space="preserve">
+    <value>Unauthorized access.</value>
+  </data>
+  <data name="BalanceLessThanBudgetSourceDestination" xml:space="preserve">
+    <value>source work code balance should be less than budget.</value>
+  </data>
+  <data name="BlankValidationSourceDestination" xml:space="preserve">
+    <value>select source and destination work code should be different.</value>
+  </data>
+  <data name="BudgetAmountMoreThanWorkCodeBalance" xml:space="preserve">
+    <value>budget amount cannot be more than work code remaining balance.</value>
+  </data>
+  <data name="DuplicateBank" xml:space="preserve">
+    <value>bank with this name already exists.</value>
+  </data>
+  <data name="DuplicateBranch" xml:space="preserve">
+    <value>branch with this name &amp; code already exists.</value>
+  </data>
+  <data name="DuplicateData" xml:space="preserve">
+    <value>duplicate data cannot be saved!</value>
+  </data>
+  <data name="EqualValidationSourceDestinationWorkcode" xml:space="preserve">
+    <value>source and destination should be different.</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>data not saved.</value>
+  </data>
+  <data name="GSTAlreadyExists" xml:space="preserve">
+    <value>GST No. already exists!.</value>
+  </data>
+  <data name="MobileAlreadyExists" xml:space="preserve">
+    <value>Mobile No. already exists!.</value>
+  </data>
+  <data name="PanAlreadyExists" xml:space="preserve">
+    <value>Pan No. already exists!.</value>
+  </data>
+  <data name="PartyCodeExists" xml:space="preserve">
+    <value>Party Code already exists!..</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>saved successfully.</value>
+  </data>
+  <data name="ServiceTaxAlreadyExists" xml:space="preserve">
+    <value>Service Tax No. already exists!.</value>
+  </data>
+  <data name="TAmountLessThanBAmountSourceDestination" xml:space="preserve">
+    <value>Transfer amount should be less than source balance amount.</value>
+  </data>
+  <data name="TinTanAlreadyExists" xml:space="preserve">
+    <value>Tin/Tan No. already exists!.</value>
+  </data>
+  <data name="WCBudgetBalGTZ" xml:space="preserve">
+    <value>work code budget balance should be greater than zero.</value>
+  </data>
+  <data name="WorkCircleExists" xml:space="preserve">
+    <value>work circle with this name already exists.</value>
+  </data>
+  <data name="WorkCircleSaved" xml:space="preserve">
+    <value>work circle save successfully.</value>
+  </data>
+  <data name="WorkCodeExists" xml:space="preserve">
+    <value>work code already exists.</value>
+  </data>
+  <data name="WorkCodeSaved" xml:space="preserve">
+    <value>work code save successfully.</value>
+  </data>
+  <data name="API_InvalidPaymentType" xml:space="preserve">
+    <value>Mismatch with Challan.</value>
+  </data>
+  <data name="API_ChallanNotFound" xml:space="preserve">
+    <value>Challan doesn't exist.</value>
+  </data>
+</root>

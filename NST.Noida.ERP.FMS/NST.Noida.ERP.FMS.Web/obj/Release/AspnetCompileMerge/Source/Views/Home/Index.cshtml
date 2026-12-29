@@ -1,0 +1,214 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.User.CurrentUserDetail
+
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<style>
+    #piechart_BudgetType, #piechart_RevenueCollection, #piechart_ExpenseRealisation, #piechart_BudgetAllocatedConsumed,
+    #piechart_RevenueCollectionDepartment, #piechart_DepartmentWiseExpense, #piechart_TotalBudget, #piechart_BudgetRevenueCollection div div div svg rect {
+        width: 566px !important;
+    }
+
+    .card-header {
+        background-color: #006cac !important;
+        color: white !important;
+    }
+
+    .card {
+        border-color: #006cac !important;
+        border-radius: 0px !important;
+    }
+
+    .BudgetHead {
+        float: right;
+    }
+    .pr-0{
+        padding-right:0;
+    }
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+<div id="dashboardCharts" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2">Dashboard</h1>
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="value: $root.FinancialYear" style="height:30px;">Financial Year</div>
+                        </div>
+                        <input id="FYDropDownList" class="rounded-0 mb-1" style="flex:auto;" data-bind="kendoDropDownList: {  data: $root.FinancialYearList, dataTextField: 'FYYearCode', dataValueField: 'Id', value: $root.FinancialYear  }" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <div id="DashboardData">
+        <div class="row m-0">
+            <div class="col-md-6 pl-0">
+                <div class="card pl-0 pr-0">
+                    <h6 class="card-header pt-2 pb-2">Total Budget</h6>
+                    <div id="piechart_TotalBudget" style="position:relative;width:100%;"></div>
+                </div>
+            </div>
+            <div class="col-md-6 p-0">
+                <div class="card pl-0 pr-0 ">
+                    <h6 class="card-header pt-2 pb-2">Total Expense Budget<span class="BudgetHead" id="TotalBudgetCollected"><span data-bind="text:TotalBugdet_ChartOne()"></span></span></h6>
+                    <div id="piechart_BudgetType"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div id="" class="col-12">
+                <div class="row mb-2">
+                    
+                    
+                    
+                </div>
+                <div class="row ">
+                    <div class="col-md-6 pl-0">
+                        <div class="card pl-0 pr-0 ">
+                            <h6 class="card-header pt-2 pb-2">Total Receipt Budget <span class="BudgetHead" id="TotalBudgetCollected1"><span data-bind="text:Total_ReceiptBudget()"></span></span></h6>
+                            <div id="piechart_BudgetRevenueCollection"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 pl-0 pr-0">
+                        <div class="card pl-0">
+                            <h6 class="card-header pt-2 pb-2">Revenue Collection <span class="BudgetHead" id="TotalRevenueCollected">Total: <span data-bind="text: dashboardKOVM.Total_ChartThree"></span></span></h6>
+                            <div id="piechart_RevenueCollection"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2 mb-2">
+                    <div class="col-md-6 pl-0">
+                        <div class="card pl-0 pr-0 ">
+                            <h6 class="card-header pt-2 pb-2">Budget By Department</h6>
+                            <div id="piechart_BudgetAllocatedConsumed"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 pl-0 pr-0">
+                        <div class="card pl-0">
+                            <h6 class="card-header pt-2 pb-2">Expenses By Department</h6>
+                            <div id="piechart_ExpenseRealisation"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2 mb-2">
+                    <div class="col-md-6 pl-0">
+                        <div class="card pl-0 pr-0">
+                            <h6 class="card-header pt-2 pb-2">Budget By Work Type</h6>
+                            <div id="piechart_RevenueCollectionDepartment"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 pl-0 pr-0">
+                        <div class="card pl-0 pr-0 ">
+                            <h6 class="card-header pt-2 pb-2">Expenses By Work Type</h6>
+                            <div id="piechart_DepartmentWiseExpense"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <br />
+    <div id="NoDashboardData">
+        <center> <h2>----</h2></center>
+    </div>
+</div>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script src="~/Scripts/Custom/Home/dashoard.js"></script>
+<script type="text/javascript">
+
+    var dashboardKOVM = new Dashboard();
+    ko.applyBindings(dashboardKOVM, document.getElementById('dashboardCharts'));
+
+    $(document).ready(function () {
+        google.charts.load('current', { packages: ['corechart', 'bar'] });
+        google.charts.setOnLoadCallback(function () {
+            //dashboardKOVM.FinancialYear(4);
+            dashboardKOVM.InitializeBasicData();
+            //$("#DashboardData").hide();
+            //$("#NoDashboardData").show();
+        });
+    });
+
+    @* Pie Chart *@
+    function drawChartPieChart(chartData, Id, columnOne, columnTwo, title) {
+        var data = new google.visualization.DataTable();
+
+        data.addColumn('string', columnOne);
+        data.addColumn('number', columnTwo);
+        data.addColumn({ type: 'string', role: 'tooltip' });
+
+        data.addRows(chartData);
+
+        var options = {
+            pieSliceText: 'none',
+            sliceVisibilityThreshold: 0.0001,
+            tooltip: {
+                textStyle: { bold: false, color: '#000000', fontSize: 11 },
+                showColorCode: false, isHtml: true
+                , ignoreBounds: true, text: 'both'//, trigger: 'selection'
+            },
+            legend:'labeled',
+            chartArea: {
+                width: "82%",
+                height: "85%",
+                right: "",
+                left: ""
+            },
+            height: 200,
+
+            is3D: true,
+            colors: ['#6633CC', '#66AA00', 'rgb(255, 153, 0)', '#994499','rgb(220, 57, 18)']
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById(Id));
+        chart.draw(data, options);
+    }
+
+    @* Coulmn and Bar Chart *@
+    function drawChartBarChart(chartData, Id, columnOne, columnTwo, columnThree, title) {
+        google.charts.load('current', { packages: ['corechart', 'bar'] });
+        var data = new google.visualization.DataTable();
+
+        data.addColumn('string', columnOne);
+        data.addColumn('number', columnTwo);
+        data.addColumn({ type: 'string', role: 'tooltip' });
+
+
+        data.addRows(chartData);
+
+        var options = {
+            tooltip: { isHtml: true },
+            width: 550,
+            height: 200,
+            theme: 'material',
+            legend: {
+                position: 'right',
+                alignment: 'center',
+                labels: {
+                    font: "6px ",
+                    textStyle: { fontSize: 9 }
+                }
+            },
+            chartArea: {
+                //top: 20
+            },
+        };
+
+        var chart = new google.charts.Bar(document.getElementById(Id));
+        chart.draw(data, options);
+    }
+
+    
+    
+</script>

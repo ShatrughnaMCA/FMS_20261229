@@ -1,0 +1,167 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    ViewBag.Title = "Manage Configuration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .cheque-printed {
+        background: #649aef;
+        color: #fff;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .cheque-not-printed {
+        background: #83f87a;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .td-dispatched {
+        color: #fff;
+        background-color: #28a745;
+        border: 0.5px solid #f8f9fa !important;
+    }
+
+    .td-not-dispatched {
+        color: #fff;
+        background-color: #dc3545;
+        border: 1px solid #f8f9fa !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+
+<div class="content-area page-spcaing" id="ChequeIssueRTGSDispatch">
+    <div class="col-12 bdr-btm-green pl-0 pr-0">
+        <div class="row ml-0 mr-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Manage Configuration</h1>
+            </div>
+
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Request Type</div>
+                        </div>
+                        <input id="ConfigurationTypeDropDown" class="form-control rounded-0 setWidth" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-2 mt-2 p-0">
+        <div class="row m-0">
+            <div class="col-md-3 pl-0">
+                <label>Configuration Type</label>
+                <input id="ConfigurationType" type="text" class="form-control full-width" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-3 mt-2 pl-0 pr-0">
+        <div class="k-content">
+            @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.Common.ConfigurationViewModel>()
+                            .Name("ConfigurationGrid")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(c => c.Id).Width(150).Hidden(true).Title("Id");
+                                columns.Bound(c => c.ConfigurationId).Width(80).Title("Config Id");
+                                columns.Bound(c => c.ConfigType).Width(150).Title("Config Type");
+                                columns.Bound(c => c.ConfigText).Width(320).Title("Config Text");
+                                columns.Bound(c => c.RefId).Width(80).Title("RefId");
+                                columns.Bound(c => c.Category).Width(100).Title("Category");
+                                columns.Bound(c => c.Range).Width(80).Title("Range");
+                            })
+                            .HtmlAttributes(new { style = "height: auto;" })
+                            .Scrollable().Sortable().Filterable()
+                            .Pageable(pageable =>
+                            {
+                                pageable.Refresh(true);
+                                pageable.PageSizes(new[] { 10, 50, 100, 500, 1000 });
+                                pageable.PreviousNext(true);
+                                pageable.ButtonCount(5);
+                                pageable.Input(true);
+                                pageable.Numeric(true);
+                            })
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true).ServerPaging(true).PageSize(10)
+                                .Type("aspnetmvc-ajax")
+                                .Transport(transport => { transport.Read(read => read.Action("GetConfigurationsListAsDataSource", "Setup").Data("FilterConfigurationType")); })
+                                .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                .Group(g => g.Add(ga => ga.ConfigType));
+                            })
+                    //.Events(e=>e.DataBound("GridDataBoundColumnAutofitEvent"))
+            )
+        </div>
+
+    </div>
+</div>
+
+<script>
+    jQuery("#ConfigurationTypeDropDown").kendoDropDownList({
+        "change": SearchConfigurationType,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": { "read": { "url": "/Setup/GetConfigurationTypeAsDataSource" } },
+            "pageSize": 999, "page": 0, "total": 0,
+            "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "ConfigType",
+        "filter": "contains",
+        "height": 290,
+        "minLength": 3,
+        "dataValueField": "ConfigType",
+        "optionLabel": "--select--"
+    });
+
+   
+    function SearchConfigurationType(e) {
+        jQuery("#ConfigurationGrid").data("kendoGrid").dataSource.read();
+    }
+
+    function FilterConfigurationType() {
+        var fycode = $("#ConfigurationTypeDropDown").data("kendoDropDownList").value();
+        return {
+            ConfigType: fycode
+        }
+    }
+
+    function GridDataBoundColumnAutofitEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+</script>
+

@@ -1,0 +1,149 @@
+﻿@using Kendo.Mvc.UI;
+@using NST.Noida.ERP.FMS.ViewModel;
+
+@{
+    ViewBag.Title = "Document Numbering Scheme";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+<div class="content-area  page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="col-12 p-0 bdr-btm-green">
+            <div class="row m-0">
+                <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Document Nomenclature</h1>
+                    <div class="text-right d-inline-block float-right">
+                        <a href="/Setup/AddEditDocumentNumberingScheme" class="btn btn-success btn-sm text-uppercase mt-2" >Add Document Numbering</a>
+                    </div>
+                </div>
+                <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                    <div class="financial-year input-group">
+                        <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                            <div class="input-group-prepend rounded-0">
+                                <div class="blue-bg border-blue input-group-text rounded-0 validate[required]" data-bind="">Financial Year</div>
+                            </div>
+                            <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+    </div>
+    <div class="col-12 p-0 mb-3">
+        <div class="row">
+            <div class="col-md-12">
+            @(Html.Kendo().Grid<DocumentNumberingSchemeVM>()
+                            .Name("DocumentNumberingGrid")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(e => e.Id).Hidden(true);
+                                columns.Bound(e => e.FinancialYearCode).Title("Financial Year");
+                                columns.Bound(e => e.FullModuleName).Title("Module Name");
+                                columns.Bound(e => e.DocType).Title("Numbering Style");
+                                columns.Bound(e => e.DocPrefix).Title("Prefix");
+                                columns.Bound(e => e.DocSuffix).Title("Suffix");
+                                columns.Bound(e => e.DocBodyLen).Title("Body Length");
+                                columns.Bound(e => e.DocStartNo).Title("Start No.").Width(80);
+                                columns.Bound(e => e.DocEndNo).Title("End No.").Width(80);
+                                columns.Bound(e => e.DocCurrNo).Title("Current No.").Width(100);
+                                columns.Bound(e => e.DocSuffix).Title("Action").ClientTemplate("<a  href='/Setup/AddEditDocumentNumberingScheme/#=Id#'><i class='fa fa-edit'></i></a>").Width(80);
+                            })
+                            .Sortable()
+                            .Pageable(pageable =>
+                            {
+                                pageable.Refresh(true);
+                                pageable.PageSizes(new[] { 5, 10, 20, 50, 100 });
+                            })
+                            .Scrollable()
+                            .DataSource(dataSource => dataSource
+                                .Ajax()
+                                .Sort(m => m.Add("Id").Descending())
+                                .PageSize(10)
+                                .Read(read => read.Action("GetDocumentNumberingSchemeData", "Setup"))
+                            )
+            )
+        </div>
+            @*<div class="col-md-12">
+                @(Html.Kendo().Grid<DocumentNomenclatureVM>()
+                        .Name("DocumentNumberingGrid")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(e => e.Id).Hidden(true);
+                            columns.Bound(e => e.FinancialYearCode).Title("Financial Year").Width(110);
+                            columns.Bound(e => e.FullModuleName).Title("Module Name");
+                            columns.Bound(e => e.DocType).Title("Numbering Style").Width(130);
+                            columns.Bound(e => e.DocPrefix).Title("Prefix").Width(100);
+                            columns.Bound(e => e.DocSuffix).Title("Suffix").Width(100);
+                            columns.Bound(e => e.DocBodyLen).Title("Length").Width(100);
+                            columns.Bound(e => e.DocStartNo).Title("Start No.").Width(80);
+                            columns.Bound(e => e.DocEndNo).Title("End No.").Width(80);
+                            columns.Bound(e => e.DocCurrNo).Title("Current No.").Width(100);
+                            columns.Bound(e => e.DocSuffix).Title("").ClientTemplate("<a  href='/Setup/AddEditDocumentNumberingScheme/#=Id#'><i class='fa fa-edit'></i></a>").Width(50);
+                        })
+                        .Sortable()
+                        .Pageable(pageable =>
+                        {
+                            pageable.Refresh(true);
+                            pageable.PageSizes(new[] { 5, 10, 20, 50, 100 });
+                        })
+                        .Scrollable()
+                        .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .Sort(m => m.Add("Id").Descending())
+                            .PageSize(10)
+                            .Read(read => read.Action("GetDocumentNomenclaturedListAsDataSource", "Setup").Data("FilterFinancialYear"))
+                        )
+                )
+            </div>*@
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+     @if (TempData["errorMsg"] != null && !string.IsNullOrEmpty((string)TempData["errorMsg"]))
+     {
+         <text>Common.DisplayError("@TempData["errorMsg"]");</text>         
+     }
+
+    $(document).ready(function () {
+        jQuery("#FinancialYearDropDownList").kendoDropDownList({
+            "change": FinancialYearChangeEvent,
+            "dataSource": {
+                "type": "aspnetmvc-ajax",
+                "transport": { "read": { "url": "/Common/GetFinanialYearListAsDataSource" } },
+                "pageSize": 999, "page": 0, "total": 0,
+                "serverPaging": true, "serverFiltering": true, "filter": [],
+                "schema": { "data": "Data", "total": "Total" }
+            },
+            "dataTextField": "FYYearCode",
+            "filter": "contains",
+            "height": 290,
+            "minLength": 3,
+            "dataValueField": "Id",
+            "optionLabel": "--select--"
+        });
+    });
+
+    function FilterFinancialYear() {
+        return { FinancialYearId: $('#FinancialYearDropDownList').val() };
+    }
+
+    function FinancialYearChangeEvent() {
+        $('#DocumentNumberingGrid').data("kendoGrid").dataSource.read();
+    }
+
+</script>

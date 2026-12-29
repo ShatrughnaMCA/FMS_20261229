@@ -1,0 +1,106 @@
+﻿
+@{
+    ViewBag.Title = "Work Code";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        min-width: 110px !important;
+        height: 31px !important;
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+
+    .txt-rt {
+        text-align: right !important;
+    }
+
+    .k-datepicker .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+<form id="workcode-content-area" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <h2 class="sub-title d-inline-block text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2 px-0" data-bind="text: _vvm.PageHeader"> Work Code</h2>      
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Division</label>
+                <input id="DivisionDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.WorkCodeVM().WorkDepartmentId" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Budget Type</label>
+                <input id="BudgetTypeDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.WorkCodeVM().WorkCodeTypeId" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Work Code</label>
+                <input type="text" maxlength="20" class="form-control rounded-0 mb-1 text-left validate[required]" data-bind="value: _vvm.WorkCodeVM().WorkCodeId">
+            </div>
+            <div class="col-md-3" style="text-align:center;">
+                <label class="required">Status</label>
+                <div class="row">
+                    <div class="col-12" style="text-align:right;">
+                        <label class="rdio-inr-cont">
+                            Active
+                            <input type="radio" data-bind="checked: _vvm.WorkCodeVM().IsActive, checkedValue: true" />
+                            <span class="circmark"></span>
+                        </label>
+                        <label class="rdio-inr-cont">
+                            In Active
+                            <input type="radio" data-bind="checked: _vvm.WorkCodeVM().IsActive, checkedValue: false" />
+                            <span class="circmark"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Ledger Account</label>
+                <div class="validate[required]" data-bind="value: _vvm.WorkCodeVM().LedgerId">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _vvm.LedgerAccountList, dataTextField   :'LedgerName', dataValueField  :'LedgerId', value: _vvm.WorkCodeVM().LedgerId, filter: 'contains', optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+            <div class="col-md-9">
+                <label>Account / Primary / Intermediate</label>
+                <span readonly class="form-control full-width rounded-0 " data-bind="text:AccountHeadBreadCrumb(),css:{'pt-4':AccountHeadBreadCrumb()==''}"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 positionleft mt-2">
+                <label class="required">Description</label>
+                <textarea colspan="8" rowspan="4" maxlength="250" style="height:31px;" data-bind="value:WorkCodeVM().WorkCodeDescription" class="form-control rounded-0 mb-1 text-left validate[required]"></textarea>
+            </div>
+        </div>
+        <div class="row mx-0 mt-2">
+            <div class="row mx-0 mt-3">
+                <div class="col-12 text-right p-0">
+                    <input type="button" value="Cancel" class="btn btn-sm btn-custom btn-success btn-cancel text-uppercase" data-bind="click: _vvm.CancelData" />
+                    <input type="submit" value="Save" class="btn btn-sm btn-custom btn-success btn-submit text-uppercase" data-bind="click: _vvm.SaveWorkCodeData" />
+                </div>
+            </div>
+        </div>
+    </div>
+   
+</form>
+<script src="~/Scripts/Custom/common.js"></script>
+<script src="~/Scripts/Custom/Setup/WorkCodeKOVM.js"></script>
+<script type="text/javascript">
+    var workCodeId = '@ViewBag.WorkCodeId' != '' ? '@ViewBag.WorkCodeId' : '';
+    var _vvm = new WorkCodeKOVM();
+    ko.applyBindings(_vvm, document.getElementById('workcode-content-area'));
+
+    $(document).ready(function () {
+        $("#workcode-content-area").validationEngine('attach');
+        _vvm.InitializeBasicInfo(workCodeId);
+        //if (workCodeId != '') {
+        //    _vvm.EditWorkCodeData(workCodeId);
+        //}
+        //else {
+
+        //}
+    });
+
+</script>

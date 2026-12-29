@@ -1,0 +1,367 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Chart of Account";
+}
+<style>
+    /*.k-grid tbody .k-grid .k-grid-header .k-header {
+        height: 0;
+        border-bottom-width: 0;
+        display: none;
+        overflow: hidden;
+    }
+
+    .k-grid tbody .k-grid tbody .k-grid .k-grid-header .k-header {
+        height: 0;
+        border-bottom-width: 0;
+        display: none;
+        overflow: hidden;
+    }
+
+    .k-grid tbody .k-grid tbody .k-grid tbody .k-grid .k-grid-header .k-header {
+        height: 0;
+        border-bottom-width: 0;
+        display: none;
+        overflow: hidden;
+    }
+
+    .k-grid tbody .k-grid tbody .k-grid tbody .k-grid tbody .k-grid .k-grid-header .k-header {
+        height: 0;
+        border-bottom-width: 0;
+        display: none;
+        overflow: hidden;
+    }*/
+
+    .shift_left {
+        margin-left: -11%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .moveRight {
+        margin-left: 3.5%;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+    .btn {
+        min-width: 110px !important;
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+    .alertify .ajs-dialog {
+        position: relative;
+        margin: 5% auto;
+        min-height: 110px;
+        max-width: 500px;
+        padding: 0px 0px;
+        outline: 0;
+        background-color: #fff;
+        border-radius:0 !important;
+    }
+    .alertify .ajs-header {
+        margin: 0 !important;
+        padding: 4px 14px !important;
+        border-radius: 0 !important;
+        background: #006cac;
+        color: #ffffff;
+    }
+    .alertify .ajs-footer {
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+    }
+       
+    .alertify .ajs-commands{
+        margin:0!important;
+    }
+    .alertify .ajs-footer .ajs-buttons{
+        border-radius:0px !important;
+    }
+    .alertify .ajs-footer .ajs-buttons .ajs-button.ajs-ok {
+        color: #ffffff;
+        background: #7dc34a;
+        border-width: 0 !important;
+        border-color: #7dc34a;
+        min-width: 110px !important;
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+        .alertify .ajs-footer .ajs-buttons .ajs-button.ajs-ok:hover {
+            background-color: #1e7e34;
+            border-color: #1c7430;
+            cursor: pointer;
+        }
+</style>
+
+<!-- inner content wrapper starts here  -->
+<div class="col-12 mb-3 page-spcaing content-area">
+    <div class="row mx-0">
+        <div class="col-12 pl-0 pr-0">
+            <div class="page-title d-block bdr-btm-green">
+                <h1 class="page-title text-uppercase mb-0 p-15 pl-0 pt-2 pb-2">CHART OF Accounts (Budget)</h1>
+            </div>
+        </div>
+    </div>
+    <div class="row mx-0" id="AccountChart">
+        <div class="col-12 pl-0 pr-0">
+            <div class="row p-0">
+                <div class="col-md-3">
+                    <label class="required">Action Account</label>
+                    <div class="validate[required]" data-bind="value: _Account.BudgetAccountVM().ActionAccountId">
+                        <input class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: _Account.ActionAccountDropDown, dataTextField   :'Text', dataValueField  :'Id', value: _Account.BudgetAccountVM().ActionAccountId, optionLabel : ' -- Select --'}" />
+                    </div>
+                </div>
+                <div class="col-9 pl-0 pr-0 text-right">
+                    <label class="setWidth" style="visibility:hidden">Action Button</label>
+                    <div class="rdio-inr-cont" style="padding:0;">
+                        <label class="chk-inr-cont">
+                            <input id="rbtnNewAccount" type="radio" name="ActionType" value="1" data-bind="checked :_Account.ActionTypeId, click: _Account.RadioButtonActionTypeClickEvent">
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="rbtnNewAccount"><b>New Account</b></label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            <input id="rbtnUpdateAccount" type="radio" name="ActionType" value="2" data-bind="checked :_Account.ActionTypeId, click: _Account.RadioButtonActionTypeClickEvent">
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="rbtnUpdateAccount"><b>Update Account</b></label>
+                    </div>
+                </div>
+            </div>
+            <div class="row p-0">
+                <div class="col-md-3">
+                    <label class="required">Account Type</label>
+                    <div class="validate[required]" data-bind="value: _Account.BudgetAccountVM().AccountTypeId">
+                        <input class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: _Account.AccountTypeDropDown, dataTextField   :'AccountType', dataValueField  :'AccountTypeId', value: _Account.BudgetAccountVM().AccountTypeId, optionLabel : ' -- Select --'}" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Account Head</label>
+                    <input class="form-control full-width rounded-0 setWidth paddingright"
+                           data-bind="kendoComboBox: { data: _Account.AccountHeadComboBox, dataTextField  :'AccountHead', dataValueField  :'Id', value: _Account.BudgetAccountVM().AccountHeadId, selectedOptions: '--Select--'}" />
+                </div>
+                <div class="col-md-3">
+                    <label>Primary Account</label>
+                    <input class="form-control full-width rounded-0 setWidth"
+                           data-bind="kendoComboBox: { data: _Account.PrimaryAccountComboBox, dataTextField  :'AccountHead', dataValueField  :'Id', value: _Account.BudgetAccountVM().PrimaryAccountId, selectedOptions: '--Select--'}" />
+                </div>
+                <div class="col-md-3">
+                    <label>Intermediate Account</label>
+                    <input class="form-control full-width rounded-0 setWidth"
+                           data-bind="kendoComboBox: { data: _Account.IntermediateAccountComboBox, dataTextField  :'AccountHead', dataValueField  :'Id', value: _Account.BudgetAccountVM().IntermediateAccountId, selectedOptions: '--Select--'}" />
+                </div>
+            </div>
+            <div class="row p-0">
+                <div class="col-md-3">
+                    <label>Divisional Account</label>
+                    <input class="form-control rounded-0 setWidth"
+                           data-bind="kendoComboBox: { data: _Account.DivisionalAccountComboBox, dataTextField  :'AccountHead', dataValueField  :'Id', value: _Account.BudgetAccountVM().DivisionalAccountId, selectedOptions: '--Select--'}" />
+                </div>
+                <div class="col-md-3">
+                    <label>Source Account</label>
+                    <input class="form-control rounded-0 setWidth"
+                           data-bind="kendoComboBox: { data: _Account.SourceAccountComboBox, dataTextField  :'AccountHead', dataValueField  :'Id', value: _Account.BudgetAccountVM().SourceAccountId, selectedOptions: '--Select--'}" />
+                </div>
+                <div class="col-md-3">
+                    <label>Logical Digit</label>
+                    <input class="form-control rounded-0" data-bind="value: _Account.BudgetAccountVM().LogicalDigit" />
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Account Name</label>
+                    <input class="form-control rounded-0 validate[required]" data-bind="value: _Account.BudgetAccountVM().AccountHead" />
+                </div>
+            </div>
+            <div class="row p-0">
+                <div class="col-md-6">
+                    <label>Description</label>
+                    <input class="form-control rounded-0" maxlength="500" data-bind="value: _Account.BudgetAccountVM().Description" />
+                </div>
+                <div class="col-md-6 text-right">
+                    <label class="setWidth" style="visibility:hidden">Action Button</label>
+                    <input type="button" value="Clear" class="btn btn-sm btn-secondary btn-cancel text-uppercase" data-bind="click: _Account.ClearInputFields" />
+                    <input type="button" value="Save" class="btn btn-sm btn-success btn-submit text-uppercase" data-bind="click: _Account.SaveAccountDetail" />
+                </div>
+            </div>
+        </div>      
+    </div>
+
+    <div class="row mx-0">
+        <div class="col-12 mb-3 mt-3 pl-0 pr-0">
+            @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BudgetAccountDetailsVM>()
+                        .Name("AccountCategory")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(e => e.Id).Hidden(true);
+                            columns.Bound(e => e.AccountTypeId).Title("Acccount Type Id").Width(130);
+                            columns.Bound(e => e.LedgerCode).Title("Acccount Code").Width(130);
+                            columns.Bound(e => e.AccountType).Title("Account Name");
+                        //columns.Bound(e => e.Id).Title("Total").FooterTemplate();
+                    })
+                        .Sortable().Scrollable()
+                        .ClientDetailTemplateId("template1")
+                        .HtmlAttributes(new { style = "height:600px;" })
+                        .DataSource(dataSource => dataSource
+                            .Ajax().Read(read => read.Action("GetBudgetAccountTypeAsDataSource", "Budget")).ServerOperation(true)
+                        )
+                        .Events(events => events.DataBound("dataBound"))
+            )
+
+            <script id="template1" type="text/kendo-tmpl">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BudgetAccountDetailsVM>()
+                            .Name("AccountHead_#=Id#")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(o => o.Id).Title("Id").Width(100);
+                                //columns.Bound(o => o.AccountCode).Title("Account Code").Width(120);
+                                columns.Bound(o => o.AccountHead).Title("Account Head");
+                                columns.Bound(o => o.LogicalDigit);
+                                columns.Bound(o => o.AccountLedgerCode);
+                                columns.Bound(o => o.Description);
+                            })
+                            .DataSource(dataSource => dataSource
+                                .Ajax().Read(read => read.Action("GetBudgetAccountDetailsAsDataSource", "Budget", new { AccountTypeRefId = "#=Id#" })).ServerOperation(true)
+                            )
+                            .HtmlAttributes(new { @class = "AccountHead" })
+                            .Scrollable().Sortable()
+                            .Events(events => events.DataBound("dataBound"))
+                            .ClientDetailTemplateId("template2")
+                            .ToClientTemplate()
+                )
+            </script>
+            <script id="template2" type="text/kendo-tmpl">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BudgetAccountDetailsVM>()
+                            .Name("PrimaryAccount_#=AccountHeadId#")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(o => o.Id).Title("Id").Width(100);
+                                //columns.Bound(o => o.AccountCode).Title("Code").Width(100);
+                                columns.Bound(o => o.AccountHead).Title("Primary Accounts");
+                                columns.Bound(o => o.LogicalDigit);
+                                columns.Bound(o => o.AccountLedgerCode);
+                                columns.Bound(o => o.Description);
+                            })
+                            .DataSource(dataSource => dataSource
+                                .Ajax().Read(read => read.Action("GetPrimaryBudgetAccountDetailsAsDataSource", "Budget", new { AccountHeadId = "#=AccountHeadId#" }))
+                            )
+                            .HtmlAttributes(new { @class = "AccountPrimary" })
+                            .Scrollable().Sortable()
+                            .Events(events => events.DataBound("dataBound"))
+                            .ClientDetailTemplateId("template3")
+                            .ToClientTemplate()
+                )
+
+            </script>
+            <script id="template3" type="text/kendo-tmpl">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BudgetAccountDetailsVM>()
+                                .Name("IntermediateAccount_#=PrimaryAccountId#")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(o => o.Id).Title("Id").Width(100);
+                                    //columns.Bound(o => o.AccountCode).Title("Code").Width(100);
+                                    columns.Bound(o => o.AccountHead).Title("Intermediate Accounts");
+                                    columns.Bound(o => o.LogicalDigit);
+                                    columns.Bound(o => o.AccountLedgerCode);
+                                    columns.Bound(o => o.Description);
+                                })
+                                .DataSource(dataSource => dataSource
+                                    .Ajax().Read(read => read.Action("GetIntermediateBudgetAccountDetailsAsDataSource", "Budget", new { PrimaryAccountId = "#=Id#" }))
+                                )
+                                .HtmlAttributes(new { @class = "AccountIntermediate" })
+                                .Scrollable().Filterable().Sortable()
+                                .Events(events => events.DataBound("dataBound"))
+                                .ClientDetailTemplateId("template4")
+                                .ToClientTemplate()
+                )
+
+            </script>
+            <script id="template4" type="text/kendo-tmpl">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BudgetAccountDetailsVM>()
+                        .Name("DivisionalAccount_#=IntermediateAccountId#")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(o => o.Id).Title("Id").Width(100);
+                            //columns.Bound(o => o.AccountCode).Title("Code").Width(100);
+                            columns.Bound(o => o.AccountHead).Title("Divisional Accounts");
+                            columns.Bound(o => o.LogicalDigit);
+                            columns.Bound(o => o.AccountLedgerCode);
+                            columns.Bound(o => o.Description);
+                        })
+                        .DataSource(dataSource => dataSource
+                            .Ajax().Read(read => read.Action("GetDivisionalBudgetAccountDetailsAsDataSource", "Budget", new { IntermediateAccountId = "#=Id#" })).ServerOperation(true)
+                        )
+                        .HtmlAttributes(new { @class = "AccountDivisional" })
+                        .Scrollable().Sortable()
+                        .Events(events => events.DataBound("dataBound"))
+                        .ClientDetailTemplateId("template5")
+                        .ToClientTemplate()
+                )
+            </script>
+            <script id="template5" type="text/kendo-tmpl">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BudgetAccountDetailsVM>()
+                    .Name("SourceAccount_#=DivisionalAccountId#")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(o => o.Id).Title("Id").Width(100);
+                        //columns.Bound(o => o.AccountCode).Title("Code").Width(100);
+                        columns.Bound(o => o.AccountHead).Title("Source Accounts");
+                        columns.Bound(o => o.LogicalDigit);
+                        columns.Bound(o => o.AccountLedgerCode);
+                        columns.Bound(o => o.Description);
+                    })
+                    .DataSource(dataSource => dataSource
+                        .Ajax().Read(read => read.Action("GetSourceBudgetAccountDetailsAsDataSource", "Budget", new { DivisionalAccountId = "#=Id#" }))
+                    )
+                    .HtmlAttributes(new { @class = "SourceAccount" })
+                    .Scrollable().Sortable()
+                    .ToClientTemplate()
+                )
+            </script>
+        </div>
+    </div>
+
+</div>
+<!-- inner content wrapper ends here  -->
+<!-- include javascript files -->
+<script src="~/Scripts/Custom/Budget/ChartOfAccounts.js"></script>
+
+<script>
+
+    var _Account = new BudgetAccountDetailVVM();
+    ko.applyBindings(_Account, document.getElementById('AccountChart'));
+
+    $(document).ready(function () {
+        _Account.InitializeBasicData();
+    });
+
+    $("#AccountChart").validationEngine('attach');
+
+    function dataBound() {
+        //this.expandRow(this.tbody.find("tr.k-master-row").first());
+        var dataSource = this.dataSource;
+        this.element.find('tr.k-master-row').each(function () {
+            var row = $(this);
+            var data = dataSource.getByUid(row.data('uid'));
+            if (!data.get('ChildCount')) {
+                //row.find('.k-hierarchy-cell a').css({ opacity: 0, cursor: 'default' });
+                //row.find('.k-hierarchy-cell a').css({ opacity: 0, cursor: 'default' }).click(function (e) { e.stopImmediatePropagation(); return false; });
+                //row.find('.k-hierarchy-cell a').click(function (e) { e.stopImmediatePropagation(); return true; });
+            }
+        });
+    }
+</script>
+
+

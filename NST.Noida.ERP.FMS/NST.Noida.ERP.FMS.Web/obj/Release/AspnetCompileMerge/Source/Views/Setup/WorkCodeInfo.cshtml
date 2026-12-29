@@ -1,0 +1,219 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Work Code";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ISessionProvider iSession = new SessionProvider();
+    var _UserInfo = iSession.SessionCurrentUserDetail;
+    var _Userlist = new List<int> { 1231, 1613, 1241, 1373, 1167, 1409 };
+}
+<style>
+    .txt-rt {
+        text-align: right !important;
+    }
+
+    .k-datepicker .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+        font-size: 12px !important;
+    }
+
+    .tr-not-active {
+        background: #ff0000 !important;
+        border-bottom: 1px solid #28a745 !important;
+        color: #fff !important;
+    }
+
+    .wc-not-active {
+        background: #000000;
+        color: #fff;
+        border: 1px solid #fff !important;
+        text-align: center !important;
+    }
+
+    .ledger-account {
+        color: #1d21cf !important;
+        font-size: 12px !important;
+        margin-left: 15px;
+    }
+
+    .font-10 {
+        font-size: 10px !important;
+    }
+   
+    .fa.fa-edit {
+        color: #2851dc;
+        cursor: pointer;
+    }
+</style>
+<form id="workcode-content-area" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <h2 class="sub-title d-inline-block text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2 px-0" data-bind="text: _vvm.PageHeader"> Work Code</h2>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Division</label>
+                <div class="validate[required]" data-bind="value: _vvm.WorkCodeVM().WorkDepartmentId">
+                    <input id="DivisionDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.WorkCodeVM().WorkDepartmentId" />
+                </div>
+                
+            </div>
+            <div class="col-md-3">
+                <label class="required">Budget Type</label>
+                <div class="validate[required]" data-bind="value: _vvm.WorkCodeVM().WorkCodeTypeId">
+                    <input id="BudgetTypeDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.WorkCodeVM().WorkCodeTypeId" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Work Code</label>
+                <input type="text" maxlength="20" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.WorkCodeVM().WorkCodeId">
+            </div>
+            <div class="col-md-3" style="text-align:center;">
+                <label class="required full-width" style="visibility:hidden">Status</label>
+                <div class="row">
+                    <div class="col-12" style="text-align:right;">
+                        <label class="rdio-inr-cont">
+                            Active
+                            <input type="radio" data-bind="checked: _vvm.WorkCodeVM().IsActive, checkedValue: true" />
+                            <span class="circmark"></span>
+                        </label>
+                        <label class="rdio-inr-cont">
+                            In Active
+                            <input type="radio" data-bind="checked: _vvm.WorkCodeVM().IsActive, checkedValue: false" />
+                            <span class="circmark"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-9">
+                <label class="required">Work Code Description</label>
+                <input type="text" maxlength="300" data-bind="value:WorkCodeVM().WorkCodeDescription" class="form-control rounded-0 validate[required]" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Work Code Type</label>
+                <input readonly type="text" maxlength="300" data-bind="value:WorkCodeVM().WorkCodeType" class="form-control rounded-0" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Ledger Account</label>
+                <div class="validate[required]" data-bind="value: _vvm.WorkCodeVM().LedgerId">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _vvm.LedgerAccountList, dataTextField   :'LedgerName', dataValueField  :'LedgerId', value: _vvm.WorkCodeVM().LedgerId, filter: 'contains', optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">Work Account Code</label>
+                <input type="text" maxlength="20" class="form-control rounded-0 mb-1" data-bind="value: _vvm.WorkCodeVM().WorkAccountCode">
+            </div>
+            <div class="col-md-2">
+                <label class="">Legacy Account Code</label>
+                <input type="text" maxlength="20" class="form-control rounded-0 mb-1" data-bind="value: _vvm.WorkCodeVM().LegacyAccountCode">
+            </div>
+            <div class="col-md-2">
+                <label class="">Work Type</label>
+                <input type="text" maxlength="20" class="form-control rounded-0 mb-1" data-bind="value: _vvm.WorkCodeVM().WorkType">
+            </div>
+            <div class="col-md-2">
+                <label class="">Code Owner</label>
+                <input type="text" maxlength="20" class="form-control rounded-0 mb-1" data-bind="value: _vvm.WorkCodeVM().CodeOwner">
+            </div>
+
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-md-9">
+                <span readonly class="ledger-account" data-bind="text:AccountHeadBreadCrumb()"></span>
+            </div>
+            <div class="col-3 text-right">
+                <input type="button" value="Cancel" class="btn btn-cancel" data-bind="click: _vvm.CancelData" />
+                <input type="submit" value="Save" class="btn btn-submit" data-bind="click: _vvm.SaveWorkCodeData" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 k-content">
+        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.WorkCodeViewModel>()
+                                .Name("WorkCodeKendoGrid")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(e => e.WorkId).Title("Id").Width(80);
+                                    columns.Bound(e => e.BudgetType).Title("Budget Account").Hidden(true);
+                                    columns.Bound(e => e.PrefixCode).Title("Prefix").Hidden(true);
+                                    columns.Bound(e => e.PrimaryCode).Title("Type").Hidden(true);
+                                    columns.Bound(e => e.DerivedCode).Title("Work").Hidden(true);
+                                    columns.Bound(e => e.SuffixCode).Title("Suffix").Hidden(true);
+                                    columns.Bound(e => e.WorkCodeId).Title("Work Code").Width(130);
+                                    columns.Bound(e => e.Division).Title("Division").Width(130).HtmlAttributes(new { @class = "font-10" });
+                                    columns.Bound(e => e.WorkCodeType).Title("Budget Type").Width(250).HtmlAttributes(new { @class = "font-10" });
+                                    columns.Bound(e => e.WorkCodeDescription).Title("Description").Width(500).HtmlAttributes(new { @class = "font-10" });
+                                    columns.Bound(e => e.LedgerName).Title("Account Head").Width(250).HtmlAttributes(new { @class = "font-10" });
+                                    //columns.Bound(e => e.WorkType).Title("Type").Width(120);
+                                    columns.Bound(c => c.IsActive).Hidden(true).Title("Status").Width(100).HtmlAttributes(new { @class = "#if(IsActive == true){# wc-active #}else{# wc-not-active #}#" }).ClientTemplate("#if(IsActive){# Active #} else {# InActive #}#").Filterable(false);
+                                    if (_UserInfo.UserID == 1613)
+                                    {
+                                        columns.Bound(e => e.WorkId).Title("").Width(50).HtmlAttributes(new { @class = "text-center" }).ClientTemplate("<span onclick='EditWorkCode(#=WorkId#)'><i class='fa fa-edit'></i></span>").Filterable(false).Sortable(false);
+                                    }
+                                })
+
+                                .Sortable().Filterable().Scrollable()
+                                .Reorderable(r => r.Columns(true)).ColumnMenu()
+                                .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100, 500 }).ButtonCount(5).Input(true))
+                                .DataSource(source =>
+                                {
+                                    source.Custom()
+                                    .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                    .ServerFiltering(true)
+                                    .ServerPaging(true)
+                                    .Transport(transport => { transport.Read(read => read.Action("GetWorkCodeListAsDataSource", "Setup").Data("FilterWorkCodeByType")); })
+                                    .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                    //.Sort(s => s.Add(o => o.WorkId).Descending())
+                                    .Group(g => g.Add(a => a.BudgetType))
+                                    .PageSize(10);
+                                })
+                                .Events(e => e.DataBound("AutofitKendoGridColumnWidth"))
+        )
+    </div>
+
+</form>
+<script src="~/Scripts/Custom/common.js"></script>
+<script src="~/Scripts/Custom/Setup/WorkCodeKOVM.js"></script>
+<script type="text/javascript">
+    var workCodeId = '@ViewBag.WorkCodeId' != '' ? '@ViewBag.WorkCodeId' : '';
+    var _vvm = new WorkCodeKOVM();
+    ko.applyBindings(_vvm, document.getElementById('workcode-content-area'));
+
+    $(document).ready(function () {
+        $("#workcode-content-area").validationEngine('attach');
+        _vvm.InitializeWorkCodeInfoPage(workCodeId);
+    });
+
+    function FilterWorkCodeByType() {
+        return {
+            WorkDepartmentId: _vvm.WorkCodeVM().WorkDepartmentId()//,
+            //WorkCodeTypeId: $('#BudgetTypeDropDownList').val()
+        }
+    }
+
+    function AutofitKendoGridColumnWidth(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+
+        var ptr = $('.wc-not-active').parent();
+        ptr.addClass("tr-not-active");
+    }
+
+    function EditWorkCode(id) {
+        //_vvm.BindWorkCodeInfoDetail(id);
+        _vvm.BindWorkkCodeByWorkId(id);
+    }
+
+</script>

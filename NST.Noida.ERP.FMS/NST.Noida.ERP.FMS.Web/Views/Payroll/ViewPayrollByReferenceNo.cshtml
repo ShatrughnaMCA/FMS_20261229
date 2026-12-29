@@ -1,0 +1,950 @@
+﻿
+@{
+    ViewBag.Title = "ViewPayrollByReferenceNo";
+}
+
+@using Kendo.Mvc.UI;
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<style type="text/css">
+    .R-small > select.form-control:not([size]):not([multiple]) {
+        height: calc(1.8rem + -1px);
+    }
+
+    .R-width {
+        width: 150px;
+    }
+
+    .topMargin {
+        margin-top: 0.4rem;
+    }
+
+    .topGridSpace {
+        margin-top: 3%;
+    }
+
+    .Hcursor {
+        cursor: pointer;
+    }
+
+    .blueColor {
+        background-color: #006cac;
+    }
+
+    .topSpace {
+        padding-top: 25px;
+    }
+
+    .overflow {
+        max-height: 600px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+</style>
+
+<form id="PayrollView">
+    <div id="toBePrinted" data-bind="visible: false">
+        @{Html.RenderPartial("_PartialPrintPayroll");}
+    </div>
+
+    <div class="content-area">
+        <div class="col-12 mb-3 page-spcaing">
+            <div class="col-12 pl-0 pr-0">
+                <div class="col-12 pl-0 pr-0">
+                    <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-2 ">Employee Details</h6>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-2">
+                        <label class="small font-weight-bold required form-group">Employee Code:</label>
+                        <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.PayrollSaveDataVM().EmployeeId" />
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="small font-weight-bold form-group">Employee Name:</label>
+                        <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmployeeName" />
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="small font-weight-bold form-group">Department:</label>
+                        <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmployeeDepartment" />
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="small font-weight-bold form-group">Designation:</label>
+                        <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmployeeDesignation" />
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="small font-weight-bold form-group">PAN No.:</label>
+                        <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmployeePanNo" />
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="small font-weight-bold form-group">Advance Amount:</label>
+                        <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmployeeAdvance" />
+                    </div>
+                    <div class="form-group col-md-2" data-bind="css: Payroll.EditPayrollData() == false ? '' : 'di-none'">
+                        <label class="small font-weight-bold form-group">Income Tax:</label>
+                        <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmpIncomeTaxVM().EmpIncomeTax" />
+                    </div>
+                    <div class="form-group col-md-2" data-bind="css: Payroll.EditPayrollData() == true ? '' : 'di-none'">
+                        <label class="small font-weight-bold form-group">Income Tax:</label>
+                        <input type="text" class="form-control form-control-sm rounded-0" data-bind="value : Payroll.EmpIncomeTaxVM().EmpIncomeTax" />
+                    </div>
+                    <div class="form-group col-md-4" data-bind="css: Payroll.EditPayrollData() == false ? '' : 'di-none'">
+                        <label class="small font-weight-bold form-group">Reference No.:</label>
+                        <input type="text" readonly disabled class="form-control form-control-sm rounded-0" data-bind="value : Payroll.PayrollSaveDataVM().ReferenceNum" />
+                    </div>
+                    <div class="form-group col-md-4" data-bind="css: Payroll.EditPayrollData() == true ? '' : 'di-none'">
+                        <label class="small font-weight-bold form-group">Reference No.:</label>
+                        <input type="text" class="form-control form-control-sm rounded-0" data-bind="value : Payroll.ReferenceEditDataVM().NewReferenceNum, event: {blur: Payroll.CheckDuplicateRef}" />
+                    </div>
+                    <div class="form-group col-md-2" data-bind="css: Payroll.EditPayrollData() == false ? '' : 'di-none'">
+                        <label class="small font-weight-bold form-group">Dispatch Date:</label>
+                        <div type="hidden" class="validate[required]" data-bind="value: Payroll.PayrollSaveDataVM().ReferenceDate()!=null? moment(Payroll.PayrollSaveDataVM().ReferenceDate()).format('DD-MM-YYYY'):Payroll.PayrollSaveDataVM().ReferenceDate">
+                            <div class="k-content" data-provide="datepicker">
+                                <input onchange="this.focus()" id="RefDateVal"
+                                       class="form-control form-control-sm rounded-0 w-100" readonly disabled data-bind="kendoDatePicker:{ value: Payroll.PayrollSaveDataVM().ReferenceDate, format: 'dd-MM-yyyy' }" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-2" data-bind="css: Payroll.EditPayrollData() == true ? '' : 'di-none'">
+                        <label class="small font-weight-bold form-group">Dispatch Date:</label>
+                        <div type="hidden" class="validate[required]" data-bind="value: Payroll.PayrollSaveDataVM().ReferenceDate()!=null? moment(Payroll.PayrollSaveDataVM().ReferenceDate()).format('DD-MM-YYYY'):Payroll.PayrollSaveDataVM().ReferenceDate">
+                            <div class="k-content" data-provide="datepicker">
+                                <input onchange="this.focus()" id="RefDateVal" size=10 maxlength=10 placeholder="DD-MM-YYYY"
+                                       class="form-control form-control-sm rounded-0 w-100" data-bind="kendoDatePicker:{ value: Payroll.PayrollSaveDataVM().ReferenceDate, format: 'dd-MM-yyyy' }" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 pl-0 pr-0">
+                    <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Add Basic Pay Details</h6>
+                </div>
+                <div data-bind="css: Payroll.EditPayrollData() == true ? '' : 'di-none'">
+                    <div class="row">
+                        <div class="form-group col-md-3">
+                            <label class="small font-weight-bold">Pay Date</label>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label class="small font-weight-bold">Basic Pay&nbsp;(VIth PAY COMMISSION)</label>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label class="small font-weight-bold">GP&nbsp;(VIth PAY COMMISSION)</label>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label class="small font-weight-bold">Basic Pay&nbsp;(VIIth PAY COMMISSION)</label>
+                        </div>
+                    </div>
+                    <div class="row mb-2" data-bind="foreach: Payroll.BasicsPayrollVM">
+                        <div class="col-12">
+                            <div class="row">
+                                <div class="form-group col-md-3" data-bind="css : $index() == 0 ? '' : 'di-none'">
+                                    <div type="hidden" data-bind="value: PayDateValue()!=null? moment(PayDateValue()).format('DD-MM-YYYY'):PayDateValue, attr: { id: 'PayDate_' + $index() }">
+                                        <div class="k-content" data-provide="datepicker">
+                                            <input onchange="this.focus()" disabled
+                                                   class="form-control form-control-sm rounded-0 w-100" data-bind="kendoDatePicker:{ value: PayDateValue, format: 'MMM-dd-yyyy' }" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3" data-bind="css: $index() != 0 ? '' : 'di-none'">
+                                    <div type="hidden" class="validate[funcCall[checkBasicPayDate[PayDate]]" data-bind="value: PayDateValue()!=null? moment(PayDateValue()).format('DD-MM-YYYY'):PayDateValue, attr: { id: 'PayDate_' + $index() }">
+                                        <div class="k-content" data-provide="datepicker">
+                                            <input onchange="this.focus()" size=10 maxlength=10 placeholder="DD-MM-YYYY" onblur="CheckIfGreater(this);"
+                                                   class="form-control form-control-sm rounded-0 w-100" data-bind="kendoDatePicker:{ value: PayDateValue, format: 'dd-MM-yyyy' }" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <input type="text" data-bind="value:BasicSixPay" class="form-control form-control-sm rounded-0 text-right">
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <input type="text" data-bind="value:GPAmountSix" class="form-control form-control-sm rounded-0 text-right">
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <div class="row ml-0 mr-0">
+                                        <div class="col-md-9 pl-0 pr-0">
+                                            <input type="text" data-bind="value:BasicSevenPay" class="form-control form-control-sm rounded-0 text-right">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div data-bind="css: Payroll.EditPayrollData() == false ? '' : 'di-none'">
+                    <div class="row">
+                        <div class="form-group col-md-3">
+                            <label class="small font-weight-bold">Pay Date</label>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label class="small font-weight-bold">Basic Pay&nbsp;(VIth PAY COMMISSION)</label>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label class="small font-weight-bold">GP&nbsp;(VIth PAY COMMISSION)</label>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label class="small font-weight-bold">Basic Pay&nbsp;(VIIth PAY COMMISSION)</label>
+                        </div>
+                    </div>
+                    <div class="row mb-2" data-bind="foreach: Payroll.BasicsPayrollVM">
+                        <div class="col-12">
+                            <div class="row">
+                                <div class="form-group col-md-3">
+                                    <div type="hidden" class="validate[required]" data-bind="value: PayDateValue()!=null? moment(PayDateValue()).format('DD-MM-YYYY'):PayDateValue">
+                                        <div class="k-content" data-provide="datepicker">
+                                            <input onchange="this.focus()"
+                                                   class="form-control form-control-sm rounded-0 w-100" disabled readonly onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: PayDateValue, format: 'dd-MM-yyyy' }" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <input type="text" data-bind="value:BasicSixPay" readonly disabled class="form-control form-control-sm rounded-0 text-right validate[required, custom[price]]">
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <input type="text" data-bind="value:GPAmountSix" readonly disabled class="form-control form-control-sm rounded-0 text-right validate[required, custom[price]]">
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <div class="row ml-0 mr-0">
+                                        <div class="col-md-9 pl-0 pr-0">
+                                            <input type="text" data-bind="value:BasicSevenPay" readonly disabled class="form-control form-control-sm rounded-0 text-right validate[required, custom[price]]">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 pl-0 pr-0">
+                <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Payroll Details</h6>
+            </div>
+            <div class="row">
+                <div class="col-12 pl-0 pr-0">
+                    <div class="row ml-0 mr-0">
+                        <div class="form-group col-md-3" data-bind="css: Payroll.EditPayrollData() == true ? '' : 'di-none'">
+                            <label class="required small font-weight-bold form-group">Arrear Till Date</label>
+                            <div type="hidden" class="validate[funcCall[checkArrearTillDate[ArrearDate]]]" data-bind="value: Payroll.PayrollSaveDataVM().EndDate()!=null? moment(Payroll.PayrollSaveDataVM().EndDate()).format('DD-MM-YYYY'):Payroll.PayrollSaveDataVM().EndDate, attr: { id: 'ArrearDate_'}">
+                                <div class="k-content" data-provide="datepicker">
+                                    <input onchange="this.focus()" id="EndDate" size=10 maxlength=10 placeholder="DD-MM-YYYY"
+                                           class="form-control form-control-sm rounded-0 w-100" data-bind="kendoDatePicker:{ value: Payroll.PayrollSaveDataVM().EndDate, format: 'dd-MM-yyyy' }" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-3" data-bind="css: Payroll.EditPayrollData() == false ? '' : 'di-none'">
+                            <label class="required small font-weight-bold form-group">Arrear Till Date</label>
+                            <div type="hidden" class="validate[funcCall[checkArrearTillDate[ArrearDate]]]" data-bind="value: Payroll.PayrollSaveDataVM().EndDate()!=null? moment(Payroll.PayrollSaveDataVM().EndDate()).format('DD-MM-YYYY'):Payroll.PayrollSaveDataVM().EndDate, attr: { id: 'ArrearDate_'}">
+                                <div class="k-content" data-provide="datepicker">
+                                    <input onchange="this.focus()" id="EndDate" disabled readonly
+                                           class="form-control form-control-sm rounded-0 w-100" data-bind="kendoDatePicker:{ value: Payroll.PayrollSaveDataVM().EndDate, format: 'dd-MM-yyyy' }" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-2" style="margin-top:37px;" data-bind="css: Payroll.EditPayrollData() == true ? '' : 'di-none'">
+                            <input type="submit" value="CREATE PAYROLL" class="btn btn-sm btn-success btn-submit w-100" data-bind="click: Payroll.GetPayrollData" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="GridPayrollData">
+                <div class="k-content overflow" id="gridData">
+                    <table width="100" class="col-12 bordered border-white blueColor" border="1" style="">
+
+                        <tr>
+                            <td width="43%" class="text-white text-center">VIth PAY COMMISSION</td>
+                            <td width="50%" class="text-white text-center">VIIth PAY COMMISSION</td>
+                        </tr>
+                    </table>
+
+
+                    <div id="PayrollDetailsGrid" class="custom-grid R-Kheader small" data-bind="kendoGrid: {
+                     data: Payroll.PayrollGridDataVM,
+                      columns: [
+                            { field:'PayrollDate()', title: 'Date', width:'90px'},
+                            { field:'DARateSix()', title: 'DA Rate'},
+                            { field:'GPAmountSix()', title: 'G_PAY'},
+                            { field:'BasicPaySix()', title: 'BASIC'},
+                            { field:'DAAmountSix()', title: 'DA'},
+                            { field:'GrossPaySix()', title: 'TOTAL'},
+                            { field:'DARateSeven()', title: 'DA Rate'},
+                            { field:'BasicPaySeven()', title: 'BASIC'},
+                            { field:'DAAmountSeven()', title: 'DA'},
+                            { field:'GrossPaySeven()', title: 'TOTAL'},
+                            { field:'GrossPayDifference()', title: 'Diff'},
+                     ],
+                    noRecords: {
+                    template: 'No Records Found.'
+                    },
+                     rowTemplate: 'PayrollTmpl',
+                     useKOTemplates: true ,
+                     scrollable: true,
+                     filterable: false,
+                     sortable: true
+                     }"></div>
+                </div>
+            </div>
+
+
+
+
+
+            <div id="divPayrollForm">
+                <div id="_2016DataPrint">
+                    <div data-bind="if: Payroll.CalculationYear2016()">
+                        <div class="col-12 pl-0 pr-0 topSpace">
+                            <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2">Calculations [For Year - 2016]</h6>
+                        </div>
+                        <div>
+                            <div class="row">
+
+                                <div class="col-md-6">
+
+                                    <div class="row ml-0 mr-0 ">
+
+                                        <div class="col-md-12 border pl-1 blueColor" style="background-color:#006cac;">
+                                            <h6 class="mt-1 mb-1 text-white">VIth PAY COMMISSION</h6>
+                                        </div>
+                                    </div>
+                                    <div class="row ml-0 mr-0 ">
+
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL BASIC PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TBasicPaySix6()), 0).toFixed(2)"></span>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL GP</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGPAmountSix6()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL DA</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TDAAmountSix6()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL GROSS PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPaySix6()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                                <div class="col-md-6">
+
+                                    <div class="row ml-0 mr-0 ">
+
+                                        <div class="col-md-12 border pl-1 blueColor" style="background-color:#006cac;">
+                                            <h6 class="mt-1 mb-1 text-white">VIIth PAY COMMISSION</h6>
+
+                                        </div>
+
+
+                                    </div>
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL BASIC PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TBasicPaySeven6()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL DA</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TDAAmountSeven6()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL GROSS PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPaySeven6()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+
+                                <div class="col-md-12">
+                                    <div class="row ml-0 mr-0 border">
+                                        <div class="col-md-12 border pl-1 blueColor" style="background-color:#006cac;">
+                                            <h6 class="mt-1 mb-1 text-white ">ARREAR CALCULATION (80% CPF Deduction)</h6>
+                                        </div>
+                                    </div>
+                                    <div class="row  ml-0 mr-0 border">
+                                        <div class="col-md-4 pl-0">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">TOTAL DIFFERENCE</label>
+                                                </div>
+                                                <div class="col-md-4 border  border-top-0 border-bottom-0 ">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPayDifference6()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 pl-0">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">TOTAL CPF DEDUCTION</label>
+                                                </div>
+                                                <div class="col-md-4 border  border-top-0 border-bottom-0">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TCPFDeduction6()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 pl-0 ">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">NET PAYABLE BEFORE TAX</label>
+                                                </div>
+                                                <div class="col-md-4 border border-right-0 border-top-0 border-bottom-0">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TNetBeforeTaxes6()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div id="_2017ODataPrint">
+                    <div data-bind="if: Payroll.CalculationYear2017()">
+                        <div class="col-12 pl-0 pr-0 topSpace">
+                            <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2">Calculations [For Year - 2017 Onwards]</h6>
+                        </div>
+                        <div>
+                            <div class="row">
+
+                                <div class="col-md-6">
+
+                                    <div class="row ml-0 mr-0 ">
+
+                                        <div class="col-md-12 border pl-1 blueColor" style="background-color:#006cac;">
+                                            <h6 class="mt-1 mb-1 text-white">VIth PAY COMMISSION</h6>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="row ml-0 mr-0 ">
+
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL BASIC PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TBasicPaySix7()), 0).toFixed(2)"></span>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL GP</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGPAmountSix7()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL DA</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TDAAmountSix7()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL GROSS PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPaySix7()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                                <div class="col-md-6">
+
+                                    <div class="row ml-0 mr-0 ">
+
+                                        <div class="col-md-12 border pl-1 blueColor" style="background-color:#006cac;">
+                                            <h6 class="mt-1 mb-1 text-white">VIIth PAY COMMISSION</h6>
+
+                                        </div>
+
+
+                                    </div>
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL BASIC PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TBasicPaySeven7()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL DA</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TDAAmountSeven7()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL GROSS PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPaySeven7()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+
+                                <div class="col-md-12">
+                                    <div class="row ml-0 mr-0 border">
+                                        <div class="col-md-12 border pl-1 blueColor" style="background-color:#006cac;">
+                                            <h6 class="mt-1 mb-1 text-white ">ARREAR CALCULATION (12 % CPF Deduction)</h6>
+                                        </div>
+                                    </div>
+                                    <div class="row  ml-0 mr-0 border">
+                                        <div class="col-md-4 pl-0">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">TOTAL DIFFERENCE</label>
+                                                </div>
+                                                <div class="col-md-4 border  border-top-0 border-bottom-0 ">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPayDifference7()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 pl-0">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">TOTAL CPF DEDUCTION</label>
+                                                </div>
+                                                <div class="col-md-4 border  border-top-0 border-bottom-0">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TCPFDeduction7()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 pl-0 ">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">NET PAYABLE BEFORE TAX</label>
+                                                </div>
+                                                <div class="col-md-4 border border-right-0 border-top-0 border-bottom-0">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TNetBeforeTaxes7()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div id="_totalDataPrint">
+                    <div>
+                        <div class="col-12 pl-0 pr-0 topSpace">
+                            <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2">Total Calculations</h6>
+                        </div>
+                        <div>
+                            <div class="row">
+
+                                <div class="col-md-6">
+
+                                    <div class="row ml-0 mr-0 ">
+
+                                        <div class="col-md-12 border pl-1 blueColor" style="background-color:#006cac;">
+                                            <h6 class="mt-1 mb-1 text-white">VIth PAY COMMISSION</h6>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="row ml-0 mr-0 ">
+
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL BASIC PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TBasicPaySix()), 0).toFixed(2)"></span>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL GP</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGPAmountSix()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL DA</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TDAAmountSix()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL GROSS PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPaySix()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                                <div class="col-md-6">
+
+                                    <div class="row ml-0 mr-0 ">
+
+                                        <div class="col-md-12 border pl-1 blueColor" style="background-color:#006cac;">
+                                            <h6 class="mt-1 mb-1 text-white">VIIth PAY COMMISSION</h6>
+
+                                        </div>
+
+
+                                    </div>
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL BASIC PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TBasicPaySeven()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL DA</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TDAAmountSeven()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row ml-0 mr-0 ">
+                                        <div class="col-md-8 border pl-1">
+                                            <label class="font-weight-bold">TOTAL GROSS PAY</label>
+                                        </div>
+                                        <div class="col-md-4 border">
+                                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPaySeven()), 0).toFixed(2)"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+
+                                <div class="col-md-12">
+                                    <div class="row ml-0 mr-0 border">
+                                        <div class="col-md-12 border pl-1 blueColor" style="background-color:#006cac;">
+                                            <h6 class="mt-1 mb-1 text-white ">ARREAR CALCULATION</h6>
+                                        </div>
+                                    </div>
+                                    <div class="row  ml-0 mr-0 border">
+                                        <div class="col-md-4 pl-0">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">TOTAL DIFFERENCE</label>
+                                                </div>
+                                                <div class="col-md-4 border  border-top-0 border-bottom-0 ">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPayDifference()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 pl-0">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">TOTAL CPF DEDUCTION</label>
+                                                </div>
+                                                <div class="col-md-4 border  border-top-0 border-bottom-0">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TCPFDeduction()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 pl-0 ">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">NET PAYABLE BEFORE TAX</label>
+                                                </div>
+                                                <div class="col-md-4 border border-right-0 border-top-0 border-bottom-0">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TNetBeforeTaxes()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-2" data-bind="css: Payroll.EmployeeAdvance() != 0 ? '' : 'di-none'">
+
+                                <div class="col-md-12">
+                                    <div class="row ml-0 mr-0 border">
+                                        <div class="col-md-12 border pl-1 blueColor" style="background-color:#006cac;">
+                                            <h6 class="mt-1 mb-1 text-white ">ADVANCE ADJUSTMENT</h6>
+                                        </div>
+                                    </div>
+                                    <div class="row  ml-0 mr-0 border">
+                                        <div class="col-md-4 pl-0 ">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">NET PAYABLE BEFORE TAX</label>
+                                                </div>
+                                                <div class="col-md-4 border border-right-0 border-top-0 border-bottom-0">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TNetBeforeTaxes()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 pl-0">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">ADVANCE AMOUNT</label>
+                                                </div>
+                                                <div class="col-md-4 border  border-top-0 border-bottom-0 ">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.EmployeeAdvance()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 pl-0">
+                                            <div class="row ml-0 mr-0">
+                                                <div class="col-md-8 pl-1">
+                                                    <label class="font-weight-bold">NBT AFTER ADJUSTMENT</label>
+                                                </div>
+                                                <div class="col-md-4 border  border-top-0 border-bottom-0">
+                                                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.NBTAfterAdjustment()), 0).toFixed(2)"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-2 ">
+                <div class="col-12 ">
+                    <input type="button" value="PRINT PAYROLL DATA" class="btn btn-success btn-sm btn-submit" onclick="printpage()" />
+                    @*<input type="button" class="btn btn-success btn-sm btn-submit text-uppercase pull-right" value="ADJUST ADVANCE" onclick="javascript:DisplayWindow()" data-bind="css: Payroll.ViewPrintButton() == true ? '' : 'di-none'" />*@
+                    <input type="button" value="EDIT" class="btn btn-success btn-sm btn-submit editBut" data-bind="click: Payroll.EditPayroll, css: Payroll.IsLockedData() == true ? 'di-none' : ''" />
+                    <input type="button" value="LOCK" class="btn btn-success btn-sm btn-submit" data-bind="click: Payroll.LockPayroll, css: Payroll.IsLockedData() == true ? 'di-none' : ''" />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 kendo-popup-window" id="bank-window">
+            @{Html.RenderPartial("_PartialAdvanceAdjustment");}
+        </div>
+    </div>
+</form>
+
+<script id="PayrollTmpl" type="text/html">
+    <tr @*class="R-header text-white"*@ class="small">
+        <td style="width:90px;">
+            <span data-bind="text:moment(PayrollDate()).format('DD-MM-YYYY')"></span>
+        </td>
+        <td class="text-right">
+            <span data-bind="text: DARateSix().toFixed(2)"></span>
+        </td>
+        <td class="text-right">
+            <input class="form-control form-control-sm rounded-0 validate[required], custom[price]]" type="text" data-bind="value: GPAmountSix, visible: IsVisible() , event: {blur: Payroll.OnBlurEvent}">
+            <span data-bind="text:Math.round((GPAmountSix().toFixed(2)), 0).toFixed(2), visible: !IsVisible()"></span>
+        </td>
+        <td class="text-right">
+            <input class="form-control form-control-sm rounded-0 validate[required], custom[price]]" type="text" data-bind="value: BasicPaySix, visible: IsVisible() , event: {blur: Payroll.OnBlurEvent}">
+            <span data-bind="text:Math.round((BasicPaySix().toFixed(2)), 0).toFixed(2), visible: !IsVisible()"></span>
+        </td>
+        <td class="text-right">
+            <span data-bind="text:Math.round((DAAmountSix().toFixed(2)), 0).toFixed(2)"></span>
+        </td>
+        <td class="text-right">
+            <span data-bind="text:Math.round((GrossPaySix().toFixed(2)), 0).toFixed(2)"></span>
+        </td>
+        <td class="text-right">
+            <span data-bind="text:DARateSeven().toFixed(2)"></span>
+        </td>
+        <td class="text-right">
+            <input class="form-control form-control-sm rounded-0 validate[required], custom[price]]" type="text" data-bind="value: BasicPaySeven, visible: IsVisible() , event: {blur: Payroll.OnBlurEvent}">
+            <span data-bind="text: Math.round((BasicPaySeven().toFixed(2)), 0).toFixed(2), visible: !IsVisible()"></span>
+        </td>
+        <td class="text-right">
+            <span data-bind="text:Math.round((DAAmountSeven().toFixed(2)), 0).toFixed(2)"></span>
+        </td>
+        <td class="text-right">
+            <span data-bind="text:Math.round((GrossPaySeven().toFixed(2)), 0).toFixed(2)"></span>
+        </td>
+        <td class="text-right">
+            <span data-bind="text:Math.round((GrossPayDifference().toFixed(2)), 0).toFixed(2)"></span>
+        </td>
+    </tr>
+</script>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payroll/ViewPayrollArrearsKOVM.js"></script>
+
+<script type="text/javascript">
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2016, 0, 1),
+        max: new Date(new Date().getFullYear(), 11, 31)
+    }
+
+    var Payroll = new ViewPayrollArrearsFunVM();
+    ko.applyBindings(Payroll, document.getElementById('PayrollView'));
+
+    var ReferenceNum = '@ViewBag.ReferenceNum';
+    var EmployeeId = '@ViewBag.EmployeeId';
+    var ReferenceDate = '@ViewBag.ReferenceDate';
+    Payroll.SetEmployeeDetails(ReferenceNum, EmployeeId, ReferenceDate);
+    $(document).ready(function () {
+        $('.kendo-popup-window').kendoWindow({
+            modal: true,
+            title: "Adjust Advance",
+            actions: ["Close"],
+            visible: false,
+            position: {
+                top: 60, // or "100px"
+                left: "30%"
+            },
+            width: "70%",// height: "35%"
+            open: function (e) {
+                $("html, body").css("overflow", "hidden");
+            },
+            close: function (e) {
+                setTimeout(function () { $("html, body").css("overflow", ""); }, 100);
+            }
+        });
+    });
+
+    $("#PayrollView").validationEngine('attach');
+
+    function CheckIfGreater(obj, event) {
+        var date = obj.value;
+        if (new Date(date) < new Date(2016, 00, 01)) {
+            alertify.error("Pay Date Cannot be less than 1st January 2016");
+        }
+    }
+
+    var checkBasicPayDate = function (field, rules, i, options) {
+        var count = 0;
+        var returnmesage = ''
+        var name = field[0].id;
+        if (name != '' && name.length > 0) {
+            var DateVal = ConvertToDate(field.val());
+            var MinDateVal = new Date(Payroll.MinDateForPayroll());
+            var MaxDateVal = new Date(Payroll.PayrollSaveDataVM().EndDate());
+            var result = '';
+            if (DateVal != "")
+                if (DateVal > MaxDateVal || DateVal < MinDateVal) {
+                    return "Pay Date should be in the range of Grid Date Values.";
+                }
+        }
+    }
+
+    var checkArrearTillDate = function (field, rules, i, options) {
+        var count = 0;
+        var returnmesage = ''
+        var name = field[0].id;
+        if (name != '' && name.length > 0) {
+            var DateVal = ConvertToDate(field.val());
+            var MinDateVal = new Date(Payroll.MinDateForPayroll());
+            if (Payroll.IsDataAfterThisExist()) {
+                var MaxDateVal = new Date(Payroll.MaxDateForPayroll());
+                if (DateVal > MaxDateVal) {
+                    return "Arrear after Given 'Arrear Till Date' belongs to diffeent Reference Number.";
+                }
+            }
+            var result = '';
+            if (DateVal != "")
+                if (DateVal < MinDateVal) {
+                    return "Arrear on or before Given 'Arrear Till Date' belongs to another Reference Number.";
+                }
+        }
+    }
+
+    //Format date
+    function ConvertToDate(OldDate) {
+        // DD- MM --YYYY
+        var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+        var match = pattern.exec(OldDate);
+        if (match == null)
+            return false;
+
+        var year = match[3];
+        var month = match[2] * 1;
+        var day = match[1] * 1;
+        var date = new Date(year, month - 1, day); // because months starts from 0.
+        return date;
+    }
+
+
+    function printpage() {
+        var contents = document.getElementById("toBePrinted").innerHTML;
+        var frame1 = document.createElement('iframe');
+        frame1.name = "frame1";
+        frame1.style.position = "absolute";
+        frame1.style.top = "-1000000px";
+        document.body.appendChild(frame1);
+        var frameDoc = frame1.contentWindow ? frame1.contentWindow : frame1.contentDocument.document ? frame1.contentDocument.document : frame1.contentDocument;
+        frameDoc.document.open();
+        frameDoc.document.write('<html>');
+        frameDoc.document.write(contents);
+        frameDoc.document.write('</html>');
+        frameDoc.document.close();
+        setTimeout(function () {
+            window.frames["frame1"].focus();
+            window.frames["frame1"].print();
+            document.body.removeChild(frame1);
+        }, 500);
+        return false;
+    }
+
+    function DisplayWindow() {
+        $('.kendo-popup-window').data("kendoWindow").open();
+        $('.kendo-popup-window').data("kendoWindow").center();
+    }
+</script>
+
+
+

@@ -1,0 +1,271 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@{
+    ViewBag.Title = "Workcode Budget Expense";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .cheque-printed {
+        background: #649aef;
+        color: #fff;
+        border: 1px solid #f8f9fa !important;
+    }
+    .cheque-not-printed {
+        background: #83f87a;
+        border: 1px solid #f8f9fa !important;
+    }
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+    .td-rtgs {
+        background: #649aef;
+        border: 1px solid #f8f9fa !important;
+    }
+    .td-cheque {
+        background: #83f87a;
+        border: 1px solid #f8f9fa !important;
+    }
+    .td-cash {
+        background: #b5d06f;
+        border: 1px solid #f8f9fa !important;
+    }
+    .badge{
+        border-radius:0 !important;
+        display: grid !important;
+    }
+    .td-dispatched {
+        color: #fff;
+        background-color: #28a745;
+        border: 1px solid #f8f9fa !important;
+    }
+    .td-not-dispatched {
+        color: #fff;
+        background-color: #dc3545;
+        border: 1px solid #f8f9fa !important;
+    }
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+    label.form-control {
+        border-radius: 0 !important;
+        min-height: 30px;
+        vertical-align: middle;
+        padding: .25rem .55rem !important;
+    }
+</style>
+
+<div class="content-area page-spcaing" id="ChequeIssueRTGSDispatch">
+    <div class="col-12 bdr-btm-green pl-0 pr-0">
+        <div class="row ml-0 mr-0">
+            <div class="col-md-8 pl-0" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Workcode Expense Detail [@ViewBag.WorkCode]</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="DDLFinancialYearList" class="form-control rounded-0 setWidth"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 pl-0 pr-0" style="display:none;">
+        <div class="row">
+            <div class="col-md-3" style="max-width:20%;flex:20% !important;">
+                <label>Work Code</label>
+                <input id="ComboBoxWorkCode" class="form-control rounded-0 setWidth full-width" />
+            </div>
+            <div class="col-md-3" style="max-width:50%;flex:50% !important;">
+                <label class="full-width">Description</label>
+                <label class="form-control full-width lbl-description">Description</label>
+            </div>
+            <div class="col-md-3" style="max-width:15%;flex:15% !important;">
+                <label class="full-width">Budget Amount</label>
+                <label class="form-control full-width text-right lbl-budget-amount">0.0</label>
+            </div>
+            <div class="col-md-3" style="max-width:15%;flex:15% !important;">
+                <label class="full-width">Budget Balance</label>
+                <label class="form-control full-width text-right lbl-budget-balance">0.0</label>
+            </div>
+        </div>
+    </div>
+   
+    <div class="col-12 mb-3 mt-2 pl-0 pr-0">
+        <div class="k-content">
+            @(Html.Kendo().Grid<VoucherMasterViewModel>()
+                .Name("PaymentGrid")
+                .ToolBar(tools => tools.Excel())
+                .Excel(excel => excel.FileName("WorkCodeExpenses.xlsx").Filterable(true).AllPages(true))
+                .Columns(columns =>
+                {
+                    columns.Bound(c => c.ExVoucherNumber).Width(150).Title("Exp Voucher No");
+                    //columns.Bound(c => c.WorkCodeName).Width(120).Title("WorkCode");
+                    columns.Bound(c => c.ChequeNumber).Width(120).Title("Cheque No").HtmlAttributes(new { @class = "text-right" });
+                    columns.Bound(c => c.GrossAmount).Width(140).Title("Gross Amount").Format("{0:n}").HtmlAttributes(new { @class = "text-right" }).ClientFooterTemplate("#=kendo.toString(sum, '\\#\\#,\\#')#").FooterHtmlAttributes(new { @class = "text-right" });
+                    columns.Bound(c => c.Amount).Width(140).Title("Taxable Amount").Format("{0:n}").HtmlAttributes(new { @class = "text-right" }).ClientFooterTemplate("#=kendo.toString(sum, '\\#\\#,\\#')#").FooterHtmlAttributes(new { @class = "text-right" });
+                    columns.Bound(c => c.PaidAmount).Width(140).Title("Paid Amount").Format("{0:n}").HtmlAttributes(new { @class = "text-right" }).ClientFooterTemplate("#=kendo.toString(sum, '\\#\\#,\\#')#").FooterHtmlAttributes(new { @class = "text-right" });
+                    columns.Bound(c => c.PyVoucherDate).Width(150).Title("Payment Date").ClientTemplate("#= kendo.toString(PyVoucherDate==null?'':PyVoucherDate, \"dd-MMM-yyyy\") #");
+                    columns.Bound(c => c.PartyCode).Width(120).Title("Party Code");
+                    columns.Bound(c => c.VendorName).Width(250).Title("Party");//.ClientTemplate("#if(IsDispatch){#<span>Dispatched</span>#}else{#<span>Not Dispatched</span>#}#").HtmlAttributes(new { @class = "#if(IsDispatch){# td-dispatched #}else{# td-not-dispatched #}#" });
+                    columns.Bound(c => c.PaymentMode).Width(110).Title("Pay Mode").ClientTemplate("#=PaymentMode#").HtmlAttributes(new { @class = "#if(PaymentModeId==31){# td-rtgs #}else if(PaymentModeId==29){# td-cheque #}else if(PaymentModeId==68){# td-cash #}#" });
+                    columns.Bound(c => c.BankName).Width(140).Title("Bank");
+                    columns.Bound(c => c.BranchName).Width(150).Title("Branch");
+                    //columns.Bound(c => c.IsChequePrinted).Width(120).Title("Cheque Print").ClientTemplate("#if(IsChequePrinted){#<span>Printed</span>#}else{#<span>Not Printed</span>#}#").HtmlAttributes(new { @class = "#if(IsChequePrinted == true){# cheque-printed #}else{# cheque-not-printed #}#" });
+                    //columns.Bound(c => c.IsDispatch).Title("Action").Width(100).Filterable(false).ClientTemplate("#if(IsDispatch == false){#<a href='/Payment/ChequeDispatched?Id= #=ID#'><i class='fa fa-eye'></i></a> |  <a href='/Payment/ChequeDispatch?Id= #=ID#'><i class='fa fa-edit'></i></a>#}else{#<a href='/Payment/ChequeDispatched?Id= #=ID#'><i class='fa fa-eye'></i></a>#}#");
+
+                })
+                .HtmlAttributes(new { style = "height: auto;" })
+                .Scrollable().Filterable()
+                .DataSource(source =>
+                {
+                    source.Custom()
+                    .ServerFiltering(true).ServerPaging(true)
+                    .Type("aspnetmvc-ajax")
+                    .Transport(transport => { transport.Read(read => read.Action("GetExpenseDetailByWorkCodeAsDataSource", "Payment").Data("FilterFYWorkCode")); })
+                    .Aggregates(aggregates =>
+                    {
+                        aggregates.Add(p => p.GrossAmount).Sum();
+                        aggregates.Add(p => p.Amount).Sum();
+                        aggregates.Add(p => p.PaidAmount).Sum();
+                    })
+                    .Schema(schema => { schema.Data("Data").Total("Total"); })
+                    .Sort(s => s.Add(x => x.VoucherCode).Descending());
+                })
+            .Events(e => e.DataBound("AutofitColumnDataBoundEvent").ExcelExport("CustomHeadingTemplate"))
+            )
+        </div>
+
+    </div>
+</div>
+
+<script>
+    $("#DDLFinancialYearList").kendoDropDownList({
+        dataTextField: "FYYearCode",
+        dataValueField: "FYYearCode",
+        dataSource: {
+            transport: {
+                read: {
+                    type: "GET",
+                    dataType: "json",
+                    url: '/Payment/GetFinancialYearList'
+                }
+            }
+        },
+        index: 2,
+        change: FinancialYearChangeEvent
+    });
+
+    jQuery("#ComboBoxWorkCode").kendoComboBox({
+        "change": WorkCodeSelectEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": { "read": { "url": "/Payment/GetDropDownWorkCodeListAsDataSource", "data": FilterWorkCodeByDepartment } },
+            "pageSize": 999, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "WorkCodeId",
+        "filter": "contains",
+        "height": 250,
+        "minLength": 3,
+        "dataValueField": "WorkId",
+        "placeholder": "--select work code--"
+    });
+
+    function FilterWorkCodeByDepartment() {
+        return {
+            RefId: 0
+        };
+    }
+    var workid = '@ViewBag.WorkCodeId';
+    var workcod = '@ViewBag.WorkCode';
+  
+    function FilterFYWorkCode() {
+        var fycode = jQuery("#DDLFinancialYearList").data("kendoDropDownList").value();
+        jQuery("#ComboBoxWorkCode").data("kendoComboBox").value(workid);
+        return {
+            WorkCodeId: workid,
+            FinancialYearCode: (fycode == "" || fycode == undefined) ? "2021-22" : fycode
+        };
+    }
+    function FinancialYearChangeEvent(e) {
+        jQuery("#PaymentGrid").data("kendoGrid").dataSource.read();
+    }
+    function WorkCodeSelectEvent(e) {
+        if (e.sender._cascadedValue != "" && e.sender._cascadedValue != undefined) {
+            var wc = e.sender.dataSource._data.find(x => x.WorkId == e.sender._cascadedValue);
+            if (wc != undefined && wc != null) {
+                $('.lbl-description').html(wc.WorkCodeDescription);
+                $('.lbl-budget-amount').html(wc.WorkCodeBudget);
+                $('.lbl-budget-balance').html(wc.WorkCodeBudgetBalance);
+
+                $('.lbl-budget-amount').digits();
+                $('.lbl-budget-balance').digits();
+            }
+            else {
+                $('.lbl-description').html('');
+                $('.lbl-budget-amount').html('');
+                $('.lbl-budget-balance').html('');
+            }
+        }
+        else {
+            $('.lbl-description').html('');
+            $('.lbl-budget-amount').html('');
+            $('.lbl-budget-balance').html('');
+        }
+        jQuery("#PaymentGrid").data("kendoGrid").dataSource.read();
+    }
+    function PaymentGridDataSourceRead() {
+        jQuery("#PaymentGrid").data("kendoGrid").dataSource.read();
+    }
+
+    $.fn.digits = function () {
+        return this.each(function () {
+            $(this).text($(this).text().replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,"));
+        })
+    }
+    //$("span.numbers").digits();
+
+    function AutofitColumnDataBoundEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+    function CustomHeadingTemplate(e) {
+        var sheet = e.workbook.sheets[0];
+        sheet.frozenRows = 2;
+        sheet.mergedCells = ["A1:K1"];
+        sheet.name = "WorkCodeExpenses";
+
+        var myHeaders = [{
+            value: "WorkCode [" + workcod + "] Expenses",
+            textAlign: "center",
+            background: "#7a7a7a",
+            color: "#ffffff",
+            font: "bold",
+            fontSize: 16,
+            border: 1,
+            borderColor: "#000"
+        }];
+
+        sheet.rows.splice(0, 0, { cells: myHeaders, type: "header", height: 30 });
+    }
+
+</script>
+
+<script>
+    
+</script>

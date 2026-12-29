@@ -1,0 +1,223 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "CASH PAYMENT INFO";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+}
+
+<style>
+    .action .text-custom {
+        margin-top: 5px;
+        vertical-align: top;
+    }
+
+    .text-custom {
+        color: #7dc34a;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .spaceFromTop {
+        padding-top: 2%;
+    }
+
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    .unsetLPadding {
+        padding-left: unset;
+    }
+
+    .unsetRPadding {
+        padding-right: unset;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+
+    .form-control {
+        border-radius: 0 !important;
+    }
+    .jumbotron{
+        padding: 10px 0;
+    }
+</style>
+<form id="voucher-content-area" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green ">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2">Cash Payment Info</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.VoucherVM().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Voucher No</label>
+                <input id="VoucherDropDownList" class="form-control full-width" data-bind="value: _vvm.VoucherVM().VoucherCode" />
+            </div>
+            <div class="col-md-4">
+                <label class="" data-bind="">Party/Vendor</label>
+                <input id="PartyNameList" class="form-control full-width" data-bind="value: _vvm.VoucherVM().VendorCode" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Voucher Date</label>
+                <div type="hidden" class="validate[required,custom[date]]" data-bind="value:_vvm.VoucherVM().VoucherDate()!=null? moment(_vvm.VoucherVM().VoucherDate()).format('DD-MM-YYYY'):_vvm.VoucherVM().VoucherDate">
+                    <div class="k-content" data-provide="datepicker">
+                        <input onchange="this.focus()" id="VoucherDate" class="full-width setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.VoucherVM().VoucherDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="full-width required">Register Reference No</label>
+                <input type="number" class="form-control full-width text-right validate[required]" data-bind="value: _vvm.VoucherVM().RegisterNo" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="">Work Code </label>
+                <input id="SourceWorkCodeComboBox" class="form-control full-width" data-bind="value: _vvm.VoucherVM().WorkCodeId" />
+            </div>
+            <div class="col-md-6">
+                <label class="">Work Code Description </label>
+                <span data-bind="text: _vvm.VoucherVM().WorkCodeDescription" style="font-weight:bold;min-height:30px;" class=" form-control full-width"></span>
+            </div>
+            <div class="col-md-3 text-right">
+                <label class="full-width" style="visibility:hidden;">Debit/Credit button</label>
+                <div class="rdio-inr-cont" style="padding:0;margin-bottom:0;">
+                    <label class="chk-inr-cont" style="margin-bottom:0;">
+                        <input id="rbtn-debit" type="radio" name="AdjustmentType" value="Debit" data-bind="checked : _vvm.AdjustmentType">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-debit">Debit</label>
+                </div>
+                <div class="rdio-inr-cont" style="margin-bottom:0;">
+                    <label class="chk-inr-cont">
+                        <input id="rbtn-credit" type="radio" name="AdjustmentType" value="Credit" data-bind="checked : _vvm.AdjustmentType">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-credit">Credit</label>
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <div data-bind="" class="col-md-3">
+                <label class="">Account Category</label>
+                <div class="" data-bind="value: _vvm.VoucherVM().AccountCategoryCode">
+                    <input class="form-control full-width rounded-0 setWidth"
+                           data-bind="kendoDropDownList: { data: _vvm.AccountCategoryDropDown, dataTextField: 'AccountCategoryDescription', dataValueField: 'AccountCategoryId', value: _vvm.VoucherVM().AccountCategoryCode, optionLabel : '--select--'}" />
+                </div>
+            </div>
+
+            <div data-bind="" class="col-md-6">
+                <label class="">Account Head</label>
+                <div class="" data-bind="value: _vvm.VoucherVM().AccountHeadCode">
+                    <input class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: _vvm.AccountHeadDropDown, dataTextField: 'LedgerName', dataValueField: 'LedgerId', value: _vvm.VoucherVM().AccountHeadCode, optionLabel : '--select--',filter: 'contains'}" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="full-width required">Amount</label>
+                <div data-bind="if: _vvm.AdjustmentType() == 'Debit'">
+                    <input type="number" class="form-control full-width text-right validate[required]" data-bind="value: _vvm.VoucherVM().Debit" />
+                </div>
+                <div data-bind="if: _vvm.AdjustmentType() == 'Credit'">
+                    <input type="number" class="form-control full-width text-right validate[required]" data-bind="value: _vvm.VoucherVM().Credit" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="full-width required">Approver</label>
+                <input id="ApproverDropDown" class="form-control full-width" data-bind="value: _vvm.VoucherVM().ApprovedBy" />
+            </div>
+            <div class="col-md-6">
+                <label class="full-width required">Description</label>
+                <input type="text" class="form-control full-width validate[required]" data-bind="value: _vvm.VoucherVM().Description" />
+            </div>
+            <div class="col-md-3">
+                <label class="full-width text-center" style="visibility:hidden;margin-bottom:4px;">Code No</label>
+                <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: $root.CancelData" />
+                <input type="submit" value="Submit" class="btn btn-custom btn-success text-uppercase" data-bind="click: _vvm.UpdateCashVoucherDetail" />
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="col-12 p-0 di-none">
+        <div class="row mt-3 mb-5 rounded-0">
+            <div class="col-md-3">
+                <label class="required">Start Date</label>
+                <div class="k-content" data-provide="datepicker" data-bind="value: _vvm.VoucherVM().StartDate">
+                    <input id="StartDate" name="StartDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _vvm.VoucherVM().StartDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">End Date</label>
+                <div class="k-content" data-provide="datepicker" data-bind="value: _vvm.VoucherVM().EndDate">
+                    <input id="EndDate" name="EndDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _vvm.VoucherVM().EndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+
+            <div class="col-md-3 pr-0">
+                <label class="full-width" style="margin-bottom: 1.4rem;"> </label>
+                <input type="button" value="Update Balance" class="btn btn-custom btn-success text-uppercase" data-bind="click: _vvm.UpdateCashPaymentAndBalance" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/CashVoucherKOVM.js"></script>
+
+<script type="text/javascript">
+
+    var UserId = '@ViewBag.UserId';
+
+    var _vvm = new CashVoucherVVM();
+    ko.applyBindings(_vvm, document.getElementById('voucher-content-area'));
+    $("#voucher-content-area").validationEngine('attach');
+    $(document).ready(function () {
+        
+        _vvm.InitilizeManageCashInfoPage();
+    });
+
+    
+
+</script>
+
+

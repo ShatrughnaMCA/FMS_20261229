@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<mvcSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0"
+            xsi:schemaLocation="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0 MvcSiteMapSchema.xsd">
+
+
+  <mvcSiteMapNode title="Home" controller="Home" action="Index" roles="V" id ="209" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+    <mvcSiteMapNode title="RECEIPTS" controller="Receipt" id ="210" action="Landing" >
+      <mvcSiteMapNode title="ADD RECEIPT" roles="W" controller="Receipt" action="Index" id="210" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web"/>
+      <mvcSiteMapNode title="SEARCH RECEIPT" roles="V" controller="Receipt" action="Search" id="210" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web"/>
+    </mvcSiteMapNode>
+    <mvcSiteMapNode title="PAYMENTS" controller="Payment" action="Index" id ="211" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+      <mvcSiteMapNode title="MANAGE EXPENSE VOUCHER" roles="V" controller="Payment" action="ManageExpenseVoucher" id="211" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web"/>
+      <mvcSiteMapNode title="EXPENSE VOUCHER" roles="W" controller="Payment" action="ExpenseVoucher" id="211" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web"/>
+    </mvcSiteMapNode>
+    <mvcSiteMapNode title="ACCOUNTS" controller="ChartOfAccount" action="ChartOfAccount" id ="212" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+    </mvcSiteMapNode>
+    <mvcSiteMapNode title="BUDGET" controller="Budget" action="Index" id ="213" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+    </mvcSiteMapNode>
+    <mvcSiteMapNode title="PAYROLL" controller="Payroll" action="PayrollIndex" id ="214" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+    </mvcSiteMapNode>
+    <mvcSiteMapNode title="REPORTS" controller="Report" action="Index" id ="215" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+    </mvcSiteMapNode>
+    <mvcSiteMapNode title="SETUP" controller="Setup" action="Index" id ="222" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+    </mvcSiteMapNode>
+  </mvcSiteMapNode>
+
+  <!--<mvcSiteMapNode title="Home" controller="Payroll" action="Dashboard" roles="V" id ="198" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+    <mvcSiteMapNode title="PAYMENTS" controller="Payment" action="Index" id ="211" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+      <mvcSiteMapNode title="MANAGE EXPENSE VOUCHER" roles="V" controller="Payment" action="ManageExpenseVoucher" id="211" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web"/>
+      <mvcSiteMapNode title="EXPENSE VOUCHER" roles="W" controller="Payment" action="ExpenseVoucher" id="211" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web"/>
+    </mvcSiteMapNode>
+    <mvcSiteMapNode title="CHART OF ACCOUNTS" controller="ChartOfAccount" action="ChartOfAccount" id ="212" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+    </mvcSiteMapNode>
+    <mvcSiteMapNode title="PAYROLL" controller="Payroll" action="PayrollIndex" id ="200" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+    </mvcSiteMapNode>
+    <mvcSiteMapNode title="REPORTS" controller="Report" action="Index" id ="215" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+    </mvcSiteMapNode>
+    <mvcSiteMapNode title="SETUP" controller="Setup" action="Index" id ="222" visibilityProvider="NST.Noida.ERP.FMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.FMS.Web">
+    </mvcSiteMapNode>
+  </mvcSiteMapNode>-->
+  
+</mvcSiteMap>

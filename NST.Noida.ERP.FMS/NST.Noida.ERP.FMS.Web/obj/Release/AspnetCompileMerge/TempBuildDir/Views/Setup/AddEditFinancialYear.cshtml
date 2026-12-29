@@ -1,0 +1,93 @@
+﻿@using NST.Noida.ERP.FMS.Common.Constants
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    if (ViewBag.DocumentId > 0) { ViewBag.Title = "Edit Financial Year"; }
+    else { ViewBag.Title = "Add Financial Year"; }
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        min-width: 110px !important;
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+</style>
+<div class="content-area">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+                    @{
+                        if (ViewBag.DocumentId > 0)
+                        { <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3">Edit Financial Year</h2> }
+                        else
+                        { <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3">Add  Financial Year</h2> }
+                    }
+                </div>
+                <div class="col-12 mb-3">
+                    <form id="addEditDocument">
+                        <div class="row">
+                            <div class="col-12 pl-0 pr-0">
+                                <div class="row">                                    
+                                    <div class="col-md-4">
+                                        <label class="required">Financial Year Code</label>
+                                        <div class="validate[required]" data-bind="value: VMModel.FinancialYearVM().FYYearCode">
+                                            <input class="form-control full-width rounded-0" data-bind="value: VMModel.FinancialYearVM().FYYearCode"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="required">Start Date</label>                                        
+                                        <div class="k-content FYStartDate validate[required]" data-provide="datepicker" data-bind="value: VMModel.FinancialYearVM().FYStartDate">
+                                            <input onchange="this.focus()"
+                                                   class="form-control full-width rounded-0" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: VMModel.FinancialYearVM().FYStartDate, format: 'dd-MMM-yyyy' }" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="required">End Date</label>
+                                        <div class="k-content FYEndDate validate[required]" data-provide="datepicker" data-bind="value: VMModel.FinancialYearVM().FYEndDate">
+                                            <input onchange="this.focus()"
+                                                   class="form-control full-width rounded-0" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: VMModel.FinancialYearVM().FYEndDate, format: 'dd-MMM-yyyy' }" />
+                                        </div>
+                                    </div>                                    
+                                </div>                           
+                                <div class="row mx-0 mt-3">
+                                    <div class="row mx-0 mt-3">
+                                        <div class="col-12 text-center moveRight pl-0 pr-0">
+                                            <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: VMModel.CancelData" />
+                                            <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: VMModel.SaveData" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    var _duplicateRecord = '@ReturnType.Exist';
+</script>
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Setup/financialYear.js"></script>
+<script type="text/javascript">
+
+    var documentId = '@ViewBag.DocumentId' != '' ? '@ViewBag.DocumentId' : '';
+    var VMModel = new FinancialYearKOVM();
+    ko.applyBindings(FinancialYear, document.getElementById('addEditDocument'));
+
+    $(document).ready(function () {
+        $("#addEditDocument").validationEngine('attach');
+        if (documentId != '') {
+            VMModel.GetFinancialYear(documentId);
+        }
+    });
+
+    
+
+   
+
+</script>

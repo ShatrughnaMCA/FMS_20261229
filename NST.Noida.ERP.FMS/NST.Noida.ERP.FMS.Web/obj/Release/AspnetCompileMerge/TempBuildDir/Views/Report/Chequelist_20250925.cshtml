@@ -1,0 +1,102 @@
+﻿@using Kendo.Mvc.UI
+@using Kendo.Mvc.Extensions
+@{
+    ViewBag.Title = "Chequelist Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var culture = System.Threading.Thread.CurrentThread.CurrentCulture.ToString();
+}
+
+<style>
+    .k-grid {
+        overflow-x: auto !important;
+    }
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .txt-rt {
+        text-align: right;
+    }
+    .col-2.col-20{
+        width: 20% !important;
+        flex : 20% !important;
+        max-width: 20% !important;
+    }
+</style>
+
+<div id="TaxReportContainer" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Paid Cheque list</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        <input id="FinancialYearDropDown" class="form-control rounded-0 setWidth" data-bind="value: report.TaxReport().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-2 col-20 pl-0">
+                <label>Bank Name</label>
+                <input id="BankDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: report.TaxReport().BankId" />
+            </div>
+            <div class="col-2 col-20 pl-0">
+                <label>Division</label>
+                <input id="DivisionDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: report.TaxReport().DivisionId" />
+            </div>
+            <div class="col-2 col-20 pl-0">
+                <label>Start Date</label>
+                <input onchange="this.focus()" id="FromDate2" class="form-control full-width rounded-0 setWidth" onkeydown="event.preventDefault()"
+                       data-bind="kendoDatePicker:{ value: report.TaxReport().FromDate, format: 'dd-MM-yyyy' }" />
+            </div>
+            <div class="col-2 col-20 pl-0">
+                <label>End Date</label>
+                <input id="ToDate2" class="form-control full-width rounded-0 setWidth" data-bind="kendoDatePicker:{ value: report.TaxReport().ToDate, format: 'dd-MM-yyyy' }" />
+            </div>
+            <div class="col-2 col-20 pr-0">
+                <label class="full-width" style="visibility:hidden">Search Tax Detail</label>
+                <input title="submit" id="btn-submit" type="button" value="Search Checklist" class="btn btn-primary btn-sm btn-submit w-100 text-uppercase" data-bind="click: report.SearchPaymentChecklist" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mt-3 mb-3 p-0">
+        <div id="TaxReportContent"></div>
+    </div>
+    <div class="col-12 mt-3 mb-3 p-0" style="text-align:right;">
+        <input id="btn-download" type="button" value="download" class="btn btn-danger btn-sm  text-uppercase mt-2 mb-3" data-bind="click: report.DownloadChequeList" style="min-width:120px;"/>
+    </div>
+</div>
+
+<script src="~/Scripts/Custom/Reports/ChequelistKOVM.js"></script>
+
+<script>
+      kendo.culture("@culture");
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2000, 1, 1)//,
+        //max: new Date(2015, 11, 31)
+    }
+
+    $('.kendo-date').kendoDatePicker();
+
+    var report = new TaxReportVVM();
+    ko.applyBindings(report, document.getElementById('TaxReportContainer'));
+    report.InitializeBasicData();
+
+    $(document).ready(function () {
+        var divisionId = '@ViewBag.DivisionId';
+        var taxtypeId = '@ViewBag.TaxTypeId';
+        var fycode = '@ViewBag.FYCode';
+        var startDate = '@ViewBag.StartDate';
+        var endDate = '@ViewBag.EndDate';
+        var taxType = '@ViewBag.TaxTypeName';
+    });
+</script>
+
+
+

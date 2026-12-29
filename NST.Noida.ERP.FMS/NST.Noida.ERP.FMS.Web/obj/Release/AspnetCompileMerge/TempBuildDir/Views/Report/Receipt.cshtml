@@ -1,0 +1,140 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Receipt Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var dateFormat = NST.Noida.ERP.FMS.Common.FMSConstant.DD_MM_YYYY;
+    var culture = System.Threading.Thread.CurrentThread.CurrentCulture.ToString();
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+    .k-grid-footer{
+        padding-right:0 !important;
+    }
+</style>
+
+<div id="receipt-content-area" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <h2 class="blue sub-title di-blck text-uppercase">Receipt Report</h2>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-12 mt-3">
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rbtnDepartment" type="radio" name="rbtnReportType" value="1" data-bind="checked :_pir.ReceiptVM().ReportTypeId">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtnDepartment">Department</label>
+                </div>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rbtnBudgetType" type="radio" name="rbtnReportType" value="2" data-bind="checked :_pir.ReceiptVM().ReportTypeId">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtnBudgetType">Bank</label>
+                </div>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rbtnHeadWise" type="radio" name="rbtnReportType" value="3" data-bind="checked :_pir.ReceiptVM().ReportTypeId">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtnHeadWise">Head Wise</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3" data-bind="">
+                <label class="font-weight-bold mb-2">Department</label>
+                <input id="DepartmentDropDown" class="form-control full-width" data-bind="value:_pir.ReceiptVM().DepartmentId" />
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="font-weight-bold mb-2">Bank</label>
+                <input id="BankDropDown" class="form-control full-width" data-bind="value:_pir.ReceiptVM().BankId" />
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="font-weight-bold mb-2">Head</label>
+                <input id="ReceiptHeadDropDown" class="form-control full-width" data-bind="value:_pir.ReceiptVM().ReceiptSubHeadId" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required font-weight-bold mb-2">Start Date</label>
+                <input onchange="this.focus()" id="startDate"
+                       class="form-control full-width rounded-0 setWidth" onkeydown="event.preventDefault()"
+                       data-bind="kendoDatePicker:{ value: _pir.ReceiptVM().StartDate, format: 'dd-MM-yyyy' }" />
+            </div>
+            <div class="col-md-3">
+                <label class="required font-weight-bold mb-2">End Date</label>
+                <input id="endDate" onchange="this.focus()"
+                       class="form-control full-width rounded-0 setWidth" onkeydown="event.preventDefault()"
+                       data-bind="kendoDatePicker:{ value: _pir.ReceiptVM().EndDate, format: 'dd-MM-yyyy' }" />
+            </div>
+           
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden">Search Button</label>
+                <input type="button" value="Cancel" class="btn btn-secondary btn-sm btn-cancel" style="width:49%;" data-bind="" />
+                <input type="button" value="Search" class="btn btn-success btn-sm btn-submit" style="width:49%;" data-bind="click: _pir.SearchReceiptReport" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mt-3">
+        <div id="ReceiptKendoGrid"></div>
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script src="~/Scripts/Custom/Reports/ReceiptKOVM.js"></script>
+<script type="text/javascript">
+    kendo.culture("@culture");
+
+    var _pir = new TaxReportVVM();
+    ko.applyBindings(_pir, document.getElementById('receipt-content-area'));
+    //$("#ExpenseVoucher").validationEngine('attach');
+    _pir.InitializeBasicData();
+
+    function FilterBankId() {
+        return {bankId: $("#BankID").val() };
+    }
+
+    $(document).ready(function () {
+
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    $("#btnSave").click(function () {
+        var _startDate = $("#LedgerDate").val();
+        var _endDate = $("#EndDate").val();
+
+        $("#BankName").val($("#BankID").data("kendoDropDownList").text());
+        $("#BranchName").val($("#BranchID").data("kendoDropDownList").text());
+        $("#ReceiptHeadName").val($("#ReceiptHeadId").data("kendoDropDownList").text());
+        $("#DepartmentName").val($("#DepartmentId").data("kendoDropDownList").text());
+
+        if (_startDate == "") {
+            Common.DisplayError("start date is required.");
+            return false;
+        }
+
+        if (_endDate == "") {
+            Common.DisplayError("end date is required.");
+            return false;
+        }
+
+        if (DateRangeValidation(_startDate, _endDate) == true)
+            $("#ReceiptForm").submit();
+    })
+
+</script>

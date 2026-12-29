@@ -1,0 +1,135 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@{
+    ViewBag.Title = "DARatesMaster";
+}
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .topMargin {
+        margin-top: 0.4rem;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+
+    .ui-datepicker-calendar {
+        display: none;
+    }
+</style>
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+</style>
+<div class="content-area">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="row mx-0">
+            <div class="col-12 pl-0 pr-0">
+                <div class="page-title d-block">
+                    <h1 class="page-title text-uppercase mb-0 p-15 pl-0 pt-2 pb-2">D.A.(Daily Allowance) Rates</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+                    <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Add D.A. Rate</h6>
+                </div>
+                <div class="col-12 mb-3 pl-0 pr-0">
+                    <form class="content-area" id="DARates">
+                        <div class="row m-0">
+                            <div class="col-12 pl-0 pr-0">
+                                <div class="row p-0">
+                                    <div class="col-md-3">
+                                        <label class="required">Date</label>
+                                        <div type="hidden" class="validate[required]" data-bind="value: DARate.DataDARates().DARateDate()!=null? moment(DARate.DataDARates().DARateDate()).format('DD-MM-YYYY'):DARate.DataDARates().DARateDate">
+                                            @(Html.Kendo().DatePicker().Name("txtDAdate").Depth(CalendarView.Year).Start(CalendarView.Year).Format("MMM-dd-yyyy").Events(ev => ev.Change("onChange"))
+                                                                          .HtmlAttributes(new { style = "width: 100%", title = "datepicker" }))
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="required">D.A Rate(VI) [in %]</label>
+                                        <input class="form-control text-right rounded-0 validate[required, custom[price]]" data-bind="value: DARate.DataDARates().DARateSixth" />
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="required">D.A Rate(VII) [in %]</label>
+                                        <input class="form-control text-right rounded-0 validate[required, custom[price]]" data-bind="value: DARate.DataDARates().DARateSeventh" />
+                                    </div>
+                                    <div class="row mx-0 col-md-3 topMargin">
+                                        <div class="row mx-0 mt-3 col-12 pl-0 pr-0">
+                                            <div class="col-6 text-center pl-0 ">
+                                                <input type="button" value="Cancel" class="btn btn-sm btn-secondary btn-cancel text-uppercase w-100" data-bind="click: DARate.CancelData" />
+                                            </div>
+
+                                            <div class="col-6 text-center pr-0">
+                                                <input type="submit" value="Save" class="btn btn-sm btn-success btn-submit text-uppercase w-100" data-bind="click: DARate.SaveData" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <br />
+                    @(Html.Kendo().Grid<DARateMasterVM>()
+                        .Name("DARateValData")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(e => e.DARateDate).Title("Date").ClientTemplate("#= kendo.toString(DARateDate==null?'':DARateDate, \"MMM-dd-yyyy\") #");
+                            columns.Bound(e => e.DARateSixth).Title("D.A. Rate (VI) [in %]");
+                            columns.Bound(e => e.DARateSeventh).Title("D.A. Rate (VII) [in %]");
+                        })
+                        .Sortable()
+                        .Pageable(pageable =>
+                        {
+                            pageable.Refresh(true);
+                            pageable.PageSizes(new[] { 5, 10, 20, 50, 100 });
+                            pageable.ButtonCount(5);
+                            pageable.Input(true);
+                        })
+                        .Scrollable()
+                        .HtmlAttributes(new { style = "height:300px;" })
+                        .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .PageSize(10)
+                            .Read(read => read.Action("GetDARatesData", "Setup"))
+                        )
+                    )
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Setup/DARatesKOVM.js"></script>
+
+<script type="text/javascript">
+
+    var DARate = new DARateValKOVM();
+    ko.applyBindings(DARate, document.getElementById('DARates'));
+
+    $(document).ready(function () {
+
+    });
+
+    function onChange(e) {
+        var date = this.value();
+        date = new Date(date.getFullYear(), date.getMonth(), 1);
+        this.value(date);
+        DARate.DataDARates().DARateDate(date);
+    }
+
+    $("#DARates").validationEngine('attach');
+
+</script>

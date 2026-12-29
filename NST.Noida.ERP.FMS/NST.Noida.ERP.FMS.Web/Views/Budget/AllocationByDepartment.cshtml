@@ -1,0 +1,136 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = ViewBag.WorkCircle + " Budget";
+    var YearId = ViewBag.YearId;
+    var WORKCIRCLE = ViewBag.WorkCircle;
+
+    ISessionProvider iSession = new SessionProvider();
+    var _userinfo = iSession.SessionCurrentUserDetail;
+}
+<style>
+    .topSpace {
+        padding-top: 2%;
+    }
+
+    .leftSpace {
+        padding-left: 7%;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .colorExp {
+        color: blue;
+    }
+
+    .hiddendiv {
+        display: none;
+    }
+
+    .lbl-view {
+        cursor: pointer;
+        color: blue;
+    }
+
+    .k-grid > .lbl-view > .k-icon {
+        font-size: 14px;
+    }
+
+    .k-grid a {
+        color: blue;
+    }
+
+    .k-icon.k-icon-24 {
+        font-size: 22px; /* Sets icon size to 32px */
+    }
+</style>
+
+
+<form id="allocation-container" class="allocation-summary page-spcaing">
+    <div class="col-12 bdr-btm-green pl-0 pr-0">
+        <div class="row ml-0 mr-0">
+            <div class="col-md-12 pl-0 pr-0">
+                <h1 id="bhd-name" class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">@WORKCIRCLE Budget Summary</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 pl-0 pr-0">
+        <div class="row m-0">
+            <div class="col-12 k-content" style="padding-left:0;padding-right:0;">
+                <div id="AllocatedBudged"></div>
+                <script type="x/kendo-template" id="page-template">
+                    <div class="page-template">
+                        <div class="header">
+                            <div style="float: right">Page #: pageNum # of #: totalPages #</div>
+                            @WORKCIRCLE BUDGET
+                        </div>
+                        <div class="footer">
+                            Page #: pageNum # of #: totalPages #
+                        </div>
+                    </div>
+                </script>
+            </div>
+            <style>
+                .page-template {
+                    font-family: "DejaVu Sans", "Arial", sans-serif;
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    top: 0;
+                    left: 0;
+                }
+
+                    .page-template .header {
+                        position: absolute;
+                        top: 30px;
+                        left: 30px;
+                        right: 30px;
+                        border-bottom: 1px solid #888;
+                        color: #888;
+                    }
+
+                    .page-template .footer {
+                        position: absolute;
+                        bottom: 30px;
+                        left: 30px;
+                        right: 30px;
+                        border-top: 1px solid #888;
+                        text-align: center;
+                        color: #888;
+                    }
+            </style>
+        </div>
+    </div>
+   
+</form>
+
+
+<script src="~/Scripts/lib/knockout/knockout.mapping-latest.js"></script>
+<script src="~/Scripts/Custom/Budget/AllocationByDepartment.js"></script>
+
+<script type="text/javascript">
+    var DEPARTMENT_ID = '@ViewBag.DepartmentId';
+    var WORKCIRCLE_ID = '@ViewBag.WorkCircleId';
+    var FY_ID = '@ViewBag.FYId'
+
+    var yearId = '@ViewBag.YearId' == '' ? '' : '@ViewBag.YearId';
+
+
+    var _vvm = new BudgetAllocationVVM();
+    ko.applyBindings(_vvm, document.getElementById('allocation-container'));
+    //_vvm.DisplayBasicData(yearId);
+    _vvm.InitializeAllocationByDepartmentPage();
+
+</script>
+

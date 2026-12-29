@@ -1,0 +1,111 @@
+﻿
+@using Kendo.Mvc.UI
+@using System.Linq
+@using NST.Noida.ERP.FMS.ViewModel
+@using NST.Noida.ERP.FMS.Common.Constants;
+
+<div id="BankWiseReport">
+
+    <div class="row">
+        <div class="col-md-12 k-grid-content">
+            @(Html.Kendo().Grid<ERPCommonDashboardVM>()
+                        .Name("GridBankWiseReceiptMaster")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.BankId).Hidden(true);
+                            columns.Bound(c => c.BankName).Title("Bank Name").ClientFooterTemplate("Total:");
+                            columns.Bound(c => c.TotalReceipt).Title("Total Generated Receipt").ClientTemplate("<label class='hyperlink' onclick='javascript:ReceiptDetailsByCatId(#= BankId #,5,\"#= BankName #\")'>#= TotalReceipt #</label>").HtmlAttributes(new { style = "text-align:center" }).ClientFooterTemplate("#=sum#").FooterHtmlAttributes(new { style = "text-align:center" });
+                            columns.Bound(c => c.TotalReceiptAmount).Title("Total Amount").ClientTemplate("₹ " + "#= kendo.toString(TotalReceiptAmount, 'n', 'en-IN') #").HtmlAttributes(new { @class = "textalign" }).ClientFooterTemplate("₹ " + "#= kendo.toString(sum, 'n', 'en-IN') #").FooterHtmlAttributes(new { style = "text-align:right" });
+                        })
+                        //.Resizable(resize => resize.Columns(true))
+                        .AutoBind(false)
+                        .DataSource
+                        (
+                            dataSource => dataSource
+                            .Ajax()
+                            //.Model(model => model.Id(p => p.Id))
+                            .ServerOperation(true)
+                            .Read(read => read.Action("GetERPCommonReport", "Setup").Data("FilterDateParamBank"))
+                            .Aggregates(aggregates =>
+                            {
+                                aggregates.Add(p => p.TotalReceipt).Sum();
+                                aggregates.Add(p => p.TotalReceiptAmount).Sum();
+                            })
+                        ))
+        </div>
+
+    </div>
+    <br />
+    <div class="row" id="recDetails_row">
+        <div class="col-md-12" style="border-bottom:solid green 1px;">
+            <h6 class="h6-alot-hdr text-uppercase" style="color:green" id="recDetailHeading"><b>Revenue Detail</b></h6>
+        </div>
+    </div>
+    <div class="row" id="ReceiptDetailCatWise">
+        <div class="col-md-12 k-grid-content">
+            <input type="hidden" id="rechdType" />
+            <input type="hidden" id="bank_Id" />
+            @(Html.Kendo().Grid<ERPCommonDashboardDetailVM>()
+                                                                  .Name("gridReceiptDetail")
+                                                                  .Columns(columns =>
+                                                                  {
+                                                                      columns.Bound(e => e.ReceiptIncomeId).Hidden(true);
+                                                                      columns.Bound(e => e.ChallanNo).Title("Challan No").ClientTemplate("<a href='\\#' oncontextmenu='return false;' onclick='javascript:DisplayChallan(#= Challan_Id #)'>#=ChallanNo#</a>");
+                                                                      columns.Bound(e => e.Rid).Title("Rid").ClientTemplate("#if(Rid != '0'){#<label>#= Rid #</label>#}#");
+                                                                      columns.Bound(c => c.Allottee).Title("Applicant");
+                                                                      columns.Bound(c => c.BankName).Title("Bank");
+                                                                      columns.Bound(c => c.DepartmentName).Title("Department");
+                                                                      columns.Bound(c => c.ChallanCreateDate).Title("Challan Created Date");
+                                                                      columns.Bound(c => c.ReceiptVoucherDate).Title("Voucher Date");
+                                                                      columns.Bound(c => c.ReceiptDepositeDate).Title("Deposite Date");
+                                                                      columns.Bound(c => c.ReceiptClearanceDate).Title("Clearance Date");
+                                                                      columns.Bound(c => c.PaymentMode).Title("Payment Mode");
+                                                                      columns.Bound(c => c.TotalAmount).Title("Total Amount");
+                                                                      columns.Bound(c => c.Challan_Status).Title("Status");
+                                                                      columns.Bound(e => e.ReceiptVoucherNo).Title("Receipt No").ClientTemplate("<a href='/Receipt/History/${ReceiptIncomeId}'>#=ReceiptVoucherNo#</a>");
+                                                                  })
+                                                                  //.HtmlAttributes(new { style = "height:405px;" })
+                                                                  .Pageable(pageable => pageable.Refresh(true))
+                                                                  .AutoBind(false)
+                                                                  .DataSource(dataSource => dataSource
+                                                                      .Ajax()
+                                                                      .ServerOperation(true)
+                                                                      .PageSize(10)
+                                                                      .Read(read => read.Action("GetERPCommonDetailReportByCount", "Setup").Data("ReceiptDetailParam"))
+                                                                  )
+            )
+        </div>
+
+    </div>
+</div>
+
+<script type="text/javascript">
+    function FilterDateParamBank() {
+        var today = new Date().toDateString();
+        return {
+            StartDate: $('#StartDate').val() == "" ? "2020-06-01" : $('#StartDate').val(),
+            EndDate: $('#EndDate').val() == "" ? today : $('#EndDate').val(),
+            ReportType: '3'
+        }
+    }
+    function ReceiptDetailsByCatId(bank, type, bankName) {
+
+        $('#ReceiptDetailCatWise').show();
+        $('#rechdType').val(type);
+        $('#bank_Id').val(bank);
+        location.href = "#gridReceiptDetail";
+        $('#recDetails_row').show();
+        $('#recDetailHeading').html('Revenue Detail (' + bankName + ')');
+        $('#gridReceiptDetail').data("kendoGrid").dataSource.read();
+    }
+    function ReceiptDetailParam() {
+        return {
+            StartDate: $('#StartDate').val() == "" ? "2020-06-01" : $('#StartDate').val(),
+            EndDate: $('#EndDate').val() == "" ? today : $('#EndDate').val(),
+            ReportType: $('#rechdType').val(),
+            DepartmentId: '0',
+            SubDepartmentId: '0',
+            BankId: $('#bank_Id').val()
+        }
+    }
+</script>

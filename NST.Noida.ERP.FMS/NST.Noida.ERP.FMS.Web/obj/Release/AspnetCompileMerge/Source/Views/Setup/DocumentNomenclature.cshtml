@@ -1,0 +1,156 @@
+﻿@using Kendo.Mvc.UI
+@using Kendo.Mvc.Extensions
+
+@using NST.Noida.ERP.FMS.Common.Constants
+
+@{
+    ViewBag.Title = "Document Nomenclature";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+<form id="document-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Document Nomenclature</h1>
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 validate[required]" data-bind="value: _vvm.DocumentVM().FinancialYear">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.DocumentVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <input type="hidden" data-bind="value:_vvm.DocumentVM().StartDate()!=undefined? moment(_vvm.DocumentVM().StartDate()).format('DD-MM-YYYY'):_vvm.DocumentVM().StartDate" />
+            <input type="hidden" data-bind="value:_vvm.DocumentVM().EndDate()!=undefined? moment(_vvm.DocumentVM().EndDate()).format('DD-MM-YYYY'):_vvm.DocumentVM().EndDate" />
+
+            <div class="col-md-3">
+                <label class="required">Module Name</label>
+                <input type="text" maxlength="50" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.DocumentVM().ModuleName" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Numbering Style</label>
+                <input id="ModuleType" class="form-control full-width rounded-0" data-bind="value: _vvm.DocumentVM().ModuleType" readonly />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Prefix</label>
+                <input type="text" maxlength="4" class="form-control rounded-0 mb-1 text-left validate[required]" data-bind="value:DocumentVM().Prefix" />
+            </div>
+            <div class="col-md-3">
+                <label class="">Suffix</label>
+                <input type="text" maxlength="10" class="form-control rounded-0 mb-1 text-left" data-bind="value:DocumentVM().Suffix"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Body Length </label><label><small>&nbsp;(max length 8)</small></label>
+                <input type="number" maxlength="1" max="8" min="1" class="form-control rounded-0 mb-1 text-right validate[required]" data-bind="value:_vvm.DocumentVM().BodyLength"/>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Start No.</label>
+                <input type="number" class="form-control rounded-0 mb-1 text-right validate[required]" data-bind="value:DocumentVM().StartingNo"/>
+            </div>
+            <div class="col-md-3">
+                <label class="required">End No.</label>
+                <input type="number" class="form-control rounded-0 mb-1 text-right validate[required]" data-bind="value:DocumentVM().EndingNo"/>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Current No.</label>
+                <input type="number" class="form-control rounded-0 mb-1 text-right validate[required]" data-bind="value:DocumentVM().CurrentNo"/>
+            </div>
+            
+        </div>
+        <div class="row">
+            <div class="col-md-9">
+                <label class="required">Description</label>
+                <input type="text" class="form-control rounded-0 mb-1 text-left validate[required]" data-bind="value:DocumentVM().Description" />
+            </div>
+            <div class="col-md-3 text-right">
+                <label style="visibility:hidden;width:100%;">Save Button</label>
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _vvm.CancelData" />
+                <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _vvm.SaveData" />
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 p-0 mt-3">
+        <div id="NomenclatureKendoGrid"></div>
+    </div>
+
+</form>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Setup/DocumentNomenclatureKOVM.js"></script>
+<script type="text/javascript">
+
+    var _vvm = new DocumentNomenclatureVVM();
+    ko.applyBindings(_vvm, document.getElementById('document-container'));
+    $("#document-container").validationEngine('attach');
+    _vvm.InitializeBasicData();
+   
+
+    //var checkStartNo = function (field, rules, i, options) {
+    //    var count = 0;
+    //    var returnmesage = ''
+    //    var name = (field[0].id).split('_');
+    //    if (name != '' && name.length > 0) {
+    //        var StartNo = name[2] != undefined ? parseInt(name[2]) : null;
+    //        var EndNo = name[1] != undefined ? parseInt(name[1]) : null;
+    //        var CurrentNo = name[3] != undefined ? parseInt(name[3]) : null;
+    //        var result = '';
+    //        if (!isNaN(StartNo) && !isNaN(EndNo)) {
+    //            if (StartNo > EndNo) {
+    //                return "Start no should be less than or equal to end no.";
+    //            }
+
+    //            if (EndNo < StartNo) {
+    //                return "end no should be greater than or equal to start no.";
+    //            }
+    //        }
+    //    }
+    //}
+
+    //var checkCurrentNo = function (field, rules, i, options) {
+    //    var count = 0;
+    //    var returnmesage = ''
+    //    var name = (field[0].id).split('_');
+    //    if (name != '' && name.length > 0) {
+    //        var StartNo = name[2] != undefined ? parseInt(name[2]) : null;
+    //        var EndNo = name[1] != undefined ? parseInt(name[1]) : null;
+    //        var CurrentNo = name[3] != undefined ? parseInt(name[3]) : null;
+    //        var result = '';
+    //        if (!isNaN(StartNo) && !isNaN(EndNo)) {
+
+    //            if (!isNaN(CurrentNo)) {
+    //                if (CurrentNo > EndNo) {
+    //                    return "current no should be less than or equal to end no.";
+    //                }
+    //                if (CurrentNo < StartNo) {
+    //                    return "current no should be greater than or equal to start no.";
+    //                }
+    //            }
+    //        }
+    //    }
+    //}
+
+</script>

@@ -1,0 +1,304 @@
+﻿
+@{
+    ViewBag.Title = "PaymentApi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-dropdown-wrap {
+        border-radius: 0;
+        border-color: #939393 !important;
+    }
+
+    .txt-green {
+        color: green !important;
+    }
+
+    input {
+        border-radius: 0 !important;
+    }
+
+    .k-dropdown .k-dropdown-wrap {
+        border-radius: 0 !important;
+        height: 27px !important;
+    }
+
+    .panel h1 {
+        font-size: 16px !important;
+        cursor: pointer !important;
+    }
+
+    .btn-sm {
+        padding: 0.15rem 0.5rem !important;
+    }
+
+    .panel-hd-bg1 {
+        background-color: #d8eee9;
+    }
+
+    .panel-hd-bg2 {
+        background-color: #76e8f3;
+    }
+
+    i {
+        cursor: pointer !important;
+    }
+</style>
+
+<div id="api-content-form" class="content-area page-spcaing">
+    <div class="col-md-12 bdr-btm-green p-0">
+        <div class="row m-0">
+            <div class="col-md-12 pl-0 d-block" style="">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2">Payment Api</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label>User Name</label>
+                <input id="UserDropDownList" class="form-control full-width" data-bind="value: _vm.ApiCredential().username" />
+            </div>
+            <div class="col-md-3">
+                <label>Password</label>
+                <input type="text" class="form-control" data-bind="value: _vm.ApiCredential().password" />
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;">Token Status</label>
+                <label class="full-width" id="lbl-token-status" style="color:blue;font-size:14px;">Token Not Generated!</label>
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;">Token Button</label>
+                <input type="button" class="btn btn-success btn-sm btn-submit w-100 text-uppercase" data-bind="click: _vm.GenerateApiToken, value: 'Generate Token'" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <label>Token</label>
+                <input type="text" disabled id="lbl-token" class="form-control full-width" style="word-wrap:normal;min-height:30px;" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-4 panel panel-default">
+        <div class="panel-heading bdr-top-green bdr-btm-green panel-hd-bg1">
+            <div class="row pb-3">
+                <div class="col-md-3">
+                    <label>Voucher No/Lock Id</label>
+                    <input type="text" id="txt-VoucherNo" class="form-control full-width"/>
+                </div>
+                <div class="col-md-3">
+                    <label>Bank Code</label>
+                    <input type="text" id="txt-BankCode" class="form-control"/>
+                </div>
+                <div class="col-md-3">
+                    <label>Payment Mode</label>
+                    <input id="txt-PaymentMode" class="form-control full-width"/>
+                </div>
+                <div class="col-md-3">
+                    <label class="full-width" style="visibility:hidden;">Post Button</label>
+                    <input type="button" class="btn btn-success btn-sm btn-submit w-100 text-uppercase" data-bind="click: _vm.GetNoidaPartyPayment, value: 'Get Party Payment'" />
+                </div>
+            </div>
+        </div>
+        <div class="panel-body bdr-btm-green">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Voucher No</label>
+                    <input id="txt-VoucherNo2" class="form-control full-width"  data-bind="value: _vm.RTGS().VoucherNo"/>
+                </div>
+                <div class="col-md-3">
+                    <label>Amount</label>
+                    <input id="txt-Amount" class="form-control full-width"  data-bind="value: _vm.RTGS().ChequeAmount"/>
+                </div>
+                <div class="col-md-3">
+                    <label>Cheque No</label>
+                    <input id="txt-ChequeNo" class="form-control full-width"  data-bind="value: _vm.RTGS().ChequeNo"/>
+                </div>
+                <div class="col-md-3">
+                    <label>Cheque Date</label>
+                    <input id="txt-ChequeDate" class="form-control full-width"  data-bind="value: _vm.RTGS().ChequeDate"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Bank Name</label>
+                    <input id="txt-BankName" class="form-control full-width" data-bind="value: _vm.RTGS().BankName" />
+                    <input id="BankCode" type="hidden" class="form-control full-width" data-bind="value: _vm.RTGS().BankCode" />
+                </div>
+                <div class="col-md-3">
+                    <label>Branch Address</label>
+                    <input id="txt-BranchAddress" class="form-control full-width"  data-bind="value: _vm.RTGS().BranchAddress"/>
+                </div>
+                <div class="col-md-3">
+                    <label>IFSC</label>
+                    <input id="txt-IFSC" class="form-control full-width"  data-bind="value: _vm.RTGS().IFSC"/>
+                </div>
+                <div class="col-md-3">
+                    <label>Account No</label>
+                    <input id="txt-AccountNo" class="form-control full-width"  data-bind="value: _vm.RTGS().AccountNo"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label><b>Amount In Words: <span id="spn-AmountInWords"  data-bind="value: _vm.RTGS().AmountInWords"></span></b></label>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-12 mt-3">
+                    <div id="ReceiptKendoGrid" class="custom-grid colorwhite k-content" data-bind="kendoGrid: {
+                                data: _vm.RTGS().PartyPaymentVoucherList,
+                                columns: [
+                                        { field:'VoucherNo', title: 'Voucher No'},
+                                        { field:'PartyCode', title: 'Party Code'},
+                                        { field:'PartyName', title: 'Party Name'},
+                                        { field:'BankName', title: 'Bank Name'},
+                                        { field:'IFSC', title: 'IFSC'},
+                                        { field:'AccountNo', title: 'Account No'},
+                                        { field:'Amount', title: 'Amount'},
+                                        { field:'UTRNo', title: 'UTRNo'},
+                                        { title: '', width: '50px'}
+                                ],
+                                noRecords: { template: 'No Records Found.' },
+                                rowTemplate: 'PaymentVoucherTemplate',
+                                useKOTemplates: true ,
+                                scrollable: false
+                                }"></div>
+                    <script id="PaymentVoucherTemplate" type="text/html">
+                        <tr class="">
+                            <td class="forrelative">
+                                <label class="full-width rounded-0 setWidth" data-bind="text: VoucherNo" />
+                            </td>
+                            <td class="forrelative">
+                                <label class="full-width rounded-0 setWidth" data-bind="text: PartyCode" />
+                            </td>
+                            <td class="forrelative">
+                                <label class="full-width rounded-0 setWidth" data-bind="text: PartyName" />
+                            </td>
+                            <td class="forrelative">
+                                <label class="full-width rounded-0 setWidth" data-bind="text: BankName" />
+                            </td>
+                           
+                            <td class="forrelative">
+                                <label class="full-width rounded-0 setWidth" data-bind="text: IFSC" />
+                            </td>
+                            <td class="forrelative">
+                                <label class="full-width rounded-0 setWidth" data-bind="text: AccountNo" />
+                            </td>
+                            <td class="forrelative">
+                                <label class="full-width rounded-0 setWidth" data-bind="text: Amount" />
+                            </td>
+                            <td class="forrelative">
+                                <input type="text" class="full-width rounded-0 setWidth" data-bind="value: UTRNo" />
+                            </td>
+                            <td class="forrelative" style="text-align:center;">
+                                <span data-bind="click: _vm.RemoveReceiptHeadAmount"><i class="fa fa-trash"></i></span>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-md-3"></div>
+                <div class="col-md-3"></div>
+                <div class="col-md-3"></div>
+                <div class="col-md-3">
+                    <label class="full-width" style="visibility:hidden;">Submit Button</label>
+                    <input type="button" class="btn btn-success btn-sm btn-submit w-100 text-uppercase" data-bind="click: _vm.UpdatePaymentVoucherUTRNo, value: 'Update UTR NO'" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@*<script src="~/Scripts/Custom/Receipt/ApiChallanKOVM.js"></script>*@
+<script src="~/Scripts/Custom/Payment/PaymentApiKOVM.js"></script>
+<script>
+    var _vm = new PaymentApiVVM();
+    ko.applyBindings(_vm, document.getElementById('api-content-form'));
+
+    $(document).ready(function () {
+        //_vm.ERPApiServer("LOCALHOST");
+        //_vm.ERPApiServer("UAT");
+        _vm.ERPApiServer("PRODUCTION");
+        _vm.ActivePage("PAYMENTAPI");
+        _vm.InitializePaymentApiPage();
+    });
+
+
+    ////url: 'https://bankapiuat.mynoida.in/token',
+    //$('#btn-token').click(function () {
+    //    //alert("get token");
+    //    $.ajax({
+    //        //dataType: 'jsonp',
+    //        type: 'POST',
+    //        contentType: 'application/x-www-form-urlencoded',
+    //        //contentType: 'application/json; charset=utf-8',
+    //        data: { username: "admin", password: "Admin", grant_type: "password"},
+    //        url: 'http://103.145.36.151:89/token',
+    //        //url: 'https://bankapiuat.mynoida.in/token',
+    //        success: function (result) {
+    //            $('#lbl-token').val(result.access_token);
+    //            $('#lbl-token-status').html("Token Generated!");
+    //            //alert("Token Generated!");
+    //        },
+    //        error: function (ajaxRequest, strError) {
+    //            var respText = ajaxRequest.responseText;
+    //            alertify.error("Network error, Please try again later.");
+    //            $('#lbl-token-status').html("Token Not Generated!");
+    //        }
+    //    });
+    //});
+
+
+    //$('#btn-post-receipt').click(function () {
+    //    var rdata = {
+    //        "Erp_Receipt_Id": $('#txt-receipt-id').val(),
+    //        "Rid": $('#txt-registration-id').val(),
+    //        "Consumer_No": $('#txt-consumer-no').val(),
+    //        "Paid_Amt": $('#num-paid-amount').val(),
+    //        "Challan_NO": $('#txt-challan-no').val(),
+    //        "Clearance_Date": $('#dt-clearance-date').val(),
+    //        "Status": $('#txt-status').val(),
+    //        "Bank_Code": $('#txt-bank-code').val()
+    //    }
+    //    var lblToken = $('#lbl-token').val();
+    //    //alert(lblToken);
+    //    $.ajax({
+    //        dataType: 'json',
+    //        type: 'POST',
+    //        //contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+    //        contentType: 'application/json; charset=utf-8',
+    //        headers: { 'Authorization': "bearer " + lblToken },
+    //        data: JSON.stringify(rdata),
+    //        url: 'http://103.145.36.151:89/api/Challan/InsertChallan',
+    //        success: function (result) {
+    //            alertify.alert("Jal Api Response",result);
+    //            //$('#lbl-token').html(result.access_token);
+    //        },
+    //        error: function (ajaxRequest, strError) {
+    //            var respText = ajaxRequest.responseText;
+    //            alertify.alert("Jal Api Response",ajaxRequest.responseText);
+    //            //alertify.error("Network error, Please try again later.");
+    //        }
+    //    });
+    //});
+
+
+</script>
+
+
+
+
+
+

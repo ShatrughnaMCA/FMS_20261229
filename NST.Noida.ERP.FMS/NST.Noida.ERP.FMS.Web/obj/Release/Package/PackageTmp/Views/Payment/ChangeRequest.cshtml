@@ -1,0 +1,138 @@
+﻿@using Kendo.Mvc.UI
+@{
+    ViewBag.Title = "Change Request";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+</style>
+
+<div id="RequestInfoContainer" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Change Request</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-3 pl-0">
+                <label>Department</label>
+                <input id="DepartmentDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().DepartmentId" />
+            </div>
+            <div class="col-3 pl-0">
+                <label>Division</label>
+                <input id="DivisionDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().DivisionId" />
+            </div>
+            <div class="col-3">
+                <label>Financial Year</label>
+                <input id="FinancialYearDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().FinancialYearCode" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-3 pl-0">
+                <label>Module Type</label>
+                <input id="ModuleTypeDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().RequestType" />
+            </div>
+            <div class="col-6 pl-0">
+                <label>Request Type</label>
+                <input id="RequestTypeDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().RequestRefId" />
+            </div>
+            <div class="col-3 p-0">
+                <label>Reference No</label>
+                <input id="ChequeDate" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().RequestRefNo" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-3 pl-0">
+                <label>Requestor</label>
+                <input id="RequestorDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().RequestorId" />
+            </div>
+            <div class="col-9 p-0">
+                <label>Reason For Request</label>
+                <input id="ReasonForCancellation" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().RequestorNotes" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-3 pl-0">
+                <label>Approver</label>
+                <input id="ApproverDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().ApproverId" />
+            </div>
+            <div class="col-9 p-0">
+                <label>Approver Notes</label>
+                <input id="ApproverNotes" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().ApproverNotes" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-3 pl-0">
+                <label>Request Date</label>
+                <input id="RequestDate" class="form-control rounded-0 setWidth full-width kendo-date" data-bind="value: _change.RequestVM().RequestDate" />
+            </div>
+            <div class="col-3 p-0">
+                <label>Request Status</label>
+                <input id="RequestStatus" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().MachineName" />
+            </div>
+            <div class="col-3">
+                <label>Approval Date</label>
+                <input id="ApprovalDate" class="form-control rounded-0 setWidth full-width kendo-date" data-bind="value: _change.RequestVM().ApprovalDate" />
+            </div>
+            <div class="col-3 p-0">
+                <label>Approval Status</label>
+                <input id="ApprovalStatus" class="form-control rounded-0 setWidth full-width" data-bind="value: _change.RequestVM().IPConfig" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mt-3">
+        <div class="row m-0 text-right">
+            <div class="col-8"></div>
+            <div class="col-2">
+                <input title="clear" id="btn-clear" type="button" value="Clear" class="btn btn-danger btn-sm w-100 text-uppercase" />
+            </div>
+            <div class="col-2 pr-0">
+                <input title="submit" id="btn-submit" type="button" value="Submit" class="btn btn-success btn-sm btn-submit w-100 text-uppercase" data-bind="click: _change.SaveChangeRequestDetail"/>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Reports/ChangeRequestKOVM.js"></script>
+<script type="text/javascript">
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2000, 1, 1)//,
+        //max: new Date(2015, 11, 31)
+    }
+
+    $('.kendo-date').kendoDatePicker();
+
+    var _change = new ChangeRequestVVM();
+    ko.applyBindings(_change, document.getElementById('RequestInfoContainer'));
+    $("#RequestInfoContainer").validationEngine('attach');
+
+    $(document).ready(function () {
+
+        _change.InitializeBasicData();
+
+        $('#SetRemarkPopUp').on('hidden.bs.modal', function () {
+            expense.ExpenseVoucherMasterVM().IsApproved(parseInt(sent_for_approval));
+            $("#txtRemark").val("");
+        })
+    });
+
+</script>

@@ -1,0 +1,183 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Balance Sheet & Profit/Loss Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var dateFormat = NST.Noida.ERP.FMS.Common.Constants.Common.Dateformat;
+}
+
+<div class="content-area">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+                    <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3">Balance Sheet & Profit/Loss Report</h2>
+                </div>
+                <div class="col-12 mb-3">
+                    @using (Html.BeginForm("BalanceSheetReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "BalanceSheetForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true)
+                        <div class="row">
+                            <div class="col-12 pl-0 pr-0">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="required font-weight-bold">Report Type</label>
+                                        <div class="form-group mt-2">
+                                            <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                                                <label class="chk-inr-cont">
+                                                    @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.Normal, htmlAttributes: new { @class = "", @checked = true, @id = "Normal" }))
+                                                    <span class="circmark"></span>
+                                                </label>
+                                                <label style="vertical-align: middle;" for="AsOnDate">Balance Sheet</label>
+                                            </div>
+                                            <div class="rdio-inr-cont">
+                                                <label class="chk-inr-cont">
+                                                    @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.All, htmlAttributes: new { @class = "", @id = "All" }))
+                                                    <span class="circmark"></span>
+                                                </label>
+                                                <label style="vertical-align: middle;" for="FinancialYear">Profit & Loss</label>
+                                            </div>
+                                            <div class="rdio-inr-cont">
+                                                <label class="chk-inr-cont">
+                                                    @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.Group, htmlAttributes: new { @class = "", @id = "All" }))
+                                                    <span class="circmark"></span>
+                                                </label>
+                                                <label style="vertical-align: middle;" for="FinancialYear">Report Schedules</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3" id="divFinancialYear">
+                                        <label id="" class="required font-weight-bold mb-2">Financial Year</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.FinancialYearId)
+                                                    .Filter("contains")
+                                                    .DataTextField("FYYearCode")
+                                                    .DataValueField("Id")
+                                                    .OptionLabel("-- Select --")
+                                                    .DataSource(source =>
+                                                    {
+                                                        source.Custom()
+                                                        .ServerFiltering(true)
+                                                        .ServerPaging(true)
+                                                        .Type("aspnetmvc-ajax")
+                                                        .Transport(transport => transport.Read(read => read.Action("GetFinancialYearListAsDataSource", "Report")))
+                                                        .Schema(schema => schema.Data("Data").Total("Total"))
+                                                        .PageSize(100);
+                                                    })
+                                                    .HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                                        )
+                                        @Html.ValidationMessageFor(model => model.FinancialYearId, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-3" id="divAccountCategory">
+                                        <label class="required mb-2">Account Category</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.AccountCategoryId)
+                                                        .Filter("contains")
+                                                        .DataTextField("AccountCategoryDescription")
+                                                        .DataValueField("AccountCategoryId")
+                                                        .OptionLabel("-- Select --")
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Read(read =>
+                                                                                        {
+                                                                                            read.Action("GetAccountCategoryDropDown", "ChartOfAccount");
+                                                                                        });
+                                                        }).HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                                        )
+                                        @Html.ValidationMessageFor(model => model.AccountHeadId, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-3" id="divAccountHead">
+                                        <label class="required mb-2">Account Head</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.AccountHeadId)
+                                                        .Filter("contains")
+                                                        .DataTextField("AccountLedegerCode")
+                                                        .DataValueField("LedgerId")
+                                                        .OptionLabel("-- Select --")
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Read(read =>
+                                                                                        {
+                                                                                            read.Action("GetAllHeadDropDown", "ChartOfAccount").Data("FnCategory");
+
+                                                                                        })
+                                                                                        .ServerFiltering(true);
+                                                        })
+                                                        .Enable(false)
+                                                        .AutoBind(false)
+                                                        .CascadeFrom("AccountCategoryId")
+                                                        .HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                                        )
+                                        @Html.ValidationMessageFor(model => model.AccountHeadId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="row mx-0 mt-3 col-md-3 pl-0 pr-0">
+                                    <div class="col-6 pl-0">
+                                        <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel w-100" />
+                                    </div>
+                                    <div class="col-6 pl-0">
+                                        <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit w-100" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $("#divAccountHead").hide();
+        $("#divAccountCategory").hide();
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    $("input:radio[name='ReportTypeId']").change(function () {
+
+        if (this.checked && this.value == '@((int)ReportFilterType.Group)') {
+            $("#divAccountHead").show();
+            $("#divAccountCategory").show();
+        } else{
+            $("#divAccountHead").hide();
+            $("#divAccountCategory").hide();}
+    });
+
+    $("#btnSave").click(function () {
+        var _reportDataTypeId = $("input:radio[name='ReportTypeId']:checked").val
+        var _financialYearId = $("#FinancialYearId").val();
+        var _accountCategoryId = $("#AccountCategoryId").val();
+        var _accountHeadId = $("#AccountHeadId").val();
+
+        if (_financialYearId == "") {
+            Common.DisplayError("financial year is required.");
+            return false;
+        }
+
+        if (_reportDataTypeId == '@((int)ReportFilterType.Group)') {
+            if (_accountCategoryId == "") {
+                Common.DisplayError("select account category.");
+                return false;
+            }
+
+            if (_accountHeadId == "") {
+                Common.DisplayError("select account head.");
+                return false;
+            }
+        }
+
+        $("#BalanceSheetForm").submit();
+
+    })
+
+    function FnCategory() {
+        return { CategoryId: parseInt($("#AccountCategoryId").val()) };
+    }
+
+</script>

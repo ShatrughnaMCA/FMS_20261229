@@ -1,0 +1,151 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ChallanViewModel
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Payment Receipt";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+    .row-pad {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+</style>
+
+<div class="content-area" id="PaymentReceipt" style="margin-bottom:20px;">
+    <div class="col-md-12  page-spcaing row-prnt">
+        <div class="col-md-7 page-title d-block">
+            <h1 class="page-title text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2">
+                Payment Receipt
+            </h1>
+        </div>
+    </div>
+    <div class="col-md-12 tab-content full-width panel page-spcaing py-0">
+        <div class="panel-body bdr-top-green">
+            <div class="row">
+                <div class="col-md-12">
+                    <h2 style="text-align:center;padding:0;margin-bottom:2px;">NEW OKHLA INDUSTRIAL DEVELOPMENT AUTHORITY</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <h4 style="text-align:center;padding:0;margin-bottom:2px;">Sector-6 Administrator Office, NOIDA</h4>
+                </div>
+            </div>
+            <div class="row ">
+                <div class="col-md-12">
+                    <h5 style="text-align:center;padding:0;margin-top:3px;">Payment Receipt </h5>
+                </div>
+            </div>
+            <div class="row row-pad">
+                <div class="col-md-12">
+                    <span style="width:50%;float:left"><b> Challan Ref Id: &nbsp;<span id="ChallanRefId">@Model.Challan_Id</span></b></span>
+                    <span style="width:50%;text-align:right;float:right"><b>Challan Date: &nbsp;<span id="ChallanDate">@Model.Created_Date.Value.ToString("dd-MMM-yyyy")</span></b></span>
+                </div>
+            </div>
+            <div class="row row-pad">
+                <div class="col-md-12">
+                    <span style="width:100%;float:left"><b> Applicant Name: &nbsp;<span id="Name">@Model.Allottee</span></b></span>
+                </div>
+            </div>
+            <div class="row row-pad">
+                <div class="col-md-12">
+                    <span style="width:50%;float:left"><b> Mobile No: &nbsp;<span id="DepartmentName">@Model.Mobile_No</span></b> </span>
+                    <span style="width:50%;text-align:right;float:right"><b>Email: &nbsp;<span id="Mobile">@Model.Email</span></b></span>
+                </div>
+            </div>
+            <div class="row row-pad">
+                <div class="col-md-12">
+                    <span style="width:50%;float:left"><b> Department: &nbsp;<span id="DepartmentName">@Model.DepartmentName</span></b> </span>
+                    <span style="width:50%;text-align:right;float:right"><b>Transaction Id: &nbsp;<span id="TransactionId">@Model.OnlineTransaction.TransactionId</span></b></span>
+                </div>
+            </div>
+
+
+            <div class="row row-pad">
+                <div class="col-md-12">
+                    <span style="width:50%;float:left"><b> Bank Name: &nbsp;<span id="BankName">@Model.BankName</span></b> </span>
+                    <span style="width:50%;text-align:right;float:right"><b>Bank Reference No: &nbsp;<span id="BankReferenceNo">@Model.OnlineTransaction.BankRefNo</span></b></span>
+                </div>
+            </div>
+
+            <div class="row row-pad">
+                <div class="col-md-12">
+                    <span style="width:50%;float:left"><b> Paid Amount: &nbsp;<span id="lbl-amount">@Model.TotalAmount</span></b></span>
+                    <span style="width:50%;text-align:right;float:right"><b> Payment Date: &nbsp;<span id="EntryDate">@DateTime.Now.ToString("dd-MMM-yyyy")</span></b></span>
+                </div>
+            </div>
+            <div class="row row-pad">
+                <div class="col-md-12">
+                    <span style="width:50%;float:left"><b> Payment Mode: &nbsp;<span id="lbl-mode">@Model.PaymentMode</span></b></span>
+                    <span style="width:50%;text-align:right;float:right"><b>Payment Status: &nbsp;<span id="PaymentStatus">@Model.OnlineTransaction.Status</span></b></span>
+                </div>
+            </div>
+
+            <div class="row row-pad row-btn">
+                <div class="col-md-12" style="text-align: center; padding:15px 0px;">
+                    @*<button type="button" id="btnPrintDiv" class="btn btn-success" onclick=" PrintAcknowledgementReciept();">Print</button>*@
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    @{
+        if (TempData["Success"] != null || TempData["Success"] == "")
+        {
+            @:alertify.success('Payment completed successfully');
+       }
+    }
+</script>
+
+<script>
+    $(document).ready(function () {
+        //$('.popup-window').kendoWindow({
+        //    modal: true,
+        //    title: "Service Request Acknowledgement",
+        //    visible: false,
+        //    width: "70%",
+        //    //height: "60%"
+        //});
+
+        //$('#btnClose').click(function () {
+        //    $(".popup-window").data("kendoWindow").close();
+        //    window.location.reload();
+        //    alertify.success("Request Submitted Successfully.");
+        //});
+    });
+
+    function PrintAcknowledgementReciept() {
+        var contents = document.getElementById("payment-receipt-body").innerHTML;
+        var frame1 = document.createElement('iframe');
+        frame1.name = "frame1";
+        frame1.style.position = "absolute";
+        frame1.style.top = "-1000000px";
+        document.body.appendChild(frame1);
+        var frameDoc = frame1.contentWindow ? frame1.contentWindow : frame1.contentDocument.document ? frame1.contentDocument.document : frame1.contentDocument;
+        frameDoc.document.open();
+        frameDoc.document.write('<html><head><title></title>');
+        frameDoc.document.write('<style>.row-btn{display:none;}</style>');
+        //frameDoc.document.write('<style>.noida-logo{background:url(/Content/Images/noida-acknowledgement.png);margin-left:150px;width:550px;height:70px;}</style>');
+        //frameDoc.document.write('<style>.popup-window{background:url(/Content/Images/logo-noida-small2.png) repeat;}</style>');
+        frameDoc.document.write('<style>.row-pad{padding: 0 30px;}</style>');
+        frameDoc.document.write('</head><body>');
+        frameDoc.document.write(contents);
+        frameDoc.document.write('</body></html>');
+        frameDoc.document.close();
+        setTimeout(function () {
+            window.frames["frame1"].focus();
+            window.frames["frame1"].print();
+            document.body.removeChild(frame1);
+        }, 500);
+        return false;
+    }
+</script>
+

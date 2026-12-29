@@ -1,0 +1,115 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Receipt Head Master";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ISessionProvider _session = new SessionProvider();
+    var _userInfo = _session.SessionCurrentUserDetail;
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+       
+
+        <div class="row">
+            <div class="col-md-8">
+                <h2 class="blue sub-title di-blck d-inline-block text-uppercase pt-2 pb-2 mb-0">Manage Receipt Type/Head</h2>
+                <div class="text-right d-inline-block float-right pt-2">
+                    <a class="btn btn-success btn-sm btn-submit text-uppercase pull-right" href="/Setup/ReceiptHead" target="_blank">Add Receipt Head</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="input-group pl-0 pr-0 pt-2 pb-2 full-width" style="">
+                    <div class="input-group-prepend" style="width:25%">
+                        <span class="input-group-text" style="border-radius:0;color:#fff;font-weight:600;background:#006cac;">Receipt Type:</span>
+                    </div>
+                    <div style="width:75%;">
+                        @(Html.Kendo().DropDownList()
+                                            .Name("DDLReceiptTypeId")
+                                            .Filter("contains")
+                                            .DataTextField("ReceiptHead")
+                                            .DataValueField("ReceiptId")
+                                            .OptionLabel("---select---")
+                                            .Enable(true)
+                                            .DataSource(source =>
+                                            {
+                                                source.Custom()
+                                                .ServerFiltering(true)
+                                                .ServerPaging(true)
+                                                .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                                .Transport(transport => { transport.Read(read => read.Action("GetReceiptHeadAsDataSource", "Setup")); })
+                                                .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                                .PageSize(100);
+                                            })
+                                            .Events(events => { events.Change("ReceiptTypeChangeEvent"); })
+                                            .HtmlAttributes(new { @class = "col-custom", style = "width:100%; " })
+                        )
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-12 mb-3 mt-2 p-0" id="HeadSubheadGridData">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.ReceiptHeadMasterVM>()
+                        .Name("ReceiptMasterKendoGrid")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(e => e.Id).Hidden(true);
+                            if(_userInfo.UserID == 1613)
+                            {
+                                columns.Bound(e => e.ReceiptId).Title("Receipt Id");
+                            }
+                            columns.Bound(e => e.ReceiptHead).Title("Receipt head");
+                            columns.Bound(e => e.IsInstitutional).Title("Inst").ClientTemplate("<input type='checkbox' #= IsInstitutional ? checked='checked':'' # class='chkbx' />");
+                            columns.Bound(e => e.IsCommercial).Title("Comm").ClientTemplate("<input type='checkbox' #= IsCommercial ? checked='checked':'' # class='chkbx' />");
+                            columns.Bound(e => e.IsResidential).Title("Res").ClientTemplate("<input type='checkbox' #= IsResidential ? checked='checked':'' # class='chkbx' />");
+                            columns.Bound(e => e.IsIndustrial).Title("Ind").ClientTemplate("<input type='checkbox' #= IsIndustrial ? checked='checked':'' # class='chkbx' />");
+                            columns.Bound(e => e.IsHousing).Title("House").ClientTemplate("<input type='checkbox' #= IsHousing ? checked='checked':'' # class='chkbx' />");
+                            columns.Bound(e => e.IsGroupHousing).Title("GH").ClientTemplate("<input type='checkbox' #= IsGroupHousing ? checked='checked':'' # class='chkbx' />");
+                            columns.Bound(e => e.IsGeneralAdmin).Title("GA").ClientTemplate("<input type='checkbox' #= IsGeneralAdmin ? checked='checked':'' # class='chkbx' />");
+                            columns.Bound(e => e.IsSalaryAndBill).Title("SB").ClientTemplate("<input type='checkbox' #= IsSalaryAndBill ? checked='checked':'' # class='chkbx' />");
+                            columns.Bound(e => e.IsJal).Title("JAL").ClientTemplate("<input type='checkbox' #= IsJal ? checked='checked':'' # class='chkbx' />");
+                            columns.Bound(e => e.IsOther).Title("OT").ClientTemplate("<input type='checkbox' #= IsOther ? checked='checked':'' # class='chkbx' />");
+                            columns.Bound(e => e.IsActive).Title("Status");
+                        })
+                        .Sortable().Filterable().Resizable(resize => resize.Columns(true))
+                        .Pageable(p=>p.Refresh(true).PageSizes(new[] { 10, 50, 100, 500 }).ButtonCount(10).Input(true))
+                        .AutoBind(true)
+                        .DataSource(dataSource => dataSource
+                        .Ajax().Read(read => read.Action("GetReceiptHeadMasterAsDataSource", "Setup").Data("FilterReceiptType"))
+                        .Sort(m => m.Add(s => s.ReceiptId))
+                        .PageSize(10)
+                        )
+                )
+            </div>
+           
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        
+    });
+    
+    function ReceiptTypeChangeEvent(e) {
+        $('#ReceiptMasterKendoGrid').data("kendoGrid").dataSource.read();
+    }
+
+    function FilterReceiptType() {
+        return { ReceiptRefId: $('#DDLReceiptTypeId').val() };
+    }
+
+</script>
+
+
+

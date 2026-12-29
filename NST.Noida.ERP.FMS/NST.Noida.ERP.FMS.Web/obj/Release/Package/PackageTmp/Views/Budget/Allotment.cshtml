@@ -1,0 +1,197 @@
+﻿@{
+    ViewBag.Title = "Budget Allocation";
+    var YearId = ViewBag.YearId;
+    var budgetGridIds = ViewBag.BudgetGridId;
+    var RoleId = ViewBag.RoleId;
+}
+<style>
+    
+    .cursur {
+        cursor: pointer;
+    }
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+    
+    #AllocatedBudged.k-grid {
+        overflow-x: auto !important;
+    }
+    
+    .col-md-2.col-20{
+        width: 20% !important;
+        flex: 20%;
+        max-width: 20% !important;
+    }
+    .fa .fa-trash{
+        cursor: pointer;
+    }
+[data-field='ApprovedAmount'], [data-field='RevisedAmount'], [data-field='CutOffAmount'], [data-field='BudgetAmount'] { text-align: right !important; }
+    [data-field='WorkCode'] {
+        text-align: center !important;
+    }
+</style>
+
+<!-- inner content wrapper starts here  -->
+<form id="BudgetContainer" class="content-area page-spcaing">
+    <div class="col-12 bdr-btm-green pl-0 pr-0">
+        <div class="row m-0">
+            <div class="col-md-9 pl-0">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">BUDGET ALLOCATION</h1>
+            </div>
+            <div class="col-md-3 pl-0 pr-0">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.AllocationVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="col-12 pl-0 pr-0">
+        <div class="row p-0" data-bind="">
+            <div class="col-md-3">
+                <label class="required">Division</label>
+                <div class="validate[required]" data-bind="value: _vvm.AllocationVM().DivisionId">
+                    <input id="DivisionDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.AllocationVM().DivisionId" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Work Code </label>
+                <div class="validate[required]" data-bind="value: _vvm.AllocationVM().WorkCodeId">
+                    <input id="ComboBoxWorkCode" class="form-control full-width rounded-0 setWidth" data-bind="value: _vvm.AllocationVM().WorkCodeId" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="required">Budget Type</label>
+                <input type="text" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.AllocationVM().BudgetType" />
+            </div>
+            
+        </div>
+        <div class="row">
+            <div class="col-md-3"></div>
+            <div class="col-md-9">
+                <label data-bind="text: _vvm.AllocationVM().WorkCodeDescription" style="color:darkblue;margin-bottom:0;font-size:10px;padding:0;"></label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 col-20">
+                <label class="required">Proposed Budget</label>
+                <input type="number" class="form-control text-right rounded-0 validate[required]" data-bind="value: _vvm.AllocationVM().ProposedAmount" />
+            </div>
+            <div class="col-md-2 col-20">
+                <label class="required">Approved Budget</label>
+                <input type="number" class="form-control text-right rounded-0 validate[required]" data-bind="value: _vvm.AllocationVM().ApprovedAmount" />
+            </div>
+            <div class="col-md-2 col-20">
+                <label class="required">Revised Budget</label>
+                <input type="number" class="form-control text-right rounded-0 validate[required]" data-bind="value: _vvm.AllocationVM().RevisedAmount" />
+            </div>
+            <div class="col-md-2 col-20">
+                <label class="required">CutOff Budget</label>
+                <input type="number" class="form-control text-right rounded-0 validate[required]" data-bind="value: _vvm.AllocationVM().CutOffAmount" />
+            </div>
+            <div class="col-md-2 col-20">
+                <label class="required">Budget Amount</label>
+                <input type="number" class="form-control text-right rounded-0 validate[required]" data-bind="value: _vvm.AllocationVM().BudgetAmount" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-9">
+                <label class="required">Description</label>
+                <input type="text" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.AllocationVM().Description" />
+            </div>
+            <div class="col-md-3 di-none">
+                <label style="visibility:hidden;width:100%;">Action</label>
+                <div class="rdio-inr-cont pl-0">
+                    <label class="chk-inr-cont">
+                        <input id="rbtn-add-budget" type="radio" name="ActionType" value="ADD" data-bind="checked: _vvm.AllocationVM().ActionType">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-add-budget"><b>ADD</b></label>
+                </div>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rbtn-update-budget" type="radio" name="ActionType" value="UPDATE" data-bind="checked: _vvm.AllocationVM().ActionType">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-update-budget"><b>UPDATE</b></label>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;width:100%;">Submit Button</label>
+                <input type="button" value="add" class="btn btn-primary" data-bind="click: _vvm.AddWorkCodeBudget" style="float:right;" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 pl-0 pr-0">
+        <div class="row">
+            <div class="col-md-12 pt-3">
+                <div id="GeneratedInvoiceGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                data: _vvm.BudgetAllocationList,
+                                columns: [
+                                        { field:'WorkCode', title: 'Work Code', width: '12%'},
+                                        { field:'BudgetType', title: 'Budget Type', width: '35%'},
+                                        { field:'ApprovedAmount', title: 'Approved', width: '12%'},
+                                        { field:'RevisedAmount', title: 'Revised', width: '12%'},
+                                        { field:'CutOffAmount', title: 'CuttOff', width: '12%'},
+                                        { field:'BudgetAmount', title: 'Budget', width: '12%'},
+                                        { title: '', width: '5%'}
+                                ],
+                                noRecords: { template: 'No Records Found.' },
+                                rowTemplate: 'BudgetHeadAmountTemplate',
+                                useKOTemplates: true ,
+                                scrollable: false
+                                }"></div>
+
+                <script id="BudgetHeadAmountTemplate" type="text/html">
+                    <tr class="">
+                        <td class="forrelative text-center">
+                            <label class="full-width rounded-0 setWidth mb-0" data-bind="text: WorkCode" />
+                        </td>
+                        <td class="forrelative">
+                            <label class="full-width rounded-0 setWidth mb-0" data-bind="text: BudgetType" />
+                        </td>
+                        <td class="forrelative text-right">
+                            <label class="full-width rounded-0 setWidth mb-0" data-bind="text: ApprovedAmount" />
+                        </td>
+                        <td class="forrelative text-right">
+                            <label class="full-width rounded-0 setWidth mb-0" data-bind="text: RevisedAmount" />
+                        </td>
+                        <td class="forrelative text-right">
+                            <label class="full-width rounded-0 setWidth mb-0" data-bind="text: CutOffAmount" />
+                        </td>
+                        <td class="forrelative text-right">
+                            <label class="full-width rounded-0 setWidth mb-0" data-bind="text: BudgetAmount" />
+                        </td>
+                        <td class="forrelative text-center">
+                            <span class="mb-0"><i class="fa fa-trash" data-bind="click: _vvm.RemoveWorkCodeBudget" style="font-size:15px"></i></span>
+                        </td>
+                    </tr>
+                </script>
+            </div>
+        </div>
+        <div class="row ml-0 mr-0 mb-3 mt-2">
+            <div class="col-md-12 text-center" style="">
+                <label class="full-width" style="visibility:hidden;width:100%;">Submit Button</label>
+                <input type="button" value="Back" class="btn btn-sm btn-custom btn-success btn-cancel text-uppercase" data-bind="click: _vvm.BackToGrid" />
+                <input type="submit" value="Save" class="btn btn-sm btn-custom btn-success btn-submit text-uppercase ml-2" data-bind="click: _vvm.SaveAllocatedBudget" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- include javascript files -->
+<script src="~/Scripts/Custom/Budget/AllotmentKOVM.js"></script>
+
+<script>
+    var _vvm = new BudgetAllocationVVM();
+    ko.applyBindings(_vvm, document.getElementById('BudgetContainer'));
+    _vvm.InitializeBasicData();
+
+</script>

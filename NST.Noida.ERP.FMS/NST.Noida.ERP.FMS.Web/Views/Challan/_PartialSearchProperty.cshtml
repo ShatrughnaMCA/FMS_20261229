@@ -1,0 +1,107 @@
+﻿
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common;
+@using NST.Noida.ERP.FMS.Common.Constants;
+
+<div class="panel" id="div-search-window">
+    <div class="panel-heading"></div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-3 col-sm-3 col-xs-12 mt-2">
+                <label>Property Type</label>
+                @(Html.Kendo().DropDownList()
+                    .Name("DDLSProperty")
+                    .Filter("contains")
+                    .DataTextField("Text")
+                    .DataValueField("Value")
+                    .OptionLabel("---select---")
+                    .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                            .Transport(transport => transport.Read(read => read.Action("GetMasterSearchParameter", "Challan").Data("FilterPlotParameter")))
+                            .Schema(schema => schema.Data("Data").Total("Total"))
+                            .PageSize(100);
+                        })
+                    //.Events(events => { events.Change("ChangeInPlotNo"); })
+                    .HtmlAttributes(new { @class = "", style = "width:100%; " })
+                )
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-3 col-xs-12 mt-2">
+                <label>Sector</label>
+                @(Html.Kendo().DropDownList()
+                    .Name("DDLSSector")
+                    .Filter("contains")
+                    .DataTextField("Text")
+                    .DataValueField("Value")
+                    .OptionLabel("---select---")
+                    .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                            .Transport(transport => transport.Read(read => read.Action("GetMasterSearchParameter", "Challan").Data("FilterPlotParameter")))
+                            .Schema(schema => schema.Data("Data").Total("Total"))
+                            .PageSize(100);
+                        })
+                    //.Events(events => { events.Change("ChangeInPlotNo"); })
+                    .HtmlAttributes(new { @class = "", style = "width:100%; " })
+                )
+            </div>
+            <div class="col-md-3 col-sm-3 col-xs-12 mt-2">
+                <label>Block</label>
+                @(Html.Kendo().DropDownList()
+                    .Name("DDLSBlock")
+                    .Filter("contains")
+                    .DataTextField("Text")
+                    .DataValueField("Value")
+                    .OptionLabel("---select---")
+                    .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                            .Transport(transport => transport.Read(read => read.Action("GetMasterSearchParameter", "Challan").Data("FilterPlotParameter")))
+                            .Schema(schema => schema.Data("Data").Total("Total"))
+                            .PageSize(100);
+                        })
+                    //.Events(events => { events.Change("ChangeInPlotNo"); })
+                    .HtmlAttributes(new { @class = "", style = "width:100%; " })
+                )
+            </div>
+            <div class="col-md-3 col-sm-3 col-xs-12 mt-2">
+                <label>Plot No</label>
+                @(Html.Kendo().DropDownList()
+                        .Name("DDLSPlot")
+                        .Filter("contains")
+                        .DataTextField("Text")
+                        .DataValueField("Value")
+                        .OptionLabel("---select---")
+                        .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                .Transport(transport => transport.Read(read => read.Action("GetMasterSearchParameter", "Challan").Data("FilterPlotParameter")))
+                                .Schema(schema => schema.Data("Data").Total("Total"))
+                                .PageSize(100);
+                            })
+                        //.Events(events => { events.Change("ChangeInPlotNo"); })
+                        .HtmlAttributes(new { @class = "", style = "width:100%; " })
+                )
+            </div>
+            <div class="col-md-3 col-sm-3 col-xs-12 mt-2">
+
+            </div>
+        </div>
+    </div>
+</div>
+

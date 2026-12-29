@@ -1,0 +1,281 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Cash Voucher";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+}
+
+<style>
+    .action .text-custom {
+        margin-top: 5px;
+        vertical-align: top;
+    }
+
+    .text-custom {
+        color: #7dc34a;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .spaceFromTop {
+        padding-top: 2%;
+    }
+
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    .unsetLPadding {
+        padding-left: unset;
+    }
+
+    .unsetRPadding {
+        padding-right: unset;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+
+    .form-control {
+        border-radius: 0 !important;
+    }
+</style>
+<form id="voucher-content-area" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green ">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2">Cash Voucher</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: jv.VoucherMasterVM().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Division</label>
+                <input id="DivisionDropDown" class="form-control full-width" data-bind="value: jv.VoucherMasterVM().DivisionId" />
+            </div>
+            <div class="col-md-3">
+                <label class="" data-bind="css:{'required':jv.VoucherMasterVM().VendorCode() > 0}">Party/Vendor</label>
+                <input id="PartyNameList" class="form-control full-width" data-bind="value: jv.VoucherTransactionVM().VendorCode" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Voucher Date</label>
+                <div type="hidden" class="validate[required,custom[date]]" data-bind="value:jv.VoucherMasterVM().VoucherDate()!=null? moment(jv.VoucherMasterVM().VoucherDate()).format('DD-MM-YYYY'):jv.VoucherMasterVM().VoucherDate">
+                    <div class="k-content" data-provide="datepicker">
+                        <input onchange="this.focus()" id="voucherDate" class="full-width setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: jv.VoucherMasterVM().VoucherDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="full-width required">Register Reference No</label>
+                <input type="number" class="form-control full-width text-right validate[required]" data-bind="value: jv.VoucherMasterVM().RegisterNo" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="">Work Code </label>
+                <input id="SourceWorkCodeComboBox" class="form-control full-width" data-bind="value: jv.VoucherTransactionVM().WorkCodeId" />
+            </div>
+            <div class="col-md-6">
+                <label class="">Work Code Description </label>
+                <span data-bind="text: jv.VoucherTransactionVM().WorkCodeDescription" style="font-weight:bold;min-height:30px;" class=" form-control full-width"></span>
+            </div>
+            <div class="col-md-3 text-right">
+                <label class="full-width" style="visibility:hidden;">Debit/Credit button</label>
+                <div class="rdio-inr-cont" style="padding:0;margin-bottom:0;">
+                    <label class="chk-inr-cont" style="margin-bottom:0;">
+                        <input id="rbtn-debit" type="radio" name="AdjustmentType" value="Debit" data-bind="checked : jv.AdjustmentType">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-debit">Debit</label>
+                </div>
+                <div class="rdio-inr-cont" style="margin-bottom:0;">
+                    <label class="chk-inr-cont">
+                        <input id="rbtn-credit" type="radio" name="AdjustmentType" value="Credit" data-bind="checked : jv.AdjustmentType">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-credit">Credit</label>
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <div data-bind="" class="col-md-3">
+                <label class="">Account Category</label>
+                <div class="" data-bind="value: jv.VoucherTransactionVM().AccountCategoryCode">
+                    <input class="form-control full-width rounded-0 setWidth"
+                           data-bind="kendoDropDownList: { data: jv.AccountCategoryDropDown, dataTextField: 'AccountCategoryDescription', dataValueField: 'AccountCategoryId', value: jv.VoucherTransactionVM().AccountCategoryCode, optionLabel : '--select--'}" />
+                </div>
+            </div>
+
+            <div data-bind="" class="col-md-6">
+                <label class="">Account Head</label>
+                <div class="" data-bind="value: jv.VoucherTransactionVM().AccountHeadCode">
+                    <input class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: jv.AccountHeadDropDown, dataTextField: 'LedgerName', dataValueField: 'LedgerId', value: jv.VoucherTransactionVM().AccountHeadCode, optionLabel : '--select--',filter: 'contains'}" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="full-width required">Amount</label>
+                <div data-bind="if: jv.AdjustmentType() == 'Debit'">
+                    <input type="number" class="form-control full-width text-right validate[required]" data-bind="value: jv.VoucherTransactionVM().Debit" />
+                </div>
+                <div data-bind="if: jv.AdjustmentType() == 'Credit'">
+                    <input type="number" class="form-control full-width text-right validate[required]" data-bind="value: jv.VoucherTransactionVM().Credit" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="full-width required">Approver</label>
+                <input id="ApproverDropDown" class="form-control full-width" data-bind="value: jv.VoucherMasterVM().ApprovedBy" />
+            </div>
+            <div class="col-md-3">
+                <label class="full-width required">Code No</label>
+                <input id="ApproverDropDown" class="form-control full-width" data-bind="value: jv.VoucherMasterVM().RefVoucherCode" />
+            </div>
+            <div class="col-md-6">
+                <label class="full-width required">Description</label>
+                <input type="text" class="form-control full-width validate[required]" data-bind="value: jv.VoucherTransactionVM().Description" />
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-12 p-0 mt-3">
+        <div class="row m-0 bdr-btm-green">
+            <div class="col-6 p-0">
+                <h6 class="blue sub-title di-blck text-uppercase">Voucher Entry</h6>
+            </div>
+            <div class="col-6 pl-0 pr-0">
+                <div data-bind="" id="JournalHeader" class="col-12 pr-0 float-right">
+                    <div class="d-block pb-1 pr-0 float-right">
+                        <span href="#" data-icon="" data-toggle="tooltip" title="Add Journal" class="cursur" data-bind="click : jv.AddCashVoucherDetail "><i class="fa fa-plus-circle text-custom text-custom"></i>&nbsp;Add Payment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-12 mb-3 pl-0 pr-0 k-content">
+                <span id="ErrorMsg" class="float-right col-sm-3"></span>
+                <div id="JournalVoucherGrid" class="custom-grid" data-bind="kendoGrid: {
+                          data: jv.VoucherDetailsList,
+                          columns: [
+                                  { field:'WorkCode()', title: 'WorkCode', width:'120px'},
+                                  { field:'VendorName()', title: 'Vendor'},
+                                  { field:'Description()', title: 'Description'},
+                                  { field:'Debit()', title: 'Debit(Rs.)', width:'120px'},
+                                  { field:'Credit()', title: 'Credit(Rs.)', width:'120px'},
+                                  { title: '', width:'50px'}
+                         ],
+                         noRecords: { template: 'No Records Found.' },
+                         rowTemplate: 'journalTmpl',
+                         useKOTemplates: true
+                         }">
+                </div>
+                <script id="journalTmpl" type="text/html">
+                    <tr>
+                        <td class="forrelative">
+                            <span data-bind="text: WorkCode"></span>
+                        </td>
+                        <td class="forrelative">
+                            <span data-bind="text: VendorName"></span>
+                        </td>
+                        <td>
+                            <span data-bind="text:Description"></span>
+                        </td>
+                        <td>
+                            <span data-bind="text:Debit"></span>
+                        </td>
+                        <td>
+                            <span data-bind="text:Credit"></span>
+                        </td>
+                        <td data-bind="" class="action">
+                            <span title="Delete" data-icon="clear" class="delete cursur" data-bind="click:$root.RemoveCashVoucherDetail"></span>
+                        </td>
+                    </tr>
+                </script>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-12 mt-2">
+                <div class="description-sec input-group">
+                    <div class="input-group mb-2">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Description</div>
+                        </div>
+                        <input type="text" class="form-control rounded-0 validate[required]" maxlength="500" data-bind="value: jv.VoucherMasterVM().Description">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row mx-0 mt-3 mb-5">
+            <div class="col-12 text-center">
+                <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: $root.CancelData" />
+                <input type="submit" value="Submit" class="btn btn-custom btn-success text-uppercase" data-bind="click: $root.SaveVoucherDetail" />
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/CashVoucherKOVM.js"></script>
+
+<script type="text/javascript">
+
+    var UserId = '@ViewBag.UserId';
+
+    var jv = new CashVoucherVVM();
+    ko.applyBindings(jv, document.getElementById('voucher-content-area'));
+    $("#voucher-content-area").validationEngine('attach');
+    $(document).ready(function () {
+        
+        jv.InitializeBasicInfo(VoucherCode=0);
+        //jv.InitializeBasicInfo();
+    });
+
+    $('#SetRemarkPopUp').on('hidden.bs.modal', function () {
+        jv.VoucherMasterVM().IsApproved(parseInt(sent_for_approval));
+        $("#txtRemark").val('');
+    })
+
+</script>
+
+

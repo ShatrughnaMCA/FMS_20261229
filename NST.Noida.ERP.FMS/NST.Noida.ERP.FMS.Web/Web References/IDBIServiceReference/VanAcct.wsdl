@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:intf="http://process.vas.intech" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns1="http://bean.vas.intech" xmlns:impl="http://process.vas.intech" targetNamespace="http://process.vas.intech" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://process.vas.intech">
+      <xsd:import namespace="http://bean.vas.intech" />
+      <xsd:element name="masterDataInsertion">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="vasBean" type="tns1:VASBean" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="masterDataInsertionResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="masterDataInsertionReturn" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://bean.vas.intech">
+      <xsd:complexType name="VASBean">
+        <xsd:sequence>
+          <xsd:element name="accTitle" nillable="true" type="xsd:string" />
+          <xsd:element name="corpEmailId_1" nillable="true" type="xsd:string" />
+          <xsd:element name="corpEmailId_2" nillable="true" type="xsd:string" />
+          <xsd:element name="corpEmailId_3" nillable="true" type="xsd:string" />
+          <xsd:element name="corpMobNo_1" nillable="true" type="xsd:string" />
+          <xsd:element name="corpMobNo_2" nillable="true" type="xsd:string" />
+          <xsd:element name="custId" nillable="true" type="xsd:string" />
+          <xsd:element name="mode" nillable="true" type="xsd:string" />
+          <xsd:element name="parentAccNumber" nillable="true" type="xsd:string" />
+          <xsd:element name="remitterEmailId_1" nillable="true" type="xsd:string" />
+          <xsd:element name="remitterEmailId_2" nillable="true" type="xsd:string" />
+          <xsd:element name="remitterMobNo_1" nillable="true" type="xsd:string" />
+          <xsd:element name="remitterMobNo_2" nillable="true" type="xsd:string" />
+          <xsd:element name="remitterName" nillable="true" type="xsd:string" />
+          <xsd:element name="virtualAccNumber" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="masterDataInsertionResponse">
+    <wsdl:part name="parameters" element="impl:masterDataInsertionResponse" />
+  </wsdl:message>
+  <wsdl:message name="masterDataInsertionRequest">
+    <wsdl:part name="parameters" element="impl:masterDataInsertion" />
+  </wsdl:message>
+  <wsdl:portType name="VanAcct">
+    <wsdl:operation name="masterDataInsertion">
+      <wsdl:input name="masterDataInsertionRequest" message="impl:masterDataInsertionRequest" />
+      <wsdl:output name="masterDataInsertionResponse" message="impl:masterDataInsertionResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="VanAcctSoapBinding" type="impl:VanAcct">
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="masterDataInsertion">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="masterDataInsertionRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="masterDataInsertionResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="VanAcctService">
+    <wsdl:port name="VanAcct" binding="impl:VanAcctSoapBinding">
+      <wsdlsoap:address location="https://vas.idbibank.com/VASPRODUCTION/services/VanAcct" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

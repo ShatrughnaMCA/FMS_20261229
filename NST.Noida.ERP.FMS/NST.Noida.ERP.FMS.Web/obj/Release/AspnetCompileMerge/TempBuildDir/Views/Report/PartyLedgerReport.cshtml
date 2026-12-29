@@ -1,0 +1,214 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Party Ledger Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var dateFormat = NST.Noida.ERP.FMS.Common.FMSConstant.DD_MM_YYYY;
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .k-dropdown, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="full-width page-title">
+            <h2 class="blue sub-title di-blck text-uppercase">Party Ledger Report</h2>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        @using (Html.BeginForm("PartyLedgerReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "CustomerLedgerForm" }))
+        {
+            <div>
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(m => m.PartyName)
+            </div>
+            <div class="row">
+                <div class="col-md-3" style="display:none;">
+                    <label class="required font-weight-bold">Party Type</label>
+                    <div class="form-group mt-2">
+                        <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportDataTypeId, (int)ReportFilterType.Normal, htmlAttributes: new { @class = "", @id = "Normal" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Customer</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportDataTypeId, (int)ReportFilterType.Group, htmlAttributes: new { @class = "", @checked = true, @id = "Summary" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Vendor</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <label class="required font-weight-bold">Report Type</label>
+                    <div class="form-group mt-2">
+                        <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.Normal, htmlAttributes: new { @class = "", @checked = true, @id = "Normal" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Detail</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.Group, htmlAttributes: new { @class = "", @id = "Summary" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Summary</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3" id="divAllotteeParty">
+                    <label class="required font-weight-bold mb-2">Party</label>
+                    @(Html.Kendo().DropDownListFor(m => m.AllotteePartyId)
+                                    .DataTextField("PartyName")
+                                    .DataValueField("PartyId")
+                                    .HtmlAttributes(new { style = "width:100%" })
+                                    .Filter("contains")
+                                    .OptionLabel("All")
+                                    .DataSource(source =>
+                                    {
+                                        source.Custom()
+                                        .ServerFiltering(true)
+                                        .ServerPaging(true)
+                                        .PageSize(80)
+                                        .Type("aspnetmvc-ajax")
+                                        .Transport(transport => transport.Read("GetAllAllotteeParty", "Report"))
+                                        .Schema(schema => schema.Data("Data").Total("Total"));
+                                    }).AutoBind(true)
+                    )
+                    @Html.ValidationMessageFor(model => model.AllotteePartyId, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divVendorParty">
+                    <label class="required font-weight-bold mb-2">Contractor/Party</label>
+                    @(Html.Kendo().DropDownListFor(m => m.VendorPartyId)
+                                .DataTextField("PartyName")
+                                .DataValueField("PartyId")
+                                .HtmlAttributes(new { style = "width:100%" })
+                                .Filter("contains")
+                                 .OptionLabel("All")
+                                .DataSource(source =>
+                                {
+                                    source.Custom()
+                                    .ServerFiltering(true)
+                                    .ServerPaging(true)
+                                    .PageSize(80)
+                                    .Type("aspnetmvc-ajax")
+                                    .Transport(transport => transport.Read("GetAllVendorParty", "Report"))
+                                    .Schema(schema => schema.Data("Data").Total("Total"));
+                                }).AutoBind(true)
+                    )
+                    @Html.ValidationMessageFor(model => model.VendorPartyId, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divStartDate">
+                    <label class="required font-weight-bold mb-2">Start Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.LedgerDate).Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.LedgerDate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divEndDate">
+                    <label class="required font-weight-bold mb-2">End Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.EndDate).Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mb-3 mt-4">
+                <div class="col-md-2">
+                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel w-100" />
+                </div>
+                <div class="col-md-2">
+                    <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit w-100" />
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        var _reportDataTypeId = $("input:radio[name='ReportDataTypeId']:checked").val();
+        if (_reportDataTypeId == '@((int)ReportFilterType.Normal)') {
+            $("#divAllotteeParty").show();
+            $("#divVendorParty").hide();
+        }
+        else if (_reportDataTypeId == '@((int)ReportFilterType.Group)') {
+            $("#divAllotteeParty").hide();
+            $("#divVendorParty").show();
+        }
+        else {
+            $("#divAllotteeParty").hide();
+            $("#divVendorParty").hide();
+        }
+    })
+
+    $("input:radio[name='ReportDataTypeId']").change(function () {
+
+        if (this.checked && this.value == '@((int)ReportFilterType.Normal)') {
+            $("#divAllotteeParty").show();
+            $("#divVendorParty").hide();
+        }
+        else if (this.checked && this.value == '@((int)ReportFilterType.Group)') {
+            $("#divAllotteeParty").hide();
+            $("#divVendorParty").show();
+        }
+        else {
+            $("#divAllotteeParty").hide();
+            $("#divVendorParty").hide();
+        }
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    $("#btnSave").click(function () {
+        var _startDate = $("#LedgerDate").val();
+        var _endDate = $("#EndDate").val();
+        var _reportDataTypeId = $("input:radio[name='ReportDataTypeId']:checked").val();
+        var _allotteePartyId = $("#AllotteePartyId").val();
+        var _vendorPartyId = $("#VendorPartyId").val();
+
+        if (_reportDataTypeId == '@((int)ReportFilterType.Normal)') {
+            if (_allotteePartyId == "" || _allotteePartyId == "0") {
+                Common.DisplayError("select party.");
+                return false;
+            }
+            $("#PartyName").val($("#AllotteePartyId").data("kendoDropDownList").text());
+        }
+        else if (_reportDataTypeId == '@((int)ReportFilterType.Group)') {
+            if (_vendorPartyId == "" || _vendorPartyId == "0") {
+                Common.DisplayError("select party.");
+                //return false;
+            }
+            $("#PartyName").val($("#VendorPartyId").data("kendoDropDownList").text());
+        }
+
+        if (_startDate == "") {
+            Common.DisplayError("start date is required.");
+            return false;
+        }
+
+        if (_endDate == "") {
+            Common.DisplayError("end date is required.");
+            return false;
+        }
+
+        //if (DateRangeValidation(_startDate, _endDate) == true)
+            $("#CustomerLedgerForm").submit();
+    })
+
+</script>

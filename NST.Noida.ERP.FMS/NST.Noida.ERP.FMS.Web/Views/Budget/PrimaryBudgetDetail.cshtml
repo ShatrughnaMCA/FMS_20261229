@@ -1,0 +1,196 @@
+﻿@{
+    ViewBag.Title = "Primary Budget";
+    var YearId = ViewBag.YearId;
+    var budgetGridIds = ViewBag.BudgetGridId;
+    var approverId = ViewBag.ApproverId;
+    var approver1 = ViewBag.Approver1;
+    var approver2 = ViewBag.Approver2;
+    var approver3 = ViewBag.Approver3;
+    var approver4 = ViewBag.Approver4;
+    var UserName = ViewBag.UserName;
+    var DEPARTMENT = ViewBag.Department;
+    var DEPARTMENTCONFIG = ViewBag.DepartmentConfig;
+}
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .moveCenter {
+        padding-left: 40%;
+        padding-top: 2%;
+    }
+
+    .moveCenter1 {
+        padding-left: 28%;
+        padding-top: 2%;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+</style>
+
+<!-- inner content wrapper starts here  -->
+<div class="content-area">
+    <form class="content-area" id="BudgetAllocate">
+        <div class="col-12 mb-3 page-spcaing">
+            <div class="page-title d-block bdr-btm-green">
+                <h1 class="page-title text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 pull-left">@DEPARTMENTCONFIG BUDGET</h1>
+            </div>
+        </div>
+        <input type="hidden" name="YearIdVal" data-bind="value: budgetAllocation.FinancialYear().Id()" />
+        <div class="row mt-3 mx-0 ">
+            <div class="col-12 " data-bind="css: '@YearId' == '' ? '' : 'di-none'">
+                <div class="row page-spcaing">
+                    <div class="col-12 pl-0 pr-0">
+                        <ul class="nav nav-tabs full-width tabs" data-bind="foreach: FinancialYearList">
+                            <li>
+                                <a href="#" class="" data-bind="click:function(){ $root.DisplayBudget(Id,FYYearCode)}, css: Id() == budgetAllocation.FinancialYear().Id() ? 'active show' : ''">
+                                    <span data-bind="text:FYYearCode"></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @*<div class="col-12 pl-0 pr-0" data-bind="css: '@YearId' != '' ? '' : 'di-none'">
+            <div class="row page-spcaing">
+                <div class="col-12">
+                    <ul class="nav nav-tabs full-width tabs" data-bind="foreach: FinancialYearList">
+                        <li data-bind=" css: Id() == parseInt(@YearId) ? '' : 'di-none'">
+                            <a href="#" class="" data-bind=" css: Id() == budgetAllocation.FinancialYear().Id() ? 'active show' : ''">
+                                <span data-bind="text:FYYearCode"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>*@
+
+        <div class="col-md-12 page-spcaing">
+
+            <div class="col-md-12 mt-1 pr-0 pl-0">
+                <div class="tab-content full-width">
+                    <div id="fyTab1" class="tab-pane fade in ">
+                        <div class="row mt-2 mb-2"></div>
+                    </div>
+                    <div id="fyTab2" class="tab-pane fade in ">
+                        <div class="row mt-2 mb-2"></div>
+                    </div>
+                    <div id="fyTab3" class="tab-pane fade in ">
+                        <div class="row mt-2 mb-2"></div>
+                    </div>
+                    @*<div id="fyTab4" class="tab-pane fade in active show">
+
+                        <div class="mb-2 mt-2" data-bind="css: '@budgetGridIds' == '' ? '' : 'di-none'">
+                            <div class="row m-0 paddingValTop">
+                                <div class="col-12 pl-0 pr-0">
+                                    <div class="row p-0">
+                                        <div class="col-md-3">
+                                            <label class="required">Department</label>
+                                            <div class="validate[required]" data-bind="value: budgetAllocation.PrimaryBudget().DepartmentId">
+                                                <input id="DepartmentId" class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: budgetAllocation.DepartmentList, dataTextField   :'Text', dataValueField  :'Id', value: budgetAllocation.PrimaryBudget().DepartmentId, optionLabel : ' -- Select --','filter':'contains'}" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="required">Sub Department</label>
+                                            <div class="" data-bind="value: budgetAllocation.PrimaryBudget().Department_Config_Id">
+                                                <input id="DepartmentConfigId" class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: budgetAllocation.SubDepartmentList, dataTextField   :'Text', dataValueField  :'Id', value: budgetAllocation.PrimaryBudget().Department_Config_Id, optionLabel : ' -- Select --'}" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="required">Project Type</label>
+                                            <input id="AuthorityProjectRefId" class="form-control full-width rounded-0" data-bind="value: budgetAllocation.PrimaryBudget().AuthorityProject_RefId" />
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="required">Budget Account Code</label>
+                                            <input class="form-control text-right rounded-0 validate[required]" data-bind="value: budgetAllocation.PrimaryBudget().HeadAccountCode" />
+                                        </div>
+                                    </div>
+                                    <div class="row p-0">
+                                        <div class="col-md-6">
+                                            <label class="required">Account Head</label>
+                                            <input class="form-control rounded-0 validate[required]" data-bind="value: budgetAllocation.PrimaryBudget().HeadAccount" />
+                                        </div>
+                                        
+                                        <div class="col-md-3">
+                                            <label class="required">Work code</label>
+                                            <input class="form-control text-right rounded-0 validate[required]" data-bind="value: budgetAllocation.PrimaryBudget().WorkCode" />
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="required">Budget Amount</label>
+                                            <input class="form-control text-right rounded-0 validate[required, custom[price]]" data-bind="value: budgetAllocation.PrimaryBudget().BudgetAmount" />
+                                        </div>
+                                    </div>
+                                    <div class="row mx-0 mt-3" style="padding-top: 0.5%;" data-bind="">
+                                        <div class="col-12 text-center">
+                                            <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="" />
+                                            <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase ml-2" data-bind="click: budgetAllocation.SaveBudget" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>*@
+                </div>
+            </div>
+
+            <div class="col-md-12 mt-1 pr-0 pl-0">
+                <div id="AllocatedBudgetGrid"></div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+<!-- inner content wrapper ends here  -->
+<!-- include javascript files -->
+<script src="~/Scripts/Custom/Budget/PrimaryBudgetDetail.js"></script>
+
+<script>
+    var approved = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_APPROVED)';
+    var rejected = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_REJECTED)';
+    var waiting_for_approval = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_WAITING)';
+
+    var BudgetGridId = '@ViewBag.BudgetGridId' != '' ? '@ViewBag.BudgetGridId' : '';
+    var YearId = '@ViewBag.YearId' != '' ? '@ViewBag.YearId' : '';
+
+    var DEPARTMENT_ID = '@ViewBag.DepartmentId'
+    var DEPARTMENT_CONFIG_ID = '@ViewBag.DepartmentConfigId'
+
+    var budgetAllocation = new SecondaryBudgetVVM();
+    ko.applyBindings(budgetAllocation, document.getElementById('BudgetAllocate'));
+    //budgetAllocation.DisplayBudget(2, "2020-21");
+    //budgetAllocation.PrimaryBudget().DepartmentId(DEPARTMENT_ID);
+    //budgetAllocation.PrimaryBudget().Department_Config_Id(DEPARTMENT_CONFIG_ID);
+    budgetAllocation.BindBasicData(2, "2020-21");
+   
+    //if (BudgetGridId != '') {
+    //    budgetAllocation.DisplayBudget(2,"2020-21");
+    //    //budgetAllocation.GetBudgetData(BudgetGridId);
+    //    //budgetAllocation.BudgetEstimateStatus().BudgetEstimateId(parseInt(BudgetGridId));
+    //}
+
+    //$(document).ready(function () {
+    //    $("#frmWorkCodePopUp").validationEngine('attach');
+
+    //    $('#frmWorkCodePopUp').on('hidden.bs.modal', function () {
+    //        $("#txtWorkCode").val("");
+    //        $("#txtAccountCode").val("");
+    //        $("#txtWorkCodeDesc").val("");
+    //    });
+
+    //    budgetAllocation.displayBudgetOnEdit(YearId);
+    //});
+
+    //$("#BudgetAllocate").validationEngine('attach');
+
+</script>

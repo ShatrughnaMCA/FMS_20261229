@@ -1,0 +1,28 @@
+------
+ Date:2024-01-21 14:53:46,461 
+ Type:INFO 
+ NST.Noida.ERP.FMS.API.Challan.Controllers.ReceiptController - Action: GetGeneratedChallanByChallanNo 
+------
+ Date:2024-01-21 14:53:46,480 
+ Type:INFO 
+ NST.Noida.ERP.FMS.API.Challan.Controllers.ReceiptController - 406: Challan Id: Invalid Entry. 
+------
+ Date:2024-01-21 14:55:06,539 
+ Type:INFO 
+ NST.Noida.ERP.FMS.API.Challan.Controllers.ReceiptController - Action: GetGeneratedChallanByChallanNo 
+------
+ Date:2024-01-21 14:57:08,188 
+ Type:INFO 
+ NST.Noida.ERP.FMS.API.Challan.Controllers.ReceiptController - 406: Challan Id: Invalid Entry. 
+------
+ Date:2024-01-21 14:57:47,315 
+ Type:INFO 
+ NST.Noida.ERP.FMS.API.Challan.Controllers.ReceiptController - Action: GetGeneratedChallanByChallanNo 
+------
+ Date:2024-01-21 14:57:47,331 
+ Type:INFO 
+ NST.Noida.ERP.FMS.API.Challan.Controllers.ReceiptController - {"Id":0,"ChallanNo":null,"RegistrationId":null,"DepartmentId":1,"DivisionId":null,"ReceiptHeadId":null,"ReceiptSubHeadId":null,"ChallanId":"800166185","Applicant":null,"Department":null,"Division":null,"Sector":null,"Block":null,"PlotNo":null,"Address":null,"MobileNo":null,"Email":null,"PAN":null,"GSTNo":null,"ChallanDate":null,"DepositDate":null,"ClearanceDate":null,"HeadAmount":null,"TotalAmount":null,"ReceiptHead":null,"ReceiptSubHead":null} 
+------
+ Date:2024-01-21 14:57:47,588 
+ Type:INFO 
+ NST.Noida.ERP.FMS.API.Challan.Controllers.ReceiptController - Message: Challan No: Invalid Entry., challan not found:  

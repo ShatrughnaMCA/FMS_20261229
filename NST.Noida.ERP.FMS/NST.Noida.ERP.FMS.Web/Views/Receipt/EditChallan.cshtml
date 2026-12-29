@@ -1,0 +1,432 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Edit Challan";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .k-loading-image {
+        background-image: url('/Content/images/loading-image.gif') !important;
+    }
+    
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+
+    #div-receipt-search-grid {
+        display: none;
+    }
+
+    .bdr-top-green {
+        border-top: 1px solid #7dc34a;
+    }
+
+    .k-dropdown-wrap {
+        border-radius: 0;
+        border-color: #939393 !important;
+    }
+
+    .k-grid-header th.k-header {
+        color: white;
+        font-weight: normal !important;
+    }
+
+    .k-dropdown-wrap .k-input {
+        /*line-height: 1.65em;*/
+        /*padding: .17857143em 0;*/
+        text-indent: .571em;
+        padding: .15rem .55rem !important;
+        /*font-size: .85rem !important;*/
+        line-height: 1.50em !important;
+    }
+
+    .k-dropdown-wrap .k-select {
+        line-height: 1.80em;
+        vertical-align: middle;
+        text-align: center;
+        width: 2em;
+        height: 100%;
+    }
+
+    .float-right {
+        float: right !important;
+    }
+
+    .k-picker-wrap {
+        border-radius: 0 !important;
+        border-color: #939393 !important;
+    }
+
+    .panel-body {
+        padding: 5px 5px !important;
+        background-color: #e9ecef !important;
+    }
+    i {
+        cursor: pointer;
+    }
+    .lbl-input-group {
+        border-radius: 0;
+        color: #fff;
+        font-weight: 600;
+        background: #006cac;
+        min-width: 115px;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<form id="ChallanForm" class="content-area page-spcaing" style="margin-bottom:20px;">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row row-hdr">
+            <div class="col-md-8 page-title d-block" style="max-width:75%;flex:75%;">
+                <h1 class="page-title text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2">
+                    Edit Challan
+                </h1>
+            </div>
+            <div class="col-md-4" style="max-width:25%;flex:25%;">
+                <div class="input-group pl-0 pr-0 pt-2 pb-2" style="float:right;">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text lbl-input-group" id="challan-no" style="">CHALLAN NO </span>
+                    </div>
+                    <input id="ChallanNo" name="ChallanNo" class="form-control rounded-0" data-bind="value: viewModel.Challan().ChallanNo">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="panel-heading">
+            <div class="row mt-2 text-uppercase">
+                <div class="col-md-10 page-title d-block">
+                    <h6 class="h6-alot-hdr" style="color:green" data-bind="text: viewModel.HeaderText"><b>Applicant Details</b></h6>
+                </div>
+                <div class="col-md-2 page-title d-block" style="text-align:right;">
+                    <h6 class="h6-alot-hdr" style="color:green; cursor:pointer;" data-bind="click: viewModel.DisplayChallan, visible: viewModel.IsChallanExist"><b>View Challan</b></h6>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body bdr-top-green">
+            <div class="row">
+                <div class="col-md-3">
+                    <label id="lbl-rid" data-bind="text: viewModel.RidLabelText">Registration Id</label>
+                    <input id="RegistrationId" name="RegistrationId" type="text" disabled="disabled" class="form-control rounded-0 mb-1 full-width" data-bind="value: viewModel.Challan().RegistrationId">
+                </div>
+                <div class="col-md-3">
+                    <label>Sector</label>
+                    <div class="validate[required]" data-bind="value: viewModel.Challan().Sector">
+                        <input id="SectorId" name="SectorId" type="text" class="form-control rounded-0 mb-1 full-width" data-bind="value: viewModel.Challan().SectorId">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="">Block</label>
+                    <div class="validate[required]" data-bind="value: viewModel.Challan().Block">
+                        <input id="BlockId" name="Block_Id" class="form-control full-width rounded-0 full-width" data-bind="value: viewModel.Challan().BlockId">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="">Plot No</label>
+                    <input id="PlotNo" name="Plot_No" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().PlotNo">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Department</label>
+                    <div class="validate[required]" data-bind="value: viewModel.Challan().Department">
+                        <input id="DepartmentId" name="Department_Id" type="text" class="form-control rounded-0 mb-1 full-width" data-bind="value: viewModel.Challan().DepartmentId">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Mobile No</label>
+                    <input id="MobileNo" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().MobileNo">
+                </div>
+                <div class="col-md-3">
+                    <label>Email.</label>
+                    <input id="Email" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().Email">
+                </div>
+                <div class="col-md-3 col-pan" data-bind="css: viewModel.IsPropertyChallan">
+                    <label>PAN</label>
+                    <input id="PAN" type="text" class="form-control rounded-0 mb-1 text-right" data-bind="value: viewModel.Challan().PAN">
+                </div>
+                <div class="col-md-3 col-emp" data-bind="css: viewModel.IsSalaryAndBillChallan">
+                    <label class="required">Received Amount(₹)</label>
+                    <input id="DepositedAmount" name="DepositedAmount" type="text" class="form-control rounded-0 mb-1 text-right" data-bind="value: viewModel.Challan().ChequeAmount">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="">Applicant</label>
+                    <input id="Applicant" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().Allottee">
+                </div>
+                <div class="col-md-6">
+                    <label class="">Address</label>
+                    <input id="Address" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().Address">
+                </div>
+                <div class="col-md-3">
+                    <label class="lbl-gst-type">GST No </label>
+                    <input id="GSTNO" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().GSTNo">
+                </div>
+            </div>
+
+            <div class="row row-emp" data-bind="css: viewModel.IsSalaryAndBillChallan">
+                <div class="col-md-3">
+                    <label class="">Received From(Bank)</label>
+                    <input id="ReceivedBank" name="ReceivedBank" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().ReceivedBank" />
+                </div>
+                <div class="col-md-3">
+                    <label class="">Received From(Org)</label>
+                    <input id="ReceivedOrg" name="ReceivedOrg" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().ReceivedOrg" />
+                </div>
+                <div class="col-md-3">
+                    <label class="">Cheque Number</label>
+                    <input id="ChequeNumber" name="ChequeNumber" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().ChequeNumber" />
+                </div>
+                <div class="col-md-3">
+                    <label class="">Cheque Date</label>
+                    <input id="ChequeDate" name="ChequeDate" type="text" class="form-control rounded-0" data-bind="value: viewModel.Challan().ChequeDate" style="width:100%" />
+                </div>
+            </div>
+
+            <div class="row row-jal" data-bind="css: viewModel.IsJalChallan">
+                <div class="col-md-3">
+                    <label class="">Bill Start Date</label>
+                    <input id="BillStartDate" name="BillStartDate" type="text" class="form-control rounded-0" data-bind="value: viewModel.Challan().BillStartDate" style="width:100%" />
+                </div>
+                <div class="col-md-3">
+                    <label class="">Bill End Date</label>
+                    <input id="BillEndDate" name="BillEndDate" type="text" class="form-control rounded-0" data-bind="value: viewModel.Challan().BillEndDate" style="width:100%" />
+                </div>
+                <div class="col-md-3">
+
+                </div>
+                <div class="col-md-3">
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="panel-heading mt-2 text-uppercase">
+            <h6 style="color:green"><b>Receipt Transaction Detail</b></h6>
+        </div>
+        <div class="panel-body bdr-top-green">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="k-content">
+                        <div id="ReceiptKendoGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                data: viewModel.ReceiptHeadAmountList,
+                                columns: [
+                                        { field:'EmployeeName', title: 'APPLICANT'},
+                                        { field:'ReceiptHead', title: 'RECEIPT TYPE'},
+                                        { field:'ReceiptSubHead', title: 'RECEIPT HEAD'},
+                                        { field:'Amount', title: 'AMOUNT'},
+                                        { title: '', width: '10%'}
+                                ],
+                                noRecords: { template: 'No Records Found.' },
+                                rowTemplate: 'ReceiptHeadAmountTempl',
+                                useKOTemplates: true ,
+                                scrollable: false
+                                }"></div>
+
+                        <script id="ReceiptHeadAmountTempl" type="text/html">
+                            <tr class="">
+                                <td class="forrelative" data-bind="css: viewModel.Challan().ChallanTypeId()==4?'':'di-none'">
+                                    <label class="full-width rounded-0 full-width" data-bind="text: EmployeeName"></label>
+                                </td>
+                                <td class="forrelative">
+                                    <label class="full-width rounded-0 full-width" data-bind="text: ReceiptHead" />
+                                </td>
+                                <td class="forrelative">
+                                    <label class="full-width rounded-0 full-width" data-bind="text: ReceiptSubHead" />
+                                </td>
+                                <td class="forrelative">
+                                    <label class="full-width rounded-0 full-width" data-bind="text: Amount" />
+                                </td>
+                                <td class="forrelative" style="text-align:center;">
+                                    <span data-bind="if: ActionTypeId() == 1">
+                                        <span data-bind="click:viewModel.UndoReceiptHead"><i class="fa fa-undo"></i></span>
+                                    </span>
+                                    <span data-bind="if: ActionTypeId() == 0">
+                                        <span data-bind="click:viewModel.RemoveReceiptHead"><i class="fa fa-trash"></i></span>
+                                    </span>
+                                    <span data-bind="if: ActionTypeId() == 2">
+                                        <span data-bind="click:viewModel.RemoveReceiptHead"><i class="fa fa-trash"></i></span>
+                                    </span>
+                                </td>
+                            </tr>
+                        </script>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Receipt Type</label>
+                    <div class="validate[required]" data-bind="value: viewModel.ChallanTrans().ReceiptHead">
+                        <input id="ReceiptHeadId" name="ReceiptHeadId" class="form-control full-width rounded-0 full-width" data-bind="value: viewModel.ChallanTrans().ReceiptHeadId">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Receipt Head</label>
+                    <div class="validate[required]" data-bind="value: viewModel.ChallanTrans().ReceiptSubHead">
+                        <input id="ReceiptSubHeadId" name="ReceiptSubHeadId" class="form-control full-width rounded-0 full-width" data-bind="value: viewModel.ChallanTrans().ReceiptSubHeadId">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Head Amount</label>
+                    <input id="HeadAmount" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.ChallanTrans().Amount">
+                </div>
+                <div class="col-md-3">
+                    <label class="full-width" style="visibility:hidden">Add Amount</label>
+                    <input type="button" value="Add Amount" class="btn btn-submit text-uppercase" id="btn-add-amount" data-bind="click: viewModel.AddReceiptHeadAmount" style="border-radius:0;background:#006cac;color:white;" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="panel-heading mt-2 text-uppercase">
+            <h6 style="color:green"><b>Payment Mode</b></h6>
+        </div>
+        <div class="panel-body bdr-top-green">
+            <div class="row bdr-btm-green m-0">
+                <div class="col-md-3 pl-0">
+                    
+                </div>
+                <div class="col-md-9" style="">
+                    <div class="rdio-inr-cont" style="margin-bottom:0;">
+                        <label class="chk-inr-cont">
+                            <input id="rbtn-dd-cash-fund" type="radio" name="sourceType2" value="DD/Cash/Fund Transfer" data-bind="checked: viewModel.Challan().PaymentMode">
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="rbtn-dd-cash-fund">DD/CASH/FUND TRANSFER</label>
+                    </div>
+                    <div class="rdio-inr-cont" style="margin-bottom:0;">
+                        <label class="chk-inr-cont">
+                            <input id="rbtn-rtgs-neft" type="radio" name="sourceType2" value="RTGS/NEFT" data-bind="checked: viewModel.Challan().PaymentMode">
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="rbtn-rtgs-neft">RTGS/NEFT</label>
+                    </div>
+                    <div class="rdio-inr-cont" style="margin-bottom:0;">
+                        <label class="chk-inr-cont">
+                            <input id="rbtn-online" type="radio" name="sourceType2" value="Online" data-bind="checked: viewModel.Challan().PaymentMode">
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="rbtn-online">ONLINE</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label id="lbl-id">Bank Name</label>
+                    <div class="validate[required]" data-bind="value: viewModel.Challan().BankName">
+                        <input id="BankId" name="Bank_Id" class="form-control full-width rounded-0 full-width" data-bind="value: viewModel.Challan().BankId">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Branch Name</label>
+                    <div class="validate[required]" data-bind="value: viewModel.Challan().BranchName">
+                        <input id="BranchId" name="Branch_Id" class="form-control full-width rounded-0 full-width" data-bind="value: viewModel.Challan().BranchId">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="">Account No</label>
+                    <input id="AccountNo" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().AccountNo">
+                </div>
+                <div class="col-md-3">
+                    <label class="">IFSC Code</label>
+                    <input id="IFSCCode" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().IFSCCode">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12 mt-2">
+                    <label style=""><b>Declaration</b></label>
+                    <p style="font-size:small;">
+                        <input type="checkbox" id="checkbox-declaration" disabled="disabled" data-bind="checked: viewModel.IsDeclarationChecked" /> I/We hereby declare that all the information provided is true and correct to the best of my/our
+                        knowledge and belief. In case any of the above information is found to be false or untrue or misleading or misrepresenting, I am/we are aware that I/we may be held liable
+                        for it.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="col-12 p-0">
+        <div class="panel-body bdr-top-green bdr-btm-green" style="margin-bottom:50px;">
+            <div class="row">
+                <div class="col-md-12 mb-2 mt-2">
+                    <input type="button" value="Cancel" class="btn btn-cancel text-uppercase" data-bind="click: viewModel.CancelChallanEditing" style="float:left;" />
+                    <input type="button" value="Submit" class="btn btn-form-submit text-uppercase" data-bind="click: viewModel.SaveEditedChallan" style="float:right;" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="divPrintChallan" class="modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="padding-top:40px;">
+        <div class="modal-dialog" style="width: 70%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title"></h4>
+                </div>
+                <div class="modal-body" style="overflow:auto; height:400px;" oncontextmenu="return false;">
+                    <style>
+                        .td-amount {
+                            padding-right: 30px;
+                        }
+
+                        #divChallanBody {
+                            padding: 5px;
+                        }
+
+                        #authorityChallan {
+                            border: 1px solid black;
+                            padding: 5px;
+                        }
+                    </style>
+                    <div id="divChallanBody"></div>
+                </div>
+                <div class="modal-footer" style="text-align: center;">
+                    <button type="submit" id="btnPrintDiv" class="k-button" data-dismiss="modal" data-bind="click : viewModel.PrintChallan">Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- inner content wrapper ends here  -->
+<script src="~/Scripts/Custom/Receipt/EditChallanKOVM.js"></script>
+
+<script type="text/javascript">
+    //ko.bindingHandlers.kendoDatePicker.options = {
+    //    min: new Date(2000, 1, 1)//,
+    //    //max: new Date(2015, 11, 31)
+    //}
+
+    var viewModel = new ChallanViewModel();
+    ko.applyBindings(viewModel, document.getElementById('ChallanForm'));
+
+    $(document).ready(function () {
+        //viewModel.SearchData();
+        viewModel.BindPrimaryData(1);
+    });
+    //$("#ReceiptForm").validationEngine('attach');
+
+    //$('#btn-search-grid').click(function () {
+    //    $('#AccountCategory').data('kendoGrid').dataSource.read();
+    //});
+
+</script>
+
+
+
+
+

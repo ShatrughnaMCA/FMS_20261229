@@ -1,0 +1,319 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@using NST.Noida.ERP.FMS.Common.Helpers
+
+@{
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Manage Project Invoice";
+}
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .textalign {
+        text-align: right;
+    }
+
+    /*.k-pager-wrap a[aria-label]{
+        display:none !important;
+    }*/
+    .k-link.k-pager-nav.k-state-disabled {
+        pointer-events: all !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .col-rejected {
+        background-color: red;
+        color: #fff;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .col-md-2.col-20 {
+        max-width: 20% !important;
+        flex: 20% !important;
+    }
+
+    .col-md-2.col-28 {
+        max-width: 28% !important;
+        flex: 28% !important;
+    }
+
+    .col-md-2.col-12 {
+        max-width: 12% !important;
+        flex: 12% !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .col-md-2.col-22 {
+        max-width: 22% !important;
+        flex: 22% !important;
+    }
+
+    .col-md-2.col-23 {
+        max-width: 12% !important;
+        flex: 12% !important;
+    }
+
+    .voucher-view-icon {
+        background: url(/Content/Custom/images/View-Details.png) 0 0;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="row m-0 bdr-btm-green">
+        <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Manage Project Invoice</h1>
+        </div>
+        <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+            <div class="financial-year input-group">
+                <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                    <div class="input-group-prepend rounded-0">
+                        <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                    </div>
+                    <input id="FinancialYearDropDownComboBox" class="form-control rounded-0 setWidth" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row m-0" id="">
+        <div class="col-md-2 col-22 pl-0">
+            <label>Division</label>
+            <input id="DivisionDropDownComboBox" class="form-control rounded-0 setWidth" />
+        </div>
+        <div class="col-md-2 col-22 pl-0">
+            <label>Work Code</label>
+            <input id="WorkCodeDropDownComboBox" class="form-control rounded-0 setWidth" />
+        </div>
+        <div class="col-md-2 col-22 pl-0">
+            <label>Voucher Date</label>
+            <div class="k-content" data-provide="datepicker">
+                @(Html.Kendo().DatePicker().Name("txtVoucherDate").Format("MMM-dd-yyyy").Max(DateTime.Now.ToString("dd-MMM-yyyy"))
+                                                        .HtmlAttributes(new { style = "width: 100%", title = "datepicker" }))
+            </div>
+        </div>
+        <div class="col-md-2 col-22 pl-0">
+            <label>Contractor/Party</label>
+            <input id="PartyDropDownComboBox" class="form-control rounded-0 setWidth" />
+        </div>
+
+        <div class="col-md-2 col-23 pl-0 pr-0">
+            <label style="visibility:hidden;">Search Button</label>
+            <input title="Search" id="btnSearch" type="button" value="Search" class="btn btn-success btn-sm btn-submit w-100 text-uppercase" />
+        </div>
+    </div>
+
+    <div class="row m-0">
+        <div class="col-md-12 my-3 pl-0 pr-0 k-content">
+            @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.ProjectInvoiceViewModel>()
+                                    .Name("InvoiceKendoGrid")
+                                    .ToolBar(tools => tools.Excel())
+                                    .Excel(excel => excel.FileName("ExpenseVoucher.xlsx").Filterable(true))
+                                    .Columns(columns =>
+                                    {
+                                        columns.Bound(c => c.Id).Width(110).Title("Voucher Code").Hidden(true);
+                                        columns.Bound(c => c.FinancialYearCode).Width(150).Title("Fin Year");
+                                        columns.Bound(c => c.InvoiceCode).Width(150).Title("Invoice Code");
+                                        columns.Bound(c => c.Division).Width(120).Title("Division");
+                                        columns.Bound(c => c.ContractBondNo).Width(150).Title("Contract Bond");
+                                        columns.Bound(c => c.InvoiceNo).Width(110).Title("Inv No");
+                                        columns.Bound(c => c.InvoiceDate).Width(120).Title("Inv Date").ClientTemplate("#= kendo.toString(InvoiceDate==null?'':InvoiceDate, \"dd-MMM-yyyy\") #");
+                                        columns.Bound(c => c.PartyName).Width(150).Title("Party Name");
+                                        columns.Bound(c => c.TotalUptodateAmount).Width(120).Title("Total Uptodate").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" });
+                                        columns.Bound(c => c.LastPaidAmount).Width(120).Title("Last Paid").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" });
+                                        columns.Bound(c => c.PayableAmount).Width(120).Title("Payable").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" });
+                                        columns.Bound(c => c.TaxableAmount).Width(140).Title("Taxable").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" }).Sortable(false);
+                                        columns.Bound(c => c.GSTAmount).Width(140).Title("GST").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" }).Sortable(false);
+                                        columns.Bound(c => c.GrossAmount).Width(140).Title("Gross Amt").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" }).Sortable(false);
+                                        columns.Bound(c => c.BillNo).Width(110).Title("Bill No").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" }).Sortable(false);
+                                        columns.Bound(c => c.WorkCode).Width(150).Title("WorkCode");
+                                        columns.Bound(c => c.WorkCodeDescription).Width(200).Title("WorkCode Description");
+                                        columns.Bound(c => c.Status).Width(120).Title("Status").HtmlAttributes(new { @class = "#if(Status=='REJECTED'){# col-rejected #}#" });
+                                        columns.Bound(c => c.InvoiceType).Width(120).Title("Invoice Type");
+                                        columns.Bound(c => c.Approver).Width(110).Title("Approver");
+                                        columns.Bound(c => c.ApprovalDate).Width(120).Title("Approval Date").ClientTemplate("#= kendo.toString(ApprovalDate==null?'':ApprovalDate, \"dd-MMM-yyyy\") #");
+                                    //columns.Bound(c => c.Id).Width(50).Title(" ").ClientTemplate("<a href='/Payment/ExpenseVoucherDetail?id=#=VoucherCode#'><i class='fa fa-edit font-weight-normal'></i></a>").Sortable(false).Filterable(false);
+                                })
+                                    .HtmlAttributes(new { style = "height: auto;" })
+                                    .Scrollable().Filterable().Sortable()
+                                    .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100, 500, 1000 }).PreviousNext(true).ButtonCount(5).Input(true).Numeric(true))
+                                    .DataSource(source =>
+                                    {
+                                        source.Custom()
+                                        .ServerFiltering(true).ServerPaging(true).PageSize(10)
+                                        .Type("aspnetmvc-ajax")
+                                        .Transport(transport => { transport.Read(read => read.Action("GetProjectInvoiceDetailAsDataSource", "Payment").Data("AdditionalData")); })
+                                        .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                        .Sort(s => s.Add(x => x.Id).Descending());
+                                    })
+                                    .Events(e => e.DataBound("GridDataBoundColumnAutofitEvent"))
+            )
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    var currentFY = '@ViewBag.Current_FY';
+    var fyIndex = 4;
+    //$(document).ready(function () {
+        //$.get("/Common/GetFinanialYearListAsDataSource", function (data, status) {
+        //    currentFY = data.Data.find(x => x.IsCurrentFinancialYear == true).FYYearCode;
+        //    fyIndex = data.Data.findIndex(x => x.IsCurrentFinancialYear == true);
+        //});
+
+        //$("#DDLFinancialYearList").kendoDropDownList({
+        //    dataBound: FinancialYearDataBoundEvent,
+        //    dataTextField: "FYYearCode",
+        //    dataValueField: "FYYearCode",
+        //    dataSource: {
+        //        transport: {
+        //            read: {
+        //                type: "GET",
+        //                dataType: "json",
+        //                url: '/Payment/GetFinancialYearList'
+        //            }
+        //        }
+        //    },
+        //    index: fyIndex,
+        //    change: FinancialYearChangeEvent
+        //});
+
+        jQuery("#FinancialYearDropDownComboBox").kendoComboBox({
+            "dataBound": FinancialYearDataBoundEvent,
+            "change": SearchInvoiceKendoGrid,
+            "dataSource": {
+                "type": "aspnetmvc-ajax",
+                "transport": { "read": { "url": "/Common/GetFinanialYearListAsDataSource" } },
+                "pageSize": 999, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+                "schema": { "data": "Data", "total": "Total" }
+            },
+            "dataTextField": "FYYearCode",
+            "dataValueField": "FYYearCode",
+            "filter": "contains",
+            "height": 290,
+            "minLength": 3,
+            "placeholder": "--select division--"
+        });
+
+        jQuery("#DivisionDropDownComboBox").kendoComboBox({
+            "change": SearchInvoiceKendoGrid,
+            "dataSource": {
+                "type": "aspnetmvc-ajax",
+                "transport": { "read": { "url": "/Common/GetDivisionListAsDataSource" } },
+                "pageSize": 999, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+                "schema": { "data": "Data", "total": "Total" }
+            },
+            "dataTextField": "Division",
+            "dataValueField": "DivisionId",
+            "filter": "contains",
+            "height": 290,
+            "minLength": 3,
+            "placeholder": "--select division--"
+        });
+
+        jQuery("#PartyDropDownComboBox").kendoComboBox({
+            "change": SearchInvoiceKendoGrid,
+            "dataSource": {
+                "type": "aspnetmvc-ajax",
+                "transport": { "read": { "url": "/Payment/GetPartyDetailsForExpenseVoucherAsDataSource", "data": self.FilterVendorId } },
+                "pageSize": 999, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+                "schema": { "data": "Data", "total": "Total" }
+            },
+            "dataTextField": "PartyNameWithCode",
+            "dataValueField": "PartyId",
+            "template": "<label>#=PartyName# [#=PartyCode#]</label>",
+            "filter": "contains",
+            "height": 290,
+            "minLength": 3,
+            "placeholder": "--Select Party--"
+        });
+
+        jQuery("#WorkCodeDropDownComboBox").kendoComboBox({
+            "change": SearchInvoiceKendoGrid,
+            "dataSource": {
+                "type": "aspnetmvc-ajax",
+                "transport": { "read": { "url": "/Common/GetWorkcodeListAsDataSource" } },
+                "pageSize": 999, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+                "schema": { "data": "Data", "total": "Total" }
+            },
+            "dataTextField": "WorkCodeId",
+            "dataValueField": "WorkId",
+            //"template": "<label>#=PartyName# [#=PartyCode#]</label>",
+            "filter": "contains",
+            "height": 290,
+            "minLength": 3,
+            "placeholder": "--Select Party--"
+        });
+
+        $("#btnSearch").click(function () {
+            $('#InvoiceKendoGrid').data('kendoGrid').dataSource.read();
+        });
+
+    //});
+    
+    function FinancialYearDataBoundEvent(e) {
+        var FY = e.sender.dataSource.data().find(x => x.IsCurrentFinancialYear == true);
+        $("#FinancialYearDropDownComboBox").data("kendoComboBox").value(FY.FYYearCode);
+        currentFY = FY.FYYearCode;
+        //fyIndex = e.sender.dataSource.data().findIndex(x => x.IsCurrentFinancialYear == true);
+    }
+
+    function FinancialYearChangeEvent(e) {
+        jQuery("#InvoiceKendoGrid").data("kendoGrid").dataSource.read();
+    }
+
+
+    function AdditionalData() {
+        var txtVoucherDate = $("#txtVoucherDate").val();
+        var _workCodeId = $("#WorkCodeDropDownComboBox").data("kendoComboBox").value();
+        var _partyId = $("#PartyDropDownComboBox").data("kendoComboBox").value();
+        var _divisionId = $("#DivisionDropDownComboBox").data("kendoComboBox").value();
+        var _yearcode = $("#FinancialYearDropDownComboBox").data("kendoComboBox").value();
+        //var yearcode = currentFY;
+        return {
+            FinancialYearCode: (_yearcode == "" || _yearcode == undefined) ? currentFY : _yearcode,
+            DivisionId: _divisionId,
+            WorkCodeId: _workCodeId,
+            PartyId: _partyId,
+            VoucherDate: txtVoucherDate
+        };
+    }
+
+    function SearchInvoiceKendoGrid() {
+        jQuery("#InvoiceKendoGrid").data("kendoGrid").dataSource.read();
+    }
+
+    function GridDataBoundColumnAutofitEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+
+
+</script>
+
+

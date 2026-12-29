@@ -1,0 +1,357 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReceiptDetailModelVM
+@using Kendo.Mvc.UI;
+
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+
+<div id="incomeTab">
+    <div class="row mt-3 mb-4">
+        <div class="col-12">
+            <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-2 ">Receipt Voucher</h6>
+        </div>
+        <div class="col-12" data-bind="visible: viewModel.AccountChartData().ChallanExists() === true">
+            <div style="color:red;"> The Receipt has already been generated for Challan No. <span data-bind="text: viewModel.AccountChartData().ChallanNo"></span>.</div>
+            Click <a data-bind="attr: { href: viewModel.AccountChartData().Link }">here</a> to view detail.
+        </div>
+        <div class="col-12">
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="required">Type</label>
+                    <div>
+                        <div class="validate[required]" data-bind="value: viewModel.AccountChartData().ChallanType">
+                            <input class="form-control full-width rounded-0 setWidth" id="chalType"
+                                   data-bind="kendoDropDownList: { data: viewModel.ChallanTypeList, dataTextField  :'Text', dataValueField  :'Value', value: viewModel.AccountChartData().ChallanType}" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Challan No.</label>
+                    <div class="validate[required]" data-bind="value: viewModel.AccountChartData().ChallanNo">
+                        <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().ChallanNo">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Department</label>
+                    <div>
+                        <div class="validate[required]" data-bind="value: viewModel.AccountChartData().DepartmentId">
+                            <input class="form-control full-width rounded-0 setWidth" disabled data-bind="kendoDropDownList: { data: viewModel.DepartmentSourceCombo, dataTextField   :'DepartmentName', dataValueField  :'DepartmentId', value: viewModel.AccountChartData().DepartmentId, optionLabel : ' -- Select --'}" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Payment Received Via (Bank Code)</label>
+                    <div>
+                        <div class="validate[required]" data-bind="value: viewModel.AccountChartData().PaymentReceivedViaTypeId">
+                            <input class="form-control full-width rounded-0 setWidth" data-bind="value: viewModel.AccountChartData().PaymentReceivedViaTypeId" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Bank Name</label>
+                    <div>
+                        <div class="validate[required]" data-bind="value: viewModel.AccountChartData().BankId">
+                            <input class="form-control full-width rounded-0 setWidth" disabled data-bind="kendoComboBox: { data: viewModel.AccountCategoryDropDown, dataTextField   :'BankName', dataValueField  :'BankId', value: viewModel.AccountChartData().BankId, filter: 'contains', optionLabel : ' -- Select --'}" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Bank Branch Code</label>
+                    <div>
+                        <div class="validate[required]" disabled data-bind="value: viewModel.AccountChartData().BankCodeId">
+                            <input class="form-control full-width rounded-0 setWidth" disabled
+                                   data-bind="kendoDropDownList: { data: viewModel.AccountHeadCombo, dataTextField  :'BranchName', dataValueField  :'BranchId', value: viewModel.AccountChartData().BankCodeId, optionLabel: '--Select--'}" />
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Payment type</label>
+                    <div>
+                        <div class="validate[required]" data-bind="value: viewModel.AccountChartData().PaymentReceiveTypeId">
+                            <input class="form-control full-width rounded-0 setWidth"
+                                   data-bind="kendoDropDownList: { data: viewModel.PaymentTypeSourceCombo, dataTextField  :'ConfigText', dataValueField  :'ConfigurationId', value: viewModel.AccountChartData().PaymentReceiveTypeId, optionLabel: '--Select--'}" />
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label>Cheque /DD/ RTGS No.</label>
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().SourceReferenceNo">
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Receipt Entry Date</label>
+                    <div type="hidden" class="validate[required]"
+                         data-bind="value:viewModel.AccountChartData().VoucherDate">
+                        <div class="k-content" data-provide="datepicker">
+                            <input onchange="this.focus()" class="full-width setWidth" onkeydown="event.preventDefault()" disabled data-bind="kendoDatePicker:{ value: viewModel.AccountChartData().VoucherDate, format: 'dd-MMM-yyyy' }" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Deposit Date</label>
+                    <div type="hidden" class="validate[required]"
+                         data-bind="value:viewModel.AccountChartData().DepositeDate">
+                        <div class="k-content" data-provide="datepicker">
+                            <input onchange="this.focus()" class="full-width setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: viewModel.AccountChartData().DepositeDate, format: 'dd-MMM-yyyy' }" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Cheque Clearance Date</label>
+                    <div type="hidden" class="validate[required]"
+                         data-bind="value:viewModel.AccountChartData().ClearanceDate">
+                        <div class="k-content" data-provide="datepicker">
+                            <input onchange="this.focus()" class="full-width setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: viewModel.AccountChartData().ClearanceDate, format: 'dd-MMM-yyyy' }" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Party Name</label>
+
+                    <input class="form-control full-width rounded-0 setWidth" data-bind="value: viewModel.AccountChartData().ApplicantName" />
+
+
+                </div>
+                @*<div class="col-md-3">
+            <label>Description</label>
+            <div class="k-content">
+                <input id="description" class="form-control full-width rounded-0" data-bind="value: viewModel.AccountChartData().Description" />
+            </div>
+        </div>*@
+                <div class="col-md-3">
+                    <label>Challan Amount (Rs.)</label>
+                    <input type="text" class="form-control rounded-0 mb-1 text-right validate[required, custom[price]]" disabled data-bind="value: viewModel.AccountChartData().ChallanAmount">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mb-4 row">
+        <div class="col-12">
+            <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3">FILL ON</h6>
+        </div>
+        <div class="col-12 pl-0 pr-0">
+            <div class="row">
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="propertyNo" type="radio" name="sourceType" value="2" data-bind="checked: viewModel.AccountChartData().SourceTypeId">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="propertyNo">Property No.</label>
+                </div>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="formNo" type="radio" name="sourceType" value="1" data-bind="checked: viewModel.AccountChartData().SourceTypeId">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="formNo">Form No.</label>
+                </div>
+
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="miscellaneous" type="radio" name="sourceType" value="3" data-bind="checked: viewModel.AccountChartData().SourceTypeId">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="miscellaneous">Miscellaneous</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 mb-4" data-bind="visible: viewModel.AccountChartData().SourceTypeId() == 1">
+        <div class="col-12">
+            <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 ">FORM NO.</h2>
+        </div>
+        <div class="col-12">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Form No</label>
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().TypeInfo">
+                </div>
+                <div class="col-md-3">
+                    <label>Description</label>
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().TypeDesc">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 mb-4" data-bind="visible: viewModel.AccountChartData().SourceTypeId() == 2">
+        <div class="col-12">
+            <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 ">PROPERTY AND APPLICANT DETAILS</h6>
+        </div>
+        <div class="col-12">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Registration Id</label>
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().RegistrationId,enable: viewModel.AccountChartData().FieldDisabled">
+                </div>
+                <div class="col-md-3">
+                    <label>Sector</label>
+                    <input type="text" class="form-control rounded-0 mb-1" disabled data-bind="value: viewModel.AccountChartData().SectorT,visible: viewModel.AccountChartData().FieldDisabled() == false ">
+                    <div data-bind="visible: viewModel.AccountChartData().FieldDisabled() == true ">
+                        <input class="form-control full-width rounded-0 setWidth" data-bind="kendoComboBox: { data: viewModel.SectorCombo, dataTextField   :'SectorName', dataValueField  :'SectorId', value: viewModel.AccountChartData().Sector,filter: 'contains', visible: viewModel.AccountChartData().FieldDisabled, optionLabel : ' -- Select --'}" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Block</label>
+                    <input type="text" class="form-control rounded-0 mb-1" disabled data-bind="value: viewModel.AccountChartData().BlockT,visible: viewModel.AccountChartData().FieldDisabled() == false ">
+                    <div data-bind="visible: viewModel.AccountChartData().FieldDisabled() == true ">
+                        <input class="form-control full-width rounded-0 setWidth" data-bind="kendoComboBox: { data: viewModel.BlockCombo, dataTextField   :'BlockName', dataValueField  :'BlockId', value: viewModel.AccountChartData().Block,filter: 'contains', visible: viewModel.AccountChartData().FieldDisabled, optionLabel : ' -- Select --'}" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Plot No.</label>
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().PlotNo,enable: viewModel.AccountChartData().FieldDisabled">
+                </div>
+                <div class="col-md-3">
+                    <label>GST No.</label>
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().GSTNo,enable: viewModel.AccountChartData().FieldDisabled">
+                </div>
+                <div class="col-md-3">
+                    <label>Applicant Name</label>
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().ApplicantName,enable: viewModel.AccountChartData().FieldDisabled">
+                </div>
+                <div class="col-md-6">
+                    <label>Address</label>
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().Address,enable: viewModel.AccountChartData().FieldDisabled">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 mb-4" data-bind="visible: viewModel.AccountChartData().SourceTypeId() == 3">
+        <div class="col-12">
+            <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 ">Miscellaneous</h2>
+        </div>
+        <div class="col-12">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Applicant Name</label>
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().ApplicantName,enable: viewModel.AccountChartData().FieldDisabled">
+                </div>
+                <div class="col-md-3">
+                    <label>Miscellaneous Info</label>
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().TypeInfo">
+                </div>
+                <div class="col-md-3">
+                    <label>Description</label>
+                    <input type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().TypeDesc">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Charge Account Details</h6>
+        </div>
+
+
+
+        <div class="col-12 mb">
+            <div class="k-content table-responsive" style="overflow:inherit;">
+                <table class="custom-grid table table-bordered table-sm" id="deposit-Challan">
+                    <colgroup>
+                        <col />
+                        <col />
+                    </colgroup>
+                    <thead class="table-primary small text-white" style="background-color:#006cac;">
+                        <tr>
+                            <th>Account Category</th>
+                            <th>Account Head </th>
+                            <th>Primary Category</th>
+                            <th>Taxable Value</th>
+                            <th>Total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody data-bind="foreach: HeadDetailVMs">
+                        <tr>
+                            <td style="width:180px;">
+                                <div class="k-content ">
+                                    <select id="sourceType" data-bind="options: $root.HeadSources,
+                                                    optionsText: 'RECIEPT_HEAD_NAME',
+                                                    optionsValue: 'RECIEPT_CODE',
+                                                    value: DepositHeadId,
+                                                    optionsCaption: 'Choose...'" class="form-control form-control-sm" style="height:inherit;"></select>
+                                </div>
+                            </td>
+                            <td style="min-width:240px;">
+                                <div class="k-content ">
+                                    <select id="sourceType" data-bind="options: PrimarySourcesSel,
+                                                                            optionsText: 'RECEIPT_SUB_HEAD1',
+                                                                            optionsValue: 'RECEIPT_SUBHEAD_ID',
+                                                                            value: PrimaryHeadId,
+                                                                            optionsCaption: 'Choose...'" class="form-control form-control-sm" style="height:inherit;"></select>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="k-content ">
+                                    <select id="fundingCost" data-bind="options: SubHeadSourcesSel,
+                                                                            optionsText: 'RECEIPT_SUB_HEAD1',
+                                                                            optionsValue: 'RECEIPT_SUBHEAD_ID',
+                                                                            value: SubDepositHeadId,
+                                                                            optionsCaption: 'Choose...'" class="form-control form-control-sm" style="height:inherit;"></select>
+                                </div>
+                            </td>
+                            <td class="tdwidth">
+                                <div class="input-group">
+                                    <input type="number" data-bind="value:TaxableAmount" class="form-control rounded-0 mb-1 text-right validate[required, custom[price]]">
+                                </div>
+                            </td>
+                            <td class="tdwidth">
+                                <div class="input-group">
+                                    <input type="number" class="form-control rounded-0 mb-1 text-right validate[required, custom[price]]" data-bind="value:RowTotalAmount,enable: viewModel.AccountChartData().FieldDisabled,event:{blur: RowTotalAmountOnBlurEvent}" />
+
+                                </div>
+                            </td>
+                            <td class="action" style="vertical-align: middle; width:7%;">
+                                <div style="width:49%; float:left; text-align:center;">
+                                    <a href="#" class="clear" title="Delete" data-icon="clear" data-bind="click:$root.removeHeadDetail, visible: $root.isremoveHeadDetail($index()) === true"></a>
+                                </div>
+                                <div style="width:49%; float:left; text-align:center;">
+                                    <a href="#" class="add" title="Add Row" data-bind="click:$root.addHeadDetail, visible: $root.isaddHeadDetail($index()) === true" data-icon="add_circle"></a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-12 pl-0 pr-0 mt-3 mb-2">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Taxable Value</label>
+                        <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: viewModel.AccountChartData().TaxableValue">
+                    </div>
+                    <div class="col-md-4">
+                        <label>Tax Amount [GST]</label>
+                        <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: viewModel.AccountChartData().TaxValue">
+                    </div>
+                    <div class="col-md-4">
+                        <label>Net Amount</label>
+                        <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: viewModel.AccountChartData().ChallanAmount">
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 pl-0 pr-0 mt-3 mb-2">
+                <div class="description-sec input-group">
+                    <div class="col-12 pl-0 pr-0">
+                        <div class="input-group mb-4">
+                            <div class="input-group-prepend rounded-0">
+                                <div class="blue-bg border-blue input-group-text rounded-0 ">Description</div>
+                            </div>
+                            <input type="text" class="form-control rounded-0" id="#" placeholder="add description" data-bind="value: viewModel.AccountChartData().Description"></input>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mx-0 mt-3">
+        <div class="col-12 text-center">
+            <div class="btn-wrap pb-3 mb-3">
+                <input type="button" value="Cancel" class="btn btn-secondary btn-sm btn-cancel" data-bind="click: viewModel.CancelData" style="width:100px;" />
+                <input type="button" value="Reset" class="btn btn-secondary btn-sm btn-cancel" data-bind="click: viewModel.ResetData" style="width:100px;" />
+                <input type="button" value="Save" class="btn btn-success btn-sm btn-submit " data-bind="click: viewModel.SaveData" style="width:100px;" />
+            </div>
+        </div>
+    </div>
+</div>

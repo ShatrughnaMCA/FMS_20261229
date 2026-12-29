@@ -1,0 +1,332 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ChallanViewModel
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@{
+    ViewBag.Title = "Online Payment";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+    var krsource = new DataSourceRequest();
+}
+
+<style>
+    body {
+        font-size: 14px;
+    }
+    .row-jal{display:none;}
+    #divChallanContent {
+        border: 1px solid #ced4da;
+        padding: 12px 25px;
+    }
+    .p-note{margin-bottom:3px;}
+    .td-amount{padding-right:25px;}
+    .k-loading-image {
+        background-image: url('/Content/images/loading-image.gif') !important;
+    }
+
+    .shift_left {
+        margin-left: -11%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .moveRight {
+        margin-left: 3.5%;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+
+    #div-receipt-search-grid {
+        display: none;
+    }
+
+    .bdr-top-green {
+        border-top: 1px solid #7dc34a;
+    }
+
+    .btn-sm {
+        padding: .15rem .5rem
+    }
+
+    .k-dropdown-wrap {
+        border-radius: 0;
+        border-color: #939393 !important;
+    }
+
+    .k-grid-header th.k-header {
+        color: white;
+        font-weight: normal !important;
+    }
+
+    .k-dropdown-wrap .k-input {
+        /*line-height: 1.65em;*/
+        /*padding: .17857143em 0;*/
+        text-indent: .571em;
+        padding: .15rem .55rem !important;
+        /*font-size: .85rem !important;*/
+        line-height: 1.50em !important;
+    }
+
+    .k-dropdown-wrap .k-select {
+        line-height: 1.80em;
+        vertical-align: middle;
+        text-align: center;
+        width: 2em;
+        height: 100%;
+    }
+
+    .float-right {
+        float: right !important;
+    }
+
+    .k-picker-wrap {
+        border-radius: 0 !important;
+        border-color: #939393 !important;
+    }
+
+    .mb-1-rem {
+        margin-top: 1rem !important;
+    }
+
+    .btn {
+        padding:0;
+        line-height:1.75;
+        min-width:110px;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+    .input-group-prepend{
+        width:70%;
+    }
+    .input-group-text {
+        text-align: left;
+    }
+    #btn-search{
+        width:30%;
+    }
+    #div-challan-content{
+        display:none;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<div class="content-area" id="PaymentForm" style="margin-bottom:20px;">
+    <div class="col-md-12 page-spcaing">
+        <div class="row row-hdr">
+            <div class="col-md-7 page-title d-block">
+                <h1 class="page-title text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2">
+                    Online Payment
+                </h1>
+            </div>
+            <div class="col-md-5">
+                <div class="input-group pl-0 pr-0 pt-2 pb-2">
+                    <div class="input-group-prepend">
+                        <input id="ChallanId" name="Challan_Id" maxlength="12" class="form-control full-width rounded-0 setWidth input-group-text" data-bind="value: viewModel.Challan().Challan_Id" />
+                    </div>
+                    <button class="btn btn-primary" id="btn-search" data-bind="click: viewModel.GetChallanDetail" style="border-radius:0;color:#fff;font-weight:600;background:#006cac;">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 tab-content full-width panel page-spcaing py-0">
+        <div class="row mt-2">
+            <div class="col-md-7 page-title d-block">
+                <h6 class="h6-alot-hdr" style="color:green" data-bind="text: viewModel.HeaderText"><b>Property Details</b></h6>
+            </div>
+
+            <div class="col-md-5 col-sm-12 col-xs-12 col-registration-type pull-right" id="div-allottee-type" style="text-align:right">
+
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 tab-content full-width panel page-spcaing py-0">
+        <div class="panel-body bdr-top-green">
+            <div class="row" style="display:none;">
+                <div class="col-md-12">
+                    <input type="hidden" id="BankName" name="BankName" data-bind="value: viewModel.Challan().BankName">
+                    <input type="hidden" id="Amount" name="Amount" data-bind="value: viewModel.Challan().Amount">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label id="lbl-rid" data-bind="text: viewModel.RidLabelText">Registration Id</label>
+                    <div class="validate[required]" data-bind="value: viewModel.Challan().Rid">
+                        <input id="Rid" name="Rid" class="form-control full-width rounded-0 setWidth" data-bind="value: viewModel.Challan().Rid">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Sector</label>
+                    <div class="validate[required]" data-bind="value: viewModel.Challan().Sector">
+                        <input id="SectorId" name="Sector" type="text" class="form-control rounded-0 mb-1 setWidth" data-bind="value: viewModel.Challan().Sector">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="">Block</label>
+                    <div class="validate[required]" data-bind="value: viewModel.Challan().Block">
+                        <input id="BlockId" name="Block" class="form-control full-width rounded-0 setWidth" data-bind="value: viewModel.Challan().Block">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="">Plot No</label>
+                    <input id="PlotNo" name="Plot_No" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().Plot_No">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Department</label>
+                    <div class="validate[required]" data-bind="value: viewModel.Challan().DepartmentName">
+                        <input id="DepartmentId" name="Department_Id" type="text" class="form-control rounded-0 mb-1 setWidth" data-bind="value: viewModel.Challan().DepartmentName">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Mobile No</label>
+                    <input id="MobileNo" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().Mobile_No">
+                </div>
+                <div class="col-md-3">
+                    <label>Email.</label>
+                    <input id="Email" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().Email">
+                </div>
+                <div class="col-md-3 col-pan" data-bind="css: viewModel.IsPropertyChallan">
+                    <label>PAN</label>
+                    <input id="PAN" type="text" class="form-control rounded-0 mb-1 text-right" data-bind="value: viewModel.Challan().PAN">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="">Applicant</label>
+                    <input id="Applicant" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().Allottee">
+                </div>
+                <div class="col-md-6">
+                    <label class="">Address</label>
+                    <input id="Address" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().Address">
+                </div>
+                <div class="col-md-3">
+                    <div class="input-group pull-right" style="float:right;">
+                        <div class="input-group-prepend" style="display:block;">
+                            <label class="lbl-gst-type">Do You have GST No? </label>&nbsp;&nbsp;
+                        </div>
+                        <div data-bind="foreach: viewModel.GSTAR">
+                            <input type="radio" name="gst-rbtn" data-bind="value: IsSelected, checked: viewModel.Challan().IsGSTNo" /><b><label data-bind="text:Name"></label></b>&nbsp;&nbsp;
+                        </div>
+                    </div>
+                    <input id="GSTNO" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.Challan().GST_No">
+                </div>
+            </div>
+
+            <div class="row row-jal" data-bind="css: viewModel.IsJalChallan">
+                <div class="col-md-3">
+                    <label class="">Bill Start Date</label>
+                    <input id="BillStartDate" name="BillStartDate" type="text" class="form-control rounded-0" data-bind="value: viewModel.Challan().BillStartDate" style="width:100%" />
+                </div>
+                <div class="col-md-3">
+                    <label class="">Bill End Date</label>
+                    <input id="BillEndDate" name="BillEndDate" type="text" class="form-control rounded-0" data-bind="value: viewModel.Challan().BillEndDate" style="width:100%" />
+                </div>
+                <div class="col-md-3">
+
+                </div>
+                <div class="col-md-3">
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-md-12 tab-content full-width panel page-spcaing py-0">
+        <div class="panel-heading">
+            <h6 style="color:green"><b>Select Bank To Pay</b></h6>
+        </div>
+        <div class="panel-body bdr-top-green">
+            <div class="row">
+                <div class="col-md-3">
+                    <label id="lbl-id">Bank Name</label>
+                    <div class="validate[required]" data-bind="value: viewModel.Challan().BankName">
+                        <input id="BankId" name="Bank_Id" class="form-control full-width rounded-0 setWidth" data-bind="value: viewModel.Challan().Bank_Id">
+                    </div>
+                </div>
+                <div class="col-md-3">
+
+                </div>
+                <div class="col-md-3">
+                    <label style="visibility:hidden">Cancel Button</label>
+                    @*<input type="button" value="Cancel" class="btn btn-sm btn-cancel" data-bind="click: viewModel.CancelData" style="background:#7dc34a;color:#fff;border-radius:0;min-width:100%;" />*@
+                    <input type="button" value="Veiw Challan" class="btn btn-sm btn-cancel" data-bind="click: viewModel.ViewChallan" style="background:#7dc34a;color:#fff;border-radius:0;min-width:100%;" />
+                </div>
+                <div class="col-md-3">
+                    <label style="visibility:hidden">Payment Button</label>
+                    <input type="button" value="Pay Challan" class="btn btn-sm" id="btn-create-challan" data-bind="click: viewModel.PayChallanOnline" style="float:right;background:#006cac;color:#fff;border-radius:0;min-width:100%;" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 tab-content full-width panel page-spcaing py-0 mb-1-rem">
+        <div class="panel-body" id="div-challan-content">
+            <div class="row">
+                <div class="col-md-12">
+                    <div id="divChallanContent" style="margin-top: 15px;margin-bottom:15px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 page-spcaing py-0">
+        <div class="panel-body" style="margin-bottom:50px;">
+            <div class="row">
+                <div class="col-md-12">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="pgpage"></div>
+
+<!-- inner content wrapper ends here  -->
+<script src="~/Scripts/Custom/Challan/OnlinePayment.js"></script>
+<script>
+    @{
+        if (TempData["PaymentMessage"] != null || TempData["PaymentMessage"] == "")
+        {
+            @:alertify.success('Payment completed successfully');
+       }
+    }
+</script>
+<script type="text/javascript">
+    
+    var challanNumber = '@ViewBag.ChallanNumber' != '' ? '@ViewBag.ChallanNumber' : '';
+    var viewModel = new OnlinePayment();
+    ko.applyBindings(viewModel, document.getElementById('PaymentForm'));
+    //$("#PaymentForm").validationEngine('attach');
+    $(document).ready(function () {
+        
+        if (challanNumber != '') {
+            $("#ChallanId").val(challanNumber);
+            viewModel.Challan().Challan_Id(challanNumber);
+            viewModel.GetChallanDetail();
+        }
+        //viewModel.BindPrimaryData(1);
+    });
+    
+
+    //$('#btn-search-grid').click(function () {
+    //    $('#AccountCategory').data('kendoGrid').dataSource.read();
+    //});
+
+</script>
+
+
+
+
+

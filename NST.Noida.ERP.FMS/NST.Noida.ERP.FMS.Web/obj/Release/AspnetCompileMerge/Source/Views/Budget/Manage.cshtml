@@ -1,0 +1,122 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Manage Budget";
+    var YearId = ViewBag.YearId;
+}
+<style>
+    .cursur {
+        cursor: pointer;
+    }
+
+    .k-icon.k-icon-24 {
+        font-size: 22px; /* Sets icon size to 32px */
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+        font-size: 11px !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .col-md-2.col-20{
+        width: 22% !important;
+        max-width: 22% !important;
+        flex: 22% !important;
+        padding-left:7px !important;
+        padding-right:7px !important;
+    }
+    .col-md-2.col-21 {
+        width: 12% !important;
+        max-width: 12% !important;
+        flex: 12% !important;
+        padding-left: 7px !important;
+        padding-right: 7px !important;
+    }
+    label{
+        font-weight: bold !important;
+    }
+</style>
+
+<form id="AllocationGrid" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-9 pl-0 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Budget Allocation Information</h1>
+                <div class="text-right d-inline-block float-right">
+                    <a id="btn-budget-add" href="/Budget/Allocation" target="_blank" class="btn btn-success btn-sm btn-submit text-uppercase mt-2">Add Budget</a>
+                </div>
+            </div>
+            <div class="col-md-3 pl-0 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="value: _budget.AllocationVM().FinancialYear">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _budget.AllocationVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 pl-0 pr-0">
+        <div class="row m-0">
+            <div class="col-md-2 col-20">
+                <label>Division</label>
+                <div data-bind="value: _budget.AllocationVM().DivisionId">
+                    <input id="DivisionDropDownList" class="form-control full-width rounded-0 setWidth" data-bind="value: _budget.AllocationVM().DivisionId" />
+                </div>
+            </div>
+            <div class="col-md-2 col-20">
+                <label>Budget Type</label>
+                <div data-bind="value: _budget.AllocationVM().BudgetTypeId">
+                    <input class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: _budget.BudgetTypeDropDown, dataTextField   :'BudgetTypeName', dataValueField  :'BudgetTypeId', value: _budget.AllocationVM().BudgetTypeId, filter: 'contains', optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+
+            <div class="col-md-2 col-20">
+                <label>Work Code</label>
+                <input id="ComboBoxWorkCode" class="form-control full-width rounded-0 setWidth" data-bind="value: _budget.AllocationVM().WorkCodeId" />
+            </div>
+            <div class="col-md-2 col-21">
+                <label class="full-width mb-2" style="visibility:hidden">Search Button</label>
+                <input type="submit" value="Search" class="btn btn-primary" data-bind="click: _budget.SearchBudgetAllocations" />
+            </div>
+        </div>
+        
+    </div>
+    <div class="col-12 pl-0 pr-0">
+        <div class="row m-0 mt-4">
+            <div class="col-12 k-content pl-0 pr-0">
+                <div id="AllocatedBudged"></div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/Scripts/lib/knockout/knockout.mapping-latest.js"></script>
+<script src="~/Scripts/Custom/Budget/ManageBudgetKOVM.js"></script>
+
+<script type="text/javascript">
+    var yearId = '@ViewBag.YearId' == '' ? '' : '@ViewBag.YearId';
+
+    var _budget = new BudgetAllocationVVM();
+    ko.applyBindings(_budget, document.getElementById('AllocationGrid'));
+    //_budget.DisplayBasicData(yearId);
+    _budget.InitializeManagePage(yearId);
+ 
+    $(document).ready(function () {
+
+        //budgetAllocation.displayBudgetOnEdit(yearId);
+       
+    });
+
+    
+
+</script>
+

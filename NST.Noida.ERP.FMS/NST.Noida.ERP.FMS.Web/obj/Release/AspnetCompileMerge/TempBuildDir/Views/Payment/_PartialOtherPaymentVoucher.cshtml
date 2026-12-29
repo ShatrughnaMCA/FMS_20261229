@@ -1,0 +1,224 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+<div id="otherTabKo">
+    <div id="dvDetails" data-bind="visible: !IsGridDisplay()">
+        <form class="content-area" id="OtherVoucher">
+            <div class="row mt-3 mb-4">
+                <div class="col-12">
+                    <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Voucher Details</h6>
+                </div>
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label>Voucher No.</label>
+                            <input type="text" class="form-control rounded-0 mb-1" maxlength="12" data-bind="value:$root.PaymentVoucherOtherMasterVM().VoucherNumber">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Receipt Date</label>
+                            <div type="hidden" class="validate[required,custom[date]]"
+                                 data-bind="value:$root.PaymentVoucherOtherMasterVM().VoucherDate()!=null? moment($root.PaymentVoucherOtherMasterVM().VoucherDate()).format('DD-MM-YYYY'):$root.PaymentVoucherOtherMasterVM().VoucherDate">
+                                <div class="k-content" data-provide="datepicker">
+                                    <input onchange="this.focus()" id="otherVoucherDate"
+                                           class="full-width" onkeydown="event.preventDefault()"
+                                           data-bind="kendoDatePicker:{ value: $root.PaymentVoucherOtherMasterVM().VoucherDate, format: 'dd-MMM-yyyy' }" />
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Bank Name</label>
+                            <div class="k-content">
+                                <div class="k-content">
+                                    <div class="validate[required]" data-bind="value: $root.PaymentVoucherOtherMasterVM().BankCode">
+                                        <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: BankDropDown,
+                               dataTextField   :'BankName',
+                               dataValueField  :'BankId',
+                               value: $root.PaymentVoucherOtherMasterVM().BankCode,
+                               optionLabel : ' -- Select --'}" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Bank Code</label>
+                            <div class="k-content">
+                                <input class="form-control full-width rounded-0" data-bind="value:$root.PaymentVoucherOtherMasterVM().BankCode" readonly />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Deposit Detail</h2>
+                </div>
+                <div class="row" style="padding-left: 87%">
+                    <div id="PaymentVoucherHeader" class="col-12">
+                        <div class="d-block pb-1 pr-3">
+                            <span href="#" data-icon="" data-toggle="tooltip" title="Add Payment Voucher Other" class="cursur" data-bind="click : addNewPaymentVoucher "><i class="fa fa-plus-circle text-custom"></i>&nbsp;Add</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mb-3">
+                    <div class="k-content">
+
+                        <div id="PaymentVoucherVoucherGrid" class="custom-grid"
+                             data-bind="kendoGrid: {
+                         data: PaymentVoucherOtherDetailsVM,
+                          columns: [
+                                  { field:'AccountHeadCode()', title: 'Account Head'},
+                                 { field:'AccountCode()', title: 'Account Code'},
+                                  { field:'Amount()', title: 'Amount'},
+                                  { field:'PartyName()', title: 'Party Name'},
+                                  { field:'Description()', title: 'Description'},
+                                 {title: 'Action'}
+                         ],
+                        noRecords: {
+                        template: 'No Records Found.'
+                        },
+                         rowTemplate: 'otherTmpl',
+                         useKOTemplates: true ,
+                         scrollable: true,
+                         filterable: true,
+                         sortable: true
+                         }"></div>
+                    </div>
+                    <div class="col-12 pl-0 mt-3 mb-2">
+                        <div class="description-sec input-group">
+                            <div class="col-6 pl-0">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend rounded-0">
+                                        <div class="blue-bg border-blue input-group-text rounded-0 ">Description</div>
+                                    </div>
+                                    <input type="text" class="form-control rounded-0" id="#" data-bind="value: $root.PaymentVoucherOtherMasterVM().Description" placeholder="Being loan given ">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mx-0 mt-5 ">
+                        <div class="col-12 text-center page-spacing ">
+                            <div class="btn-wrap ">
+                                <input type="button" value="Back" class="btn btn-custom btn-cancel" data-bind="click: ButtonStatus" />
+                                <input type="button"  data-bind="click:$root.Reset,visible:$root.Show" value="RESET" class="btn btn-custom btn-cancel" />
+                                <input type="button" data-bind="visible:$root.Show()" value="PRINT/DOWNLOAD" class="btn btn-custom btn-cancel" />
+                                <input type="button" value="SAVE" data-bind="click:CreatePaymentVoucherOther, visible:$root.Show" class="btn btn-custom btn-submit" />
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </form>
+    </div>
+
+    <div id="dvgrid" data-bind="visible: IsGridDisplay()">
+        <div class="row m-0">
+            <div class="col-12">
+                <div class="d-block bdr-btm-green pb-1 pr-3">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2">Manage Payment Voucher Other</h1>
+                    <div class="text-right d-inline-block float-right">
+                        <input id="addOtherPaymentVoucher" type="button" 
+                               value="Add Payment Voucher Other"  data-bind="click: ButtonStatus"
+                               class="btn btn-custom btn-submit" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row m-0 col-12">
+            <div class="k-content">
+                <div id="PaymentVoucherOtherGrid" class="custom-grid"
+                     data-bind="kendoGrid: {
+                         data: VoucherNumCombo,
+                          columns: [
+                                  { field:'VoucherNumber()', title: 'Voucher Number'},
+                                 { field:'VoucherDate()', title: 'Voucher Date'},
+                                  { field:'Description()', title: 'Description'},
+                                 {title: 'Action'}
+                         ],
+                        noRecords: {
+                        template: 'No Records Found.'
+                        },
+                         rowTemplate: 'otherTmplmaster',
+                         useKOTemplates: true , pageable: { pageSize: 5 } ,
+                         scrollable: true,
+                         filterable: true,
+                         sortable: true
+                         }"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script id="otherTmpl" type="text/html">
+    <tr class="header">
+        <td>
+            <div class="validate[required]" data-bind="visible: Is_Visible, value: AccountHeadCode">
+                <input class="form-control rounded-0 mb-2 full-width" type="text"
+                       data-bind="kendoDropDownList: { data: $root.AccountHeadDropDown, dataTextField: 'LedgerName', dataValueField: 'LedgerId', value: AccountHeadCode, optionLabel : 'Choose...'}, event:{change: $root.selectSubHead1}" />
+            </div>
+            <span data-bind="text: AccountHeadName, visible: !Is_Visible()"></span>
+        </td>
+        <td>
+            <div class="validate[required]" data-bind="visible: Is_Visible, value: AccountCode">
+                <input class="form-control rounded-0 mb-2 full-width" type="text"
+                       data-bind="kendoDropDownList: { data: $root.AccountHeadDropDown, dataTextField: 'AccountLedegerCode', dataValueField: 'LedgerId', value: AccountCode, optionLabel : 'Choose...'}" readonly />
+            </div>
+            <span data-bind="text: AccountName, visible: !Is_Visible()"></span>
+        </td>
+        <td>
+            <input maxlength="16" class="rounded-0 full-width" type="text" data-bind="value:Amount, visible: Is_Visible" />
+            <span data-bind="text:Amount, visible : !Is_Visible()"></span>
+        </td>
+        <td>
+            <div class="validate[required]"
+                 data-bind="visible: Is_Visible, value:PartyCode">
+                <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: $root.ContractorCodeDropDown,
+                               dataTextField   :'con_Name',
+                               dataValueField  :'con_ContractorId',
+                               value: PartyCode,
+                               optionLabel : ' -- Select --'}, event:{change: $root.selectSubHead}" />
+            </div>
+            <span data-bind="text:PartyName , visible: !Is_Visible()"></span>
+        </td>
+        <td>
+            <input maxlength="500" class="rounded-0 full-width" type="text" data-bind="value:Description, visible: Is_Visible" />
+            <span data-bind="text:Description, visible : !Is_Visible()"></span>
+        </td>
+        <td class="action">
+            <span data-icon="edit" class="edit cursur" data-bind="click:$root.Edit, visible: !Is_Visible()"></span>
+            <span data-icon="cancel" class="cancel cursur" data-bind="click:$root.Cancel, visible: Is_Visible()&& ID() != undefined"></span>
+            <span data-icon="delete" class="delete cursur" data-bind="click:$root.Delete"></span>
+
+        </td>
+    </tr>
+</script>
+<script id="otherTmplmaster" type="text/html">
+    <tr class="header">
+        @*<td>
+            <span data-bind="text: VoucherCode"></span>
+        </td>*@
+        <td>
+            <span data-bind="text: VoucherNumber"></span>
+        </td>
+        <td>
+            <span data-bind="text:VoucherDate()!=null? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>
+        </td>
+
+        <td>
+            <span data-bind="text:Description"></span>
+        </td>
+        <td class="action">
+            <span class="edit cursur" data-bind="click:$root.DisplayView">View</span>
+        </td>
+    </tr>
+</script>
+<script type="text/javascript">
+    //function OpenDetail(val) {
+    //    //if ((val.length) > 0)
+    //        //GetPaymentVoucherOther(val);
+    //    alert(val);
+    //   // return;
+    //}
+    
+</script>
+

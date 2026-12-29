@@ -1,0 +1,296 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Print Expense Voucher";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    
+    .text-custom {
+        color: #7dc34a;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    .k-grid td input {
+        border: 1px solid #939393 !important;
+    }
+
+    .col-md-3.col-50 {
+        width: 50% !important;
+    }
+
+    .k-numerictextbox {
+        border-radius: 0;
+    }
+
+    .k-numeric-wrap,.k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+
+    .k-numerictextbox span.k-select {
+        display: none;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    #PartyGrid .k-grid-header{
+        display: none !important;
+    }
+    #WorkCodeDetailGrid .k-grid-header {
+        display: none !important;
+    }
+    header{
+        /*display: none;*/
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<div id="ExpenseVoucher" class="content-area page-spcaing">
+    <div class="col-12 bdr-btm-green mb-2 p-0">
+        <div class="row">
+            <div class="col-md-4" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDown" class="form-control rounded-0" style="flex:auto;" data-bind="value: expense.ExpenseVoucherMasterVM().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+
+            </div>
+            <div class="col-md-4 pr-0">
+                <div class="description-sec input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Expense Voucher</div>
+                        </div>
+                        <input id="DropDownExVoucherMaster" class="form-control rounded-0 setWidth" data-bind="value: expense.ExpenseVoucherMasterVM().VoucherCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-2">
+                <img src="~/Content/Custom/images/logo.png" class="img-responsive" />
+            </div>
+            <div class="col-md-10 text-center">
+                <h1>NEW OKHLA INDUSTRIAL DEVELOPMENT AUTHORITY</h1>
+                <h4>GAUTAMBUDHA NAGAR,UP</h4>
+                <h5>Division: <span data-bind="text: expense.ExpenseVoucherMasterVM().SubDepartment"></span></h5>
+                <h5>Expense Voucher: <span  data-bind="text: expense.ExpenseVoucherMasterVM().VoucherNumber()"></span></h5>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <b><label>Date:- @DateTime.Now.ToString("dd-MMM-yyyy")</label></b>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-12">
+                <b> Work Name:</b>
+            </div>
+            <div class="col-md-12">
+                <b> W.O./S.O./C.B. No:</b>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <b> Contractor/Party</b>
+            </div>
+            <div class="col-md-9">
+                <div class="k-content">
+                    <div id="PartyGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                data: expense.ContractorVM,
+                                columns: [
+                                    { field:'PartyWithCode', title: 'Party Name', width: '80%'},
+                                    { field:'PayAmount', title: 'Pay Amount', width: '20%'}
+                                ],
+                                noRecords: {template: 'No Records Found.'},
+                                rowTemplate: 'partyCodeTmpl',
+                                useKOTemplates: true ,
+                                scrollable: true
+                         }"></div>
+                </div>
+                <script id="partyCodeTmpl" type="text/html">
+                    <tr class="header">
+                        <td class="">
+                            <span data-bind="text: PartyWithCode"></span>
+                        </td>
+                        <td class="text-right">
+                            <span data-bind="text: PayAmount"></span>
+                        </td>
+                    </tr>
+                </script>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <b>WorkCode</b>
+            </div>
+            <div class="col-md-9" data-bind="">
+                <div class="k-content">
+                    <div id="WorkCodeDetailGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                data: expense.ExVoucherWorkCodeVM,
+                                columns: [
+                                    { field:'WorkCodeId()', title: 'Work Code', width: '20%'},
+                                    { field:'WorkCodeDescription()', title: 'Description', width: '80%'}
+                                ],
+                                noRecords: {template: 'No Records Found.'},
+                                rowTemplate: 'workCodeTmpl',
+                                useKOTemplates: true ,
+                                scrollable: true
+                         }"></div>
+                    <script id="workCodeTmpl" type="text/html">
+                        <tr class="header">
+                            <td class="">
+                                <span data-bind="text: WorkCodeId"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: WorkCodeDescription"></span>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <b>Expenses</b>
+            </div>
+            <div class="col-md-9" data-bind="">
+                <div class="k-content">
+                    <div id="TransactionDetailGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                data: expense.TransactionVM,
+                                columns: [
+                                    { field:'AccountHead()', title: 'Head Name', width: '70%'},
+                                    { field:'Debit()', title: 'Debit', width: '15%'},
+                                    { field:'Credit()', title: 'Credit', width: '15%'}
+                                ],
+                                noRecords: {template: 'No Records Found.'},
+                                rowTemplate: 'TransactionTmpl',
+                                useKOTemplates: true ,
+                                scrollable: true
+                         }"></div>
+                    <script id="TransactionTmpl" type="text/html">
+                        <tr class="header">
+                            <td>
+                                <span data-bind="text: AccountHead"></span>
+                            </td>
+                            <td class="text-right">
+                                <span data-bind="text: Debit"></span>
+                            </td>
+                            <td class="text-right">
+                                <span data-bind="text: Credit"></span>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+
+            </div>
+            <div class="col-md-3">
+                <label>Gross Amount</label>
+                <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: expense.ExpenseDetailGrossValue">
+            </div>
+            <div class="col-md-3">
+                <label>Taxable Amount</label>
+                <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: expense.ExpenseDetailTotalTaxableValue">
+            </div>
+            
+            <div class="col-md-3">
+                <label style="font-weight:bold;">Net Payable Amount</label>
+                <input type="text" class="form-control rounded-0 text-right mb-1" disabled data-bind="value: expense.ExpenseDetailTotalAmount">
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mb-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="description-sec input-group">
+                    <div class="input-group mb-2">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Description</div>
+                        </div>
+                        <input type="text" class="form-control rounded-0 " maxlength="500" placeholder="" data-bind="value: expense.ExpenseVoucherMasterVM().Description">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-4">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <input type="button" class="btn btn-submit" value="PRINT" data-bind="click: expense.PrintExpenseVoucher" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    var approved = '@NST.Noida.ERP.FMS.Common.Constants.IsApprovedTypes.Approved';
+    var rejected = '@NST.Noida.ERP.FMS.Common.Constants.IsApprovedTypes.Rejected';
+    var sent_for_approval = '@NST.Noida.ERP.FMS.Common.Constants.IsApprovedTypes.SentForApproval';
+    var UserId = '@ViewBag.UserId';
+    var InvoiceDocumentPath = '@NST.Noida.ERP.FMS.Common.Constants.AllocationStatus.InvoiceDocPath';
+</script>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/PrintExpVoucherKOVM.js"></script>
+<script type="text/javascript">
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2000, 1, 1)//,
+        //max: new Date(2015, 11, 31)
+    }
+
+    var expense = new ExpenseVoucher();
+    ko.applyBindings(expense, document.getElementById('ExpenseVoucher'));
+    $("#ExpenseVoucher").validationEngine('attach');
+
+    $(document).ready(function () {
+        var _VoucherCode = '@ViewBag.VoucherCode';
+        expense.InitializeBasicData();
+        //expense.GetExpenseVoucherDetail(_VoucherCode);
+
+        $('#SetRemarkPopUp').on('hidden.bs.modal', function () {
+            expense.ExpenseVoucherMasterVM().IsApproved(parseInt(sent_for_approval));
+            $("#txtRemark").val("");
+        })
+    });
+
+</script>
+

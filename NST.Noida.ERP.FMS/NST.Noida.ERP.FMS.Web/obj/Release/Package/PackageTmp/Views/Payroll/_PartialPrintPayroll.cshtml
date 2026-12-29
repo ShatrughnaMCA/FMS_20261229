@@ -1,0 +1,445 @@
+﻿<head>
+    <link href="~/Content/Custom/css/bootstrap-reboot.min.css" rel="stylesheet" />
+    <link href="~/Content/Custom/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/Custom/css/kendo.common.min.css" rel="stylesheet" />
+    <link href="~/Content/Custom/css/kendo.custom.css" rel="stylesheet" />
+    <link href="~/Content/Custom/css/style.css" rel="stylesheet" />
+    <link media="print" href="~/Content/Custom/css/print.css" rel="stylesheet" />
+</head>
+
+
+<body>
+    <div style="float: none !important;">
+        <div style="margin-left: 45%; margin-bottom: 2%;" class="font-weight-bold" data-bind="css : parseInt(Payroll.PayrollGrid2016DataVM().length) > 0 ? '' : 'di-none'"><u>PART A</u></div>
+        <table width="100" class="col-12 bordered border-grey" border="1" style="">
+            <tr>
+                <td class=" text-center">
+                    <span style="font-style:14px;" class="font-weight-bold">NEW OKHLA INDUSTRIAL DEVELOPMENT AUTHORITY</span>
+                </td>
+            </tr>
+        </table>
+        <table width="100" class="col-12 bordered border-grey header" border="1" style="">
+            <tr>
+                <td width="46.25%">
+                    <label class="font-weight-bold">Employee Code:</label>
+                    <span class="font-weight-normal" style="padding-left: 10%;" data-bind="text : Payroll.PayrollSaveDataVM().EmployeeId()"></span>
+                </td>
+                <td>
+                    <label class="font-weight-bold">Employee Name:</label>
+                    <span class="font-weight-normal" style="padding-left: 10%;" data-bind="text : Payroll.EmployeeName()"></span>
+                </td>
+            </tr>
+            <tr>
+                <td width="46.25%">
+                    <label class="font-weight-bold">Department:</label>
+                    <span class="font-weight-normal" style="padding-left: 14%;" data-bind="text : Payroll.EmployeeDepartment()"></span>
+                </td>
+                <td>
+                    <label class="font-weight-bold">Designation:</label>
+                    <span class="font-weight-normal" style="padding-left: 15%;" data-bind="text : Payroll.EmployeeDesignation()"></span>
+                </td>
+            </tr>
+            <tr>
+                <td width="46.25%">
+                    <label class="font-weight-bold">PAN No.:</label>
+                    <span class="font-weight-normal" style="padding-left: 19%;" data-bind="text : Payroll.EmployeePanNo()"></span>
+                </td>
+                <td>
+                    <label class="font-weight-bold">Advance Amount:</label>
+                    <span class="font-weight-normal" style="padding-left: 18.5%;" data-bind="text : Payroll.EmployeeAdvance()"></span>
+                </td>
+            </tr>
+        </table>
+        <table width="100" class="col-12 bordered border-grey" border="1" style="">
+            <tr>
+                <td class=" text-right">
+                    <span class="font-weight-normal" data-bind="text : Payroll.PayrollSaveDataVM().ReferenceNum()"></span>
+                </td>
+            </tr>
+        </table>
+        <div class="k-content" data-bind="css : parseInt(Payroll.PayrollGrid2016DataVM().length) > 0 ? '' : 'di-none'">
+            <table width="100" class="col-12 bordered border-white blueColor" border="1" style="">
+
+                <tr>
+                    <td width="43%" class="text-white text-center">VIth PAY COMMISSION</td>
+                    <td width="50%" class="text-white text-center">VIIth PAY COMMISSION</td>
+                </tr>
+            </table>
+
+
+            <div id="Payroll2016Grid" class="custom-grid R-Kheader small printPage" data-bind="kendoGrid: {
+                     data: Payroll.PayrollGrid2016DataVM,
+                      columns: [
+                            { field:'PayrollDate()', title: 'Date', width:'90px'},
+                            { field:'DARateSix()', title: 'DA Rate'},
+                            { field:'GPAmountSix()', title: 'G_PAY'},
+                            { field:'BasicPaySix()', title: 'BASIC'},
+                            { field:'DAAmountSix()', title: 'DA'},
+                            { field:'GrossPaySix()', title: 'TOTAL'},
+                            { field:'DARateSeven()', title: 'DA Rate'},
+                            { field:'BasicPaySeven()', title: 'BASIC'},
+                            { field:'DAAmountSeven()', title: 'DA'},
+                            { field:'GrossPaySeven()', title: 'TOTAL'},
+                            { field:'GrossPayDifference()', title: 'Diff'}
+                     ],
+                    noRecords: {
+                    template: 'No Records Found.'
+                    },
+                     rowTemplate: 'PayrollTmpl',
+                     useKOTemplates: true ,
+                     scrollable: false,
+                     filterable: false,
+                     sortable: true
+                     }"></div>
+
+            <table class="col-12 bordered border-grey" border="1" style="">
+                <tr>
+                    <td class="text-right" style="width: 45.3%;">
+                        <label class="font-weight-bold">Total Amt:</label>
+                    </td>
+                    <td class="text-right" style="width: 9.3%;">
+                        <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPaySix6()), 0).toFixed(2)"></span>
+                    </td>
+                    <td class="text-right" style="width: 27.4%;">
+                        <label class="font-weight-bold">Total Amt:</label>
+                    </td>
+                    <td class="text-right" style="width: 9.1%;">
+                        <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPaySeven6()), 0).toFixed(2)"></span>
+                    </td>
+                    <td class="text-right">
+                        <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPayDifference6()), 0).toFixed(2)"></span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div data-bind="css: Payroll.CalculationYear2016() == true ? '' : 'di-none'" style="page-break-after: always;">
+            <div class="col-12 pl-0 pr-0 topSpace">
+                <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2">Calculations [For Year - 2016]</h6>
+            </div>
+            <div class="bdr-btm-green row" style="margin-bottom:8px;">
+                <div class="col-md-4 w-1">
+                    <label class="font-weight-bold">GRAND AMOUNT</label>
+                </div>
+                <div class="col-md-2 w-2" style="margin-top:-4px; vertical-align:top;">
+
+                    <span class="font-weight-normal" id="grandAmtPartA" data-bind="text: Math.round((Payroll.TGrossPayDifference6()), 0).toFixed(2)"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 row">
+                    <div class="col-md-4 w-1">
+                        <label class="font-weight-bold mb-1">80% CREDIT TO CPF:</label>
+                    </div>
+                    <div class="col-md-2 w-2">
+                        <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TCPFDeduction6()), 0).toFixed(2)"></span>
+                    </div>
+                </div>
+                <div class="col-md-12 row">
+                    <div class="col-md-4 w-1">
+                        <label class="font-weight-bold mb-1">20% TO CASH/Income Tax:</label>
+                    </div>
+                    <div class="col-md-2 w-2">
+                        <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TNetBeforeTaxes6()), 0).toFixed(2)"></span>
+                    </div>
+                </div>
+                <div class="col-md-12 row">
+                    <div class="w-1 col-md-4">
+                        <label class="font-weight-bold mb-1">Income Tax:</label>
+                    </div>
+                    <div class="w-2 col-md-2 ">
+                        <span class="font-weight-normal">___________</span>
+                    </div>
+                </div>
+                <div class="col-md-12 row">
+                    <div class="w-1 col-md-4">
+                        <label class="font-weight-bold mb-1">Balance:</label>
+                    </div>
+                    <div class="w-2 col-md-2">
+                        <span class="font-weight-normal">___________</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="font-weight-bold">Passed For Payment:</label>
+                    <span class="font-weight-normal" data-bind="text : Payroll.PassedForPaymentA"></span>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:40px;">
+                <div class="col-md-12">
+                    <label class="font-weight-bold">Ast. Accountant/Accountant</label>
+                    <label class="font-weight-bold" style="padding-left: 13%;">Sr. Accountant</label>
+                    <label class="font-weight-bold" style="padding-left: 13%;">A.O.</label>
+                    <label class="font-weight-bold" style="padding-left: 13%;">C.F.A.O.</label>
+                </div>
+            </div>
+        </div>
+        <div class="page-break"></div>
+
+        <div style="margin-left: 45%; margin-bottom: 2%;" class="font-weight-bold" data-bind="css : parseInt(Payroll.PayrollGrid2017ODataVM().length) > 0 ? '' : 'di-none'"><u>PART B</u></div>
+        <table width="100" class="col-12 bordered border-grey" border="1" style="">
+            <tr>
+                <td class=" text-center">
+                    <span style="font-style:14px;" class="font-weight-bold">NEW OKHLA INDUSTRIAL DEVELOPMENT AUTHORITY</span>
+                </td>
+            </tr>
+            <tr>
+                <td class=" text-center">
+                    <span style="font-style:14px;" class="font-weight-bold">ARREAR CALCULATION FOR 7th PAY REVISION (UPTO <span data-bind="text: moment(Payroll.PayrollSaveDataVM().EndDate()).format('DD-MMM-YYYY')"></span>)</span>
+                </td>
+            </tr>
+        </table>
+        <table width="100" class="col-12 bordered border-grey" border="1" style="">
+            <tr>
+                <td width="46.25%">
+                    <label class="font-weight-bold">Employee Code:</label>
+                    <span class="font-weight-normal" style="padding-left: 10%;" data-bind="text : Payroll.PayrollSaveDataVM().EmployeeId()"></span>
+                </td>
+                <td>
+                    <label class="font-weight-bold">Employee Name:</label>
+                    <span class="font-weight-normal" style="padding-left: 10%;" data-bind="text : Payroll.EmployeeName()"></span>
+                </td>
+            </tr>
+            <tr>
+                <td width="46.25%">
+                    <label class="font-weight-bold">Department:</label>
+                    <span class="font-weight-normal" style="padding-left: 14%;" data-bind="text : Payroll.EmployeeDepartment()"></span>
+                </td>
+                <td>
+                    <label class="font-weight-bold">Designation:</label>
+                    <span class="font-weight-normal" style="padding-left: 15%;" data-bind="text : Payroll.EmployeeDesignation()"></span>
+                </td>
+            </tr>
+            <tr>
+                <td width="46.25%">
+                    <label class="font-weight-bold">PAN No.:</label>
+                    <span class="font-weight-normal" style="padding-left: 19%;" data-bind="text : Payroll.EmployeePanNo()"></span>
+                </td>
+                <td>
+                    <label class="font-weight-bold">Advance Amount:</label>
+                    <span class="font-weight-normal" style="padding-left: 18.5%;" data-bind="text : Payroll.EmployeeAdvance()"></span>
+                </td>
+            </tr>
+        </table>
+        <table width="100" class="col-12 bordered border-grey" border="1" style="">
+            <tr>
+                <td class=" text-right">
+                    <span class="font-weight-normal" data-bind="text : Payroll.PayrollSaveDataVM().ReferenceNum()"></span>
+                </td>
+            </tr>
+        </table>
+
+        <div class="k-content" data-bind="css :parseInt(Payroll.PayrollGrid2017ODataVM().length) > 0 ? '' : 'di-none'">
+            <table width="100" class="col-12 bordered border-white blueColor" border="1" style="">
+
+                <tr>
+                    <td width="43%" class="text-white text-center">VIth PAY COMMISSION</td>
+                    <td width="50%" class="text-white text-center">VIIth PAY COMMISSION</td>
+                </tr>
+            </table>
+
+
+            <div id="Payroll2017OGrid" class="custom-grid R-Kheader small" data-bind="kendoGrid: {
+                     data: Payroll.PayrollGrid2017ODataVM,
+                      columns: [
+                            { field:'PayrollDate()', title: 'Date', width:'90px'},
+                            { field:'DARateSix()', title: 'DA Rate'},
+                            { field:'GPAmountSix()', title: 'G_PAY'},
+                            { field:'BasicPaySix()', title: 'BASIC'},
+                            { field:'DAAmountSix()', title: 'DA'},
+                            { field:'GrossPaySix()', title: 'TOTAL'},
+                            { field:'DARateSeven()', title: 'DA Rate'},
+                            { field:'BasicPaySeven()', title: 'BASIC'},
+                            { field:'DAAmountSeven()', title: 'DA'},
+                            { field:'GrossPaySeven()', title: 'TOTAL'},
+                            { field:'GrossPayDifference()', title: 'Diff'}
+                     ],
+                    noRecords: {
+                    template: 'No Records Found.'
+                    },
+                     rowTemplate: 'PayrollTmpl',
+                     useKOTemplates: true ,
+                     scrollable: false,
+                     filterable: false,
+                     sortable: true
+                     }"></div>
+            <table width="100" class="col-12 bordered border-grey" border="1" style="">
+
+                <tr style="font-size: 12px;">
+                    <td class="text-right" style="width: 45.3%;">
+                        <label class="font-weight-bold">Total Amt:</label>
+                    </td>
+                    <td class="text-right" style="width: 9.3%;">
+                        <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPaySix7()), 0).toFixed(2)"></span>
+                    </td>
+                    <td class="text-right" style="width: 27.4%;">
+                        <label class="font-weight-bold">Total Amt:</label>
+                    </td>
+                    <td class="text-right" style="width: 9.1%;">
+                        <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPaySeven7()), 0).toFixed(2)"></span>
+                    </td>
+                    <td class="text-right">
+                        <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPayDifference7()), 0).toFixed(2)"></span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p>&nbsp;</p>
+        <table width="100" class="col-12 bordered border-grey" border="1" style="">
+            <tr>
+                <td class=" text-center">
+                    <span class="font-weight-bold">NEW OKHLA INDUSTRIAL DEVELOPMENT AUTHORITY</span>
+                </td>
+            </tr>
+        </table>
+        <table width="100" class="col-12 bordered border-grey header" border="1" style="">
+            <tr>
+                <td width="46.25%">
+                    <label class="font-weight-bold">Employee Code:</label>
+                    <span class="font-weight-normal" style="padding-left: 10%;" data-bind="text : Payroll.PayrollSaveDataVM().EmployeeId()"></span>
+                </td>
+                <td>
+                    <label class="font-weight-bold">Employee Name:</label>
+                    <span class="font-weight-normal" style="padding-left: 10%;" data-bind="text : Payroll.EmployeeName()"></span>
+                </td>
+            </tr>
+            <tr>
+                <td width="46.25%">
+                    <label class="font-weight-bold">Department:</label>
+                    <span class="font-weight-normal" style="padding-left: 14%;" data-bind="text : Payroll.EmployeeDepartment()"></span>
+                </td>
+                <td>
+                    <label class="font-weight-bold">Designation:</label>
+                    <span class="font-weight-normal" style="padding-left: 15%;" data-bind="text : Payroll.EmployeeDesignation()"></span>
+                </td>
+            </tr>
+            <tr>
+                <td width="46.25%">
+                    <label class="font-weight-bold">PAN No.:</label>
+                    <span class="font-weight-normal" style="padding-left: 19%;" data-bind="text : Payroll.EmployeePanNo()"></span>
+                </td>
+                <td>
+                    <label class="font-weight-bold">Advance Amount:</label>
+                    <span class="font-weight-normal" style="padding-left: 18.5%;" data-bind="text : Payroll.EmployeeAdvance()"></span>
+                </td>
+            </tr>
+        </table>
+        <table width="100" class="col-12 bordered border-grey" border="1" style="">
+            <tr>
+                <td class=" text-right">
+                    <span class="font-weight-normal" data-bind="text : Payroll.PayrollSaveDataVM().ReferenceNum()"></span>
+                </td>
+            </tr>
+        </table>
+        <div data-bind="css: Payroll.CalculationYear2017() == true ? '' : 'di-none'">
+            <div class="col-12 pl-0 pr-0 topSpace">
+                <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2">Calculations [For Year - 2017 Onwards]</h6>
+            </div>
+            <div class="bdr-btm-green col-md-9 row mb-2">
+                <div class="w-1 text-left">
+                    <label class="font-weight-bold">GRAND AMOUNT</label>
+                </div>
+                <div class="w-2 text-left">
+                    <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPayDifference7()), 0).toFixed(2)"></span>
+                </div>
+            </div>
+            <div class="col-12 px-0">
+                <div class="row">
+                    <div class="col-md-4 w-1">
+                        <label class="font-weight-bold mb-1">12% CREDIT TO CPF:</label>
+                    </div>
+                    <div class="col-md-2 w-2">
+                        <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TCPFDeduction7()), 0).toFixed(2)"></span>
+                    </div>
+                </div>
+
+                @*<div class="col-md-12 row">
+                        <div class="col-md-4 w-1">
+                            <label class="font-weight-bold">12% CREDIT TO CPF:</label>
+                        </div>
+                        <div class="col-md-2 text-right w-2">
+                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TCPFDeduction7()), 0).toFixed(2)"></span>
+                        </div>
+                    </div>*@
+                <div class="row">
+                    <div class="col-md-4 w-1">
+                        <label class="font-weight-bold mb-1">88% TO CASH/Income Tax:</label>
+                    </div>
+                    <div class="col-md-2 w-2 text-left">
+                        <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TNetBeforeTaxes7()), 0).toFixed(2)"></span>
+                    </div>
+                </div>
+
+                @*<div class="col-md-12 row">
+                        <div class="col-md-4 w-1">
+                            <label class="font-weight-bold">88% TO CASH/Income Tax:</label>
+                        </div>
+                        <div class="col-md-2 text-right w-2">
+                            <span class="font-weight-normal" data-bind="text: Math.round((Payroll.TNetBeforeTaxes7()), 0).toFixed(2)"></span>
+                        </div>
+                    </div>*@
+            </div>
+
+        </div>
+        <p>&nbsp;</p>
+        <table style="width:100%" class="arrearTable">
+            <caption>ARREAR DETAILS</caption>
+            <tr class="arrearTr">
+                <th class="arrearTh"></th>
+                <th class="arrearTh text-center">TOTAL</th>
+                <th class="arrearTh text-center">CPF</th>
+                <th class="arrearTh text-center">PAYABLE</th>
+                <th class="arrearTh text-center">ADVANCE</th>
+                <th class="arrearTh text-center">INCOME TAX</th>
+                <th class="arrearTh text-center">NET PAYABLE</th>
+            </tr>
+            <tr class="arrearTr">
+                <td class="arrearTd">PART A</td>
+                <td class="arrearTd text-right"><span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPayDifference6()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right"><span class="font-weight-normal" data-bind="text: Math.round((Payroll.TCPFDeduction6()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right"><span class="font-weight-normal" data-bind="text: Math.round((Payroll.TNetBeforeTaxes6()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right">0.00</td>
+                <td class="arrearTd text-right">_______________________</td>
+                <td class="arrearTd text-right"><span class="font-weight-normal" data-bind="text: Math.round((Payroll.TNetBeforeTaxes6()), 0).toFixed(2)"></span></td>
+            </tr>
+            <tr class="arrearTr">
+                <td class="arrearTd">PART B</td>
+                <td class="arrearTd text-right"><span class="font-weight-normal" data-bind="text: Math.round((Payroll.TGrossPayDifference7()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right"><span class="font-weight-normal" data-bind="text: Math.round((Payroll.TCPFDeduction7()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right"><span class="font-weight-normal" data-bind="text: Math.round((Payroll.TNetBeforeTaxes7()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right"><span class="font-weight-normal" data-bind="text: Math.round((Payroll.EmployeeAdvance()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right">_______________________</td>
+                <td class="arrearTd text-right">_______________________</td>
+            </tr>
+            <tr class="arrearTr">
+                <td class="arrearTd font-weight-bold">SUM TOTAL</td>
+                <td class="arrearTd text-right"><span class="font-weight-bold" data-bind="text: Math.round((Payroll.TGrossPayDifference()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right"><span class="font-weight-bold" data-bind="text: Math.round((Payroll.TCPFDeduction()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right"><span class="font-weight-bold" data-bind="text: Math.round((Payroll.TNetBeforeTaxes()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right"><span class="font-weight-bold" data-bind="text: Math.round((Payroll.EmployeeAdvance()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right"><span class="font-weight-bold" data-bind="text: Math.round((Payroll.EmpIncomeTaxVM().EmpIncomeTax()), 0).toFixed(2)"></span></td>
+                <td class="arrearTd text-right"><span class="font-weight-bold" data-bind="text: Math.round((parseFloat(Math.round((Payroll.TNetBeforeTaxes()), 0).toFixed(2)) - (parseFloat(Math.round((Payroll.EmpIncomeTaxVM().EmpIncomeTax()), 0).toFixed(2)) + parseFloat(Math.round((Payroll.EmployeeAdvance()), 0).toFixed(2)))), 0).toFixed(2)"></span></td>
+            </tr>
+        </table>
+        <p>&nbsp;</p>
+        <div class="row" style="padding-top: 2%;">
+            <div class="col-md-12">
+                <label class="font-weight-bold">Passed For Payment:</label>
+                <span class="font-weight-normal" data-bind="text : Payroll.PassedForPaymentB"></span>
+            </div>
+        </div>
+        <p>&nbsp;</p>
+        <p>&nbsp;</p>
+        <p>&nbsp;</p>
+        <div class="row">
+            <div class="col-md-12">
+                <label class="font-weight-bold">Ast. Accountant/Accountant</label>
+                <label class="font-weight-bold" style="padding-left: 10%;">Sr. Accountant</label>
+                <label class="font-weight-bold" style="padding-left: 10%;">A.O.</label>
+                <label class="font-weight-bold" style="padding-left: 10%;">C.F.A.O.</label>
+            </div>
+        </div>
+    </div>
+</body>

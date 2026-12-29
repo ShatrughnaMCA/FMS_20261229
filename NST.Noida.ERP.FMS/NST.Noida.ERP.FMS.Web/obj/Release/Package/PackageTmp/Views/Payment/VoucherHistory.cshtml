@@ -1,0 +1,214 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Voucher History";
+}
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    @@media (min-width: 992px) {
+        .modal-lg {
+            max-width: 1200px !important;
+        }
+    }
+
+    .numbers {
+        text-align: right;
+    }
+
+    .modal, .modal-content {
+        top: 110px !important;
+    }
+
+    .modal-header, .modal-footer {
+        padding: 5px 15px 5px 10px !important;
+    }
+</style>
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .k-dropdown, .k-dropdown-wrap{
+        border-radius:0;
+    }
+    .k-datepicker, .k-picker-wrap{
+        border-radius:0;
+    }
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .17rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 8px;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<form class="content-area page-spcaing" id="BindingVoucherContainer">
+    <div class="col-12 page-title d-block bdr-btm-green pb-1 pl-0 pr-0">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Voucher History</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0" style="width:35%;">
+                            <label class="blue-bg border-blue input-group-text rounded-0 full-width">Financial Year</label>
+                        </div>
+                        <div class="validate[required]" data-bind="value: _payment.PaymentMasterVM().FinancialYearCode()" style="width:65%;">
+                            <input id="FinancialYearDropDownList" class="form-control full-width rounded-0 setWidth " type="text"
+                                   data-bind="kendoDropDownList: { data: FinancialYearList, dataTextField: 'FYYearCode', dataValueField: 'FYYearCode', value: _payment.PaymentMasterVM().FinancialYearCode, filter:'contains', optionLabel : '--select--', index: 2}" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 pl-0 pr-0">
+        <div class="row">
+            <div class="col-md-3 pl-0" style="">
+                <label>Voucher Type</label>
+                <div class="validate[required]" data-bind="value: _payment.PaymentMasterVM().VoucherTypeId">
+                    <input id="VoucherTypeId" class="form-control full-width rounded-0 setWidth " type="text"
+                           data-bind="kendoDropDownList: { data: VoucherTypeDropDownList, dataTextField: 'VoucherType', dataValueField: 'VoucherTypeId', value: _payment.PaymentMasterVM().VoucherTypeId, filter:'contains', optionLabel : '--select--'}" />
+                </div>
+            </div>
+
+            <div class="col-md-4 pl-0">
+                <label>Vendor Name</label>
+                <div class="validate[required]" data-bind="value: PaymentMasterVM().VendorCode">
+                    <input id="PartyDropDownList" class="form-control full-width" data-bind="value: _payment.PaymentMasterVM().PartyId" />
+                </div>
+            </div>
+            <div class="col-md-3 pl-0">
+                <label>Division</label>
+                <div class="" data-bind="value: _payment.DivisionId">
+                    <input id="DivisionDropDownList" class="form-control full-width" data-bind="value: _payment.PaymentMasterVM().DivisionId" />
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 pl-0 pr-0 mb-3 mt-3 k-content">
+                <div id="VoucherHistoryContent"></div>
+            </div>
+        </div>
+
+        <div id="PaidDetailPopupWindowModal" class="modal fade" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content rounded-0">
+                    <div class="modal-header">
+                        <h4 class="modal-title">Payment Details</h4>
+                        <span type="button" class="close" data-dismiss="modal">&times;</span>
+                    </div>
+                    <div class="modal-body p-1">
+                        <div class="row m-0">
+                            <div id="PaymentDetails" class="col-12 k-content custom-grid p-0"
+                                 data-bind="kendoGrid: {
+                                            data: PaidExpenseVoucherList,
+                                            columns: [
+                                                { field:'VoucherNumber()', title: 'Pay Voucher No', width: '15%'},
+                                                { field:'VoucherDate()', title: 'Pay Voucher Date', width: '13%'},
+                                                { field:'AmountPaid()', title: 'Amount'},
+                                                { field:'ModeOfPaymentName()', title: 'Pay Mode'},
+                                                { field:'PaymentBankName()', title: 'Bank Name'},
+                                                { field:'PaymentBranchName()', title: 'Branch Address'},
+                                                { field:'ChequeNumber' ,title: 'Cheque No'},
+                                                { field:'UniqueTransactionNumber' ,title: 'LockId/UTR'}
+                                            ],
+                                            noRecords: { template: 'No Records Found.' },
+                                            rowTemplate: 'PaymentVoucherDetailsTmpl',
+                                            useKOTemplates: true
+                                            }"></div>
+
+                            <script id="PaymentVoucherDetailsTmpl" type="text/html">
+                                <tr class="header">
+                                    <td>
+                                        <span data-bind="text: VoucherNumber"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: VoucherDate()!=null ? moment(VoucherDate()).format('DD-MMM-YYYY'):VoucherDate()"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: AmountPaid"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: ModeOfPaymentName"></span>
+                                    </td>
+
+                                    <td id="td-bank-name" data-bind="css: $root.ModeOfPaymentName() != 'Cashd' ? '' : 'di-none'">
+                                        <span data-bind="text: PaymentBankName"></span>
+                                    </td>
+                                    <td id="td-branch-name" data-bind="css: $root.ModeOfPaymentName() != 'Cashd' ? '' : 'di-none'">
+                                        <span data-bind="text: PaymentBranchName"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind=""><span data-bind="text: ChequeNumber"></span></span>
+                                    </td>
+                                    <td id="td-trasaction-no" data-bind="">
+                                        <span data-bind="if: ModeOfPaymentName()=='RTGS'"><span data-bind="text: RTGSLockId "></span>/<span data-bind="text: UniqueTransactionNumber"></span></span>
+                                        <span data-bind="if: ModeOfPaymentName()!='RTGS'"><span data-bind="text: UniqueTransactionNumber"></span></span>
+                                    </td>
+                                </tr>
+                            </script>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="button" value="Close" data-bind="click:$root.ClosePaidDetailWindow" class="btn btn-custom btn-sm btn-cancel text-uppercase mt-2" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</form>
+
+
+
+<!-- inner content wrapper ends here  -->
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/VoucherHistoryKOVM.js"></script>
+
+<script type="text/javascript">
+    var cd = new Date();
+    var nd = new Date(cd.setDate(cd.getDate() - 30));
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(nd),
+        max: new Date()
+    };
+
+    var _payment = new VendorPaymentVoucher(null);
+    //vendorPaymentVoucher.GetVendorPaymentVoucher(); BindingVoucherContainer
+    ko.applyBindings(_payment, document.getElementById("BindingVoucherContainer"));
+    _payment.InitializeBasicData();
+    $(document).ready(function () {
+        //var paymentVoucher = new PaymentVoucher(null);
+        //ko.applyBindings(paymentVoucher);
+        //_payment.InitializeBasicData();
+    });
+    
+</script>

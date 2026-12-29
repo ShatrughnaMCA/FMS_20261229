@@ -1,0 +1,166 @@
+﻿
+@{
+    ViewBag.Title = "OBPAS";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    #btn-clear-receipt, #btn-post-receipt {
+        min-width: 150px;
+    }
+</style>
+
+<form id="api-content-form" class="content-area page-spcaing">
+    <div class="col-md-12 bdr-btm-green p-0">
+        <div class="row m-0">
+            <div class="col-md-12 pl-0 d-block" style="">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2">Online Building Plan Approval System [OBPAS]</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label>Challan No</label>
+                <input type="text" class="form-control" id="txt-challan-Id" maxlength="10" value="800384400" />
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;">challan Button</label>
+                <input type="button" class="btn btn-submit btn-success btn-sm text-uppercase" id="btn-challan" value="Get Challan Receipt" />
+            </div>
+            <div class="col-md-3">
+
+            </div>
+            <div class="col-md-3">
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <input type="hidden" id="lbl-token" class="form-control" style="word-wrap:normal;min-height:30px;" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 pt-2">
+        <div class="row">
+            <div class="col-md-6">
+                <label>Allotte Name</label>
+                <input type="text" id="txt-challan-no" class="form-control" data-bind="value: _vvm.OBPASVM().OwnerName" />
+            </div>
+            <div class="col-md-3">
+                <label>Challan No</label>
+                <input type="text" id="txt-consumer-no" class="form-control" data-bind="value: _vvm.OBPASVM().ChallanNo" />
+            </div>
+            <div class="col-md-3">
+                <label>Challan Amount</label>
+                <input type="number" id="num-paid-amount" class="form-control" data-bind="value: _vvm.OBPASVM().Transaction_amount" />
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-md-3">
+                <label>Form No</label>
+                <input type="text" id="txt-consumer-no" class="form-control" data-bind="value: _vvm.OBPASVM().FormNumber" />
+            </div>
+            <div class="col-md-3">
+                <label>Payment Date</label>
+                <input type="text" id="dt-clearance-date" class="form-control" data-bind="value: _vvm.OBPASVM().Payment_date" />
+            </div>
+            <div class="col-md-3">
+                <label>Status</label>
+                <input type="text" id="txt-status" class="form-control" data-bind="value: _vvm.OBPASVM().Status" />
+            </div>
+            <div class="col-md-3">
+                <label>Payment Mode</label>
+                <input type="text" id="txt-bank-code" class="form-control" data-bind="value: _vvm.OBPASVM().PaymentMode" />
+            </div>
+            <div class="col-md-6">
+                <label>Receipt Id</label>
+                <input type="text" id="txt-receipt-id" class="form-control" data-bind="value: _vvm.OBPASVM().Reciept_no" />
+            </div>
+            <div class="col-md-6">
+                <label>Transaction Id</label>
+                <input type="text" id="txt-registration-id" class="form-control" data-bind="value: _vvm.OBPASVM().Transaction_id" />
+            </div>
+            <div class="col-md-12">
+                <label>Message</label>
+                <input type="text" id="message" class="form-control" data-bind="value: _vvm.OBPASVM().Message" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 text-center pt-4 pb-3">
+                <input type="button" class="btn btn-default btn-success btn-sm text-uppercase" id="btn-clear-receipt" value="Clear" data-bind="click: _vvm.ClearOBPASReceiptData" />
+                <input type="button" class="btn btn-submit btn-success btn-sm text-uppercase" id="btn-post-receipt" value="Post OBPAS" data-bind="click: _vvm.PostOBPASReceiptData" />
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script src="~/Scripts/Custom/Receipt/ApiChallanKOVM.js"></script>
+
+<script>
+    //url: 'https://buildingcell.noidaauthorityonline.com/apiforpaymentreciept.php',
+
+    var _vvm = new ApiReceiptChallanVVM();
+    ko.applyBindings(_vvm, document.getElementById('api-content-form'));
+
+
+
+    $('#btn-challan').click(function () {
+        var _challanId = $('#txt-challan-Id').val();
+        if (_challanId != undefined && _challanId != "" && _challanId != null) {
+            _vvm.InitializeOBPAS(_challanId);
+        }
+        else {
+            alertify.error("Network error, Please try again later.");
+        }
+    });
+
+
+    $('#btn-post-receipt').click(function () {
+        var rdata = {
+            "Erp_Receipt_Id": $('#txt-receipt-id').val(),
+            "Rid": $('#txt-registration-id').val(),
+            "Consumer_No": $('#txt-consumer-no').val(),
+            "Paid_Amt": $('#num-paid-amount').val(),
+            "Challan_NO": $('#txt-challan-no').val(),
+            "Clearance_Date": $('#dt-clearance-date').val(),
+            "Status": $('#txt-status').val(),
+            "Bank_Code": $('#txt-bank-code').val()
+        }
+        var lblToken = $('#lbl-token').val();
+        //alert(lblToken);
+        $.ajax({
+            dataType: 'json',
+            type: 'POST',
+            //contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+            contentType: 'application/json; charset=utf-8',
+            //headers: { 'Authorization': "bearer " + lblToken },
+            data: JSON.stringify(rdata),
+            url: 'https://buildingcell.noidaauthorityonline.com/apiforpaymentreciept.php',
+            success: function (result) {
+                alertify.alert("Jal Api Response",result);
+                //$('#lbl-token').html(result.access_token);
+            },
+            error: function (ajaxRequest, strError) {
+                var respText = ajaxRequest.responseText;
+                alertify.alert("Jal Api Response",ajaxRequest.responseText);
+                //alertify.error("Network error, Please try again later.");
+            }
+        });
+
+    });
+
+
+</script>
+
+
+

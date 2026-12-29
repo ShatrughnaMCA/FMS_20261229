@@ -1,0 +1,102 @@
+﻿@using Kendo.Mvc.UI
+@using Kendo.Mvc.Extensions
+
+@{
+    ViewBag.Title = "Annual Budget";
+}
+
+<style>
+    .k-dropdown, .k-dropdown-wrap {
+        border-radius: 0;
+    }
+    input{
+        font-weight:bolder !important;
+    }
+    .table.td-75, .th-75{
+        width:75% !important;
+        flex: 75% !important;
+    }
+    .table.td-25, .th-25 {
+        width: 25% !important;
+        flex: 25% !important;
+    }
+</style>
+
+<form id="ContentAreaBudget" class="content-area page-spcaing">
+    <div class="col-12 page-title d-block bdr-btm-green pb-1 p-0">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:74%;flex:74% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Annual Budget</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:26%;flex:26%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0" style="">
+                            <label class="blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0" data-bind="value: _vvm.FinancialYearCode" />
+                        @*<div class="" data-bind="" style="">
+                            <input id="FinancialYearDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.FinancialYearCode" />
+                        </div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-12 table-responsive">
+                <table class="table table-bordered table-condensed table-sm">
+                    <thead style="background-color:#006cac; color:white; font-size:14px; font-weight:600;">
+                        <tr>
+                            <th class="th-75"> <label class="text-white m-0">Budget Source</label></th>
+                            <th class="th-25 text-right"> <label class="text-white m-0">Budget Amount</label></th>
+                        </tr>
+                    </thead>
+                    <tbody data-bind="foreach: BudgetDetailList">
+                        <tr>
+                            <td class="td-75">
+                                <input type="text" data-bind="value:Description" class="form-control rounded-0 mb-1" readonly>
+                            </td>
+                           
+                            <td class="td-25">
+                                <input type="number" disabled data-bind="value:OpeningBalance().toFixed(2)" readonly class="form-control rounded-0 mb-1 text-right">
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot data-bind="">
+                        <tr>
+                            <td class="td-75">
+                                <input type="text" disabled data-bind="value: 'Surplus/Deficit (Rs.)'" class="form-control rounded-0 mb-1 text-right" readonly>
+                            </td>
+                           
+                            <td class="td-25">
+                                <input type="number" disabled data-bind="value:$root.TatalAvailableBudget().toFixed(2)" readonly class="form-control rounded-0 mb-1 text-right">
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+
+<!-- inner content wrapper ends here  -->
+<script src="~/Scripts/Custom/Budget/AnnualKOVM.js"></script>
+<script type="text/javascript">
+
+    var _vvm = new AnnualBudgetVVM();
+    ko.applyBindings(_vvm, document.getElementById('ContentAreaBudget'));
+    _vvm.InitializeAnnualPage();
+    $("#ContentAreaBudget").validationEngine('attach');
+
+    $(document).ready(function () {
+       
+       
+    });
+
+   
+</script>

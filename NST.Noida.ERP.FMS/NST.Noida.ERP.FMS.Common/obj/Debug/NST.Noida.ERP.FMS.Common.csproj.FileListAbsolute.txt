@@ -1,0 +1,113 @@
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Common.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Common.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Common.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\EPPlus.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\log4net.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.Desktop.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Newtonsoft.Json.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.ViewModel.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Extensions.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Formatting.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Primitives.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Web.Mvc.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Model.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Web.Infrastructure.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.ViewModel.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\EPPlus.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\log4net.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.Desktop.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Newtonsoft.Json.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Newtonsoft.Json.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Extensions.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Formatting.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Primitives.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Web.Mvc.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Model.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Model.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Web.Infrastructure.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.App.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csprojAssemblyReference.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.ValidationMessages.resources
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.GenerateResource.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.CoreCompileInputs.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.CopyComplete
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Common.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Common.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Common.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\EPPlus.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\log4net.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.Desktop.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Newtonsoft.Json.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.ViewModel.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Extensions.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Formatting.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Primitives.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Web.Mvc.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Model.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.ViewModel.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\EPPlus.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\log4net.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.Desktop.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Newtonsoft.Json.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Newtonsoft.Json.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Extensions.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Formatting.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Primitives.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Web.Mvc.xml
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Model.pdb
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Model.dll.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.App.config
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csprojAssemblyReference.cache
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.ValidationMessages.resources
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.GenerateResource.cache
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.CoreCompileInputs.cache
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.CopyComplete
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.dll
+F:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Common.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Common.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Common.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\EPPlus.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\log4net.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.Desktop.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Newtonsoft.Json.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.ViewModel.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Extensions.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Formatting.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Primitives.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Web.Mvc.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Model.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.ViewModel.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\EPPlus.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\log4net.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Microsoft.Threading.Tasks.Extensions.Desktop.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Newtonsoft.Json.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\Newtonsoft.Json.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Extensions.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Formatting.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Net.Http.Primitives.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\System.Web.Mvc.xml
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Model.pdb
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\bin\Debug\NST.Noida.ERP.FMS.Model.dll.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.App.config
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csprojAssemblyReference.cache
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.ValidationMessages.resources
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.GenerateResource.cache
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.CoreCompileInputs.cache
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.csproj.CopyComplete
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.dll
+D:\NDAPROJECTS\FMS\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Common\obj\Debug\NST.Noida.ERP.FMS.Common.pdb

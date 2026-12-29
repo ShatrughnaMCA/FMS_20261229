@@ -1,0 +1,192 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Budget Proposal";
+}
+
+<style>
+    #BudgetGridData{
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        max-height: 300px;
+    }
+    .k-pager-nav.k-state-disabled{
+        display:none !important;
+    }
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+    .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+    .k-numeric-wrap {
+        border-radius: 0 !important;
+    }
+
+</style>
+
+<!-- inner content wrapper starts here  -->
+<form class="content-area page-spcaing" id="budget-container">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row ml-0 mr-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Budget Proposal</h1>
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="value: _vvm.BudgetVM().FinancialYear">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.BudgetVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 pl-0 pr-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Division</label>
+                <input id="DivisionDropDownList" class="form-control full-width" data-bind="value: _vvm.BudgetVM().DivisionId" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Budget Type</label>
+                <input id="BudgetTypeDropDownList" class="form-control full-width" data-bind="value: _vvm.BudgetVM().BudgetTypeId" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Work Code</label>
+                <input id="WorkCodeDropDownList" class="form-control full-width" data-bind="value: _vvm.BudgetVM().WorkCodeId" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Account Code</label>
+                <input id="AccountLedgerDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.BudgetVM().AccountLedgerId" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Second Last Year Proposed</label>
+                <input id="SecondLastYearProposed" class="full-width text-right pr-2" data-bind="kendoNumericTextBox:{value: _vvm.BudgetVM().SecondLastYearProposed}" />
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="required">Second Last Year Revised</label>
+                <input id="SecondLastYearRevised" class="form-control full-width text-right pr-2" data-bind="kendoNumericTextBox:{value: _vvm.BudgetVM().SecondLastYearRevised}" />
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="required">Second Last Year Expense</label>
+                <input id="SecondLastYearExpense" class="form-control full-width text-right pr-2" data-bind="kendoNumericTextBox:{value: _vvm.BudgetVM().SecondLastYearExpense}" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Last Year Proposed</label>
+                <input id="LastYearProposed" class="form-control full-width text-right pr-2 rounded-0" data-bind="kendoNumericTextBox:{value: _vvm.BudgetVM().LastYearProposed}" />
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="required">Last Year Revised</label>
+                <input id="LastYearRevised" class="form-control full-width text-right pr-2" data-bind="kendoNumericTextBox:{value: _vvm.BudgetVM().LastYearRevised }" />
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="required">Last Year Expense</label>
+                <input id="LastYearExpense" class="form-control full-width text-right pr-2" data-bind="kendoNumericTextBox:{value: _vvm.BudgetVM().LastYearExpense }" />
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="required">Current Year Proposed</label>
+                <input id="CurrentYearProposed" class="form-control full-width text-right pr-2" data-bind="kendoNumericTextBox:{value: _vvm.BudgetVM().CurrentYearProposed}" />
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="required">Current Year Revised</label>
+                <input id="CurrentYearRevised" class="form-control full-width text-right pr-2" data-bind="kendoNumericTextBox:{value: _vvm.BudgetVM().CurrentYearRevised}" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Current Year Expense</label>
+                <input id="CurrentYearExpense" class="form-control full-width text-right pr-2" data-bind="kendoNumericTextBox:{value: _vvm.BudgetVM().CurrentYearExpense}" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Next Year Proposed</label>
+                <input id="NextYearProposed" class="form-control full-width text-right pr-2" data-bind="kendoNumericTextBox:{value: _vvm.BudgetVM().NextYearProposed}" />
+            </div>
+            
+        </div>
+        <div class="row">
+            <div class="col-md-9">
+                <label class="required">Description</label>
+                <input class="form-control full-width rounded-0" data-bind="value: _vvm.BudgetVM().Description" />
+            </div>
+            <div class="col-3 text-right">
+                <label class="full-width" style="visibility:hidden;">Button</label>
+                <input type="button" value="Clear" class="btn btn-custom btn-cancel" data-bind="click: _vvm.ClearInputFields" />
+                <input type="button" value="Submit" class="btn btn-custom btn-success" data-bind="click: _vvm.SaveBudgetMaster" />
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 mb-3 mt-3">
+        <div class="row">
+            @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BudgetMasterVM>()
+                                .Name("BudgetGridData")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(e => e.Division).Title("Division");
+                                    columns.Bound(e => e.BudgetType).Title("Budget Type");
+                                    columns.Bound(e => e.WorkCode).Title("Work Code");
+                                    columns.Bound(e => e.WorkCodeDescription).Title("Description");
+                                    columns.Bound(e => e.AccountCode).Title("Account Code").Width(150);
+                                    columns.Bound(e => e.SecondLastYearProposed).Title("II-Last Year Proposal").Width(120).Format("{0:n}");
+                                    columns.Bound(e => e.LastYearProposed).Title("Last Year Proposal").Width(120).Format("{0:n}");
+                                    columns.Bound(e => e.CurrentYearProposed).Title("Current Year Proposal").Width(120).Format("{0:n}");
+                                    columns.Bound(e => e.NextYearProposed).Title("Next Year Proposal").Width(120).Format("{0:n}");
+                                })
+                                .Scrollable().Sortable().Filterable()
+                                .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 100, 200, 500, 1000 }).ButtonCount(5).Input(true))
+                                .DataSource(source =>
+                                {
+                                    source.Custom()
+                                    .ServerFiltering(true)
+                                    .ServerPaging(true)
+                                    .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                    .Transport(transport => { transport.Read(read => read.Action("GetBudgetMasterDataAsDataSource", "Budget").Data("FilterParameter")); })
+                                    .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                    .Sort(s => s.Add(o => o.Id).Descending())
+                                    .PageSize(10);
+                                })
+                                .Events(e => e.DataBound("BudgetGridDataBoundEvent"))
+            )
+        </div>
+    </div>
+</form>
+
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Budget/ProposalKOVM.js"></script>
+<script type="text/javascript">
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2000, 1, 1)//,
+        //max: new Date(2015, 11, 31)
+    };
+    //var expense = new ExpenseVoucher();
+    var _vvm = new BudgetMasterVVM();
+    ko.applyBindings(_vvm, document.getElementById('budget-container'));
+    $("#budget-container").validationEngine('attach');
+
+    $(document).ready(function () {
+        //_vvm.InitializeBasicData();
+        _vvm.InitializeProposalPage();
+
+    });
+
+    function FilterParameter() {
+        return {
+            FinancialYear: _vvm.BudgetVM().FinancialYear(),
+            DivisionId: _vvm.BudgetVM().DivisionId(),
+            BudgetTypeId: _vvm.BudgetVM().BudgetTypeId()
+        }
+    }
+
+    function BudgetGridDataBoundEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }   
+    }
+
+</script>

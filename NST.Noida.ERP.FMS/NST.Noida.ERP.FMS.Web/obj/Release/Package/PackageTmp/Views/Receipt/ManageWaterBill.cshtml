@@ -1,0 +1,162 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+
+@{
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    ViewBag.Title = "Manage Receipt";
+}
+
+<style>
+    .shift_left {
+        margin-left: -11%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .moveRight {
+        margin-left: 3.5%;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+
+    #div-receipt-search-grid {
+        display: none;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<form id="ReceiptForm" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-inline-block" style="max-width:70%;flex:70% !important;">
+                <div class="float-left" style="width:50%;flex:50% !important">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Manage Water Bill</h1>
+                </div>
+                <div class="text-right float-right" style="width:50%;flex:50% !important">
+                    <a href="/Receipt/JalPayEntry" class="btn btn-success btn-sm btn-submit text-uppercase">Add Jal Challan</a>
+                </div>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        <input id="FinancialYearDropDown" class="form-control rounded-0 setWidth" data-bind="value:  viewModel.AccountChartData().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 pb-3 bdr-btm-green">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="">Division</label>
+                <input id="DivisionId" class="form-control full-width rounded-0 setWidth" data-bind="value: viewModel.AccountChartData().DivisionId" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="">Bank Name</label>
+                <input id="BankId" class="form-control full-width rounded-0 setWidth" data-bind="value: viewModel.AccountChartData().BankId" />
+            </div>
+            <div class="col-md-3">
+                <label class="">Bank Branch Code</label>
+                <input id="BranchId" class="form-control full-width rounded-0 setWidth" data-bind="viewModel.AccountChartData().BankCode" />
+            </div>
+           
+            <div class="col-md-3">
+                <label>Challan No.</label>
+                <input id="ChallanNo" type="text" class="form-control rounded-0 mb-1" data-bind="value: viewModel.AccountChartData().ChallanNo">
+            </div>
+            <div class="col-md-3">
+                <label>Bill Start Date</label>
+                <div class="k-content">
+                    <input id="BillStartDate" data-role="datepicker"
+                           class="form-control full-width rounded-0 voucherDate" data-bind="kendoDatePicker:{ value: viewModel.AccountChartData().BillStartDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Bill End Date</label>
+                <div class="k-content">
+                    <input id="BillEndDate" data-role="datepicker"
+                           class="form-control full-width rounded-0 voucherDate" data-bind="kendoDatePicker:{ value: viewModel.AccountChartData().BillEndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Deposit Date</label>
+                <div class="k-content DepositeDate" data-provide="datepicker">
+                    <input id="DepositeDate"
+                           class="form-control full-width rounded-0" data-bind="kendoDatePicker:{ value: viewModel.AccountChartData().DepositeDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;"> Search Button</label>
+                <input type="button" value="Cancel" class="btn btn-secondary btn-sm btn-cancel" data-bind="click: viewModel.CancelData" style="width:49%; float:left;" />
+                <input type="button" value="Search" class="btn btn-success btn-sm btn-submit" data-bind="click: viewModel.SearchReceiptIncomeKendoGrid" style="width:49%; float:right;" />
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-12 p-0">
+                <div id="ReceiptIncomeKendoGrid"></div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<!-- inner content wrapper ends here  -->
+<script src="~/Scripts/Custom/Receipt/ManageWaterBillKOVM.js"></script>
+
+<script type="text/javascript">
+
+    var viewModel = new receiptVM();
+    ko.applyBindings(viewModel, document.getElementById('ReceiptForm'));
+    viewModel.InitializeBasicData();
+
+</script>
+

@@ -1,0 +1,157 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Receipt Head Master";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ISessionProvider _session = new SessionProvider();
+    var _userInfo = _session.SessionCurrentUserDetail;
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .td-inactive {
+        background: #000000;
+        color: #fff;
+        border-bottom: 1px solid #fff;
+    }
+
+    .td-active {
+        background: #1b0b87;
+        color: #fff;
+        border-bottom: 1px solid #fff;
+    }
+
+    .k-grid td.td-active, td.td-inactive {
+        border-width: 0 0 1px 1px;
+    }
+</style>
+
+<div id="receipt-content-area" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+       
+
+        <div class="row">
+            <div class="col-md-8">
+                <h2 class="blue sub-title di-blck d-inline-block text-uppercase pt-2 pb-2 mb-0">Manage Receipt Type/Head</h2>
+                <div class="text-right d-inline-block float-right pt-2">
+                    <a class="btn btn-success btn-sm btn-submit text-uppercase pull-right" href="/Setup/ReceiptHead" target="_blank">Add Receipt Head</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="input-group pl-0 pr-0 pt-2 pb-2 full-width" style="">
+                    <div class="input-group-prepend" style="width:30%">
+                        <span class="input-group-text" style="border-radius:0;color:#fff;font-weight:600;background:#006cac;">Receipt Type</span>
+                    </div>
+                    <div style="width:70%;">
+                        <input id="ReceiptTypeDropDownList" class="full-width" data-bind="value: _vvm.ReceiptVM().ReceiptRefId" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-12 p-0 k-content">
+                <div id="ReceiptKendoGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                         data: _vvm.ReceiptHeadMasterList,
+                          columns: [
+                                { field:'ReceiptId()', title: 'Id', width: '5%'},
+                                { field:'ReceiptHead()', title: 'Receipt Head', width: '30%'},
+                                { field:'IsInstitutional()', title: 'Inst', width: '6%'},
+                                { field:'IsCommercial()', title: 'Comm', width: '6%'},
+                                { field:'IsResidential()', title: 'Res', width: '6%'},
+                                { field:'IsIndustrial()', title: 'Ind', width: '6%'},
+                                { field:'IsHousing()', title: 'Hous', width: '6%'},
+                                { field:'IsGroupHousing()', title: 'GH', width: '6%'},
+                                { field:'IsJal()', title: 'Jal', width: '6%'},
+                                { field:'IsGeneralAdmin()', title: 'GA', width: '6%'},
+                                { field:'IsSalaryAndBill()', title: 'SB', width: '6%'},
+                                { field:'IsOther()', title: 'OT', width: '6%'},
+                                {  title: '', width: '5%'}
+                         ],
+                         noRecords: { template: 'No Records Found.' },
+                         rowTemplate: 'receiptTemplate',
+                         useKOTemplates: true ,
+                         scrollable: true
+                         }"></div>
+                <script id="receiptTemplate" type="text/html">
+                    <tr class="header">
+                        <td class="text-center">
+                            <span data-bind="text: ReceiptId"></span>
+                        </td>
+                        <td>
+                            <span data-bind="text: ReceiptHead"></span>
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" data-bind="checked: IsInstitutional()" />
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" data-bind="checked: IsCommercial()" />
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" data-bind="checked: IsResidential()" />
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" data-bind="checked: IsIndustrial()" />
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" data-bind="checked: IsHousing()" />
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" data-bind="checked: IsGroupHousing(), click: _vvm.DepartmentCheckedAction" />
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" data-bind="checked: IsJal()" />
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" data-bind="checked: IsGeneralAdmin()" />
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" data-bind="checked: IsSalaryAndBill()" />
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" data-bind="checked: IsOther()" />
+                        </td>
+                        <td class="text-center" data-bind="css: IsActive()==true? '' : 'td-inactive'">
+                            
+                        </td>
+                    </tr>
+                </script>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-12 text-right mt-3 mb-3">
+                <input type="button" class="btn btn-sm btn-custom btn-success btn-submit text-uppercase" value="submit" data-bind="click: _vvm.EnableReceiptHeadByDepartment" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/Scripts/Custom/Setup/ReceiptHeadKOVM.js"></script>
+<script type="text/javascript">
+    var _vvm = new ReceiptVVM();
+    ko.applyBindings(_vvm, document.getElementById('receipt-content-area'));
+
+    $(document).ready(function () {
+        _vvm.InitializeReceiptHeadMasterPage();
+    });
+    
+    function ReceiptTypeChangeEvent(e) {
+        $('#ReceiptMasterKendoGrid').data("kendoGrid").dataSource.read();
+    }
+
+    function FilterReceiptType() {
+        return { ReceiptRefId: $('#DDLReceiptTypeId').val() };
+    }
+
+</script>
+
+
+

@@ -1,0 +1,148 @@
+@page {
+    size: landscape;
+    margin:1cm;
+}
+
+@media print{
+    .blueColor {
+        background-color: #006cac;
+    }
+    .topSpace {
+        padding-top: 25px;
+    }
+    .margin-control-top {
+        left: 216px;
+        top: 16px;
+        width: 469px;
+        clip: rect(-16px, 685px, 656px, -216px);
+    }
+    .margin-control-bottom {
+        left: 216px;
+        top: 636px;
+        width: 469px;
+        clip: rect(-636px, 685px, 36px, -216px);
+    }
+    div.header {
+        display: block;
+        text-align: center;
+        position:relative;
+    }
+    /*table {
+        page-break-inside: auto;
+    }
+
+    div {
+        page-break-inside: avoid;
+    }*/
+    div.header {
+        display: block;
+        text-align: center;
+       
+    }
+    thead {
+        display: table-header-group;
+    }
+
+    tfoot {
+        display: table-footer-group;
+    }
+
+    .arrearTable, .arrearTh, .arrearTd {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+
+    .arrearTh, .arrearTd {
+        padding: 5px;
+        text-align: left;
+    }
+    .k-link{
+        color:#000!important;
+        background:#f1f1f1!important;
+    }
+    .text-white.text-center {
+        color:#000!important;
+        background: #f1f1f1 !important;
+    }
+    th.k-header {
+        color: #000 !important;
+        background: #f1f1f1 !important;
+        font-size: 11px !important;
+    }
+    .printPage th a.k-link {
+        color:#000 !important;
+       
+    }
+    body{
+        color:#000!important;
+    }
+
+    #Payroll2016Grid th,
+    #Payroll2017OGrid th{
+        background-color: #fff !important;
+    }
+    #Payroll2016Grid a,
+    #Payroll2017OGrid a{
+        padding:2px!important;
+        color: #000 !important;
+        background-color: #fff !important;
+        text-decoration: none !important;
+        font-size:9px!important;
+    }
+    .arrearTable th,
+    .arrearTable td,
+    table td,
+    table th {
+        font-size: 10px !important;
+        padding:2px 4px;
+    }
+    caption,
+    h6{
+        color:#000!important;
+        font-size:13px!important;
+    }
+    label{
+        color:#000!important;
+        font-size:10px!important;
+    }
+    span {
+        color: #000 !important;
+        font-size: 10px!important;
+        display:inline-block!important;
+        text-align:left!important;
+    }
+    .page-break {
+        page-break-after: always;
+        display: block;
+    }
+    .mb-0{
+        margin-bottom:0!important;
+    }
+    .mb-1 {
+        margin-bottom:0!important;
+        padding-bottom:6px!important;
+    }
+    .mb-2 {
+        margin-bottom: 8px!important;
+    }
+    .w-1 {
+        width: 400px !important;
+        text-align: left;
+    }
+    .w-2 {
+        width: 400px !important;
+        text-align: left;
+    }
+
+}
+
+
+
+
+
+/*@@page {
+    @@top-center {
+        content: element(header);
+    }
+}*/
+

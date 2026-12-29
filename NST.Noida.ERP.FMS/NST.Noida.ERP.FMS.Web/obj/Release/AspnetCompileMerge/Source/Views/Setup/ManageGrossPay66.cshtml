@@ -1,0 +1,122 @@
+﻿@using Kendo.Mvc.UI;
+
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@{
+    ViewBag.Title = "Manage Gross Pay Payout";
+}
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .topMargin {
+        margin-top: 0.4rem;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+
+    .ui-datepicker-calendar {
+        display: none;
+    }
+</style>
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+</style>
+<div class="content-area">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="row mx-0">
+            <div class="col-12 pl-0 pr-0">
+                <div class="page-title d-block">
+                    <h1 class="page-title text-uppercase mb-0 p-15 pl-0 pt-2 pb-2">Gross Pay Payout</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+                    <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Add Gross Payout</h6>
+                </div>
+                <div class="col-12 mb-3 pl-0 pr-0">
+                    <form class="content-area" id="GrossPayout">
+                        <div class="row m-0">
+                            <div class="col-12 pl-0 pr-0">
+                                <div class="row p-0">
+                                    <div class="col-md-3">
+                                        <label class="required">G.P.</label>
+                                        <input class="form-control text-right rounded-0 validate[required, custom[price]]" data-bind="value: grosspay.DataGrosspay().GPAmount" />
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="required">H.R.A.</label>
+                                        <input class="form-control text-right rounded-0 validate[required, custom[price]]" data-bind="value: grosspay.DataGrosspay().HRAAmount" />
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="required">C.C.A.</label>
+                                        <input class="form-control text-right rounded-0 validate[required, custom[price]]" data-bind="value: grosspay.DataGrosspay().CCAAmount" />
+                                    </div>
+                                    <div class="row mx-0 col-md-3 topMargin">
+                                        <div class="row mx-0 mt-3 col-12 pl-0 pr-0">
+                                            <div class="col-6 text-center pl-0 ">
+                                                <input type="button" value="Cancel" class="btn btn-sm btn-secondary btn-cancel text-uppercase w-100" data-bind="click: grosspay.CancelData" />
+                                            </div>
+
+                                            <div class="col-6 text-center pr-0">
+                                                <input type="submit" value="Save" class="btn btn-sm btn-success btn-submit text-uppercase w-100" data-bind="click: grosspay.SaveData" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <br />
+                    @(Html.Kendo().Grid<GrossPayMaster66VM>()
+                        .Name("PayoutValData")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(e => e.GPAmount).Title("G.P.");
+                            columns.Bound(e => e.HRAAmount).Title("H.R.A.");
+                            columns.Bound(e => e.CCAAmount).Title("C.C.A.");
+                        })
+                        .Sortable().Scrollable()
+                        .Pageable(pageable =>
+                        {
+                            pageable.Refresh(true);
+                            pageable.PageSizes(new[] { 5, 10, 20, 50, 100 });
+                            pageable.ButtonCount(5);
+                            pageable.Input(true);
+                        })
+                        .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .PageSize(10)
+                            .Read(read => read.Action("GetGrossPayData66", "Setup"))
+                        )
+                    )
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/Custom/Setup/GrossPayout66KOVM.js"></script>
+
+<script type="text/javascript">
+
+    var grosspay = new GrossPayValKOVM();
+    ko.applyBindings(grosspay, document.getElementById('GrossPayout'));
+
+    $(document).ready(function () {
+
+    });
+
+    $("#GrossPayout").validationEngine('attach');
+
+</script>

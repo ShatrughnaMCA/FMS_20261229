@@ -1,0 +1,242 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<style>
+    .hyperlink {
+        color: blue;
+        cursor: pointer;
+    }
+
+    .k-grid .k-grid-header .k-header .k-link {
+        overflow: visible !important;
+        white-space: normal !important;
+        /*text-align: center;*/
+    }
+
+    .k-grid tr td {
+        /*text-align: center;*/
+    }
+
+    .textalign {
+        text-align: right;
+    }
+
+    #ChallanWindow {
+        display: none;
+    }
+
+    li {
+        cursor: pointer;
+    }
+
+    .k-dropdown, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap.k-state-default {
+        border-radius: 0 !important;
+    }
+    .nav-item a{
+        font-size: 12px !important;
+        text-transform: uppercase !important;
+    }
+</style>
+
+<div class="content-area" style="margin-left:25px;margin-right:25px;">
+    <div class="row">
+        <input type="hidden" id="hdnTab" />
+        <div class="col-md-2" style="background-color:#006cac;width:20%;flex:auto;">
+            <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar" style="min-height:530px;">
+                <!-- Nav Item - Dashboard -->
+                <li class="nav-item active" style="border-bottom:solid white 1px;">
+                    <a class="nav-link" role="tab" data-toggle="tab">
+                        <h5 class="h6-alot-hdr text-uppercase" id="reportMasterHeading" style="padding-left:10px;color:white;"><b>Master Dashboard</b></h5>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link" role="tab" data-toggle="tab" onclick="OpenTabContentRev();">
+                        <i class="fas fa-fw fas fa-hand-holding-usd" style="color:white;padding-left:10px;"></i>&nbsp;&nbsp;
+                        <span style="color:white;padding-left:5px;">RECEIPT (DEPARTMENT)</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link" role="tab" data-toggle="tab" onclick="OpenTabContentRec();">
+                        <i class="fas fa-fw fa-building" style="color:white;padding-left:10px;"></i>&nbsp;&nbsp;
+                        <span style="color:white;">RECEIPT (Bank Wise)</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link" role="tab" data-toggle="tab" onclick="OpenTabContentExp();">
+                        <i class="fas fa-fw fas fa-wallet" style="color:white;padding-left:10px;"></i>&nbsp;&nbsp;
+                        <span style="color:white; padding-left:5px;">Payment Voucher</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link" role="tab" data-toggle="tab" onclick="OpenTabContentPro();">
+                        <i class="fas fa-fw fa-building" style="color:white;padding-left:10px;"></i>&nbsp;&nbsp;
+                        <span style="color:white;">Project INFORMATION</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link" href="/Home/Index">
+                        <i class="fa fa-arrow-alt-circle-left" style="color:white;padding-left:10px;"></i>&nbsp;&nbsp;
+                        <span style="color:white;">Back To Home</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="col-md-10 tab-content" style="width:80%;flex:auto;">
+            <div class="row">
+                <div class="col-md-12" style="border-bottom:solid green 1px;">
+                    <h6 class="h6-alot-hdr text-uppercase mb-2 mt-2" style="color:green" id="reportHeading"><b>Receipt Report</b></h6>
+                </div>
+            </div>
+            <div class="row" id="commonRow">
+                <div class="col-md-3">
+                    <label>Start Date</label>
+                    @(Html.Kendo().DatePicker().Name("StartDate").Value("2022-04-01").HtmlAttributes(new { style = "width:100%;" })
+                    )
+                </div>
+                <div class="col-md-3">
+                    <label>End Date</label>
+                    @(Html.Kendo().DatePicker().Name("EndDate").Value(DateTime.Today).HtmlAttributes(new { style = "width:100%;" })
+                    )
+                </div>
+                <div class="col-md-4" style="">
+                    <label class="full-width" style="visibility:hidden;">Search Button</label>
+                    <input type="button" id="btnSearch" value="Search" class="btn btn-success btnclass btn-sm" style="min-width:110px;" />
+                </div>
+            </div>
+            <br />
+
+            <div class="" id="div_rev">
+                @{Html.RenderPartial("_PartialRevenue");}
+            </div>
+            <div class=" " id="div_Exp">
+                @{Html.RenderPartial("_PartialExpense");}
+            </div>
+            <div class="" id="div_pro">
+                @{Html.RenderPartial("_PartialProject");}
+            </div>
+            <div class="row" id="div_Rec" style="overflow-x:auto;">
+                @{Html.RenderPartial("_PartialBankWiseReport");}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script type="text/javascript">
+    var _today = new Date();
+    var _endDate = _today;
+    var _startDate = _today.setMonth(_today.getMonth() - 6);
+   
+
+    $(document).ready(function () {
+        $('#div_rev').hide();
+        $('#div_Exp').hide();
+        $('#div_pro').hide();
+        $('#div_Rec').hide();
+        $('#commonRow').show();
+        $('#RevDetailCatWise').hide();
+        $('#ExpDetailCatWise').hide();
+        $('#ProDetailCatWise').hide();
+        $('#ReceiptDetailCatWise').hide();
+        $('#projectDetails_row').hide();
+        $('#expDetails_row').hide();
+        $('#recDetails_row').hide();
+        $('#revDetails_row').hide();
+
+        //$('#StartDate').data("kendoDatePicker").value(_startDate);
+        //$('#EndDate').data("kendoDatePicker").value(_endDate);
+
+        $('#btnSearch').click(function () {
+            if ($('#StartDate').val() == "") {
+                alertify.error("Select Start Date.");
+                return false;
+            }
+            if ($('#EndDate').val() == "") {
+                alertify.error("Select End Date.");
+                return false;
+            }
+            if ($('#hdnTab').val() == 'rev') {
+                $('#div_rev').show();
+                $('#div_Exp').hide();
+                $('#div_pro').hide();
+                $('#div_Rec').hide();
+                $('#GridRevenueMaster').data("kendoGrid").dataSource.read();
+            }
+            else if ($('#hdnTab').val() == 'exp') {
+                $('#div_rev').hide();
+                $('#div_Exp').show();
+                $('#div_pro').hide();
+                $('#div_Rec').hide();
+                $('#GridExpenseMaster').data("kendoGrid").dataSource.read();
+            }
+            //else if ($('#hdnTab').val() == 'pro') {
+            //    $('#div_rev').hide();
+            //    $('#div_Exp').hide();
+            //    $('#div_pro').show();
+            //    $('#div_Rec').hide();
+            //    $('#gridProjectMaster').data("kendoGrid").dataSource.read();
+            //}
+            else if ($('#hdnTab').val() == 'rec') {
+                $('#div_rev').hide();
+                $('#div_Exp').hide();
+                $('#div_pro').hide();
+                $('#div_Rec').show();
+                $('#GridBankWiseReceiptMaster').data("kendoGrid").dataSource.read();
+            }
+            else {
+                $('#div_rev').show();
+                $('#GridRevenueMaster').data("kendoGrid").dataSource.read();
+            }
+        });
+
+        $('#reportMasterHeading').click(function () {
+            window.location.reload(true);
+        });
+
+    });
+    function OpenTabContentRev() {
+        $('#div_rev').hide();
+        $('#div_Exp').hide();
+        $('#div_pro').hide();
+        $('#div_Rec').hide();
+        $('#commonRow').show();
+        $('#reportHeading').html('Revenue Report (Department Wise)');
+        $('#hdnTab').val('rev');
+    }
+    function OpenTabContentExp() {
+        $('#div_Exp').hide();
+        $('#div_rev').hide();
+        $('#div_pro').hide();
+        $('#div_Rec').hide();
+        $('#commonRow').show();
+        $('#reportHeading').html('Journal/Payment Voucher Report');
+        $('#hdnTab').val('exp');
+    }
+    function OpenTabContentPro() {
+        $('#div_pro').show();
+        $('#div_rev').hide();
+        $('#div_Exp').hide();
+        $('#div_Rec').hide();
+        //$('#commonRow').hide();
+        $('#commonRow').show();
+        $('#reportHeading').html('Project Summary Information');
+        $('#hdnTab').val('pro');
+        $('#gridProjectMaster').data("kendoGrid").dataSource.read();
+    }
+    function OpenTabContentRec() {
+        $('#div_pro').hide();
+        $('#div_rev').hide();
+        $('#div_Exp').hide();
+        $('#div_Rec').hide();
+        $('#commonRow').show();
+        $('#reportHeading').html('Revenue Report (Bank Wise)');
+        $('#hdnTab').val('rec');
+    }
+</script>
+
+

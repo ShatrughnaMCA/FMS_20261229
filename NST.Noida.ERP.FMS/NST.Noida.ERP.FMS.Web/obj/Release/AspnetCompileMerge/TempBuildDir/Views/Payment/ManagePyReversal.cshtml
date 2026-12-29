@@ -1,0 +1,151 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    ViewBag.Title = "Manage Reversal Voucher"; 
+    var UserId = ViewBag.UserId;
+    var UserName = ViewBag.UserName;
+    var Type = ViewBag.Type;
+    var FromAmountAuthorize = ViewBag.FromAmountAuthorize;
+    var ToAmountAuthorize = ViewBag.ToAmountAuthorize;
+}
+<style>
+    
+    .k-link.k-pager-nav.k-state-disabled {
+        pointer-events: all !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .col-rejected {
+        background-color: red;
+        color: #fff;
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+</style>
+<div id="form-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Manage Payment Reversal</h1>
+                @{
+                    if (userinfo.MenuMaster.Where(m => m.MenuId == 211).FirstOrDefault().IsWrite == true)
+                    {
+                        <div class="text-right d-inline-block float-right">
+                            <a id="reversal-voucher" href="/Payment/PyReversal" class="btn btn-primary mt-2">Add Payment Reversal</a>
+                        </div>
+                    }
+                }
+
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0" data-bind="value: _vvm.VoucherVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 p-0">
+        <div class="k-content">
+            @(Html.Kendo().Grid<PaymentVoucherReversalVM>()
+                    .Name("ReversalVoucherKGrid")
+                    //.ToolBar(tools => tools.Excel())
+                    //.Excel(excel => excel.FileName("ExpenseVoucher.xlsx").Filterable(true))
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.VoucherCode).Width(110).Title("Voucher Code").Hidden(true);
+                        columns.Bound(c => c.VoucherNumber).Width(150).Title("Voucher No");
+                        columns.Bound(c => c.Division).Width(120).Title("Division");
+                        columns.Bound(c => c.VoucherDate).Width(120).Title("Voucher Date").ClientTemplate("#= kendo.toString(VoucherDate==null?'':VoucherDate, \"dd-MMM-yyyy\") #");
+                        columns.Bound(c => c.PartyCode).Width(110).Title("Party Code");
+                        columns.Bound(c => c.PartyName).Width(150).Title("Party Name");
+                        columns.Bound(c => c.GrossAmount).Width(120).Title("Gross Amount").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" });
+                        columns.Bound(c => c.PayableAmount).Width(140).Title("Net Payable").Format("{0:n}").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" }).Sortable(false);
+                        columns.Bound(c => c.ReferenceNo).Width(150).Title("Invoice Code");
+                        columns.Bound(c => c.ExVoucherNo).Width(150).Title("Exp Voucher");
+                        columns.Bound(c => c.PyVoucherNo).Width(150).Title("Py Voucher");
+                        columns.Bound(c => c.DivisionRegisterNo).Width(150).Title("Division No");
+                        columns.Bound(c => c.CentralAccountRegNo).Width(150).Title("Central Account No");
+                        columns.Bound(c => c.VoucherCode).Width(50).Title(" ").ClientTemplate("#if(ReVoucherCode > 0){# <a href='/Payment/PyReversalV?id=#=VoucherCode#'><i class='fa fa-paper-plane font-weight-normal'></i></a> #}else{#<a href='/Payment/PyReversalE?id=#=VoucherCode#'><i class='fa fa-edit font-weight-normal'></i></a> #}#").Sortable(false).Filterable(false);
+                        if(userinfo.UserID == 1613)
+                        {
+                            columns.Bound(c => c.VoucherCode).Width(50).Title(" ").ClientTemplate("<a href='/Payment/PyReversalE?id=#=VoucherCode#'><i class='fa fa-edit font-weight-normal'></i></a>").Sortable(false).Filterable(false);
+                        }
+                    })
+                    .HtmlAttributes(new { style = "height: auto;" })
+                    .Scrollable().Filterable().Sortable()
+                    .Pageable(pageable =>
+                    {
+                        pageable.Refresh(true);
+                        pageable.PageSizes(new[] { 10, 50, 100, 500, 1000 });
+                        pageable.PreviousNext(true);
+                        pageable.ButtonCount(5);
+                        pageable.Input(true);
+                        pageable.Numeric(true);
+                    })
+                    .DataSource(source =>
+                    {
+                        source.Custom()
+                        .ServerFiltering(true).ServerPaging(true).PageSize(10)
+                        .Type("aspnetmvc-ajax")
+                        .Transport(transport => { transport.Read(read => read.Action("GetReversalPaymentVoucherAsDataSource", "Payment").Data("AdditionalData")); })
+                        .Schema(schema => { schema.Data("Data").Total("Total"); })
+                        .Sort(s => s.Add(x => x.VoucherCode).Ascending());
+                        //.Sort(s => s.Add(x => x.VoucherDate).Descending());
+                    })
+                    .Events(e => e.DataBound("GridDataBoundColumnAutofitEvent"))
+            )
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/Custom/Payment/ReversePyVoucherKOVM.js"></script>
+<script type="text/javascript">
+    var currentFY = '@ViewBag.Current_FY';
+    var fyIndex = 5;
+
+    var _vvm = new ReversalPaymentVoucherVVM();
+    ko.applyBindings(_vvm, document.getElementById('form-container'));
+    //$("#order-container").validationEngine('attach');//to do
+    _vvm.InitializeManagePyReversalPage();
+
+    
+
+    $("#btnSearch").click(function () {
+        $('#ReversalVoucherKGrid').data('kendoGrid').dataSource.read();
+    });
+    
+
+    function AdditionalData() {
+        return {
+            FinancialYear: _vvm.VoucherVM().FinancialYear()
+        };
+    }
+
+    function GridDataBoundColumnAutofitEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+    
+    
+</script>

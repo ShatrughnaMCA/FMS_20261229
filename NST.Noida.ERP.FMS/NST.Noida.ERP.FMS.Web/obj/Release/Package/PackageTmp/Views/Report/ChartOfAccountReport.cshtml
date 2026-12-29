@@ -1,0 +1,189 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+@{
+    ViewBag.Title = "Chart of Accounts";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="content-area">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+                    <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3">Chart of Accounts</h2>
+                </div>
+                <div class="col-12 mb-3">
+                    @using (Html.BeginForm("ChartOfAccountReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "AccountChartForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true)
+                        <div class="row">
+                            <div class="col-12 pl-0 pr-0">
+                                <div class="row">
+                                    <div class="col-md-3" id="divAccountCategory">
+                                        <label class="mb-2">Account Category</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.AccountCategoryId)
+.Filter("contains")
+.DataTextField("AccountCategoryDescription")
+.DataValueField("AccountCategoryId")
+.OptionLabel("-- Select --")
+.DataSource(source =>
+{
+source.Read(read =>
+        {
+read.Action("GetAccountCategoryDropDown", "ChartOfAccount");
+});
+}).HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                                        )
+                                        @Html.ValidationMessageFor(model => model.AccountHeadId, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-3" id="divAccountHead">
+                                        <label class="mb-2">Account Head</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.AccountHeadId)
+.Filter("contains")
+.DataTextField("LedgerName")
+.DataValueField("LedgerId")
+.OptionLabel("-- Select --")
+.DataSource(source =>
+{
+source.Read(read =>
+        {
+read.Action("GetAllHeadDropDown", "ChartOfAccount").Data("FnCategory");
+
+})
+        .ServerFiltering(true);
+})
+.Enable(false)
+.AutoBind(false)
+.CascadeFrom("AccountCategoryId")
+.HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                                        )
+                                        @Html.ValidationMessageFor(model => model.AccountHeadId, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-3" id="divAccountHead">
+                                        <label class="mb-2">Primary Account</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.PrimaryAccountId)
+.Filter("contains")
+.DataTextField("LedgerName")
+.DataValueField("LedgerId")
+
+.OptionLabel("-- Select --")
+.DataSource(source =>
+{
+source.Read(read =>
+        {
+read.Action("GetPrimaryAccountDropDown", "Report").Data("FnAccountHead");
+})
+        .ServerFiltering(true);
+})
+.Enable(false)
+.AutoBind(false)
+.CascadeFrom("AccountHeadId")
+.HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                                        )
+                                        @Html.ValidationMessageFor(model => model.PrimaryAccountId, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-3" id="divAccountHead">
+                                        <label class="mb-2">Intermediate Account</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.IntermediateAccountId)
+.Filter("contains")
+.DataTextField("LedgerName")
+.DataValueField("LedgerId")
+.CascadeFrom("PrimaryAccountId")
+.OptionLabel("-- Select --")
+.DataSource(source =>
+{
+source.Read(read =>
+        {
+read.Action("GetIntermediateDropDown", "ChartOfAccount").Data("FnPrimary");
+})
+        .ServerFiltering(true);
+})
+.Enable(false)
+.AutoBind(false)
+.CascadeFrom("PrimaryAccountId")
+.HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                                        )
+                                        @Html.ValidationMessageFor(model => model.IntermediateAccountId, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-3" id="divAccountHead">
+                                        <label class="mb-2">Divisional Account</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.DivisionalAccountId)
+.Filter("contains")
+.DataTextField("LedgerName")
+.DataValueField("LedgerId")
+.CascadeFrom("IntermediateAccountId")
+.OptionLabel("-- Select --")
+.DataSource(source =>
+{
+    source.Read(read =>
+                    {
+                        read.Action("GetDivisionalDropDown", "ChartOfAccount").Data("FnIntermediate");
+                    })
+                    .ServerFiltering(true);
+})
+.Enable(false)
+.AutoBind(false)
+.CascadeFrom("IntermediateAccountId")
+.HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                                        )
+                                        @Html.ValidationMessageFor(model => model.DivisionalAccountId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                @Html.HiddenFor(m => m.AccountCategoryName)
+                                @Html.HiddenFor(m => m.AccountHeadName)
+                                @Html.HiddenFor(m => m.PrimaryAccountName)
+                                @Html.HiddenFor(m => m.IntermediateAccountName)
+                                @Html.HiddenFor(m => m.DivisionalAccountName)
+                                <div class="row mx-0 mt-3 col-md-3 pl-0 pr-0">
+                                    <div class="col-6 pl-0">
+                                        <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel w-100" />
+                                    </div>
+                                    <div class="col-6 pl-0">
+                                        <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit w-100" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $("#btnSave").click(function () {
+
+        $("#AccountCategoryName").val($("#AccountCategoryId").data("kendoDropDownList").text());
+        $("#AccountHeadName").val($("#AccountHeadId").data("kendoDropDownList").text());
+        $("#PrimaryAccountName").val($("#PrimaryAccountId").data("kendoDropDownList").text());
+        $("#IntermediateAccountName").val($("#IntermediateAccountId").data("kendoDropDownList").text());
+        $("#DivisionalAccountName").val($("#DivisionalAccountId").data("kendoDropDownList").text());
+
+        $("#AccountChartForm").submit();
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    function FnCategory() {
+        return { CategoryId: parseInt($("#AccountCategoryId").val()) };
+    }
+
+    function FnAccountHead() {
+        return { PrimaryId: parseInt($("#AccountHeadId").val()) };
+    }
+
+    function FnPrimary() {
+        return { IntermediateId: $("#PrimaryAccountId").val() };
+    }
+
+    function FnIntermediate() {
+        return { DivisionId: $("#IntermediateAccountId").val() };
+    }
+
+</script>
+

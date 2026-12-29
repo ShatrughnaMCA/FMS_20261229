@@ -1,0 +1,671 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReceiptViewDetailModelVM
+@using Kendo.Mvc.UI;
+
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel.ChartOfAccount;
+
+<style>
+    .shift_left {
+        margin-left: -11%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .moveRight {
+        margin-left: 3.5%;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+    .fade {
+        opacity: 1;
+    }
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    @@media (min-width: 992px) {
+        .modal-lg {
+            max-width: 1200px !important;
+        }
+    }
+
+    .numbers {
+        text-align: right;
+    }
+
+    .modal, .modal-content {
+        top: 110px !important;
+    }
+
+    .modal-header, .modal-footer {
+        padding: 5px 15px 5px 10px !important;
+    }
+
+    .tdwidth {
+        width: 10%;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<div class="content-area">
+    <form class="content-area" id="ReceiptForm">
+        <div class="col-12 page-spcaing">
+            <div class="page-title d-block">
+                <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0 pr-0">Receipt Demand - History</h1>
+            </div>
+        </div>
+        <div class="row mt-0 mx-0 ">
+            <div class="tab-content full-width tab-contnt-bdr-tp page-spcaing py-3">
+                <div id="incomeTab" class="tab-pane fade in active show">
+                    <div class="row mt-0 mb-4">
+                        <div class="col-12">
+                            <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-2 ">Demand Master</h6>
+                        </div>
+                        <div class="col-12">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label>Demand No.</label>
+                                    <input type="text" class="form-control rounded-0 mb-1" value="@Model.VoucherNo" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Reference No</label>
+                                    <input type="text" class="form-control rounded-0 mb-1" value="@Model.SourceReferenceNo" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="">Department</label>
+                                    <div>
+                                        <div class="validate[required]">
+                                            <input class="form-control full-width rounded-0 setWidth" value="@Model.DepartmentName" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="">Payment Recieved Via</label>
+                                    <div>
+                                        <div class="validate[required]">
+                                            <input class="form-control full-width rounded-0 setWidth" value="@Model.PaymentReceivedViaType" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Bank Name</label>
+                                    <div>
+                                        <div class="validate[required]">
+                                            <input class="form-control full-width rounded-0 setWidth" value="@Model.BankName" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="">Bank Code</label>
+                                    <div>
+                                        <div class="validate[required]">
+                                            <input class="form-control full-width rounded-0 setWidth" value="@Model.BankCodeName" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Demand Initiate Date</label>
+                                    <div class="k-content voucherDate">
+                                        <input class="full-width pl-1" data-role="datepicker" value="@Model.VoucherDate" readonly>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Approval/Reject Date</label>
+                                    <div class="k-content DepositeDate">
+                                        @if (Model.ClearanceDate == "01/01/0001")
+                                    {
+                                        <input class="full-width" data-role="datepicker" value="" readonly>
+                                }
+                                else
+                                {
+                                    <input class="full-width" data-role="datepicker" value="@Model.ClearanceDate" readonly>
+                            }
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Party Name</label>
+                                    <input type="text" class="form-control rounded-0 mb-1" value="@Model.ApplicantName" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Approval Status</label>
+                                    @if (Model.TypeInfo == "True")
+                                {
+                                    <input type="text" class="form-control rounded-0 mb-1" value="Approved" readonly>
+                            }
+                            else if (Model.TypeInfo == "False")
+                            {
+                                <input type="text" class="form-control rounded-0 mb-1" value="Rejected" readonly>
+                        }
+                        else
+                        {
+                            <input type="text" class="form-control rounded-0 mb-1" value="Pending" readonly>
+                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Deposit Challan</h6>
+                        </div>
+                        <div class="col-12 mb">
+                            <div class="k-content table-responsive" style="overflow:inherit; overflow-x:auto;">
+                                <table class="custom-grid table table-bordered table-sm" id="deposit-Challan">
+                                    <colgroup>
+                                        <col />
+                                        <col />
+                                    </colgroup>
+                                    <thead class="table-primary  small text-white" style="background-color:#006cac">
+                                        <tr>
+                                            <th>Account Category</th>
+                                            <th style="width: 40%;">Account Head</th>
+                                            <th>Debit (Rs.)</th>
+                                            <th>Credit (Rs.)</th>
+                                            <th>Voucher No.</th>
+                                            <th>Voucher Date</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.HeadDetailVMs)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="k-group">
+                                                    @if (item.DepositHead == null)
+                                                {
+                                                    <label type="text" class="form-control rounded-0 mb-1" readonly>&nbsp;</label>
+                                            }
+                                            else
+                                            {
+                                                <label type="text" class="form-control rounded-0 mb-1" readonly>@item.DepositHead</label>
+                                        }
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="k-group">
+                                                    @if (item.SubDepositHead == null)
+                                                {
+                                                    <label type="text" class="form-control rounded-0 mb-1" readonly>&nbsp;</label>
+                                            }
+                                            else
+                                            {
+                                                <label type="text" class="form-control rounded-0 mb-1" readonly>@item.SubDepositHead</label>
+                                        }
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <label type="text" class="form-control rounded-0 mb-1 text-right" readonly>@item.CGSTPayableAmount</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <label type="text" class="form-control rounded-0 mb-1 text-right" readonly>@item.SGSTPayableAmount</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <label type="text" class="form-control rounded-0 mb-1 text-right" readonly>@item.VoucherNo</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <label type="text" class="form-control rounded-0 mb-1 text-right" readonly>@item.VoucherDate.ToString("dd-MM-yyyy") </label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group">
+                                                    @if (item.Description == null)
+                                                {
+                                                    <label type="text" class="form-control rounded-0 mb-1" readonly>&nbsp;</label>
+                                            }
+                                            else
+                                            {
+                                                <label type="text" class="form-control rounded-0 mb-1" readonly>@item.Description</label>
+                                        }
+                                                </div>
+                                            </td>
+                                        </tr>
+                                }
+                                    </tbody>
+                                </table>
+
+                                @if (Model.IsLMSData == true)
+                            {<table class="custom-grid table table-bordered table-sm" id="deposit-Challan_Cumulative">
+                                    <colgroup>
+                                        <col />
+                                        <col />
+                                    </colgroup>
+                                    <thead class="table-primary  small text-white" style="background-color:#006cac">
+                                        <tr>
+                                            <th>Account Category</th>
+                                            <th style="width: 40%;">Account Head</th>
+                                            <th>Debit (Rs.)</th>
+                                            <th>Credit (Rs.)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.HeadDetailCumulativeVMs)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="k-group">
+                                                    @if (item.DepositHead == null)
+                                                {
+                                                    <label type="text" class="form-control rounded-0 mb-1" readonly>&nbsp;</label>
+                                            }
+                                            else
+                                            {
+                                                <label type="text" class="form-control rounded-0 mb-1" readonly>@item.DepositHead</label>
+                                        }
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="k-group">
+                                                    @if (item.SubDepositHead == null)
+                                                {
+                                                    <label type="text" class="form-control rounded-0 mb-1" readonly>&nbsp;</label>
+                                            }
+                                            else
+                                            {
+                                                <label type="text" class="form-control rounded-0 mb-1" readonly>@item.SubDepositHead</label>
+                                        }
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <label type="text" class="form-control rounded-0 mb-1 text-right" readonly>@item.CGSTPayableAmount</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <label type="text" class="form-control rounded-0 mb-1 text-right" readonly>@item.SGSTPayableAmount</label>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                }
+                                    </tbody>
+                                </table>}
+
+                            </div>
+                            <div class="col-12 pl-0 mt-3 mb-2">
+                                <div class="description-sec input-group">
+                                    <div class="col-6 pl-0">
+                                        <div class="input-group mb-4">
+                                            <div class="input-group-prepend rounded-0">
+                                                <div class="blue-bg border-blue input-group-text rounded-0 ">Description</div>
+                                            </div>
+                                            <input type="text" class="form-control rounded-0" id="#" value="@Model.Description" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @*@if (Model.AccountTransactionVMs != null && Model.AccountTransactionVMs.Count() > 0)
+                    {
+                        <div class="row">
+                            <div class="col-12">
+                                <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Challan Ledger Detail</h6>
+                            </div>
+                            <div class="col-12 mb">
+                                <div class="k-content table-responsive" style="overflow:inherit; overflow-x:auto;">
+                                    <table class="custom-grid table  table-bordered table-sm" id="deposit-Challan">
+                                        <colgroup>
+                                            <col />
+                                            <col />
+                                        </colgroup>
+                                        <thead class="table-primary  small text-white" style="background-color:#006cac">
+                                            <tr>
+                                                <th>Category</th>
+                                                <th>Account Head</th>
+                                                <th>Debit</th>
+                                                <th>Credit</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.AccountTransactionVMs)
+                                            {
+                                            <tr>
+                                                <td>
+                                                    <div class="k-group">
+                                                        <input type="text" class="form-control rounded-0 mb-1" value="@item.DepositHead" readonly>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="k-group">
+                                                        <input type="text" class="form-control rounded-0 mb-1" value="@item.SubDepositHead" readonly>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="input-group">
+                                                        <input type="text" class="form-control rounded-0 mb-1" value="@item.DrAmt" readonly>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="input-group">
+                                                        <input type="text" class="form-control rounded-0 mb-1" value="@item.CrAmt" readonly>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    }*@
+                    @if (Model.SourceTypeId == "2")
+                {
+                    <div class="row mt-3 mb-4" data-bind="visible: viewModel.AccountChartData().SourceTypeId() == 2 ">
+                        <div class="col-12">
+                            <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 ">PROPERTY AND APPLICANT DETAILS</h2>
+                        </div>
+                        <div class="col-12">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label>Registration Id</label>
+                                    <input type="text" class="form-control rounded-0 mb-1" value="@Model.RegId" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Sector</label>
+                                    <input type="text" class="form-control rounded-0 mb-1" value="@Model.SectorName" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Block</label>
+                                    <input type="text" class="form-control rounded-0 mb-1" value="@Model.BlockName" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Plot No.</label>
+                                    <input type="text" class="form-control rounded-0 mb-1" value="@Model.PlotName" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Depositor Name</label>
+                                    <input type="text" class="form-control rounded-0 mb-1" value="@Model.DepositorName" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            }
+                    @if (Model.CanEditReceipt)
+                {
+                    <div class="row mt-0 mx-0 ">
+                        <div class="col-12 pl-0 mt-3 mb-2">
+                            <div class="description-sec input-group">
+                                <div class="col-6 pl-0">
+                                    <div class="input-group mb-4">
+                                        <div class="input-group-prepend rounded-0">
+                                            <div class="blue-bg border-blue input-group-text rounded-0 ">Comment</div>
+                                        </div>
+                                        <input type="text" class="form-control rounded-0" id="TypeDesc" value="@Model.TypeDesc">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            }
+                    @if (Model.ClearanceDate != null)
+                {
+                    <div class="row mt-0 mx-0 ">
+                        <div class="col-12 pl-0 mt-3 mb-2">
+                            <div class="description-sec input-group">
+                                <div class="col-6 pl-0">
+                                    <div class="input-group mb-4">
+                                        <div class="input-group-prepend rounded-0">
+                                            <div class="blue-bg border-blue input-group-text rounded-0 ">Comment</div>
+                                        </div>
+                                        <input type="text" class="form-control rounded-0" id="TypeDesc" value="@Model.TypeDesc" readonly>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            }
+                </div>
+            </div>
+        </div>
+        <div class="row mx-0 mt-3">
+            <div class="col-12 text-center page-spacing">
+                <div class="btn-wrap pb-3 mb-3">
+                    <input type="button" value="Back" class="btn btn-custom btn-cancel" onclick="onClick()" />
+                    @if (Model.CanEditReceipt)
+                {
+                    <input type="button" value="Approve" class="btn btn-custom btn-success" onclick="onApprove()" />
+                    <input type="button" value="Reject" class="btn btn-custom btn-success" onclick="onReject()" />
+            }
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Validation checking -->
+
+        <div class="modal fade" id="SetRemarkPopUp" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="headerRemark">Warning!</h4>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="forms">
+                            @*<form id="formRemark">*@
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <h4 class="modal-title" id="headerRemark">Data Mismatch. Want to continue ?</h4>
+                                    </div>
+                                </div>
+                            @*</form>*@
+
+                        </div>
+                    </div>
+                    <div class="modal-footer mt-3">
+                        <input title="Approved" type="button" value="Save" onclick="OnApproveLMSData()" class="btn btn-custom btn-submit text-uppercase" />
+                        <input title="Cancel" type="button" value="Cancel" onclick="ClosePopup()" class="btn btn-custom btn-cancel text-uppercase" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- validation checking -->
+    </form>
+</div>
+<!-- inner content wrapper ends here  -->
+
+<script>
+    function onClick() {
+        window.location.href = "@Url.Action("SearchDue", "Receipt")";
+    }
+    function successApprvalLMSHandler(response) {
+        if (response == true) {
+            $('#SetRemarkPopUp').modal('show');
+        }
+        else
+        {
+            var url = "@Url.Action("ApproveReceipt", "Receipt")";
+            var desc = $("#TypeDesc").val();
+            var obj = '';
+            if (response == false)
+            {
+                 obj = {
+                       Id: @Model.ReceiptIncomeId,regid : @Model.RegId,
+                        desc: desc,
+                        isApprove: true
+                };
+                 var dataToPost = ko.toJSON(obj);
+                 if (desc != undefined && desc != null && desc != "") {
+                     Common.Ajax('POST', url, dataToPost, 'application/json; charset=utf-8', successAccountSaveHandler);
+                 }
+                 else {
+                     Common.DisplaySuccess('Please add Comment');
+                 }
+
+            }
+        }
+    }
+
+    function ClosePopup()
+    {
+        $('#SetRemarkPopUp').modal('hide');
+    }
+
+
+    function OnApproveLMSData()  // Save LMS Data
+    {
+        var url = "@Url.Action("ApproveReceiptLMS", "Receipt")";
+        var desc = $("#TypeDesc").val();
+        var obj = {
+            Id: @Model.ReceiptIncomeId,regid: @Model.RegId,
+                        desc: desc,
+                        isApprove: true
+        };
+        var dataToPost = ko.toJSON(obj);
+        if(desc != undefined && desc != null && desc != "")
+        {
+            Common.Ajax('POST', url, dataToPost, 'application/json; charset=utf-8', successAccountSaveHandler);
+        }
+        else
+        {
+            Common.DisplaySuccess('Please add Comment');
+        }
+    }
+
+    function CheckWithLMSBalance()
+    {
+        var desc = $("#TypeDesc").val();
+        var urlCheck = "@Url.Action("CheckBalaceAmount", "Receipt")";
+        var obj = '';
+        obj = {
+            id: @Model.ReceiptIncomeId,allocationId : @Model.RegId,
+        };
+        var dataToPost = ko.toJSON(obj);
+        if (desc != undefined && desc != null && desc != "") {
+            Common.Ajax('POST', urlCheck, dataToPost, 'application/json; charset=utf-8', successApprvalLMSHandler);
+        }
+        else {
+            Common.DisplaySuccess('Please add Comment');
+        }
+
+    }
+    function onReject() {
+        var url = "@Url.Action("ApproveReceipt", "Receipt")";
+        var desc = $("#TypeDesc").val();
+        var isLMSData = false;
+        var obj = '';
+        if (Boolean(@Model.IsLMSData.ToString().ToLower()) == true) { isLMSData = true; } else { isLMSData = true; }
+        if (isLMSData == false)
+        {
+            obj = {
+                Id: @Model.ReceiptIncomeId,regid: null,
+                desc: desc,
+                isApprove: false
+            }
+        }
+        else
+        {
+             obj = {
+               Id: @Model.ReceiptIncomeId,regid : @Model.RegId,
+                        desc: desc,
+                        isApprove: false
+            }
+        }
+        var dataToPost = ko.toJSON(obj);
+        if(desc != undefined && desc != null && desc != "")
+        {
+            Common.Ajax('POST', url, dataToPost, 'application/json; charset=utf-8', successAccountSaveHandler);
+        }
+        else
+        {
+            Common.DisplaySuccess('Please add Comment');
+        }
+    }
+    function onApprove() {
+        var url = "@Url.Action("ApproveReceipt", "Receipt")";
+        var desc = $("#TypeDesc").val();
+        var obj = '';
+        var isLMSData = false;
+
+        if (Boolean(@Model.IsLMSData.ToString().ToLower()) == true) { isLMSData = true; } else { isLMSData = true; }
+
+        if (isLMSData == false)
+        {
+             obj = {
+                        Id: @Model.ReceiptIncomeId,regid : null,
+                        desc: desc,
+                        isApprove: true
+            };
+             var dataToPost = ko.toJSON(obj);
+             if (desc != undefined && desc != null && desc != "") {
+                 Common.Ajax('POST', url, dataToPost, 'application/json; charset=utf-8', successAccountSaveHandler);
+             }
+             else {
+                 Common.DisplaySuccess('Please add Comment');
+             }
+
+        }
+        else {
+
+            obj = {
+                        Id: @Model.ReceiptIncomeId,regid : @Model.RegId,
+                        desc: desc,
+                        isApprove: true
+            };
+
+            CheckWithLMSBalance();
+        }
+    }
+
+    function onApprove_Old() {
+        var url = "@Url.Action("ApproveReceipt", "Receipt")";
+        var desc = $("#TypeDesc").val();
+        var obj = { Id: @Model.ReceiptIncomeId,
+            desc: desc,
+            isApprove: true
+        };
+        var dataToPost = ko.toJSON(obj);
+        if(desc != undefined && desc != null && desc != "")
+        {
+            Common.Ajax('POST', url, dataToPost, 'application/json; charset=utf-8', successAccountSaveHandler);
+        }
+        else
+        {
+            Common.DisplaySuccess('Please add Comment');
+        }
+    }
+    function onRejectOld() {
+        var url = "@Url.Action("ApproveReceipt", "Receipt")";
+        var desc = $("#TypeDesc").val();
+        var obj = { Id: @Model.ReceiptIncomeId,
+            desc: desc,
+            isApprove: false};
+        var dataToPost = ko.toJSON(obj);
+        if(desc != undefined && desc != null && desc != "")
+        {
+            Common.Ajax('POST', url, dataToPost, 'application/json; charset=utf-8', successAccountSaveHandler);
+        }
+        else
+        {
+            Common.DisplaySuccess('Please add Comment');
+        }
+    }
+    function successAccountSaveHandler(response) {
+        Common.DisplaySuccess('Data saved successfully. ');
+        setTimeout(function () {
+            window.location.href = "/Receipt/SearchDue";
+        }, 1000);
+    }
+</script>

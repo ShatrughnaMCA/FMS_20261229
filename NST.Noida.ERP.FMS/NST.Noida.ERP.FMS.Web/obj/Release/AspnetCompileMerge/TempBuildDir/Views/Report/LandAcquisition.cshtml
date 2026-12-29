@@ -1,0 +1,158 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+@{
+    ViewBag.Title = "Land Acquisition";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var culture = System.Threading.Thread.CurrentThread.CurrentCulture.ToString();
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <h2 class="blue sub-title di-blck text-uppercase">Land Acquisition Report</h2>
+    </div>
+    <div class="col-12 p-0">
+        @using (Html.BeginForm("LandAcquisitionReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "ReceiptForm" }))
+        {
+            <div class="row">
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="required font-weight-bold">Report Type</label>
+                    <div class="form-group mt-2" style="margin-bottom:3px;">
+                        <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportTypeId, 1, htmlAttributes: new { @class = "", @checked = true, @id = "Normal" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Checklist Detail</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportTypeId, 2, htmlAttributes: new { @class = "", @id = "Summary" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Checklist Summary</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-3" id="divDepartment">
+                    <label id="" class="required font-weight-bold mb-2">Financial Year</label>
+                    @(Html.Kendo().DropDownListFor(m => m.FinancialYearCode)
+                                    //.Name("FinancialYearDropDownList")
+                                    .Filter("contains")
+                                    .DataTextField("FYYearCode")
+                                    .DataValueField("FYYearCode")
+                                    .OptionLabel(" -- Select --")
+                                    .DataSource(source =>
+                                    {
+                                        source.Custom()
+                                        .ServerFiltering(true)
+                                        .ServerPaging(true)
+                                        .Type("aspnetmvc-ajax")
+                                        .Transport(transport => transport.Read(read => read.Action("GetFinancialYearListAsDataSource", "Report")))
+                                        .Schema(schema => schema.Data("Data").Total("Total"))
+                                        .PageSize(100);
+                                    })
+                                    .HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                    )
+                </div>
+                <div class="col-md-3" id="divStartDate">
+                    <label class="required font-weight-bold mb-2">Start Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.StartDate).Format("{0:dd-MM-yyyy}").HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divEndDate">
+                    <label class="required font-weight-bold mb-2">End Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.EndDate).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-3" id="divBank">
+                    <label class="full-width" style="visibility:hidden">Search Button</label>
+                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel" style="width:49%;" />
+                    <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit" style="width:49%;" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6"></div>
+                <div class="col-md-3">
+                   
+                </div>
+                <div class="col-md-3">
+                  
+                </div>
+
+            </div>
+        }
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+      kendo.culture("@culture");
+
+    $(document).ready(function () {
+
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    $("#btnSave").click(function () {
+        var _fyear = $("#FinancialYearCode").data("kendoDropDownList").value();
+        var _startDate = $("#StartDate").val();
+        var _endDate = $("#EndDate").val();
+        if (_fyear == "" || _fyear == undefined) {
+            alertify.error("Please select Financial Year");
+            return false;
+        }
+        else if (_startDate == "" || _startDate == undefined) {
+            alertify.error("Please select start date");
+            return false;
+        }
+        else if (_endDate == "" || _endDate == undefined) {
+            alertify.error("Please select end date");
+            return false;
+        }
+        else {
+            $("#ReceiptForm").submit();
+        }
+        
+    });
+
+    $('#btn-download-challan').click(function () {
+        if ($('#DivisionId').val() == "" || $('#DivisionId').val() == undefined) {
+            alertify.error("Please select Division");
+            return false;
+        }
+        else if ($('#StartDate').val() == "" || $('#StartDate').val() == undefined) {
+            alertify.error("Please select Start Date");
+            return false;
+        }
+        else if ($('#EndDate').val() == "" || $('#EndDate').val() == undefined) {
+            alertify.error("Please select End Date");
+            return false;
+        }
+        else {
+            window.location.href = "/Report/DownloadChallanReceiptReport?fycode=4" + "&departmentid=" + $('#DivisionId').val() + "&sdate=" + $('#StartDate').val() + "&edate=" + $('#EndDate').val();
+        }
+
+    });
+
+</script>

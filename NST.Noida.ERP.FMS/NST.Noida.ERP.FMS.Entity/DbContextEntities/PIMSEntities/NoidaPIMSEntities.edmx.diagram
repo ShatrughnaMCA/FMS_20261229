@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c9777ab542934b88bc555604df4d542a" Name="Diagram1" ZoomLevel="71">
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Audit" Width="1.5" PointX="0.75" PointY="9.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineExtensionDetail" Width="1.5" PointX="25" PointY="39.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineFirmDirectorMaster" Width="1.5" PointX="25" PointY="27.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineFirmRequestMaster" Width="1.5" PointX="34" PointY="46.125" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineFunctionalDetail" Width="1.5" PointX="28" PointY="46.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineGPA" Width="1.5" PointX="0.75" PointY="14.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineMortgageDetail" Width="1.5" PointX="25" PointY="46.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlinePropertyCancellationDetail" Width="1.5" PointX="28" PointY="54.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineRentPermissionDetail" Width="1.5" PointX="25" PointY="53.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineTransferMutation" Width="1.5" PointX="31" PointY="42.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.AccountHeadMst" Width="1.5" PointX="28.75" PointY="10.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.AccountSubHeadMst" Width="1.5" PointX="31" PointY="10.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.AllotmentMaster" Width="1.5" PointX="25.75" PointY="32.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ApplicationDetail" Width="1.5" PointX="12" PointY="48.125" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ApplicationPaymentDetail" Width="1.5" PointX="17.25" PointY="46.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Auto_Schedule" Width="1.5" PointX="14" PointY="1.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.BankMst" Width="1.5" PointX="15" PointY="43.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.BlockMst" Width="1.5" PointX="6.75" PointY="41.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Building_Plan_Master" Width="1.5" PointX="10.75" PointY="28.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Building_Plan_Trans" Width="1.5" PointX="13" PointY="23.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ChecklistMaster" Width="1.5" PointX="25" PointY="1.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ChecklistTran" Width="1.5" PointX="25" PointY="5.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ChecklistTypeMaster" Width="1.5" PointX="22.75" PointY="3.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.CircleRateMst" Width="1.5" PointX="9" PointY="61.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.CitizenService_Master" Width="1.5" PointX="2.75" PointY="16.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Common_Config" Width="1.5" PointX="18" PointY="59.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Completion_Details" Width="1.5" PointX="0.75" PointY="20.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Customer_ServiceRequest" Width="1.5" PointX="22.75" PointY="35.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.CustomerMst" Width="1.5" PointX="2.75" PointY="20.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.DemandNoteDetail" Width="1.5" PointX="2.75" PointY="28.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.DepartmentMst" Width="1.5" PointX="3.75" PointY="52.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Director_Request_Master" Width="1.5" PointX="15.75" PointY="23.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Document_Mst" Width="1.5" PointX="28.75" PointY="15.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ExcessAreaDetailMst" Width="1.5" PointX="12.75" PointY="30.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Extension_Details" Width="1.5" PointX="25" PointY="111.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Firm_Director_Master" Width="1.5" PointX="14.25" PointY="73.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Firm_Master" Width="1.5" PointX="20.25" PointY="52.125" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Firm_Type_Master" Width="1.5" PointX="28.75" PointY="19.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.FloorMst" Width="1.5" PointX="3.75" PointY="43.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.FunctionalDetail" Width="1.5" PointX="25" PointY="104.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.GPA" Width="1.5" PointX="30.75" PointY="15.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.GroupHousingProjectMst" Width="1.5" PointX="32.75" PointY="1.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.InstallmentDuesPayment" Width="1.5" PointX="27.75" PointY="24.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.InstallmentDuesPaymentTran" Width="1.5" PointX="30" PointY="26.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.InterestMst" Width="1.5" PointX="6" PointY="94.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Interview_Details" Width="1.5" PointX="14.25" PointY="58.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.KYADetail" Width="1.5" PointX="32.75" PointY="15.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.LeaseRentPayment" Width="1.5" PointX="18.75" PointY="15.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.LeaseRentPaymentTran" Width="1.5" PointX="21" PointY="14.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Letter_History" Width="1.5" PointX="6" PointY="64.125" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Letter_History_new" Width="1.5" PointX="6" PointY="124.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Letter_Signing_Authority" Width="1.5" PointX="6" PointY="121.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.LocationChargeDetailMst" Width="1.5" PointX="16" PointY="15.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.LocationMst" Width="1.5" PointX="13.75" PointY="17.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.MediaTypeMst" Width="1.5" PointX="6" PointY="86.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Merge_Property_Master" Width="1.5" PointX="15.75" PointY="28.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Merge_Property_Trans" Width="1.5" PointX="18" PointY="29.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.MortgageDetail" Width="1.5" PointX="25" PointY="98.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.NDCDetailMst" Width="1.5" PointX="32.75" PointY="26.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.NICsingalwindowSystem" Width="1.5" PointX="33.75" PointY="5.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.NOC_MASTER" Width="1.5" PointX="10.75" PointY="24.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Nominee_Details" Width="1.5" PointX="4.75" PointY="33.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.NotificationMediaTran" Width="1.5" PointX="8.25" PointY="81.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.NotificationPaymentModeTran" Width="1.5" PointX="11.25" PointY="81.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Noting_File_Master" Width="1.5" PointX="27.75" PointY="1.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Noting_File_Trans" Width="1.5" PointX="30" PointY="1.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OccupationMst" Width="1.5" PointX="9.75" PointY="66.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.online_Director_Master" Width="1.5" PointX="29.75" PointY="23.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineApplicationDetail" Width="1.5" PointX="5.75" PointY="11.125" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineApplicationDetails_trans" Width="1.5" PointX="17.75" PointY="34.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineApplicationProcessDetail" Width="1.5" PointX="8" PointY="23.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineAreawithRegisandProcfee" Width="1.5" PointX="7.75" PointY="20.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineCheckListMaster" Width="1.5" PointX="8.75" PointY="10.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineCheckLisTran" Width="1.5" PointX="11" PointY="18.125" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.OnlineSchemeDraw" Width="1.5" PointX="8" PointY="15.125" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PaymentDetailMaster" Width="1.5" PointX="23.75" PointY="17.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PaymentDetailTran" Width="1.5" PointX="26" PointY="17.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PaymentLeaseRentMaster" Width="1.5" PointX="34.75" PointY="15.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PaymentLeaseRentTran" Width="1.5" PointX="21" PointY="21.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PaymentModeMst" Width="1.5" PointX="9" PointY="85.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PaymentReceiptMst" Width="1.5" PointX="18.25" PointY="8" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PaymentReceiptTran" Width="1.5" PointX="20.5" PointY="8.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PaymentScheduleMaster" Width="1.5" PointX="13.75" PointY="8" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PaymentScheduleTran" Width="1.5" PointX="16" PointY="6.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PaymentSubTypeMst" Width="1.5" PointX="19" PointY="1.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PaymentTypeMst" Width="1.5" PointX="16.75" PointY="1.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PossessionDetail" Width="1.5" PointX="25" PointY="69.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PRE_FULL_PAYMENT_NDC" Width="1.5" PointX="8.75" PointY="35.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PRE_FULL_PAYMENT_NDC_NEW" Width="1.5" PointX="34.75" PointY="23.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Process_Master" Width="1.5" PointX="11.75" PointY="1.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Product_Master" Width="1.5" PointX="34.75" PointY="32.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Property_Cancellation_Details" Width="1.5" PointX="8.25" PointY="74.125" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Property_Ledger" Width="1.5" PointX="29.75" PointY="34.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PropertyCompensationMst" Width="1.5" PointX="9" PointY="44.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PropertyLocationChargesTran" Width="1.5" PointX="16" PointY="19.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PropertyRateMst" Width="1.5" PointX="35.75" PointY="1.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PropertyTransaction" Width="1.5" PointX="0.75" PointY="36.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PropertyTypeMst" Width="1.5" PointX="6" PointY="117.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.QuotaMst" Width="1.5" PointX="9.75" PointY="70.125" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.RebateMst" Width="1.5" PointX="3.75" PointY="49" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.RECEIPT_AMOUNT_TRANS" Width="1.5" PointX="26" PointY="11.125" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.RECEIPT_DETAIL_MASTER" Width="1.5" PointX="23.75" PointY="9.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.RegistryDetail" Width="1.5" PointX="35.75" PointY="7.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ReligionMst" Width="1.5" PointX="9.75" PointY="40.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.RentPermissionDetail" Width="1.5" PointX="28" PointY="39.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SchemeBankTran" Width="1.5" PointX="20.25" PointY="47" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SchemeCostTran" Width="1.5" PointX="6" PointY="46.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SchemeDepartmentTran" Width="1.5" PointX="15" PointY="47.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SchemeMst" Width="1.5" PointX="3.75" PointY="58.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SchemeNotifTran" Width="1.5" PointX="6" PointY="80.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SchemePropTran" Width="1.5" PointX="9" PointY="50.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SchemeQuotaTran" Width="1.5" PointX="6" PointY="58.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SchemeRebateTran" Width="1.5" PointX="6" PointY="53.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SchemeRefundTran" Width="1.5" PointX="6" PointY="74.375" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SchemeTypeMst" Width="1.5" PointX="1.5" PointY="60.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SectorMst" Width="1.5" PointX="6.75" PointY="37.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ServiceCheckList_Master" Width="1.5" PointX="14.75" PointY="35.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ServiceRequest_Documents" Width="1.5" PointX="25" PointY="24.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SigningOfficerMaster" Width="1.5" PointX="10.75" PointY="36.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.StampDutyMaster" Width="1.5" PointX="2.75" PointY="37.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.StatusMaster" Width="1.5" PointX="22.75" PointY="47" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.SubDepartmentMst" Width="1.5" PointX="36.75" PointY="15.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Succ_Mut_Trans" Width="1.5" PointX="25" PointY="84" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.sysdiagram" Width="1.5" PointX="19.75" PointY="34.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.TemplateMaster" Width="1.5" PointX="6" PointY="98.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Transfer_Type" Width="1.5" PointX="0.75" PointY="1.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.UmApplicationMaster" Width="1.5" PointX="3.75" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.UmDepartmentMaster" Width="1.5" PointX="8.75" PointY="2" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.UmMenuMaster" Width="1.5" PointX="6" PointY="29.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.UmRoleAppTran" Width="1.5" PointX="6" PointY="2" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.UmRoleMaster" Width="1.5" PointX="3.75" PointY="5.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.UmRoleMasterTran" Width="1.5" PointX="9" PointY="5.5" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.UmUserDepartmentTran" Width="1.5" PointX="11" PointY="10.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.UmUserMaster" Width="1.5" PointX="3.75" PointY="10" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.UmUserMasterRole" Width="1.5" PointX="6" PointY="5.875" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.UnsuccessfulApplicantListMaster" Width="1.5" PointX="17.25" PointY="52.625" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.PRE_PROP_HIRE_PURCHASE" Width="1.5" PointX="39.75" PointY="9.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Project_report" Width="1.5" PointX="40.75" PointY="14.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.RECEIPTBEFORE2009" Width="1.5" PointX="40.75" PointY="20.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Village_Master" Width="1.5" PointX="17.75" PointY="42.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Applicationresult" Width="1.5" PointX="42.75" PointY="39.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.housing" Width="1.5" PointX="44.75" PointY="1.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Industrial" Width="1.5" PointX="44.75" PointY="12.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.Instutional" Width="1.5" PointX="44.75" PointY="23.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.VecantPropertyList" Width="1.5" PointX="46.75" PointY="1.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ViewLeaseRentCheck" Width="1.5" PointX="48.75" PointY="6.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ViewLeaseRentPayment" Width="1.5" PointX="48.75" PointY="12.25" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ViewUmUserMaster" Width="1.5" PointX="48.75" PointY="36.25" />
+        <AssociationConnector Association="NoidaMigrationUatModel.Fk_ServiceExtension" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FKOlExtStatus" />
+        <AssociationConnector Association="NoidaMigrationUatModel.Fk_ServiceCID" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Ol_Firm_Master_Type" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Ol_Firm_Master_Type_New" />
+        <AssociationConnector Association="NoidaMigrationUatModel.Fk_ServiceFirm" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Ol_StatusMaster_PossessionDetails_StatusId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.Fk_ServiceFunctional" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Ol_StatusMaster_MortgageDetails_StatusId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.Fk_ServiceMortgage" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Ol_Refund_Cancel" />
+        <AssociationConnector Association="NoidaMigrationUatModel.Fk_ServiceCSR" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Ol_StatusMaster_RentPermissionDetails_StatusId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.Fk_ServiceRentPermission" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Ol_StatusMaster_Transfer_Status" />
+        <AssociationConnector Association="NoidaMigrationUatModel.Fk_ServiceTransfer" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_AccountSubHeadMst_AccountHeadMst" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_AllotmentMaster_RentPermissionDetails_Rid" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Application" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_ApplicationDetails_ApplicationPaymentDetails_applicationId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_ApplicationDetails_UnsuccessfulApplicantListMaster_applicationId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_DepartmentMst_ApplicationDetails_departmentId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Firm_Application" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Firm_D_Application" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_OccupationMst_ApplicationDetails_occupationId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_QuotaMst_ApplicationDetails_quotaId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_ReligionMst_ApplicationDetails_religionId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeMst_ApplicationDetails_schemeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_BankMst_ApplicationPaymentDetails_bankId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Process_Master_Auto_Schedule_Process_Id" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Process_Master_Auto_Schedule_Trigger_Process_Id" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_BankMst_SchemeBankTrans_bankId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_BlockMst_CircleRateMst_blockId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_BlockMst_SchemeCostTrans_blockId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_BlockMst_SchemePropTrans_blockId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_PropertyCompensationMst_BlockMst" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_BP_Master" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_NOC_BP" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_ChecklistTypeMaster_ChecklistMaster_ChecklistTypeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_ChecklistTypeMaster_ChecklistTrans_ChecklistTypeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_DepartmentMst_CircleRateMst_departmentId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Firm_Master_Type" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Firm_Master_Type_New" />
+        <AssociationConnector Association="NoidaMigrationUatModel.Fk_SrvcRqstDoc" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_DepartmentMst_Department_Id" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_DepartmentMst_InterestMst_departmentId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_DepartmentMst_PropertyTypeMst_departmentId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_DepartmentMst_SchemeCostTrans_departmentId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_DepartmentMst_SchemeDepartmentTrans_departmentId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_DepartmentMst_SchemePropTrans_departmentId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_DepartmentMst_SchemeQuotaTrans_departmentId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_DepartmentMst_SchemeRebateTrans_departmentId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_departmentMst_UnsuccessfulApplicantListMaster_departmentId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.Fk_Dept_id" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Lh_DepartmentMst_Department_Id" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Lh_DepartmentMst_Department_Id_new" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_PropertyCompensationMst_DepartmentMst" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Ext_Status" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_FloorMst_SchemeCostTrans_floorId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_FloorMst_SchemePropTrans_floorId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_StatusMaster_PossessionDetails_StatusId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_InstallmentDuesPaymentTrans_InstallmentDuesPayment" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_LeaseRentPaymentTrans_LeaseRentPayment" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_PaymentLeaseRentTrans_LeaseRentPayment" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_LocationChargeDetailMst_LocationMst" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_LocationMst_PropertyLocationChargesTrans_locationId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_MediaTypeMst_NotificationMediaTrans_mediaTypeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Merge_Master_Trans" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_StatusMaster_MortgageDetails_StatusId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeNotifTrans_NotificationMediaTrans_notificationId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_PaymentModeMst_NotificationPaymentModeTrans_paymentModeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeNotifTrans_NotificationPaymentModeTrans_notificationId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Noting_Master" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_OnlineApplicationDetails_OnlineSchemeDraw" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_OnlineApplicationProcessDetail_OnlineApplicationDetails" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_OnlineCheckLisTrans_OnlineApplicationDetails" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_OnlineCheckLisTrans_OnlineCheckListMaster" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_PaymentDetailTrans_PaymentDetailMaster" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_PaymentReceiptMst_PaymentScheduleTrans" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_PaymentReceiptTrans_PaymentReceiptMst" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_PaymentScheduleMaster_PaymentScheduleTrans_ScheduleId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_PaymentSubTypeMst_PaymentTypeMst" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_StatusMaster_PossessionDetails_StausId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_Refund_Cancel" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_PropertyCompensationMst_SectorMst" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_QuotaMst_SchemeQuotaTrans_quotaID" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_RebateMst_SchemeRebateTrans_rebateID" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_RECEIPT_DETAILS_MASTER_RECEIPT_AMOUNT_TRANS_RECEIPT_ID" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_StatusMaster_RentPermissionDetails_StatusId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeMst_SchemeBankTrans_schemeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeMst_SchemeCostTrans_schemeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SectorMst_SchemeCostTrans_sectorId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeMst_SchemeDepartmentTrans_schemeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeMst_SchemeNotifTrans_schemeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeMst_SchemePropTrans_schemeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeMst_SchemeQuotaTrans_schemeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeMst_SchemeRebateTrans_schemeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeMst_SchemeRefundTrans_schemeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeMst_UnsuccessfulApplicantListMaster_schemeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SchemeTypeMst_SchemeMst_schemeId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_SectorMst_SchemePropTrans_sectorId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_StatusMaster_Transfer_Status" />
+        <AssociationConnector Association="NoidaMigrationUatModel.Fk_TransferType" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_UmMenuMaster_UmApplicationMaster" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_UmRoleAppTrans_UmApplicationMaster" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_UmRoleMasterTrans_UmApplicationMaster" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_UmUserDepartmentTrans_UmDepartmentMaster" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_UmRoleAppTrans_UmRoleMaster" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_UmRoleMasterTrans_UmRoleMaster" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_UmUserMasterRole_UmRoleMaster" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_UmUserDepartmentTrans_UmUserMaster" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_UmUserMasterRole_UmUserMaster" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.AllDefaulterList" Width="1.5" PointX="37.375" PointY="18.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.temp_cal" Width="1.5" PointX="27.375" PointY="5.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.ViewAllPropertyDetail" Width="1.5" PointX="37.375" PointY="24.75" />
+        <EntityTypeShape EntityType="NoidaMigrationUatModel.BranchMst" Width="1.5" PointX="17.25" PointY="65.125" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_BranchMst_ApplicationPaynmentDetails_banchId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_BankMst_BranchMst_bankId" />
+        <AssociationConnector Association="NoidaMigrationUatModel.FK_BranchMst_SchemeBankTrans_branchId" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

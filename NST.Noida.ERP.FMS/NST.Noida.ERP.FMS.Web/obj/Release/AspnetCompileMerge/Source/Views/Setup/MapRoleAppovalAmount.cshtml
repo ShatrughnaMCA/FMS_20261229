@@ -1,0 +1,95 @@
+﻿
+@using Kendo.Mvc.UI;
+@using NST.Noida.ERP.FMS.ViewModel
+
+@{
+    ViewBag.Title = "Approver Configuration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+</style>
+<form id="ID" class="content-area page-spcaing">
+    <div class="col-12 p-0">
+        <div class="page-title d-block p-0 bdr-btm-green">
+            <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0">Role Configuration</h1>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0 pb-3" style="border: 1px solid #c6d9e8;">
+            <div class="col-md-3">
+                <label class="">Role ID</label>
+                <div>
+                    <div class="validate[required]" data-bind="value: viewModel.ConfigureRoleVM().RoleID">
+                        <input id="RoleIDVal" class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: viewModel.RoleIDs, dataTextField   :'RoleName', dataValueField  :'RoleId', value: viewModel.ConfigureRoleVM().RoleID, optionLabel : ' -- Select --'}" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">From Amount</label>
+                <input type="text" data-bind="value: viewModel.ConfigureRoleVM().FromAmount" class="form-control rounded-0 mb-1 text-left css:'validate[required,custom[integer]]">
+            </div>
+            <div class="col-md-3">
+                <label class="">To Amount</label>
+                <input type="text" data-bind="value: viewModel.ConfigureRoleVM().ToAmount" class="form-control rounded-0 mb-1 text-left css:'validate[required,custom[integer]]')">
+            </div>
+            <div class="col-md-3 text-right">
+                <label class="full-width" style="visibility:hidden;">Save Button</label>
+                <div class="btn-wrap">
+                    <input type="button" value="Cancel" class="btn btn-secondary btn-sm btn-cancel" data-bind="click: viewModel.CancelData" style="width:100px;" />
+                    <input type="button" value="Save" class="btn btn-success btn-sm btn-submit " data-bind="click: viewModel.SaveData" style="width:100px;" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-3 p-0">
+        @(Html.Kendo().Grid<ConfigureRoleVM>()
+                    .Name("gridBank")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.RoleID).Title("Id").Width(100).Hidden(true);
+                        columns.Bound(c => c.RoleName).Title("Role Name");
+                        columns.Bound(c => c.FromAmount).Title("From Amount");
+                        columns.Bound(c => c.ToAmount).Title("To Amount");
+                        columns.Bound(e => e.Id).Title("Action").ClientTemplate("<a  href='/Setup/MapRoleAppovalAmount?RoleID=#=RoleID# &Id=#=Id#'><i class='fa fa-edit'></i></a>").Width(70).Filterable(false).Sortable(false);
+                    })
+                    .Sortable().Filterable().Resizable(resize => resize.Columns(true))
+                    .Pageable(pageable =>
+                    {
+                        pageable.Refresh(true);
+                        pageable.PageSizes(new[] { 5, 10, 20, 50, 100 });
+                        pageable.ButtonCount(5);
+                        pageable.Input(true);
+                    }).AutoBind(true)
+                    .Scrollable()
+                    .DataSource
+                    (
+                        dataSource => dataSource
+                        .Ajax().ServerOperation(true)
+                        .Model(model => model.Id(p => p.RoleID))
+                        .Read(read => read.Action("GetAllData", "Setup"))
+                        .PageSize(10)
+                    )
+        )
+    </div>
+
+</form>
+
+<script src="~/Scripts/Custom/Setup/MapRoleApprovalAmountKOVM.js"></script>
+<script type="text/javascript">
+    var viewModel = new UserIDAndAmount();
+    ko.applyBindings(viewModel, document.getElementById('ID'));
+
+
+     var id = '@ViewBag.id' != '' ? '@ViewBag.id' : '';
+     var RoleID = '@ViewBag.RoleID' != '' ? '@ViewBag.RoleID' : '';
+    $(document).ready(function () {
+        $("#ID").validationEngine('attach');
+    })
+        if (id != '') {
+            viewModel.fetchData(id);
+        }
+</script>

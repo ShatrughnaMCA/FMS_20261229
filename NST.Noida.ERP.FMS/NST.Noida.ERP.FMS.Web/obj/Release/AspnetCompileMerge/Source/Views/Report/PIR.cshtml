@@ -1,0 +1,173 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "PIR";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var culture = System.Threading.Thread.CurrentThread.CurrentCulture.ToString();
+
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+    .col-md-3.col-20{
+        width:20% !important;
+        flex:auto !important;
+    }
+</style>
+
+<div id="pir_report_content" class="content-area page-spcaing">
+
+    <div class="col-12 p-0">
+        <div class="row m-0 bdr-btm-green">
+            <div class="col-md-8 pl-0 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">PIR Report</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" readonly class="form-control rounded-0 setWidth text-center"  data-bind="value :_pir.PIRVM().FinancialYear"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+       <div class="row">
+           <div class="col-md-12 mt-3">
+               <div class="rdio-inr-cont">
+                   <label class="chk-inr-cont">
+                       <input id="rbtnDepartment" type="radio" name="rbtnReportType" value="1" data-bind="checked :_pir.PIRVM().ReportTypeId">
+                       <span class="circmark"></span>
+                   </label>
+                   <label style="vertical-align: middle;" for="rbtnDepartment">Department</label>
+               </div>
+               <div class="rdio-inr-cont">
+                   <label class="chk-inr-cont">
+                       <input id="rbtnDivision" type="radio" name="rbtnReportType" value="2" data-bind="checked :_pir.PIRVM().ReportTypeId">
+                       <span class="circmark"></span>
+                   </label>
+                   <label style="vertical-align: middle;" for="rbtnDivision">Division</label>
+               </div>
+               <div class="rdio-inr-cont">
+                   <label class="chk-inr-cont">
+                       <input id="rbtnBudgetType" type="radio" name="rbtnReportType" value="3" data-bind="checked :_pir.PIRVM().ReportTypeId">
+                       <span class="circmark"></span>
+                   </label>
+                   <label style="vertical-align: middle;" for="rbtnBudgetType">Budget Type</label>
+               </div>
+               <div class="rdio-inr-cont">
+                   <label class="chk-inr-cont">
+                       <input id="rbtnHeadWise" type="radio" name="rbtnReportType" value="4" data-bind="checked :_pir.PIRVM().ReportTypeId">
+                       <span class="circmark"></span>
+                   </label>
+                   <label style="vertical-align: middle;" for="rbtnHeadWise">Head Wise</label>
+               </div>
+               <div class="rdio-inr-cont" data-bind="css: _pir.PIRVM().ReportTypeId()=='1' ? '' : 'di-none'">
+                   <label id="rbtnDivisionDetail" style="vertical-align: middle;cursor:pointer;" data-bind="click: _pir.DownloadDepartmentMasterPIReport">Download</label>
+               </div>
+               <div class="rdio-inr-cont" data-bind="css: _pir.PIRVM().ReportTypeId()=='2' ? '' : 'di-none'">
+                   <label id="rbtnDivisionDetail" style="vertical-align: middle;cursor:pointer;" data-bind="click: _pir.DownloadDivisionalPIReport">Download</label>
+               </div>
+               <div class="rdio-inr-cont" data-bind="css: _pir.PIRVM().ReportTypeId()=='3' ? '' : 'di-none'">
+                   <label id="rbtnDivisionDetail" style="vertical-align: middle;cursor:pointer;" data-bind="click: _pir.DownloadBudgetTypeDivisionalPIReport">Download</label>
+               </div>
+               <div class="rdio-inr-cont" data-bind="css: _pir.PIRVM().ReportTypeId()=='4' ? '' : 'di-none'">
+                   <label id="rbtnDivisionDetail" style="vertical-align: middle;cursor:pointer;" data-bind="click: _pir.DownloadDepartmentalPIReport">Download</label>
+               </div>
+           </div>
+       </div>
+       <div class="row">
+           <div class="col-md-3 col-20">
+               <label class="required font-weight-bold mb-2">Start Date</label>
+               <input onchange="this.focus()" id="startDate"
+                      class="form-control full-width rounded-0 setWidth" onkeydown="event.preventDefault()"
+                      data-bind="kendoDatePicker:{ value: _pir.PIRVM().StartDate, format: 'dd-MM-yyyy' }" />
+           </div>
+           <div class="col-md-3 col-20">
+               <label class="required font-weight-bold mb-2">End Date</label>
+               <input id="endDate" onchange="this.focus()"
+                      class="form-control full-width rounded-0 setWidth" onkeydown="event.preventDefault()"
+                      data-bind="kendoDatePicker:{ value: _pir.PIRVM().EndDate, format: 'dd-MM-yyyy' }" />
+           </div>
+           <div class="col-md-3 col-20" data-bind="css: (_pir.PIRVM().ReportTypeId()==2 || _pir.PIRVM().ReportTypeId()==3)?'':'di-none'">
+               <label class="font-weight-bold mb-2">Division</label>
+               <input id="DivisionDropDown" class="form-control full-width" data-bind="value:_pir.PIRVM().DivisionId" />
+           </div>
+           <div class="col-md-3 col-20" data-bind="css: _pir.PIRVM().ReportTypeId()==3?'':'di-none'">
+               <label class="font-weight-bold mb-2">Budget Type</label>
+               <input id="BudgetTypeDropDownList" class="form-control full-width" data-bind="value:_pir.PIRVM().BudgetTypeId" />    
+           </div>
+           <div class="col-md-3 col-20" data-bind="css: _pir.PIRVM().ReportTypeId()==4?'':'di-none'">
+               <label class="font-weight-bold mb-2">Department</label>
+               <input id="DepartmentDropDown" class="form-control full-width" data-bind="value:_pir.PIRVM().DepartmentId" />
+           </div>
+           <div class="col-md-3">
+               <label class="full-width" style="visibility:hidden">Search Button</label>
+               <input type="button" value="Cancel" class="btn btn-secondary btn-sm btn-cancel" style="width:49%;" data-bind="click: _pir.SearchPIReport" />
+               <input type="button" value="Search" class="btn btn-success btn-sm btn-submit" style="width:49%;" data-bind="click: _pir.SearchPIReport" />
+           </div>
+       </div>
+    </div>
+    <div class="col-12 p-0 mt-3">
+        <div id="PIReportKendoGrid"></div>
+    </div>
+</div>
+
+<script src="~/Scripts/Custom/common.js"></script>
+<script src="~/Scripts/Custom/Reports/PIReportKOVM.js"></script>
+
+<script type="text/javascript">
+      kendo.culture("@culture");
+    var _pir = new TaxReportVVM();
+    ko.applyBindings(_pir, document.getElementById('pir_report_content'));
+    //$("#ExpenseVoucher").validationEngine('attach');
+    _pir.InitializeBasicData();
+
+    function FilterBankId() {
+        return {bankId: $("#BankID").val() };
+    }
+
+    $(document).ready(function () {
+
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    $("#btnSave").click(function () {
+        var _startDate = $("#LedgerDate").val();
+        var _endDate = $("#EndDate").val();
+
+        $("#BankName").val($("#BankID").data("kendoDropDownList").text());
+        $("#BranchName").val($("#BranchID").data("kendoDropDownList").text());
+        $("#ReceiptHeadName").val($("#ReceiptHeadId").data("kendoDropDownList").text());
+        $("#DepartmentName").val($("#DepartmentId").data("kendoDropDownList").text());
+
+        if (_startDate == "") {
+            Common.DisplayError("start date is required.");
+            return false;
+        }
+
+        if (_endDate == "") {
+            Common.DisplayError("end date is required.");
+            return false;
+        }
+
+        if (DateRangeValidation(_startDate, _endDate) == true)
+            $("#ReceiptForm").submit();
+    })
+
+</script>

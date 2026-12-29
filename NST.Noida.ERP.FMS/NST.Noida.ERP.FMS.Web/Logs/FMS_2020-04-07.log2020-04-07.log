@@ -1,0 +1,49 @@
+2020-04-07 21:18:05,964 => ERROR NST.Noida.ERP.FMS.Common.Logging.Log4Net.LogService.LogError():100 - FMS - Testing team Error Notification for the Controller Report for Action BalanceSheetReportSearch for User FMSAdmin - __RequestVerificationToken :- 6cfaO6A0xfD-Qd6nBP2APLGU0zQe7QHfGyF1IIliiZ0lSZIq27frO15urVUtyIRdkEVdJNJdYMIk6hBZtFRrfFrj8PH3IpnNw_e-Pxo1jsU1
+ReportTypeId :- 1
+FinancialYearId :- 1
+AccountCategoryId :- 
+
+AutoMapper.AutoMapperMappingException: Error mapping types.
+
+Mapping types:
+EnumerableQuery`1 -> List`1
+System.Linq.EnumerableQuery`1[[NST.Noida.ERP.FMS.Model.DbContextEntities.FMSEntityDataModel.USP_GetBalanceSheetReport_Result, NST.Noida.ERP.FMS.Model, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]] -> System.Collections.Generic.List`1[[NST.Noida.ERP.FMS.ViewModel.Report.BalanceSheetReportVM, NST.Noida.ERP.FMS.ViewModel, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]] ---> AutoMapper.AutoMapperConfigurationException: 
+Unmapped members were found. Review the types and members below.
+Add a custom mapping expression, ignore, add a custom resolver, or modify the source/destination type
+For no matching constructor, add a no-arg ctor, add optional arguments, or map all of the constructor parameters
+=========================================================================================================================================================
+AutoMapper created this type map for you, but your types cannot be mapped using the current configuration.
+USP_GetBalanceSheetReport_Result -> BalanceSheetReportVM (Destination member list)
+NST.Noida.ERP.FMS.Model.DbContextEntities.FMSEntityDataModel.USP_GetBalanceSheetReport_Result -> NST.Noida.ERP.FMS.ViewModel.Report.BalanceSheetReportVM (Destination member list)
+
+Unmapped properties:
+PrimaryAccountId
+
+   at AutoMapper.ConfigurationValidator.AssertConfigurationIsValid(IEnumerable`1 typeMaps)
+   at AutoMapper.MapperConfiguration.AssertConfigurationIsValid(TypeMap typeMap)
+   at lambda_method(Closure , EnumerableQuery`1 , List`1 , ResolutionContext )
+   --- End of inner exception stack trace ---
+   at lambda_method(Closure , EnumerableQuery`1 , List`1 , ResolutionContext )
+   at lambda_method(Closure , Object , Object , ResolutionContext )
+   at AutoMapper.Mapper.AutoMapper.IMapper.Map[TDestination](Object source)
+   at NST.Noida.ERP.FMS.Service.Report.FMSReportService.USPGetBalanceSheetReport(Object[] parameters) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Service\Report\FMSReportService.cs:line 218
+   at NST.Noida.ERP.FMS.Web.Controllers.ReportController.GetBalanceSheetReport(ReportSearchParameter reportSearchParameter) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ReportController.cs:line 1121
+   at NST.Noida.ERP.FMS.Web.Controllers.ReportController.BalanceSheetReportSearch(ReportSearchParameter reportSearchParameter) in D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP.FMS\NST.Noida.ERP.FMS.Web\Controllers\ReportController.cs:line 1100
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass7_0.<BeginInvokeActionMethodWithFilters>b__1(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)

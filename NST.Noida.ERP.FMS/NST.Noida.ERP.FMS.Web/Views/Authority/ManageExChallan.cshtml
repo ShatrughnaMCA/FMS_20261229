@@ -1,0 +1,269 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Constants;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Manage";
+    Layout = "~/Views/Shared/_LayoutReception.cshtml";
+    ISessionProvider iSession = new SessionProvider();
+    var _userinfo = iSession.SessionCurrentUserDetail;
+}
+
+<style>
+    .w-100 {
+        width: 100%;
+    }
+
+    #ChallanWindow {
+        display: none;
+    }
+
+    .k-grid .k-grid-header .k-header .k-link {
+        overflow: visible !important;
+        white-space: normal !important;
+        /*text-align: center;*/
+    }
+
+    .k-link.k-pager-nav.k-state-disabled {
+        pointer-events: all !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .k-dropdown-wrap, .k-picker-wrap {
+        border-radius: 0;
+        border-color: #939393 !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+    .col-md-3.col-20{
+        width: 20% !important;
+        flex: 20% !important;
+    }
+    @@media (min-width: 768px) {
+    .col-md-3.col-20 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 25%;
+        flex: 0 0 20%;
+        max-width: 20%;
+    }
+}
+</style>
+
+<!-- inner content wrapper starts here  -->
+<form id="challan-container" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-9 pl-0 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Search Challan</h1>
+            </div>
+            <div class="col-md-3 pl-0 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="">Financial Year</div>
+                        </div>
+                        <input id="ExFinancialYearDropDownList" class="form-control rounded-0 setwidth" data-bind="value: _vvm.ChallanVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 pl-0 pr-0">
+        <div class="row">
+            <div class="col-md-3 col-20">
+                <label>Challan No.</label>
+                <input id="ChallanId" name="Challan_Id" type="text" class="form-control rounded-0 mb-1 w-100" data-bind="value: _vvm.ChallanVM().Challan_Id">
+            </div>
+            
+            <div class="col-md-3 col-20">
+                <label class="">Department</label>
+                <div data-bind="value: _vvm.ChallanVM().DepartmentName">
+                    <input id="DepartmentId" name="Department_Id" type="text" class="form-control rounded-0 mb-1 w-100" data-bind="value: _vvm.ChallanVM().Department_Id">
+                </div>
+            </div>
+
+            <div class="col-md-3 col-20">
+                <label>From Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="StartDate" class="form-control full-width rounded-0 setWidth w-100" data-role="datepicker" data-bind="kendoDatePicker:{ value: _vvm.ChallanVM().StartDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3 col-20">
+                <label>To Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="EndDate" class="form-control full-width rounded-0 setWidth w-100" data-role="datepicker" data-bind="kendoDatePicker:{ value: _vvm.ChallanVM().EndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3 col-20 text-right">
+                <label class="w-100" style="visibility:hidden;">Action Button</label>
+                <input id="btnSearchChallan" type="button" value="Search" class="btn btn-success btn-custom btn-sm btn-submit text-uppercase" data-bind="click: _vvm.SearchChallanData" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-2 tab-contnt-bdr-tp">
+        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.ChallanViewModel>()
+                        .Name("ChallanKendoGrid")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.Id).Hidden().Lockable(false);
+                            columns.Bound(c => c.Department_Id).Hidden().Lockable(false);
+                            columns.Bound(c => c.Content).Hidden().Lockable(false);
+                            columns.Bound(c => c.Challan_Id).Title("Challan Id").Width(110).Lockable(true).ClientTemplate("<a  href='\\#' oncontextmenu='return false;' onclick='javascript:DisplayChallan(this)'>#=Challan_Id#</a>");
+                            columns.Bound(c => c.Rid).Title("RId").Width(110).Lockable(false);
+                            columns.Bound(c => c.Allottee).Title("Applicant").Width(250).Lockable(false);
+                            columns.Bound(c => c.BankName).Title("Bank Name").Width(180).Lockable(false);
+                            columns.Bound(c => c.BranchName).Title("Branch Address").Width(180).Lockable(false);
+                            columns.Bound(c => c.DepartmentName).Title("Department").Width(130).Lockable(false);
+                            columns.Bound(c => c.TotalAmount).Title("Amount").Width(130).Lockable(false);
+                            columns.Bound(c => c.Created_Date).Title("Generated").Width(110).Format("{0:dd-MMM-yyyy}").Lockable(false);
+                            columns.Bound(c => c.ChallanTypeId).Hidden().Lockable(false);
+                            //columns.Bound(c => c.VoucherNo).Title("Receipt No").Width(160).Lockable(false).ClientTemplate("<a href='/Receipt/History/${ReceiptId}'>#=VoucherNo#</a>");
+                            //columns.Bound(c => c.Challan_Id).Title("Action").Width(110).Lockable(false).Filterable(false).ClientTemplate("#if(VoucherNo != '' && Is_Edited == null){#<a  href='\\#' onclick='javascript:EditChallan(\"#= Challan_Id #\")'>Edit</a>#}else if(VoucherNo != '' && Is_Edited){#<a  href='\\#' onclick='javascript:EditChallan(\"#= Challan_Id #\")'>Approve</a># }else if(VoucherNo != '' && Is_Edited == false){#<label>Updated</label>#} #");
+                            if (_userinfo != null && _userinfo.UserID == 1613)
+                            {
+                                columns.Bound(c => c.FinancialYear).Title("Fin Year").Width(100);
+                                columns.Bound(c => c.Challan_Id).Title("Action").Width(110).Lockable(false).Filterable(false).ClientTemplate("<a href='/Challan/Edit/#=Challan_Id#'>Edit</a>");
+                                columns.Bound(c => c.Challan_Id).Title("Challan").Width(110).ClientTemplate("<a  href='\\#' oncontextmenu='return false;' onclick='javascript:DisplayOriginalChallan(this)'>#=Challan_Id#</a>");
+                            }
+                        })
+                        .Scrollable().Filterable().AutoBind(true)
+                        .Pageable(pageable => pageable.Enabled(true).Refresh(true).PageSizes(new[] { 10, 50, 100, 500, 1000 }).ButtonCount(5).Input(true))
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .Transport(transport => { transport.Read(read => read.Action("GetExChallanListAsDataSource", "Authority").Data("FilterSearchParameter")); })
+                            .Schema(schema => { schema.Data("Data").Total("Total"); })
+                            .Sort(s => s.Add(o => o.Challan_Id).Descending())
+                            .PageSize(10);
+                        })
+        )
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row mt-2 mb-3">
+            <div class="col-md-10"></div>
+            <div class="col-md-2">
+                <input type="button" id="btn-download-challan" class="btn btn-submit btn-sm text-uppercase" value="Download Challan" data-bind="click: _vvm.DownloadChallanReceipt" />
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-12 popup-window" id="ChallanWindow" style="height:470px; overflow:auto;">
+        <div class="row form-group" style="overflow:auto">
+            <style>
+                .td-amount {
+                    padding-right: 30px;
+                }
+
+                #challan-print-content {
+                    padding: 20px;
+                    border: 1px solid black;
+                }
+            </style>
+            <div id="challan-print-content"></div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-12" style="text-align:center">
+                <input type="button" class="btn btn-sm btn-custom btn-success btn-success text-uppercase" data-bind="click: _vvm.PrintNoidaChallan" value="Print" />
+            </div>
+        </div>
+    </div>
+
+</form>
+
+
+
+<script src="~/Scripts/Custom/Authority/ExChallanKOVM.js"></script>
+<script type="text/javascript">
+    var _fycode = "2016-17";
+    var count = 1;
+    var _vvm = new ChallanInfoVVM();
+    ko.applyBindings(_vvm, document.getElementById('challan-container'));
+    _vvm.InitiateBindingData();
+
+
+
+    function FilterSearchParameter() {
+        return {
+            Department_Id: $('#DepartmentId').val(),
+            Challan_Id: $('#ChallanId').val(),
+            StartDate: $('#StartDate').val(),
+            EndDate: $('#EndDate').val(),
+            FinancialYear: $('#ExFinancialYearDropDownList').val() == "" ? _fycode : $('#ExFinancialYearDropDownList').val()
+        };
+    }
+
+    function DisplayChallan(row) {
+        var tr = $(row).parent().parent();
+        var content = $(tr).children("td:eq(2)").text();
+        var chalId = $(tr).children("td:eq(3)").text();
+        var chalTypeId = $(tr).children("td:eq(10)").text();
+        if (chalTypeId == "4") {
+            $("#challan-print-content").html($(tr).children("td:eq(2)").text());
+            $(".popup-window").data("kendoWindow").open();
+            $(".popup-window").data("kendoWindow").center();
+            $('.popup-window').animate({ scrollTop: "0px" });
+        }
+        else {
+            var model = { DisplayType: "View", Challan_Id: chalId };
+            $.ajax({
+                    dataType: 'json',
+                    type: 'Post',
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify({ model: model }),
+                    url: '/Authority/GetExChallanDetailByChallanId',
+                    success: function (result) {
+                        if (result != null) {
+                            if (result.ReturnTypeId == '@ReturnType.Mismatch') {
+                                alertify.error("Record not Found.");
+                            }
+                            else {
+                                $("#challan-print-content").html(result.HtmlContent);
+                                $(".popup-window").data("kendoWindow").open();
+                                $(".popup-window").data("kendoWindow").center();
+                                $('.popup-window').animate({ scrollTop: "0px" });
+                            }
+                        }
+                        else {
+                            alertify.error("Provider failed to create challan, try again.");
+                        }
+                    },
+                    error: function (ajaxRequest, strError) {
+                        var respText = ajaxRequest.responseText;
+                        alertify.error("Network Error, please try again later.");
+                    }
+            });
+        }
+    }
+    function DisplayOriginalChallan(row) {
+        var tr = $(row).parent().parent();
+        var content = $(tr).children("td:eq(2)").text();
+        var chalId = $(tr).children("td:eq(3)").text();
+        var chalTypeId = $(tr).children("td:eq(10)").text();
+
+        $("#challan-print-content").html($(tr).children("td:eq(2)").text());
+        $(".popup-window").data("kendoWindow").open();
+        $(".popup-window").data("kendoWindow").center();
+        $('.popup-window').animate({ scrollTop: "0px" });
+    }
+    
+    function EditChallan(id) {
+        window.location.href = "/Challan/EditChallan" + "?Id=" + id;
+    }
+
+</script>

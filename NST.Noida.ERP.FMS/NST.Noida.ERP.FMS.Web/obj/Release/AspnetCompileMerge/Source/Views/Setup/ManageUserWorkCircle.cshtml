@@ -1,0 +1,83 @@
+﻿@using Kendo.Mvc.UI;
+
+@{
+    ViewBag.Title = "Manage User Work Circle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0">
+        <div class="d-block bdr-btm-green pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 px-0">Manage User Work Cirlce Mapping</h2>
+            <div class="text-right d-inline-block float-right">
+                <a class="btn btn-success btn-sm btn-submit text-uppercase pull-right" href="#" onclick="javascript:DisplayWindowNew()">Add User WorkCircle</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mb-3">
+        <div class="row mb-3">
+            <div class="col-md-12 kendo-popup-window" id="bank-window">
+                @{Html.RenderPartial("_PartialAddUserWorkCircle");}
+            </div>
+            <div class="col-12 mb-3 mt-2 pl-0 pr-0 tableoverflowhidden" id="UserWCGridData">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.UserWorkCircleMasterVM>()
+                                    .Name("UserWCGrid")
+                                    .Columns(columns =>
+                                    {
+                                        columns.Bound(e => e.Id).Hidden(true);
+                                        columns.Bound(e => e.UserName).Title("User Name");
+                                        columns.Bound(e => e.WorkCircleName).Title("WorkCircle Name");
+                                        columns.Bound(e => e.Id).Title("Action").ClientTemplate("<a onclick='javascript: DisplayWindow(#=UserId#, #=WorkCircleId#, #=Id#)'><i class='fa fa-edit'></i></a>").Width(70).Filterable(false).Sortable(false);
+                                    })
+                                    .Sortable().Filterable().Resizable(resize => resize.Columns(true))
+                                        .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100 }).ButtonCount(5).Input(true))
+                                        .DataSource(dataSource => dataSource
+                                        .Ajax()
+                                        .Sort(m => m.Add("Id").Ascending())
+                                        .PageSize(10)
+                                        .Read(read => read.Action("GetDivisionUserAsDataSource", "Setup"))
+                                        )
+                )
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/Custom/Setup/PartialUserWorkCircleKOVM.js"></script>
+<script type="text/javascript">
+    var userWCVM = new UserWorkCircleVM();
+    ko.applyBindings(userWCVM, document.getElementById('UserWCGridData'));
+    $(document).ready(function () {
+        
+
+        $('.kendo-popup-window').kendoWindow({
+            modal: true,
+            title: "Add User WorkCircle",
+            actions: ["Close"],
+            visible: false,
+            position: {
+                top: 60, // or "100px"
+                left: "30%"
+            },
+            width: "60%",// height: "35%"
+        });
+    });
+
+    function DisplayWindowNew() {
+        $('.kendo-popup-window').data("kendoWindow").open();
+        $('.kendo-popup-window').data("kendoWindow").center();
+    }
+
+    function DisplayWindow(UserId, WorkCircleId, Id) {
+        umUserWCVM.UserWorkCircleData().Id(parseInt(Id));
+        umUserWCVM.UserWorkCircleData().UserId(parseInt(UserId));
+        umUserWCVM.UserWorkCircleData().WorkCircleId(parseInt(WorkCircleId));
+        $('.kendo-popup-window').data("kendoWindow").open();
+        $('.kendo-popup-window').data("kendoWindow").center();
+    }
+
+</script>
+

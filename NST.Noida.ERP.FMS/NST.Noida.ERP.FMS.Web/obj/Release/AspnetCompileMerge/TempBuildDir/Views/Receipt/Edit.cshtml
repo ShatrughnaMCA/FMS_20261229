@@ -1,0 +1,277 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Edit";
+
+    ISessionProvider iSession = new SessionProvider();
+    var _userInfo = iSession.SessionCurrentUserDetail;
+    var _UserList = new List<int?> { 1613, 1241, 1373 };
+}
+
+<style>
+    i {
+        cursor: pointer;
+    }
+
+    .k-grid-header tr th {
+        color: white !important;
+    }
+
+    .text-bold {
+        font-weight: bold !important;
+        background-color: #006cac !important;
+        color: #fff !important;
+        min-height: 28px !important;
+    }
+</style>
+
+
+<form id="challan-receipt-form" class="content-area page-spcaing">
+    <div class="row bdr-btm-green m-0">
+        <div class="col-md-9 p-0">
+            <div class="page-title d-block">
+                <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0 pr-0">Edit Challan Receipt</h1>
+            </div>
+        </div>
+        <div class="col-md-3 p-0">
+            <div class="input-group pl-0 pr-0 pt-2 pb-2">
+                <div class="input-group-prepend">
+                    <span class="input-group-text text-uppercase" id="basic-addon1" style="border-radius:0;color:#fff;font-weight:600;background:#006cac;">Challan Type :</span>
+                </div>
+                <input type="text" class="form-control rounded-0 setWidth text-uppercase" data-bind="value: _vvm.ReceiptVM().ChallanType" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row hidden">
+        <input type="hidden" id="Id" name="Id" data-bind="value: _vvm.ReceiptVM().Id" />
+        <input type="hidden" id="ChallanTypeId" name="ChallanTypeId" data-bind="value: _vvm.ReceiptVM().ChallanTypeId" />
+        <input type="hidden" id="IsReceiptEditable" name="IsReceiptEditable" data-bind="value: _vvm.ReceiptVM().IsReceiptEditable" />
+        <input type="hidden" id="DepartmentId" name="Department_Id" data-bind="value: _vvm.ReceiptVM().DepartmentId" />
+    </div>
+
+    <div class="row pad">
+        <div class="col-md-3">
+            <label class="">Challan No</label>
+            <input id="Challan_Id" name="Challan_Id" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().ChallanId" />
+        </div>
+        <div class="col-md-3">
+            <label class="">Department</label>
+            <input id="Division" name="Division" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().Department" />
+        </div>
+        <div class="col-md-2">
+            <label class="">Sector</label>
+            <input id="Sector" name="Sector" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().SectorName" />
+        </div>
+        <div class="col-md-2">
+            <label class="">Block</label>
+            <input id="Block" name="Block" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().BlockName" />
+        </div>
+        <div class="col-md-2">
+            <label class="">Plot No</label>
+            <input id="Plot_No" name="Plot_No" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().PlotNo" />
+        </div>
+    </div>
+    <div class="row pad">
+        <div class="col-md-6">
+            <label class="">Allotee/Applicant</label>
+            <input id="Allottee" name="Applicant" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().Applicant" />
+        </div>
+        <div class="col-md-6">
+            <label class="">Applicant Address</label>
+            <input id="Address" name="ApplicantAddress" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().ApplicantAddress" />
+        </div>
+    </div>
+    <div class="row pad">
+        <div class="col-md-3">
+            <label class="">Registration Id</label>
+            <input id="Rid" name="RegistrationId" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().RegistrationId" />
+        </div>
+        <div class="col-md-3">
+            <label class="">Mobile No</label>
+            <input id="Mobile_No" name="MobileNo" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().MobileNo" />
+        </div>
+        <div class="col-md-3">
+            <label class="">Payment Mode</label>
+            <input id="PaymentMode" name="PaymentMode" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().PaymentMode" />
+        </div>
+        <div class="col-md-3">
+            <label class="">Total Amount</label>
+            <input id="TotalAmount" name="TotalAmount" class="form-control rounded-0 setWidth text-right" data-bind="value: _vvm.ReceiptVM().ChallanAmount" />
+        </div>
+    </div>
+
+    <div class="row pad">
+        <div class="col-md-3">
+            <label class="">Bank Name</label>
+            <input id="BankName" name="BankName" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().BankName" />
+        </div>
+        <div class="col-md-3">
+            <label class="">Branch Address</label>
+            <input id="BranchName" name="BranchName" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().BranchAddress" />
+        </div>
+        <div class="col-md-3">
+            <label class="">IFSC</label>
+            <input id="IFSC" name="IFSC" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().IFSC" />
+        </div>
+        <div class="col-md-3">
+            <label class="">Account No</label>
+            <input id="AccountNo" name="AccountNo" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ReceiptVM().AccountNo" />
+        </div>
+    </div>
+    
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel-heading " style="margin-top:20px;">
+                <h6 class="h6-rcpt-hdr text-uppercase" style="color:green"><b>Existing Transaction Detail</b></h6>
+            </div>
+        </div>
+    </div>
+    <div class="row m-0" id="">
+        <div class="col-md-12 p-0 k-content" style="background-color:#e9ecef;">
+            <div id="ReceiptKendoGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                            data: _vvm.ReceiptHeadAmountList,
+                                            columns: [
+                                                    { field:'EmployeeName', title: 'APPLICANT'},
+                                                    { field:'ReceiptType', title: 'RECEIPT TYPE'},
+                                                    { field:'ReceiptHead', title: 'RECEIPT HEAD'},
+                                                    { field:'HeadAmount', title: 'AMOUNT'},
+                                                    { title: ''}
+                                            ],
+                                            noRecords: { template: 'No Records Found.' },
+                                            rowTemplate: 'ReceiptHeadTemplate',
+                                            useKOTemplates: true ,
+                                            scrollable: false
+                                            }"></div>
+
+            <script id="ReceiptHeadTemplate" type="text/html">
+                <tr class="">
+                    <td class="forrelative" data-bind="css: _vvm.ReceiptVM().ChallanTypeId()==4?'':'di-none'">
+                        <label class="full-width rounded-0 setWidth" data-bind="text: EmployeeName"></label>
+                    </td>
+                    <td class="forrelative">
+                        <label class="full-width rounded-0 setWidth" data-bind="text: ReceiptType" />
+                    </td>
+                    <td class="forrelative">
+                        <label class="full-width rounded-0 setWidth" data-bind="text: ReceiptHead" />
+                    </td>
+                    <td class="forrelative text-right">
+                        <label class="full-width rounded-0 setWidth" data-bind="text: HeadAmount" />
+                    </td>
+                    <td class="forrelative text-center">
+                        <span data-bind="if: ActionTypeId() == 0">
+                            <span data-bind="click: _vvm.RemoveReceiptHead"><i class="fa fa-undo"></i></span>
+                        </span>
+                        <span data-bind="if: ActionTypeId() == 1">
+                            <span data-bind="click: _vvm.RemoveReceiptHead"><i class="fa fa-trash"></i></span>
+                        </span>
+                        <span data-bind="if: ActionTypeId() == 2">
+                            <span data-bind="click: _vvm.RemoveReceiptHead"><i class="fa fa-trash"></i></span>
+                        </span>
+                    </td>
+                </tr>
+            </script>
+        </div>
+        <div class="col-md-12 p-0">
+            <div class="row m-0">
+                <div class="col-md-9 p-0">
+                    <input type="hidden" data-bind="value: _vvm.ReceiptVM().ChallanAmount" />
+                    <label class="form-control setWidth full-width rounded-0 text-uppercase text-bold" data-bind="text: _vvm.TotalAmountInWords()">Amount In Words:</label>
+                </div>
+                <div class="col-md-3 p-0">
+                    <label class="form-control setWidth full-width rounded-0 text-uppercase text-right text-bold" data-bind="text: 'Total: ' + _vvm.ReceiptVM().ChallanAmount()"></label>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel-heading bdr-btm-green" style="margin-top:10px;">
+                <h6 class="h6-rcpt-hdr text-uppercase" style="color:green"><b> Receipt Transaction</b></h6>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="row receipt-amount-row" style="margin-bottom:20px;">
+                <div class="col-md-3">
+                    <label>Receipt Type</label>
+                    <input id="ReceiptTypeId" class="form-control setWidth full-width rounded-0" data-bind="value: _vvm.TransactionVM().ReceiptTypeId" />
+                </div>
+                <div class="col-md-3">
+                    <label>Receipt Head</label>
+                    <input id="ReceiptHeadId" class="form-control setWidth full-width rounded-0" data-bind="value: _vvm.TransactionVM().ReceiptHeadId" />
+                </div>
+                <div class="col-md-3">
+                    <label>Head Amount</label>
+                    <input type="number" id="HeadAmount" class="form-control setWidth rounded-0 text-right" data-bind="value: _vvm.TransactionVM().HeadAmount" />
+                </div>
+                <div class="col-md-3">
+                    <label class="full-width" style="visibility:hidden">Add Amount</label>
+                    <input type="button" value="Add Amount" class="btn btn-primary" data-bind="click: _vvm.AddReceiptHeadAmount" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3">
+            <label>Approval Status</label>
+            <div class="" data-bind="value: _vvm.ReceiptVM().StatusId">
+                <input class="form-control full-width rounded-0 setWidth" id="ddl-approver-status"
+                       data-bind="kendoDropDownList: { data: _vvm.ApproverOptionDropDownList, dataTextField: 'Text', dataValueField: 'Value', value: _vvm.ReceiptVM().StatusId, filter:'contains', optionLabel : '--select--'}" />
+            </div>
+        </div>
+        <div class="col-md-9">
+            <label>Description</label>
+            <input id="ApproverRemark" class="form-control setWidth rounded-0" data-bind="value: _vvm.TransactionVM().Description" />
+        </div>
+    </div>
+    <div class="row mt-3 mb-4">
+        <div class="col-md-12" style="text-align:center;">
+            <input type="button" class="btn btn-form-submit text-uppercase" value="submit" data-bind="click: _vvm.SubmitReceiptTransaction" />
+            <input type="button" class="btn btn-submit text-uppercase di-none" value="Update" data-bind="click: _vvm.SubmitReceiptTransaction" />
+            <input type="button" class="btn btn-primary text-uppercase" value="View Challan" data-bind="click: _vvm.DisplayOriginalChallan" />
+        </div>
+    </div>
+
+
+    <div class="col-md-12 kendo-popup-window" id="ChallanWindow" style="height:470px; overflow:auto;">
+        <div class="row form-group" style="overflow:auto">
+            <style>
+                .td-amount {
+                    padding-right: 30px;
+                }
+
+                #divChallanBody2 {
+                    padding: 20px;
+                    border: 1px solid black;
+                }
+            </style>
+            <div id="divChallanBody2"></div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-12" style="text-align:center">
+                <button type="button" class="btn btn-submit" style="width:100px;" data-bind="click: _vvm.PrintReceiptChallan">Print</button>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script src="~/Scripts/Custom/Receipt/ManageReceiptKOVM.js"></script>
+<script type="text/javascript">
+         var _receiptId = '@ViewBag.ReceiptIncomeId';
+    var _vvm = new ReceiptIncomeVVM();
+    ko.applyBindings(_vvm, document.getElementById('challan-receipt-form'));
+    _vvm.InitializeEditPage(_receiptId);
+
+    const hd_Amount = document.querySelector('[data-field="HeadAmount"]');
+    hd_Amount.style.textAlign = "right";
+
+    //const db_Amount = document.querySelector('[data-field="DebitAmount"]');
+    //db_Amount.style.textAlign = "right";
+    //const cr_Amount = document.querySelector('[data-field="CreditAmount"]');
+    //cr_Amount.style.textAlign = "right";
+
+</script>

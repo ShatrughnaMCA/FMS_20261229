@@ -1,0 +1,522 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "PaymentVoucherOrderwise";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    @@media (min-width: 992px) {
+        .modal-lg {
+            max-width: 1200px !important;
+        }
+    }
+
+    .numbers {
+        text-align: right;
+    }
+
+    .modal, .modal-content {
+        top: 110px !important;
+    }
+
+    .modal-header, .modal-footer {
+        padding: 5px 15px 5px 10px !important;
+    }
+</style>
+
+<form class="content-area" id="PaymentVoucherOrderWise">
+    <div class="content-area">
+        <div class="col-12 page-spcaing">
+            <div class="row">
+                <div class="col-12">
+                    <div class="page-title d-block bdr-btm-green pb-1 pl-0 pr-0">
+                        <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2">Payment Voucher</h1>
+                    </div>
+                </div>
+            </div>
+            <div id="vendor" data-bind="visible: isVendorTab">
+                <div data-bind="stopBinding: true">
+                    <div id="vendorKO">
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <div class="row">
+
+                                    <div class="col-md-5">
+                                        <label>Expense Voucher Number</label>
+                                        <div class="k-content">
+                                            <div data-bind="value: PaymentVoucherVendorMasterVM().ExpenseVoucherCode">
+
+
+                                                @(Html.Kendo().DropDownList()
+                                                                                                                       .Name("ddlVoucherCode")
+                                                                                                                       .DataTextField("Text")
+                                                                                                                       .DataValueField("Id")
+                                                                                                                       .OptionLabel("---select---")
+                                                                                                                       .Enable(true)
+                                                                                                                       .HtmlAttributes(new { style = "width:100%" })
+                                                                                                                       .Height(290)
+                                                                                                                       .Filter("contains")
+                                                                                                                       //.Placeholder("Select Party")
+                                                                                                                       .DataSource(source =>
+                                                                                                                       {
+                                                                                                                           source
+                                                                                                                           .Custom()
+                                                                                                                           .ServerFiltering(true)
+                                                                                                                           .ServerPaging(true)
+                                                                                                                           .PageSize(10)
+                                                                                                                           .Type("aspnetmvc-ajax")
+                                                                                                                           .Transport(transport =>
+                                                                                                                           {
+                                                                                                                               transport.Read("GetExpenseVoucherList", "Payment");
+                                                                                                                           })
+                                                                                                                           .Schema(schema =>
+                                                                                                                           {
+                                                                                                                               schema.Data("Data")
+                                                                                                                                .Total("Total");
+                                                                                                                           });
+                                                                                                                       })
+                                                                                                                       .Virtual(v => v.ItemHeight(26).ValueMapper("valueMapper"))
+                                                                                                                       .Events(e =>
+                                                                                                                       {
+                                                                                                                           e.Select("onSelect").DataBound("onDataBound").Filtering("OnFiltering");
+                                                                                                                       })
+                                                )
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Pending Invoices for Payments</h6>
+                            </div>
+                            <div class="col-12 mb">
+                                <div class="k-content">
+                                    <div id="pendingInvoice" class="custom-grid colorwhite"
+                                         data-bind="kendoGrid: {
+                                             data: PaymentVoucherVendorDetailsVM,
+                                              columns: [
+                                                    { field:'VoucherNumber()', title: 'Expense Voucher No', width: '15%'},
+                                                     { field:'VoucherDate()', title: ' 	Expense Voucher Date', width: '15%'},
+                                                    { field:'VendorName()', title: 'Vendor', width: '15%'},
+                                                      { field:'Amount()', title: 'Total Dues (Rs.)',format:'{0:n}'},
+
+                                                        { title: 'To Pay (Rs.)'},
+
+                                                      { field:'AmountPaid()', title: 'Paid Amount (Rs.)'},
+                                                      { field:'DueAmount()', title: 'Balance (Rs.)', format: '{0:n}'},
+
+                                                      { field:'Desciprtion()', title: 'Description'},
+                                                     {title: 'Action'}
+                                             ],
+                                            noRecords: {
+                                            template: 'No Records Found.'
+                                            },
+                                             rowTemplate: 'VendorPendingInvoicesTmpl',
+                                             useKOTemplates: true ,
+                                             scrollable: true,
+
+                                             sortable: true
+                                             }"></div>
+                                </div>
+
+                            </div>
+                            <div class="col-12 text-center page-spacing mt-2">
+                                <div class="btn-wrap pb-3" style="margin: 0 auto">
+                                    <input title="Back" type="button" value="Back" data-bind="click:$root.Back" class="btn btn-custom btn-cancel text-uppercase" />
+                                    @*<input title="Payment" type="button" value="Pay" id="btnPay" data-toggle="modal"
+                                        data-target="#AddWorkCodePopUp" data-bind="click:$root.OpenPopuUp"
+                                        class="btn btn-custom btn-success" />*@
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="modal fade" id="OpenPopUpModal" role="dialog">
+                            <div class="row">
+
+                                <div class="col-md-12">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content widthHead">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title">Payment</h4>
+                                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="forms">
+
+                                                    <div class="row">
+                                                        <div class="col-sm-12 row">
+                                                            <div class="col-md-4">
+                                                                <label class="required">Payment Voucher Date</label>
+
+                                                                <div class="k-content date">
+                                                                    <div type="hidden" class="validate[required]" data-bind="value:PaymentVoucherVendorMasterVM().VoucherDate()!=null? moment(PaymentVoucherVendorMasterVM().VoucherDate()).format('DD-MM-YYYY'):PaymentVoucherVendorMasterVM().VoucherDate">
+                                                                        <div class="k-content" data-provide="datepicker">
+                                                                            <input onchange="this.focus()"
+                                                                                   id="dtVoucherDate"
+                                                                                   class="full-width"
+                                                                                   onkeydown="event.preventDefault()"
+                                                                                   data-bind="kendoDatePicker:{ value: PaymentVoucherVendorMasterVM().VoucherDate, format: 'dd-MMM-yyyy' }" />  @*, max: '@DateTime.Now.ToString("dd-MMM-yyyy")'*@
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                    <label class="required">Payment Mode</label>
+                                                                    <div class="validate[required]" data-bind="value: PaymentVoucherVendorMasterVM().ModeOfPaymentCode">
+                                                                        <input class="form-control full-width rounded-0 setWidth" type="text" id="ddlModeOfPayment"
+                                                                               data-bind="kendoDropDownList: { data: $root.modeofpaymentDropdown,
+                                                       dataTextField: 'ConfigText', dataValueField: 'ConfigurationId',
+                                                       value: PaymentVoucherVendorMasterVM().ModeOfPaymentCode, optionLabel : 'Choose...'}" />
+                                                                    </div>
+                                                                </div>
+                                                                @*<div data-bind="visible:$root.IsVisibleChequeDetails() ==true"*@
+                                                                <div data-bind="css: $root.IsVisibleChequeDetails() == true && PaymentVoucherVendorMasterVM().ModeOfPaymentCode() !=31? '' : 'di-none'" class="col-md-2">
+                                                                    <label data-bind="text:$root.ModeOfPaymentName() +' Date'" class="required"></label>
+                                                                    <div class="k-content date">
+                                                                        <div type="hidden" class="validate[required,custom[date]]" data-bind=" value:PaymentVoucherVendorMasterVM().ChequeDate()!=null? moment(PaymentVoucherVendorMasterVM().ChequeDate()).format('DD-MM-YYYY'):PaymentVoucherVendorMasterVM().ChequeDate">
+                                                                            <div class="k-content" data-provide="datepicker">
+                                                                                <input onchange="this.focus()"
+                                                                                       id="dtChequeDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: PaymentVoucherVendorMasterVM().ChequeDate, format: 'dd-MMM-yyyy', max: '@DateTime.Now.ToString("dd-MMM-yyyy")' }" />
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+
+                                                                @*<div data-bind="visible:$root.IsVisibleChequeDetails() ==true " class="col-md-2">*@
+                                                                <div data-bind="css: $root.IsVisibleChequeDetails() == true && PaymentVoucherVendorMasterVM().ModeOfPaymentCode() !=31? '' : 'di-none'" class="col-md-2">
+                                                                    <label data-bind="text:$root.ModeOfPaymentName() +' No'" class="required"></label>
+                                                                    <input id="txtChequeNumber"
+                                                                           maxlength="15" type="text"
+                                                                           class="form-control rounded-0 mb-1 validate[required]" data-bind="value:PaymentVoucherVendorMasterVM().ChequeNumber">
+                                                                </div>
+
+
+                                                                @*<div data-bind="css: $root.IsVisibleChequeDetails() == true && PaymentVoucherVendorMasterVM().ModeOfPaymentCode() !=31? '' : 'di-none'" class="col-md-2">
+                                                                        <label class="required">UTR No</label>
+                                                                        <input id="txtUniqueTransactionNumber"
+                                                                               maxlength="15" type="text"
+                                                                               class="form-control rounded-0 mb-1 validate[required]" data-bind="value:PaymentVoucherVendorMasterVM().UniqueTransactionNumber">
+                                                                    </div>*@
+
+
+                                                                <div class="col-md-4">
+                                                                    <label class="required">Bank Name</label>
+                                                                    <div class="k-content">
+                                                                        <div class="k-content">
+                                                                            <div class="validate[required]" data-bind="value: PaymentVoucherVendorMasterVM().BankCode">
+                                                                                <input class="form-control full-width rounded-0" id="ddlBankName"
+                                                                                       data-bind="kendoDropDownList: { data: $root.BankDropDown,
+                                                   dataTextField   :'BankName',
+                                                   dataValueField  :'BankId',
+                                                   value: PaymentVoucherVendorMasterVM().BankCode,
+                                                   optionLabel : ' -- Select --'}" />
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                    <label class="required">Branch Name</label>
+                                                                    <div>
+                                                                        <div class="validate[required]"
+                                                                             data-bind="value: PaymentVoucherVendorMasterVM().BranchCode">
+                                                                            <input class="form-control full-width rounded-0 setWidth" id="ddlBranchName"
+                                                                                   data-bind="kendoDropDownList: { data: $root.BankBranchDropDown,
+                                                           dataTextField  :'BranchName',
+                                                           dataValueField  :'BranchId',
+                                                           value: PaymentVoucherVendorMasterVM().BranchCode,
+                                                           optionLabel: '--Select--'}" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 row">
+
+
+                                                            </div>
+
+
+                                                            <div class="col-sm-12 row">
+
+                                                                <div class="col-md-4">
+                                                                    <label>Vendor Name</label>
+                                                                    <div class="k-content">
+                                                                        <input id="txtVendorName"
+                                                                               class="form-control full-width rounded-0"
+                                                                               data-bind="value:PaymentVoucherVendorMasterVM().VendorName" readonly />
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                    <label>Bank Name</label>
+                                                                    <div class="k-content">
+                                                                        <div class="" data-bind="value: PaymentVoucherVendorMasterVM().BankCode">
+                                                                            <input id="txtBankName"
+                                                                                   class="form-control full-width rounded-0"
+                                                                                   data-bind="value:PaymentVoucherVendorMasterVM().BankName" readonly />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                    <label>Branch Name</label>
+                                                                    <div class="k-content">
+                                                                        <input id="txtBranchName"
+                                                                               class="form-control full-width rounded-0"
+                                                                               data-bind="value:PaymentVoucherVendorMasterVM().BranchName" readonly />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 row">
+
+                                                                <div class="col-md-4">
+                                                                    <label>Account Number</label>
+                                                                    <div class="k-content">
+                                                                        <input id="txtAccountNo" class="form-control full-width rounded-0" data-bind="value:PaymentVoucherVendorMasterVM().AccountNo" readonly />
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-md-8">
+                                                                    <label>Address</label>
+                                                                    <input readonly id="txtAddress" type="text" class="form-control rounded-0 mb-1" data-bind="value:PaymentVoucherVendorMasterVM().Address">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row mx-0 mt-3">
+                                                            <div class="col-12 text-center page-spacing">
+                                                                <div class="btn-wrap pb-3">
+                                                                    <input title="Cancel" type="button" value="Cancel" data-bind="click:$root.ClosePopup"
+                                                                           class="btn btn-custom btn-cancel text-uppercase" />
+                                                                    <input title="Submit" type="button" value="Submit" id="btnPay" data-toggle="modal"
+                                                                           data-bind="click:CreatePaymentVoucherVendor"
+                                                                           class="btn btn-custom btn-success" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="modal fade" id="OpenPopUpModalView" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-lg">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Payment Details</h4>
+                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="forms">
+                                                <form id="frmPopUpView">
+                                                    <div id="PaymentDetails" class="custom-grid"
+                                                         data-bind="kendoGrid: {
+                                             data: PaymentVoucherDetails,
+                                              columns: [
+
+                                                    { field:'VoucherNumber()', title: 'Payment Voucher No', width: '15%'},
+                                                     { field:'VoucherDate()', title: 'Payment Voucher Date', width: '15%'},
+                                                      { field:'AmountPaid()', title: 'Paid Amount'},
+                                                      { field:'ModeOfPaymentName()', title: 'Mode Of Payment'},
+                                                      { field:'PaymentBankName()', title: 'Bank'},
+                                                      { field:'PaymentBranchName()', title: 'Branch'},
+                                                      {field:'ChequeNumber' ,title: 'Payment Details'},
+                                                      {field:'UniqueTransactionNumber' ,title: 'UTR No'}
+                                             ],
+                                            noRecords: {
+                                            template: 'No Records Found.'
+                                            },
+                                             rowTemplate: 'PaymentVoucherDetailsTmpl',
+                                             useKOTemplates: true ,
+                                             scrollable: true,
+                                             filterable: false,
+                                             sortable: true
+                                             }"></div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <input title="Cancel" type="button" value="Cancel" data-bind="click:$root.ClosePopupView" class="btn btn-custom btn-cancel text-uppercase mt-2" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <script id="VendorPendingInvoicesTmpl" type="text/html">
+        <tr class="header">
+            <td>
+                <span data-bind="text: VoucherNumber"></span>
+                <span data-bind="text: VoucherCode, visible:false"></span>
+            </td>
+            <td>
+                <span data-bind="text: VoucherDate()!=null ? moment(VoucherDate()).format('DD-MMM-YYYY'):VoucherDate()"></span>
+            </td>
+            <td>
+                <span data-bind="text: VendorName"></span>
+                <span data-bind="text: VendorCode, visible:false"></span>
+            </td>
+            <td>
+                <span data-bind="text: Amount"></span>
+            </td>
+            <td>
+                <input type="text" class="form-control rounded-0 mb-1"
+                       data-bind="value: ToPay,enable:($root.CalculateAmt(Amount(), AmountPaid()))<=0?false:true " />
+            </td>
+            <td>
+                <span data-bind="text: AmountPaid"></span>
+            </td>
+            <td>
+                <span data-bind="text: $root.CalculateAmt(Amount(), AmountPaid())"></span>
+            </td>
+
+            <td>
+                <span data-bind="text: Desciprtion"></span>
+            </td>
+            <td class="action">
+                <input type="checkbox" data-bind="checked: IsPay,visible:PayStatus()>0?false:true" />
+                @*<a title='View' href="javascript: void(0);" data-toggle="modal"
+        data-bind="click:$root.OpenPopuUpView,visible:PayStatus()>0?true:false">View</a>*@
+                @*<input title="Payment" type="button" value="Pay" id="btnPay" data-toggle="modal"
+        data-target="#AddWorkCodePopUp" data-bind="visible:PayStatus()>0?true:false" onclick="javascript:OpenPopupForPayment(VendorCode());" click:$root.OpenPopuUp(VendorCode()),
+        class="btn btn-custom btn-success" />*@
+                @*<a title='pay' href="#" data-toggle="modal" onclick="javascript:OpenPopupForPayment();"
+        data-bind="click:$root.OpenPopuUp, visible:PayStatus()>0?false:true">Pay</a>*@
+                <a href="#" data-toggle="modal"
+                   data-bind="click:$root.OpenPopuUp, visible:PayStatus()>0?false:true">Pay</a>
+                <a title='View' href="javascript: void(0);" data-toggle="modal"
+                   data-bind="click:$root.OpenPopuUpView,visible:PayStatusView()>0?true:false">View Payment</a>
+            </td>
+        </tr>
+    </script>
+
+    <script id="PaymentVoucherDetailsTmpl" type="text/html">
+        <tr class="header">
+            <td>
+                <span data-bind="text: VoucherNumber"></span>
+                <span data-bind="text: VoucherCode, visible:false"></span>
+            </td>
+            <td>
+                <span data-bind="text: VoucherDate()!=null ? moment(VoucherDate()).format('DD-MMM-YYYY'):VoucherDate()"></span>
+            </td>
+            <td>
+                <span data-bind="text: AmountPaid"></span>
+            </td>
+            <td>
+                <span data-bind="text: ModeOfPaymentName"></span>
+            </td>
+
+            <td>
+                <span data-bind="text: PaymentBankName"></span>
+            </td>
+            <td>
+                <span data-bind="text: PaymentBranchName"></span>
+            </td>
+            <td>
+                <span data-bind="text: ModeOfPaymentName"></span> No. :-
+                <span data-bind="text: ChequeNumber"></span>
+            </td>
+            <td>
+                <span data-bind="text: UniqueTransactionNumber"></span>
+            </td>
+        </tr>
+    </script>
+
+    <script src="~/Scripts/moment.js"></script>
+    <script src="~/Scripts/Custom/Payment/PaymentVoucher.js"></script>
+    <script src="~/Scripts/Custom/Payment/PaymentVoucherOrderWise.js"></script>
+    <script type="text/javascript">
+    var cd = new Date();
+    var nd = new Date(cd.setDate(cd.getDate() - 30));
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(nd),
+        max: new Date()
+    };
+    $(document).ready(function () {
+        $("#vendorKO").validationEngine('attach');
+    });
+
+    var vendorPaymentVoucher = new VendorPaymentVoucher(null);
+    vendorPaymentVoucher.GetVendorPaymentVoucher();
+    ko.applyBindings(vendorPaymentVoucher, document.getElementById("vendorKO"));
+
+    function valueMapper(options) {
+        $.ajax({
+            url: "@Url.Action("Party_ValueMapper", "Receipt")",
+            data: convertValues(options.value),
+            success: function (data) {
+                options.success(data);
+            }
+        });
+    }
+
+    function convertValues(value) {
+        var data = {};
+
+        value = $.isArray(value) ? value : [value];
+
+        for (var idx = 0; idx < value.length; idx++) {
+            data["values[" + idx + "]"] = value[idx];
+        }
+
+        return data;
+    }
+
+
+    function onSelect(e) {
+        VendorSelect(e, this, vendorPaymentVoucher);
+    }
+
+    function onDataBound(e) {
+        VendorSelect(e, this, vendorPaymentVoucher);
+    }
+
+    function OnFiltering(e) {
+        VendorSelect(e, this, vendorPaymentVoucher);
+    }
+
+    function VendorSelect(e, instance, knockoutVM) {
+        if (instance.dataItem(e.item) != undefined) {
+            //knockoutVM.PaymentVoucherVendorMasterVM().VendorCode(instance.dataItem(e.item).Id);
+            knockoutVM.PaymentVoucherVendorMasterVM().ExpenseVoucherCode(instance.dataItem(e.item).Id);
+        }
+        else {
+            knockoutVM.PaymentVoucherVendorMasterVM().ExpenseVoucherCode(0);
+            $("#ddlVoucherCode").data("kendoComboBox").value("");
+        }
+    }
+    function OpenPopupForPayment(vendorCode) {
+        vendorPaymentVoucher.OpenPopuUp(vendorCode);
+        }
+        function myFunction() {
+            alert("I am a pop up ! ");
+        }
+    </script>

@@ -1,0 +1,145 @@
+﻿
+@{
+    ViewBag.Title = "RTGS PAYMENT";
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .k-dropdown, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+    .col-md-2.col-20{
+        width: 20% !important;
+        flex: 20% !important;
+        max-width: 20% !important;
+    }
+    .btn.btn-custom {
+        border-radius: 0;
+        padding: 4px 25px;
+        color: #fff;
+        font-size: .75rem;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<form id="VoucherRTGS" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0">Generate RTGS Lock</h1>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-2 col-20">
+                <label class="required">Bank Name</label>
+                <div class="validate[required]" data-bind="value: bankWiseRTGSKOVM.BankWiseRTGS().BankId">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: BankDropdownList, dataTextField   :'bankName', dataValueField  :'bankId', value: bankWiseRTGSKOVM.BankWiseRTGS().BankId, optionLabel : ' -- Select --',filter:'contains'}" />
+                </div>
+            </div>
+            <div class="col-md-2 col-20">
+                <label class="required">Branch Address</label>
+                <div class="validate[required]" data-bind="value: bankWiseRTGSKOVM.BankWiseRTGS().BranchId">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: BranchDropdownList, dataTextField   :'branchName', dataValueField  :'branchId', value: bankWiseRTGSKOVM.BankWiseRTGS().BranchId, optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+            <div class="col-md-2 col-20">
+                <label class="required">From Date </label>
+                <div type="hidden" class="validate[required, custom[date]]" data-bind="value: bankWiseRTGSKOVM.BankWiseRTGS().FromDate()!=null? moment(bankWiseRTGSKOVM.BankWiseRTGS().FromDate()).format('DD-MM-YYYY'):bankWiseRTGSKOVM.BankWiseRTGS().FromDate">
+                    <div class="k-content" data-provide="datepicker">
+                        <input onchange="this.focus()" id="voucherDate"
+                               class="form-control full-width rounded-0 setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: bankWiseRTGSKOVM.BankWiseRTGS().FromDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-20">
+                <label class="required">To Date</label>
+                <div type="hidden" class="validate[required, custom[date]]" data-bind="value: bankWiseRTGSKOVM.BankWiseRTGS().ToDate()!=null? moment(bankWiseRTGSKOVM.BankWiseRTGS().ToDate()).format('DD-MM-YYYY'):bankWiseRTGSKOVM.BankWiseRTGS().ToDate">
+                    <div class="k-content" data-provide="datepicker">
+                        <input onchange="this.focus()" id="voucherDate"
+                               class="form-control full-width rounded-0 setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: bankWiseRTGSKOVM.BankWiseRTGS().ToDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-20">
+                <label class="full-width" style="visibility:hidden">search button</label>
+                <input type="button" value="Search" class="btn btn-custom btn-submit text-uppercase" data-bind="click:$root.SearchPayments" />
+                <input title="Cancel" type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click:bankWiseRTGSKOVM.Cancel" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row mt-3 mb-3">
+            <div class="col-12 k-content">
+                <div id="BudgetAllocationGrid" class="custom-grid" data-bind="kendoGrid: {
+                         data: bankWiseRTGSKOVM.PaymentDetails,
+                          columns: [
+                                    { field:'VoucherNumber()', title: 'Voucher Number'},
+                                    { field:'VoucherDate()', title: 'Voucher Date'},
+                                    { field:'BankCode()', title: 'Amount', filterable:false},
+                                    { field:'VoucherDate()', title: 'Bank Name'},
+                                    { field:'VoucherDate()', title: 'Branch Address'},
+                                    {title: 'Action'}
+                         ],
+                        noRecords: {
+                        template: 'No Records Found.'
+                        },
+                         rowTemplate: 'PaymentDetailsTmpl',
+                         useKOTemplates: true ,
+                         scrollable: true,
+                         filterable: true,
+                         sortable: true
+                         }"></div>
+            </div>
+        </div>
+        <div class="row mx-0 mt-3 mb-4">
+            <div class="col-12 text-center">
+                <input type="button" value="Back" data-bind="click:bankWiseRTGSKOVM.Cancel" class="btn btn-custom btn-cancel text-uppercase" />
+                <input type="submit" value="Generate Lock" class="btn btn-custom btn-submit text-uppercase" data-bind="click:bankWiseRTGSKOVM.GenerateLock" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<script id="PaymentDetailsTmpl" type="text/html">
+    <tr class="header">
+        <td>
+            <span data-bind="text: VoucherNumber"></span>
+        </td>
+        <td>
+            <span data-bind="text: moment(VoucherDate()).format('DD-MM-YYYY')"></span>
+        </td>
+        <td>
+            <span data-bind="text:bankWiseRTGSKOVM.calculateAmount(PaymentVoucherVendorDetails())"></span>
+        </td>
+        <td>
+            <span data-bind="text: BankMaster.bankName()"></span>
+        </td>
+        <td>
+            <span data-bind="text: BranchMaster.branchName()"></span>
+        </td>
+        <td>
+            <input type="checkbox" data-bind="checked: IsDispatch" />
+        </td>
+    </tr>
+</script>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/BankWiseRTGS.js"></script>
+<script type="text/javascript">
+
+    var cd = new Date();
+    var nd = new Date(cd.setDate(cd.getDate() - 30));
+    ko.bindingHandlers.kendoDatePicker.options = {
+        //min: new Date(nd),
+        max: new Date()
+    };
+
+    var bankWiseRTGSKOVM = new BankWiseRTGSKOVM();
+    ko.applyBindings(bankWiseRTGSKOVM, document.getElementById('VoucherRTGS'));
+
+    
+
+    $(document).ready(function () {
+        //$("#VoucherRTGS").validationEngine('attach');
+    });
+</script>

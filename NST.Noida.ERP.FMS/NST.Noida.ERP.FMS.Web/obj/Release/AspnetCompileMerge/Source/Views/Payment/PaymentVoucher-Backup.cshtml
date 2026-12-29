@@ -1,0 +1,150 @@
+﻿@using Kendo.Mvc.UI;
+
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Add Payment Voucher";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-dropdown, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+<!-- inner content wrapper starts here  -->
+<form class="content-area" id="PaymentVoucher">
+    <div class="content-area">
+        <div class="col-12 page-spcaing">
+            <div class="row">
+                <div class="col-12">
+                    <div class="col-12 page-title d-block bdr-btm-green pb-1 pl-0 pr-0">
+                        <div class="row" style="margin:0;">
+                            <div class="col-md-6" style="padding-left:0;padding-right:0;float:left;">
+                                <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2">Payment Voucher</h1>
+                            </div>
+                            <div class="col-md-6 text-right" style="padding-left:0;padding-right:0;float:right;">
+                                <a href="/Payment/PaymentVoucherReport" class="btn btn-submit btn-success text-uppercase" style="padding:2px 4px;border-radius:0;">Payment Voucher Report</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="col-3">
+                        <div class="form-row mt-3">
+                            <label class="col-sm-4 pt-1 col-form-label">Date as on</label>
+                            <div class="col-sm-8 k-content date">
+                                <input class="full-width" data-role="datepicker" />
+                            </div>
+                        </div>
+                    </div>*@
+            </div>
+            <div id="vendor" data-bind="visible: isVendorTab">
+                <div data-bind="stopBinding: true">
+                    @Html.Partial("_PartialVendorPaymentVoucher")
+                </div>
+
+
+            </div>
+        </div>
+
+
+        <!--<div id="prjct-nxt-info" class="row mx-0 ">
+            <ul class="nav nav-tabs full-width tabs page-spcaing">
+                <li><a href="#" data-bind="click:function(){ swtichTab('Vendor')},css: isVendorTab() ? 'active show' : ''">Vendor</a></li>
+                @*
+                <li><a href="#" data-bind="click:function(){ swtichTab('Other')},css: isOtherTab() ? 'active show' : ''">Other</a></li>*@
+            </ul>
+            <div class="tab-content full-width tab-contnt-bdr-tp page-spcaing py-3">
+                <div id="vendor" data-bind="visible: isVendorTab">
+                    <div data-bind="stopBinding: true">
+                        @Html.Partial("_PartialVendorPaymentVoucher")
+                    </div>
+
+
+                </div>
+
+                @*<div id="otherTab" data-bind="visible: isOtherTab">
+                    <div data-bind="stopBinding: true">
+                        @Html.Partial("_PartialOtherPaymentVoucher")
+                    </div>
+
+                </div>*@
+            </div>
+        </div>-->
+
+
+
+    </div>
+</form>
+<!-- inner content wrapper ends here  -->
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/PaymentVoucher.js"></script>
+<script src="~/Scripts/Custom/Payment/CreateVendorPaymentVoucher.js"></script>
+@*<script src="~/Scripts/moment.js"></script>*@
+
+<script type="text/javascript">
+    var cd = new Date();
+    var nd = new Date(cd.setDate(cd.getDate() - 30));
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(nd),
+        max: new Date()
+    };
+    $(document).ready(function () {
+        //var paymentVoucher = new PaymentVoucher(null);
+        //ko.applyBindings(paymentVoucher);
+
+    });
+
+    var vendorPaymentVoucher = new VendorPaymentVoucher(null);
+    vendorPaymentVoucher.GetVendorPaymentVoucher();
+    ko.applyBindings(vendorPaymentVoucher, document.getElementById("vendorKO"));
+
+    function valueMapper(options) {
+        $.ajax({
+            url: "@Url.Action("Party_ValueMapper", "Receipt")",
+            data: convertValues(options.value),
+            success: function (data) {
+                options.success(data);
+            }
+        });
+    }
+
+    function convertValues(value) {
+        var data = {};
+
+        value = $.isArray(value) ? value : [value];
+
+        for (var idx = 0; idx < value.length; idx++) {
+            data["values[" + idx + "]"] = value[idx];
+        }
+
+        return data;
+    }
+
+
+    function onSelect(e) {
+        VendorSelect(e, this, vendorPaymentVoucher);
+    }
+
+    function onDataBound(e) {
+        VendorSelect(e, this, vendorPaymentVoucher);
+    };
+
+    function OnFiltering(e) {
+        VendorSelect(e, this, vendorPaymentVoucher);
+    };
+
+    function VendorSelect(e, instance, knockoutVM) {
+        if (instance.dataItem(e.item) != undefined) {
+            knockoutVM.PaymentVoucherVendorMasterVM().VendorCode(instance.dataItem(e.item).PartyId);
+        }
+        else {
+            knockoutVM.PaymentVoucherVendorMasterVM().VendorCode(0);
+            $("#PartyNameList").data("kendoComboBox").value("");
+        }
+    }
+
+</script>

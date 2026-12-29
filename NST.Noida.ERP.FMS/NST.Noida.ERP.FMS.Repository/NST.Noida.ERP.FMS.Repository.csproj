@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8EB95479-8834-4BC6-B009-6BADFC3BB27C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NST.Noida.ERP.FMS.Repository</RootNamespace>
+    <AssemblyName>NST.Noida.ERP.FMS.Repository</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>full</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet />
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Kendo.Mvc, Version=2016.2.504.440, Culture=neutral, PublicKeyToken=121fae78165ba3d4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\KendoUI\Kendo.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AcctClosure\FMSAccountClosureRepository.cs" />
+    <Compile Include="AcctClosure\IFMSAccountClosureRepository.cs" />
+    <Compile Include="AcctTransaction\FMSAccountTransactionRepository.cs" />
+    <Compile Include="AcctTransaction\IFMSAccountTransactionRepository.cs" />
+    <Compile Include="Challan\ChallanRepository.cs" />
+    <Compile Include="Challan\FMSChallanRepository.cs" />
+    <Compile Include="Challan\IFMSChallanRepository.cs" />
+    <Compile Include="Contracts\NoidaFMSContracts\IFMSRepository.cs" />
+    <Compile Include="Contracts\NoidaFMSContracts\UnitOfWork.cs" />
+    <Compile Include="Budget\IFMSBudgetRepository.cs" />
+    <Compile Include="Helpers\FactoryUnitOfWork.cs" />
+    <Compile Include="Helpers\NoidaFMSHelpers\Factory.cs" />
+    <Compile Include="Helpers\NoidaFMSHelpers\IAddOrUpdateHelper.cs" />
+    <Compile Include="Helpers\NoidaFMSHelpers\IFMSRepositoryProvider.cs" />
+    <Compile Include="Helpers\NoidaFMSHelpers\FMSRepositoryProvider.cs" />
+    <Compile Include="Budget\FMSBudgetRepository.cs" />
+    <Compile Include="Helpers\NoidaFMSHelpers\AddOrUpdateHelper.cs" />
+    <Compile Include="Implementations\NoidaFMSImplementations\FMSRepository.cs" />
+    <Compile Include="Implementations\NoidaFMSImplementations\FMSUnitOfWork.cs" />
+    <Compile Include="Implementations\NoidaFMSImplementations\SetEntityState.cs" />
+    <Compile Include="Implementations\NoidaPIMSImplementations\PIMSUnitOfWork.cs" />
+    <Compile Include="Payment\ExpenseVoucherRepository\FMSExpenseVoucherRepository.cs" />
+    <Compile Include="Payment\ExpenseVoucherRepository\IFMSExpenseVoucherRepository.cs" />
+    <Compile Include="Payment\History\ExpenseVoucherHistoryRepository.cs" />
+    <Compile Include="Payment\History\IExpenseVoucherHistoryRepository.cs" />
+    <Compile Include="Payment\JournalVoucherRepository\FMSJournalVoucherRepository.cs" />
+    <Compile Include="Payment\JournalVoucherRepository\IFMSJournalVoucherRepository.cs" />
+    <Compile Include="Payment\PaymentVoucherOtherRepository\FMSPaymentVoucherOtherRepository.cs" />
+    <Compile Include="Payment\PaymentVoucherOtherRepository\IFMSPaymentVoucherOtherRepository.cs" />
+    <Compile Include="Payment\PaymentVoucherVendorRepository\FMSPaymentVoucherVendorRepository.cs" />
+    <Compile Include="Payment\PaymentVoucherVendorRepository\IFMSPaymentVoucherVendorRepository.cs" />
+    <Compile Include="Payroll\FMSPayrollRepository.cs" />
+    <Compile Include="Payroll\IFMSPayrollRepository.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Receipt\IReceiptRepository.cs" />
+    <Compile Include="Receipt\ReceiptRepository.cs" />
+    <Compile Include="Setup\FMSSetupRepository.cs" />
+    <Compile Include="Setup\IFMSSetupRepository.cs.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NST.Noida.ERP.FMS.Common\NST.Noida.ERP.FMS.Common.csproj">
+      <Project>{4d9667ac-a9d8-488e-adcb-157a43f4b1ee}</Project>
+      <Name>NST.Noida.ERP.FMS.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NST.Noida.ERP.FMS.Entity\NST.Noida.ERP.FMS.Entity.csproj">
+      <Project>{e6daeed2-7b28-41c5-85b8-cb072adf6d52}</Project>
+      <Name>NST.Noida.ERP.FMS.Entity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NST.Noida.ERP.FMS.Model\NST.Noida.ERP.FMS.Model.csproj">
+      <Project>{33c0be47-6261-4fa9-bba2-83da58c3d5e3}</Project>
+      <Name>NST.Noida.ERP.FMS.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NST.Noida.ERP.FMS.ViewModel\NST.Noida.ERP.FMS.ViewModel.csproj">
+      <Project>{3FF31DE8-FCD7-456D-9641-CD285AD7D684}</Project>
+      <Name>NST.Noida.ERP.FMS.ViewModel</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Login\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

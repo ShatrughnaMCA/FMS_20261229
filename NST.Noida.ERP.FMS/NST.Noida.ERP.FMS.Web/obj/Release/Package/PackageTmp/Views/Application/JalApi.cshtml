@@ -1,0 +1,152 @@
+﻿
+@{
+    ViewBag.Title = "JalApi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="api-content-form" class="content-area page-spcaing">
+    <div class="col-md-12 bdr-btm-green p-0">
+        <div class="row m-0">
+            <div class="col-md-12 pl-0 d-block" style="">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2">Jal Api</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label>User Name</label>
+                <input type="text" class="form-control" id="Input-Username" value="admin" />
+            </div>
+            <div class="col-md-3">
+                <label>Password</label>
+                <input type="text" class="form-control" id="Input-Password" value="Admin" />
+            </div>
+            <div class="col-md-3">
+
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;">Token Button</label>
+                <input type="button" class="btn btn-submit btn-sm text-uppercase" id="btn-token" value="Get Tokent" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                @*<label class="full-width">Api Token</label>*@
+                <input type="hidden" id="lbl-token" class="form-control" style="word-wrap:normal;min-height:30px;" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label>Receipt Id</label>
+                <input type="text" id="txt-receipt-id" class="form-control" value="1234567890" />
+            </div>
+            <div class="col-md-3">
+                <label>Registration Id</label>
+                <input type="text" id="txt-registration-id" class="form-control" value="10000013" />
+            </div>
+            <div class="col-md-3">
+                <label>Consumer No</label>
+                <input type="text" id="txt-consumer-no" class="form-control" value="13010049" />
+            </div>
+            <div class="col-md-3">
+                <label>Paid Amount</label>
+                <input type="number" id="num-paid-amount" class="form-control" value="8063" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label>Challan No</label>
+                <input type="text" id="txt-challan-no" class="form-control" value="800159958" />
+            </div>
+            <div class="col-md-3">
+                <label>Clearance Date</label>
+                <input type="date" id="dt-clearance-date" class="form-control" value="" />
+            </div>
+            <div class="col-md-3">
+                <label>Status</label>
+                <input type="text" id="txt-status" class="form-control" value="SUCCESS" />
+            </div>
+            <div class="col-md-3">
+                <label>Bank Code</label>
+                <input type="text" id="txt-bank-code" class="form-control" value="HDFC18B" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3"></div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;">Post Button</label>
+                <input type="button" class="btn btn-submit btn-sm text-uppercase" id="btn-post-receipt" value="Post Receipt" />
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    //url: 'https://bankapiuat.mynoida.in/token',
+    $('#btn-token').click(function () {
+        //alert("get token");
+        $.ajax({
+            //dataType: 'jsonp',
+            type: 'POST',
+            contentType: 'application/x-www-form-urlencoded',
+            //contentType: 'application/json; charset=utf-8',
+            data: { username: "admin", password: "Admin", grant_type: "password"},
+            url: 'http://103.145.36.151:89/token',
+            //url: 'https://bankapiuat.mynoida.in/token',
+            success: function (result) {
+                $('#lbl-token').val(result.access_token);
+                alert("Token Generated!");
+            },
+            error: function (ajaxRequest, strError) {
+                var respText = ajaxRequest.responseText;
+                alertify.error("Network error, Please try again later.");
+            }
+        });
+    });
+
+
+    $('#btn-post-receipt').click(function () {
+        var rdata = {
+            "Erp_Receipt_Id": $('#txt-receipt-id').val(),
+            "Rid": $('#txt-registration-id').val(),
+            "Consumer_No": $('#txt-consumer-no').val(),
+            "Paid_Amt": $('#num-paid-amount').val(),
+            "Challan_NO": $('#txt-challan-no').val(),
+            "Clearance_Date": $('#dt-clearance-date').val(),
+            "Status": $('#txt-status').val(),
+            "Bank_Code": $('#txt-bank-code').val()
+        }
+        var lblToken = $('#lbl-token').val();
+        //alert(lblToken);
+        $.ajax({
+            dataType: 'json',
+            type: 'POST',
+            //contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+            contentType: 'application/json; charset=utf-8',
+            headers: { 'Authorization': "bearer " + lblToken },
+            data: JSON.stringify(rdata),
+            url: 'http://103.145.36.151:89/api/Challan/InsertChallan',
+            success: function (result) {
+                alertify.alert("Jal Api Response",result);
+                //$('#lbl-token').html(result.access_token);
+            },
+            error: function (ajaxRequest, strError) {
+                var respText = ajaxRequest.responseText;
+                alertify.alert("Jal Api Response",ajaxRequest.responseText);
+                //alertify.error("Network error, Please try again later.");
+            }
+        });
+
+    });
+
+
+</script>
+

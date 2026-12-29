@@ -1,0 +1,217 @@
+﻿@using Kendo.Mvc.UI
+@{
+    ViewBag.Title = "Cancel Cheque";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var culture = System.Threading.Thread.CurrentThread.CurrentCulture.ToString();
+
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    span.crc-rect {
+        padding: 2px 6px;
+        border: 1px solid #7dc34a;
+        border-radius: 8px;
+        border-top-left-radius: 17px;
+        border-bottom-left-radius: 17px;
+        border-top-right-radius: 17px;
+        border-bottom-right-radius: 17px;
+        cursor: pointer;
+        background: #7dc34a;
+        color: #fff;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    table .k-header{
+        color:#fff !important;
+    }
+    a.btn {
+        margin-top: 8px;
+    }
+</style>
+
+<div id="ChequeInfoContainer" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Cancel Cheque</h1>
+                <div class="text-right d-inline-block float-right">
+                    <a href="/Report/CancelledCheque" class="btn btn-submit btn-sm btn-success text-uppercase">Cancelled Cheque Report</a>
+                </div>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0" style="width:35%;">
+                            <label class="blue-bg border-blue input-group-text rounded-0 full-width">Financial Year</label>
+                        </div>
+                        <div class="validate[required]" data-bind="value:_cheque.ChequeDispatch().FinancialYearCode" style="width:65%;">
+                            <input id="FinancialYearDropDownList" class="form-control full-width rounded-0 setWidth " data-bind="value: _cheque.ChequeDispatch().FinancialYearCode" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-3 pl-0">
+                <label>Bank Name</label>
+                <input id="BankId" class="form-control rounded-0 setWidth full-width" data-bind="value: _cheque.ChequeDispatch().BankId" />
+            </div>
+            <div class="col-md-3 pl-0">
+                @*<label>Branch Address</label>
+                <input id="BranchId" class="form-control rounded-0 setWidth full-width" data-bind="value: _cheque.ChequeDispatch().BranchId" />*@
+            </div>
+            <div class="col-md-6 d-block pr-0 mt-4" style="text-align:right;">
+                <div class="rdio-inr-cont pl-0">
+                    <label class="chk-inr-cont">
+                        <input id="rbtn-party-cheque" type="radio" name="ChequeTypeCode" value="29" data-bind="checked : _cheque.ChequeDispatch().PayModeId">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-party-cheque"><b>PARTY CHEQUE</b></label>
+                </div>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rbtn-rtgs-cheque" type="radio" name="ChequeTypeCode" value="31" data-bind="checked : _cheque.ChequeDispatch().PayModeId">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-rtgs-cheque"><b>RTGS CHEQUE</b></label>
+                </div>
+            </div>
+
+        </div>
+       
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-3 pl-0">
+                <label>Cheque No</label>
+                <input id="ChequeNoDropDownList" class="form-control rounded-0 setWidth full-width" data-bind="value: _cheque.ChequeDispatch().CancelledChequeNo" />
+            </div>
+            <div class="col-3 pl-0">
+                <label>Payment Voucher No</label>
+                <input id="PayVoucherNo" class="form-control rounded-0 setWidth full-width" data-bind="value: _cheque.ChequeDispatch().PyVoucherNo" />
+            </div>
+            <div class="col-3 pl-0">
+                <label>Cheque Date</label>
+                <input id="k-ChequeDate" class="form-control rounded-0 setWidth full-width" data-bind="kendoDatePicker: _cheque.ChequeDispatch().CancelledChequeDate,format:'dd-MM-yyyy'" />
+            </div>
+            <div class="col-3 pr-0">
+                <label>Cheque Amount</label>
+                <input id="ChequeAmount" class="form-control rounded-0 setWidth full-width" data-bind="value: _cheque.ChequeDispatch().ChequeAmount" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-3 pl-0">
+                <label>New Cheque No</label>
+                <input id="NewChequeNo" class="form-control rounded-0 setWidth full-width" data-bind="value: _cheque.ChequeDispatch().ChequeNumber" />
+            </div>
+            <div class="col-3 pl-0">
+                <label>New Cheque Date</label>
+                <input id="NewChequetDate" class="form-control rounded-0 setWidth full-width kendo-date" data-bind="value: _cheque.ChequeDispatch().ChequeDate,format:'dd-MM-yyyy'" />
+            </div>
+            <div class="col-3 pl-0">
+                <label>Bank Name</label>
+                <input id="BankCode" class="form-control rounded-0 setWidth full-width" data-bind="value: _cheque.ChequeDispatch().BankCode" />
+            </div>
+            <div class="col-3 pr-0">
+                <label>Branch Address</label>
+                <input id="BranchCode" class="form-control rounded-0 setWidth full-width" data-bind="value: _cheque.ChequeDispatch().BranchCode" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-12 pl-0 pr-0">
+                <label>Reason For Cancellation</label>
+                <input id="ReasonForCancellation" class="form-control rounded-0 setWidth full-width" data-bind="value: _cheque.ChequeDispatch().RequestorNotes" maxlength="500"/>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        
+        <div class="row m-0 text-right" style="display:none;">
+            <div class="col-10"></div>
+            <div class="col-2 pr-0 pt-3">
+                <span data-icon="" data-toggle="tooltip" title="Add Cheque" class="pl-0 crc-rect" data-bind="click: _cheque.AddCancelledCheque">
+                    <i class="fa fa-plus-circle"></i>&nbsp;Add Cheque
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 topSpace mt-2 pl-0 pr-0 k-content" data-bind="css: _cheque.ChequeDispatchList().length > 0 ? '' : 'di-none'">
+        <div id="k-cheque-grid" class="custom-grid" data-bind="kendoGrid: {
+                         data: _cheque.ChequeDispatchList,
+                          columns: [
+                                { field:'CancelledChequeNo()', title: 'Cancelled Cheque No', width: 100},
+                                { field:'ChequeAmount()', title: 'Cheque Amount',width:100},
+                                { field:'ChequeNumber()', title: 'New Cheqeu No',width:100},
+                                {title: '',width:50}
+                         ],
+                         noRecords: { template: 'No Records Found.' },
+                         rowTemplate: 'BudgetTransferTmpl',
+                         useKOTemplates: true ,
+                         scrollable: true
+                         }"></div>
+    </div>
+    <div class="col-12 p-0 mt-3">
+        <div class="row m-0 text-right">
+            <div class="col-8"></div>
+            <div class="col-2 pr-0">
+                <input title="clear" id="btn-clear" type="button" value="Clear" class="btn btn-danger btn-sm w-100 text-uppercase" />
+            </div>
+            <div class="col-2 pr-0">
+                <input title="submit" id="btn-submit" type="button" value="Submit" class="btn btn-primary btn-sm btn-submit w-100 text-uppercase" data-bind="click: _cheque.SaveCancelledChequeDetail" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="BudgetTransferTmpl" type="text/html">
+    <tr class="header">
+        <td>
+            <span data-bind="text: CancelledChequeNo"></span>
+        </td>
+        <td>
+            <span data-bind="text:ChequeAmount"></span>
+        </td>
+        <td>
+            <span data-bind="text:ChequeNumber"></span>
+        </td>
+        <td class="action">
+            <i title="Remove Cheque" class="fa fa-window-close font-weight-normal cursur colorExp" data-icon="clear" data-bind="click: _cheque.RemoveChequeDetail" style="color:red;"></i>
+        </td>
+    </tr>
+</script>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Reports/CancelledChequeKOVM.js"></script>
+<script type="text/javascript">
+     kendo.culture("@culture");
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2000, 1, 1)//,
+        //max: new Date(2015, 11, 31)
+    }
+
+    $('.kendo-date').kendoDatePicker();
+
+    var _cheque = new ChequeVVM();
+    ko.applyBindings(_cheque, document.getElementById('ChequeInfoContainer'));
+    $("#ChequeInfoContainer").validationEngine('attach');
+
+    $(document).ready(function () {
+        
+        _cheque.InitializeBasicData();
+        //expense.GetExpenseVoucherDetail(_VoucherCode);
+
+        $('#SetRemarkPopUp').on('hidden.bs.modal', function () {
+            expense.ExpenseVoucherMasterVM().IsApproved(parseInt(sent_for_approval));
+            $("#txtRemark").val("");
+        })
+    });
+
+</script>

@@ -1,0 +1,165 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Manage Party Master";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+
+    .k-grid {
+        overflow-x: scroll !important;
+    }
+    .search-div-container {
+        border: 1px solid;
+        border-color: #d5d5d5 !important;
+    }
+    .td-in-active {
+        background-color: #000 !important;
+        color: #fff !important;
+        border-bottom: 1px solid !important;
+        border-color: #fff !important;
+    }
+    .fa-lock, .fa-unlock-alt, .ajs-button {
+        cursor: pointer !important;
+    }
+    
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pt-2 pb-2 px-0">Manage Party Master</h2>
+            <div class="text-right d-inline-block float-right">
+                <a class="btn btn-success btn-sm btn-submit text-uppercase pull-right" href="/Setup/Party" target="_blank">Add Party</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 search-div-container">
+        <div class="row m-0 mb-3">
+            <div class="col-2">
+                <label>Party Type</label>
+                <input id="PartyTypeDropDownList" class="form-control rounded-0 full-width" />
+            </div>
+            <div class="col-2">
+                <label>Party Code</label>
+                <input type="text" id="txt-party-code" class="form-control rounded-0 full-width" maxlength="10"/>
+            </div>
+            <div class="col-2">
+                <label>Account No</label>
+                <input type="text" id="txt-party-account-no" class="form-control rounded-0 full-width" maxlength="30"/>
+            </div>
+            <div class="col-2">
+                <label>PAN No</label>
+                <input type="text" id="txt-party-pan" class="form-control rounded-0 full-width" maxlength="12"/>
+            </div>
+            <div class="col-2">
+                <label>GST No</label>
+                <input type="text" id="txt-party-gstno" class="form-control rounded-0 full-width" maxlength="16"/>
+            </div>
+            <div class="col-2 text-right">
+                <label class="full-width" style="visibility:hidden;">Party Search</label>
+                <input type="button" id="btn-search-party" class="btn btn-sm btn-custom btn-success btn-submit text-uppercase" value="Search" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        <div class="k-content">
+            @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.PartyMasterVM>()
+                                .Name("PartyGrid")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(e => e.PartyId).Hidden(true);
+                                    columns.Bound(e => e.PartyCode).Title("Party Code");
+                                    columns.Bound(e => e.PartyTypeName).Title("Party Type");
+                                    columns.Bound(e => e.PartyName).Title("Party Name");
+                                    columns.Bound(e => e.MobileNo).Title("Mobile No");
+                                    columns.Bound(e => e.GSTNo).Title("GST No.").Width(135);
+                                    columns.Bound(e => e.BankName).Title("Bank Name").Width(135);
+                                    columns.Bound(e => e.IFSCode).Title("IFSC").Width(135);
+                                    columns.Bound(e => e.PartyAcno).Title("A/c No").Width(135);
+                                    columns.Bound(e => e.CorrespondenceAddress).Title("Correspond Address").Width(350);
+                                    columns.Bound(e => e.IsActive).Title("Status").Width(110).HtmlAttributes(new { @class = "#if(IsActive==false){#  td-in-active text-center #}else{#  td-active text-center #}#" }).ClientTemplate("#if(IsActive){# Active #}else{# In Active #}#");
+                                    columns.Bound(e => e.PartyId).Width(70).Title("Edit").HtmlAttributes(new { @class="text-center"}).ClientTemplate("<a  href='/Setup/Party/#=PartyId#'><i class='fa fa-edit'></i></a>").Filterable(false).Sortable(false);
+                                    if(userinfo.UserID == 1613)
+                                    {
+                                        columns.Bound(e => e.IsActive).Width(70).Title("Action").HtmlAttributes(new { @class = "text-center" }).ClientTemplate("<label onclick='ChangePartyStatus(#=PartyId#,#=IsActive#)'> #if(IsActive){# <i class='fa fa-unlock-alt'></i> #}else{# <i class='fa fa-lock'></i> #}#</label>").Filterable(false).Sortable(false);
+                                    }
+                                })
+                                .Sortable().Filterable().Scrollable().Resizable(resize => resize.Columns(true))
+                                .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 20, 50, 100 }).ButtonCount(5).Input(true))
+                                //.DataSource(dataSource => dataSource.Ajax().PageSize(10).Read(read => read.Action("GetPartyData", "Setup")).Sort(m => m.Add("PartyId").Descending()))
+                                .DataSource(dataSource => dataSource.Ajax().PageSize(10).Read(read => read.Action("GetPartyListAsDataSource", "Setup").Data("FilterSearchParameter")).Sort(m => m.Add("PartyId").Descending()))
+                                .Events(e => e.DataBound("AutoFitColumnDataBoundEvent"))
+            )
+        </div>
+    </div>
+</div>
+
+<script>
+    function AutoFitColumnDataBoundEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+
+    $("#PartyTypeDropDownList").kendoDropDownList({
+        dataTextField: "PartyType",
+        dataValueField: "PartyTypeId",
+        dataSource: [
+            { PartyType: "CONTRACTOR", PartyTypeId: 27 },
+            { PartyType: "EMPLOYEE", PartyTypeId: 28 },
+            { PartyType: "ALOTTEE", PartyTypeId: 32 },
+            { PartyType: "OTHER", PartyTypeId: 71 }
+        ],
+        filter: "contains",
+        optionLabel: "--select--"
+    });
+
+    function FilterSearchParameter() {
+        return {
+            PartyTypeId: $("#PartyTypeDropDownList").data("kendoDropDownList").value(),
+            PartyCode: $("#txt-party-code").val(),
+            PartyAcno: $("#txt-party-account-no").val(),
+            PanNo: $("#txt-party-pan").val(),
+            GSTNo: $("#txt-party-gstno").val(),
+        }
+    }
+
+    $('#btn-search-party').click(function () {
+        $('#PartyGrid').data("kendoGrid").dataSource.read();
+    });
+
+
+    function ChangePartyStatus(partyId, isActive) {
+        alertify.confirm('Party Status', 'Are You sure to change party status!', function () { ChangeStatusAjaxCall(partyId); }, function () { ReadPartyKendoGrid(); });
+    }
+
+    function ReadPartyKendoGrid() {
+        $('#PartyGrid').data("kendoGrid").dataSource.read();
+    }
+    
+    function ChangeStatusAjaxCall(partyId) {
+        //alert(partyId);
+        $.ajax({
+            type: "POST",
+            url: "/Setup/SavePartyMaster",
+            data: { PartyId: partyId, ActionType: "StatusChange" },
+            cache: false,
+            success: function (data) {
+                alertify.success("Party Status updated successfully!");
+                ReadPartyKendoGrid();
+            }
+        });
+    }
+
+</script>

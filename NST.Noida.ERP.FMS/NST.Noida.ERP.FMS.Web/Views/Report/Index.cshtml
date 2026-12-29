@@ -1,0 +1,327 @@
+﻿@using NST.Noida.ERP.FMS.Common.Helpers
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    var roleType = userinfo.RoleType;
+    var userlist = new List<int> { 1231, 1613, 1241, 1373, 1167, 1409 };
+}
+
+<style>
+    .tiles li {
+        margin: 0px 3px 3px 0px !important;
+    }
+
+    .tiles li {
+        width: 194px !important;
+    }
+
+    .hidden{
+        display:none;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="row m-0 p-0">
+        <div class="col-12 p-0 mb-2 bdr-btm-green">
+            <div class="page-title d-block mb-1 pr-0">
+                <h1 class="page-title text-uppercase mb-0 col-lg-pull-0 p-0 pt-0 pb-2">Receipt/Ledger Report</h1>
+            </div>
+        </div>
+        <div class="col-md-12 p-0">
+            <ul class=" tiles mb-2">
+                <li>
+                    <a href='@Url.Action("ReceiptReport", "Report")' class="">
+                        <span>Receipt Report</span>
+                        <img src="~/Content/Custom/images/Receipt-Report.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("PartyLedgerReport", "Report")' class="">
+                        <span>Party Ledger Report</span>
+                        <img src="~/Content/Custom/images/CLR.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("PropertyLedger","Report")' class="">
+                        <span>Property Ledger Report</span>
+                        <img src="~/Content/Custom/images/PLR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("LedgerReport", "Report")' class="">
+                        <span>Ledger Report</span>
+                        <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li class="skumar">
+                    <a href='@Url.Action("Receipt", "Report")' class="">
+                        <span>Revenue(Receipt) Report</span>
+                        <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+
+                <li class="skumar">
+                    <a href='@Url.Action("JalReceipt", "Report", new {id = "175"})' class="">
+                        <span>Jal Receipts Report</span>
+                        <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+
+                @{
+                    if (userlist.Contains(userinfo.UserID))
+                    {
+                        <li>
+                            <a href='~/Report/ReceiptAmount' class="">
+                                <span>Receipt By Amount Report</span>
+                                <img src="~/Content/Custom/images/Receipt-Report.png" width="103" height="95" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href='~/Report/BankStatement' class="">
+                                <span>Bank Statement Report</span>
+                                <img src="~/Content/Custom/images/Receipt-Report.png" width="103" height="95" />
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="row m-0 p-0">
+        <div class="col-12 p-0 mb-2 bdr-btm-green">
+            <div class="page-title d-block mb-1 pr-0">
+                <h1 class="page-title text-uppercase mb-0 col-lg-pull-0 p-0 pt-0 pb-2">Payment Report</h1>
+            </div>
+        </div>
+        <div class="col-md-12 p-0">
+            <ul class="tiles mb-0">
+                <li>
+                    <a href='@Url.Action("TDSPayableReport","Report")' class="">
+                        <span>TDS Payable Report</span>
+                        <img src="~/Content/Custom/images/PLR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("GSTReport","Report")' class="">
+                        <span>GST Report</span>
+                        <img src="~/Content/Custom/images/GST-Report.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li class="skumar">
+                    <a href='@Url.Action("TaxReport", "Report", new {id = "185"})' class="">
+                        <span>Tax Report <br>(Central Account)</span>
+                        <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li class="skumar">
+                    <a href='@Url.Action("Checklist", "Report", new {id = "185"})' class="">
+                        <span>Checklist Report<br> (Central Account)</span>
+                        <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li class="skumar">
+                    <a href='@Url.Action("LandAcquisition", "Report")' class="">
+                        <span>Land Checklist Report</span>
+                        <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li class="skumar">
+                    <a href='@Url.Action("ChecklistCA", "Report", new {id = "185"})' class="">
+                        <span>Checklist Report <br>(Chartered Accountant)</span>
+                        <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("PaymentReport", "Report")' class="">
+                        <span>Payment Report</span>
+                        <img src="~/Content/Custom/images/payment-report-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("CashPayment", "Report")' class="">
+                        <span>Cash Payment Report</span>
+                        <img src="~/Content/Custom/images/payment-report-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='~/Report/RTGS' class="">
+                        <span>RTGS Report</span>
+                        <img src="~/Content/Custom/images/Receipt-Report.png" width="103" height="95" />
+                    </a>
+                </li>
+                @{
+                    if (userlist.Contains(userinfo.UserID))
+                    {
+                        <li>
+                            <a href='~/Report/PaymentSummary' class="">
+                                <span>Payment Summary</span>
+                                <img src="~/Content/Custom/images/Receipt-Report.png" width="103" height="95" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href='~/Report/PaymentPendency' class="">
+                                <span>Payment Pendency</span>
+                                <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href='~/Report/ProjectPayment' class="">
+                                <span>Project Payment</span>
+                                <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href='~/Report/Outsource'>
+                                <span>Outsource Payment</span>
+                                <img src="~/Content/Custom/images/Receipt-Report.png" width="103" height="95" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href='~/Report/Security'>
+                                <span>Security/Refund Report</span>
+                                <img src="~/Content/Custom/images/Receipt-Report.png" width="103" height="95" />
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="row m-0 p-0">
+        <div class="col-12 p-0 mb-2 bdr-btm-green">
+            <div class="page-title d-block mb-1 pr-0">
+                <h1 class="page-title text-uppercase mb-0 col-lg-pull-0 p-0 pt-0 pb-2">Bank Transaction Report</h1>
+            </div>
+        </div>
+        <div class="col-12 p-0">
+            <ul class="tiles mb-0">
+                <li>
+                    <a href='@Url.Action("BankDetailReport", "Report")' class="">
+                        <span>Bank Transaction</span>
+                        <img src="~/Content/Custom/images/Bank-Detail-Report.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li class="skumar">
+                    <a href='@Url.Action("BankAccountReport", "Report")' class="">
+                        <span>Bank Account Detail</span>
+                        <img src="~/Content/Custom/images/Bank-Detail-Report.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li class="skumar">
+                    <a href='@Url.Action("Chequelist", "Report", new {id = "185"})' class="">
+                        <span>Cheque List Report<br> (Salary & Bill)</span>
+                        <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li class="skumar">
+                    <a href='@Url.Action("CancelledCheque", "Report")' class="">
+                        <span>Cancelled Cheque Report</span>
+                        <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="row m-0 p-0">
+        <div class="col-12 p-0 mb-2 bdr-btm-green">
+            <div class="page-title d-block mb-1 pr-0">
+                <h1 class="page-title text-uppercase mb-0 col-lg-pull-0 p-0 pt-0 pb-2">Budget Report</h1>
+            </div>
+        </div>
+        <div class="col-12 p-0">
+            <ul class="tiles mb-0">
+                <li>
+                    <a href="@Url.Action("BudgetReport", "Report")">
+                        <span>Budget Report</span>
+                        <img src="~/Content/Custom/images/Budget-Report.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("BudgetBalance", "Report")">
+                        <span>Budget Balance Report (Division)</span>
+                        <img src="~/Content/Custom/images/Budget-Report.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("WorkCodeBudgetTransferReport","Report")' class="">
+                        <span>Budget Transfer Report</span>
+                        <img src="~/Content/Custom/images/PLR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li class="skumar">
+                    <a href='@Url.Action("PIR", "Report")' class="">
+                        <span>PIR Report</span>
+                        <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                @{
+                    if (userlist.Contains(userinfo.UserID))
+                    {
+                        <li class="skumar">
+                            <a href='@Url.Action("Dashboard", "Setup")' class="">
+                                <span>Dashboard</span>
+                                <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="row m-0 p-0 hidden">
+        <div class="col-12 p-0 mb-2 bdr-btm-green">
+            <div class="page-title d-block mb-1 pr-0">
+                <h1 class="page-title text-uppercase mb-0 col-lg-pull-0 p-0 pt-0 pb-2">Miscellaneous Report</h1>
+            </div>
+        </div>
+        <div class="col-12 p-0">
+            <ul class="tiles mb-0">
+                <li>
+                    <a href='@Url.Action("TrialBalanceReport","Report")' class="">
+                        <span>Trial Balance</span>
+                        <img src="~/Content/Custom/images/Trail-Balance-Report.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("BalanceSheetReport","Report")' class="">
+                        <span>Balance Sheet </span>
+                        <img src="~/Content/Custom/images/PLR-new.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("CashBankBookReport", "Report")' class="">
+                        <span>Cash/Bank Book Report</span>
+                        <img src="~/Content/Custom/images/Cash-Bank-Report.png" width="103" height="95" />
+                    </a>
+                </li>
+                <li>
+                    <a href='@Url.Action("ChartOfAccountReport","Report")' class="">
+                        <span>Chart of Account Report</span>
+                        <img src="~/Content/Custom/images/Chart-Account-Report.png" width="103" height="95" />
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-12 mb-2 p-0">
+        <ul class="tiles mb-0">
+            @{
+                if (userinfo.RoleId != 2242)
+                {
+            
+                }
+            }
+
+            <li class="hidden">
+                <a href='@Url.Action("ERPReports", "Report", new {id = "175"})' class="">
+                    <span>ERP Reports</span>
+                    <img src="~/Content/Custom/images/WCBR-new.png" width="103" height="95" />
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

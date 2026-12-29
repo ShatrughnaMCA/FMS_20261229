@@ -1,0 +1,973 @@
+﻿
+@model NST.Noida.ERP.FMS.ViewModel.ChallanViewModel
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Constants;
+
+<div class="col-12 mb-3">
+    <div class="page-title d-block bdr-btm-green">
+        <h6 class="page-title text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 pull-left">Basic Details</h6>
+    </div>
+</div>
+<div class="col-md-12 border">
+    <div class="col-md-12 content-top-spce">
+        <div class="form-bx">
+            <div>
+                @Html.HiddenFor(m => m.Department_Id)
+                @Html.HiddenFor(m => m.PropertyId)
+                @Html.HiddenFor(m => m.PAN)
+                @Html.HiddenFor(m => m.GST_No)
+            </div>
+            <div class="row">
+                <div class="col-md-5 col-sm-4 col-xs-12 form-group" id="div-allottee-type">
+                    <span>Do you have your Registration Id? </span>
+                    <input type="radio" name="RegistrationType" id="rbtnRegistered" value="Registered" checked="checked">&nbsp;<b>Yes</b> &nbsp;&nbsp;
+                    <input type="radio" name="RegistrationType" id="rbtnUnRegistered" value="UnRegistered" />&nbsp;<b>No</b>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group" id="divDropDownRid">
+                    @Html.Label("Registration Id", htmlAttributes: new { @class = "required" })
+                    @(Html.Kendo().DropDownListFor(m => m.Rid)
+                        .Filter("contains")
+                        .DataTextField("Text")
+                        .DataValueField("Id")
+                        .OptionLabel("---Select---")
+                        .Enable(true)
+                        .AutoBind(true)
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                            .Transport(transport => { transport.Read("GetRIdList", "Challan"); })
+                            //.Transport(transport => { transport.Read(read=>read.Action("GetRegistrationIdListAsDataSource", "Challan").Data("FilterChallanType")); })
+                            .Schema(schema => { schema.Data("Data").Total("Total"); })
+                            .PageSize(100);
+                        })
+                        .Events(events => { events.Change("ChangeRegistrationIdEvent"); })
+                        .HtmlAttributes(new { @class = "col-custom", style = "width:90%; " })
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group" id="divddlSector">
+                    <label>Sector</label>
+                    @(Html.Kendo().DropDownListFor(model => model.Sector_Id)
+                            .DataTextField("Text")
+                            .DataValueField("Id")
+                            .OptionLabel(" -- Select --")
+                            .Enable(true)
+                            .AutoBind(true)
+                            .Filter("contains")
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                .Transport(transport => transport.Read(read => read.Action("GetMasterSearchParameter", "Challan").Data("FilterSectorParameter")))
+                                .Schema(schema => schema.Data("Data").Total("Total"))
+                                .PageSize(100);
+                            })
+                            .HtmlAttributes(new { style = "width:90%; ", @class = "input-disabled" })
+                            //.Events(e => e.Change("ChangeInSector"))
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group" id="divddlBlock">
+                    <label>Block</label>
+                    @(Html.Kendo().DropDownListFor(m => m.Block_Id)
+                        //.Name("Block")
+                        .Filter("contains")
+                        .DataTextField("Text")
+                        .DataValueField("Id")
+                        .OptionLabel(" -- Select --")
+                        //.CascadeFrom("SectorId")
+                        //.CascadeFromField("SectorId")
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                                    //.Transport(transport => transport.Read(read => read.Action("GetMasterSearchParameterAsDataSource", "Property", new { area = "Customer" }).Data("FilterBlockParameter")))
+                            .Transport(transport => transport.Read(read => read.Action("GetMasterSearchParameter", "Challan").Data("FilterBlockParameter")))
+                            .Schema(schema => schema.Data("Data").Total("Total"))
+                            .PageSize(100);
+                        })
+                        //.Events(events => { events.Change("ChangeInBlock"); })
+                        .HtmlAttributes(new { @class = "input-disabled", style = "width:90%; " })
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group" id="divddlPlot">
+                    <label>Flat/Plot No</label>
+                    @(Html.Kendo().DropDownListFor(m => m.Plot_No)
+                        //.Name("Plot")
+                        .Filter("contains")
+                        .DataTextField("Text")
+                        .DataValueField("Value")
+                        .OptionLabel(" -- Select --")
+                        //.CascadeFrom("SectorId")
+                        //.CascadeFromField("SectorId")
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                            .Transport(transport => transport.Read(read => read.Action("GetMasterSearchParameter", "Challan").Data("FilterPlotParameter")))
+                            .Schema(schema => schema.Data("Data").Total("Total"))
+                            .PageSize(100);
+                        })
+                        .Events(events => { events.Change("ChangeInPlotNo"); })
+                        .HtmlAttributes(new { @class = "input-disabled", style = "width:90%; " })
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group" id="divTxtSector">
+                    <label>Sector</label>
+                    <input type="text" id="Sector" class="form-control" style="width:90%;" readonly="readonly" />
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group" id="divTxtBlock">
+                    <label>Block</label>
+                    <input type="text" id="Block" class="form-control" style="width:90%;" readonly="readonly" />
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group" id="divTxtPlot">
+                    <label>Flat/Plot No</label>
+                    <input type="text" id="Plot" class="form-control" style="width:90%;" readonly="readonly" />
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group" id="divTextBoxRid">
+                    @Html.Label("Registration Id", htmlAttributes: new { @class = "required" })
+                    <input type="text" id="RegdId" class="form-control" style="width:90%;" readonly="readonly" onchange="ChallanGridEvent()" />
+                </div>
+            </div>
+
+            <div class="row">
+                @*id="divUnregisteredLocation"*@
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Department")
+                    @Html.TextBoxFor(model => model.DepartmentName, htmlAttributes: new { @class = "form-control", style = "width:90%;", @readonly = "readonly" })
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    <label>Mobile No</label>
+                    @Html.TextBoxFor(model => model.Mobile_No, htmlAttributes: new { @class = "form-control", @maxlength = "10", style = "width:90%; " })
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    <label>Email</label>
+                    @Html.TextBoxFor(model => model.Email, htmlAttributes: new { @class = "form-control", @maxlength = "50", style = "width:90%; " })
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    <label>
+                        <input type="radio" group="ref-type-group" class="" name="reference-type" value="PAN" />PAN &nbsp;&nbsp;
+                        <input type="radio" group="ref-type-group" class="" name="reference-type" value="GST" />GST
+                    </label>
+                    @Html.TextBoxFor(model => model.ReferenceNo, htmlAttributes: new { @class = "form-control", @maxlength = "25", style = "width:90%; " })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-sm-6 col-xs-12 form-group">
+                    @Html.Label("Allottee Name")
+                    @Html.TextAreaFor(model => model.Allottee, htmlAttributes: new { @class = "form-control", style = "width:95%;height:32px;" })
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-12 form-group">
+                    @Html.Label("Address")
+                    @Html.TextAreaFor(model => model.Address, htmlAttributes: new { @class = "form-control", style = "width:95%;height:32px;" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-12 mb-3">
+    <div class="page-title d-block bdr-btm-green">
+        <h6 class="page-title text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 pull-left">Payment Details</h6>
+    </div>
+</div>
+
+<div class="col-md-12 border">
+    <div class="col-md-12 content-top-spce">
+        <div class="form-bx">
+            <div class="row">
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Bank Name", htmlAttributes: new { @class = "required" })
+                    @(Html.Kendo().DropDownListFor(model => model.Bank_Id)
+                        .DataTextField("Text")
+                        .DataValueField("Id")
+                        .OptionLabel("---select---")
+                        .Filter("contains")
+                        //.DataSource(source =>source.Read(read =>read.Action("GetAllBanks", "PropertyRegistration")))
+                        .DataSource(source =>
+                        {
+                            source.Custom().ServerFiltering(true).ServerPaging(true).Type("aspnetmvc-ajax")
+                            //.Transport(transport => transport.Read("GetBankListAsDataSource", "Authority", new { area = "Member" }))
+                            .Transport(transport => transport.Read(read => read.Action("GetBankListForPayment", "Challan")))/*.Data("FilterBankByPaymentType")*/
+                            .Schema(schema => schema.Data("Data").Total("Total"))
+                            .PageSize(100);
+                        })
+                        //.Events(model => model.Change("CleanAccountNumber"))
+                        .HtmlAttributes(new { style = "width: 90%; " })
+                    )
+                </div>
+
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Branch Address", htmlAttributes: new { @class = "required" })
+                    @(Html.Kendo().DropDownListFor(model => model.Branch_Id)
+                        //.Name("Branch")
+                        .DataTextField("Text")
+                        .DataValueField("Id")
+                        .Filter("contains")
+                        .OptionLabel("---select---")
+                        //.DataSource(source =>source.Read(read =>read.Action("GetAllBranchs", "PropertyRegistration").Data("filterBranches")).ServerFiltering(true))
+                        .DataSource(source =>
+                        {
+                            source.Custom().ServerFiltering(true)//.ServerPaging(true).Type("aspnetmvc-ajax")
+                            .Transport(transport => transport.Read(read => read.Action("GetBranchListOfBank", "Challan").Data("FilterBankId")))
+                            .Schema(schema => schema.Data("Data").Total("Total"))
+                            .PageSize(100);
+                        })
+                        .CascadeFrom("Bank_Id")
+                        .Events(model => model.Change("ChangeInBankBranchEvent"))
+                        .HtmlAttributes(new { style = "width: 90%;" })
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Account No", htmlAttributes: new { @id = "lblAccountddl", @class = "required" })
+                    @Html.TextBoxFor(m => m.Account_Number, new { @class = "form-control", @maxlength = "20", style = "width:90%; " })
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("IFSC Code", htmlAttributes: new { @id = "lblAccountddl" })
+                    @Html.TextBoxFor(m => m.IFSCCode, new { @class = "form-control", @maxlength = "20", style = "width:90%; " })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Receipt Head", htmlAttributes: new { @class = "required" })
+                    @(Html.Kendo().DropDownListFor(model => model.ReceiptHeadId)
+                                //.Name("AccountHead")
+                                .DataTextField("Text")
+                                .DataValueField("Id")
+                                .OptionLabel("---select---")
+                                .Filter("contains")
+                                .DataSource(source =>
+                                {
+                                    source.Custom().ServerFiltering(true).ServerPaging(true).Type("aspnetmvc-ajax")
+                                    .Transport(transport => transport.Read("GetReceiptHeadList", "challan"))
+                                    .Schema(schema => schema.Data("Data").Total("Total"))
+                                    .PageSize(100);
+                                })
+                                .HtmlAttributes(new { style = "width: 90%;" })
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Receipt Subhead", htmlAttributes: new { @class = "required" })
+                    @(Html.Kendo().DropDownListFor(model => model.ReceiptSubHeadId)
+                                //.Name("AccountSubHead")
+                                .DataTextField("Text")
+                                .DataValueField("Id")
+                                .OptionLabel("---select---")
+                                .DataSource(source =>
+                                {
+                                    source.Custom().ServerFiltering(true)//.ServerPaging(true).Type("aspnetmvc-ajax")
+                                    .Transport(transport => transport.Read(read => read.Action("GetreceiptSubHeadList", "Challan").Data("FilterAccountHeadId")))
+                                    .Schema(schema => schema.Data("Data").Total("Total"))
+                                    .PageSize(100);
+                                })
+                                .CascadeFrom("ReceiptHeadId")
+                                //.Events(model => model.Change("HideShowBranch").DataBound("onDataBound"))
+                                .HtmlAttributes(new { style = "width: 90%;" })
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    @Html.Label("Head Amount", htmlAttributes: new { @id = "lblAccountddl", @class = "" })
+                    @(Html.Kendo().NumericTextBoxFor(m => m.HeadAmount)
+                                .Min(0).Max(999999999999999999)
+                                .Spinners(false).Step(0).Enable(true)
+                                .HtmlAttributes(new { style = "width: 90%; ", @maxlength = "18", @class = "k-textbox  text-right" })
+                    )
+                </div>
+                <div class="col-md-3 col-sm-3 col-xs-12 form-group">
+                    <input type="radio" name="DuesType" id="rbtn-dues" value="PropertyDues" checked="checked">&nbsp;<b>Dues</b> &nbsp;&nbsp;
+                    <input type="radio" name="DuesType" id="rbtn-other" value="Other" />&nbsp;<b>Other</b>
+                </div>
+                
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12 form-group" style="text-align:right">
+                    <input type="button" id="btnAdd" value="Add" class="btn btn-success" style="width:100px;" />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 k-grid-content" id="divChallanGrid">
+            @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.ChallanViewModel>()
+                    .Name("gridChargeDetails")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.Id).Title("SL No").Width(60).Filterable(false).Sortable(false);
+                        columns.Bound(c => c.Rid).Hidden(true);
+                        columns.Bound(c => c.ReceiptHeadId).Hidden(true);
+                        columns.Bound(c => c.ReceiptSubHeadId).Hidden(true);
+                        columns.Bound(c => c.ReceiptHead).Title("Receipt Head");
+                        columns.Bound(c => c.ReceiptSubHead).Title("Receipt Sub Head").ClientFooterTemplate("<div>Total Amount :-</div>");
+                        columns.Bound(c => c.HeadAmount).Title("Head Amount").ClientFooterTemplate("<div><span class='fa fa-rupee'></span> #= sum #</div>");
+                        columns.Bound(c => c.Id).Title("Action").Width(110).ClientTemplate("<a onclick='javascript:RemoveChallanDetails(this);'><label style='color:red;' >Remove</label></a>").Filterable(false).Sortable(false);
+                    })
+                    .Sortable().Filterable().Resizable(resize => resize.Columns(true))
+                    .Events(e => e.DataBound("ChallanGridEvent"))
+                    .DataSource(dataSource => dataSource
+                    .Ajax().Model(model => model.Id(c => c.Id))
+                    .ServerOperation(true)
+                    .Read(read => read.Action("GetTempChallanCharges", "Challan").Data("FilterRegistrationIdParam"))
+                    .Aggregates(aggregates => aggregates.Add(p => p.HeadAmount).Sum())
+                    )
+            )
+        </div>
+        <div class="col-md-12 row-challan-print" style="margin:15px 0 15px 0">
+            <div class="row challan-btn-box">
+                <div class="col-md-12 form-group">
+                    <input type="button" value="Print Challan" id="btn-generate-challan" class="k-button" style="min-width:110px;border-radius:0;float:right;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script type="text/javascript">
+
+    $("#btnBack").click(function () {
+        window.location.href = '@Url.Action("ManageChallan", "challan")';
+    });
+    $('input[name=RegistrationType]').change(function () {
+        ChangeRegistrationType();
+    });
+    $("#btnAdd").click(function () {
+        AddChallanDetail()
+    });
+
+    $("#btnGenerateChallan").click(function () {
+        ValidateChallanDetails();
+    });
+
+    $("#btn-generate-challan").click(function () {
+        //var paytype = $('input[name="challan"]:checked', '#payment-type').val();
+        ValidateChallanDetails();
+    });
+    //$('#divPrintChallan').on('hidden.bs.modal', function () {
+    //    ClearFieldValue();
+    //    $("#ReceiptHeadId").data("kendoDropDownList").value("");
+    //    $("#ReceiptSubHeadId").data("kendoDropDownList").value("");
+    //    $("#HeadAmount").data("kendoNumericTextBox").value("");
+    //    $("#Bank_Id").data("kendoDropDownList").value("");
+    //    $("#gridChargeDetails").data('kendoGrid').dataSource.data([]);
+    //});
+
+    //$('#payment-type input:radio[name="challan"]').on('change', function () {
+    //    var paytype = $('input[name="challan"]:checked', '#payment-type').val();
+    //    if (paytype.trim() == "Online") {
+    //        $('#btn-generate-challan').val('Pay Online');
+    //    }
+    //    else {
+    //        $('#btn-generate-challan').val('Print Challan');
+    //    }
+    //    $('#AccountNo').val("");
+    //    $('#BankId').data("kendoDropDownList").dataSource.read();
+    //});
+
+
+
+    function ShowRId() {
+        var radiobtnVal = $('input[name=RegistrationType]:checked', '#div-allottee-type').val();
+        if (radiobtnVal == '@RegistationType.UnRegistered') {
+            $("#divTextBoxRid").show();
+            $("#divDropDownRid").css("display", "none");
+            //$("#divRegisteredLocation").css("display", "none");
+            //$("#divUnregisteredLocation").show();
+            $("#divddlSector").show();
+            $("#divddlBlock").show();
+            $("#divddlPlot").show();
+
+            $("#divTxtSector").css("display", "none");
+            $("#divTxtBlock").css("display", "none");
+            $("#divTxtPlot").css("display", "none");
+        }
+        if (radiobtnVal == '@RegistationType.Registered') {
+            $("#divTextBoxRid").css("display", "none");
+            $("#divDropDownRid").show();
+            //$("#divRegisteredLocation").show();
+            //$("#divUnregisteredLocation").css("display", "none");
+            $("#divddlSector").css("display", "none");
+            $("#divddlBlock").css("display", "none");
+            $("#divddlPlot").css("display", "none");
+
+            $("#divTxtSector").show();
+            $("#divTxtBlock").show();
+            $("#divTxtPlot").show();
+        }
+    }
+
+    //function FilterBankByPaymentType() {
+    //    return { FilterType: $('input[name="challan"]:checked', '#payment-type').val() };
+    //}
+
+    function ChangeInBankBranchEvent() {
+        if ($('#Branch_Id').val() != '') {
+            var bank = {
+                Bank_Id: $('#Bank_Id').val(),
+                Branch_Id: $('#Branch_Id').val()//,
+                //FilterType: "AccountNo"
+            };
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ model: bank }),
+                url: '/Challan/GetBankAccountDetailById',
+                success: function (result) {
+                    if (result != null && result != '') {
+                        $("#Account_Number").val(result.accountNumber);
+                        $("#IFSCCode").val(result.IFSCcode);
+                        return false;
+                    }
+                    else {
+                        alertify.error("Account No is not available.");
+                        return true;
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    alertify.error("Network error, Please try again later.");
+                }
+            });
+        }
+    }
+
+    function ChallanGridEvent() {
+        //var grid = event.sender;
+        //alert("event");
+        if ($('#gridChargeDetails').data("kendoGrid").dataSource.total() == 0) {
+            $('#divChallanGrid').css("display", "none");
+            $('.row-challan-print').css("display", "none");
+        }
+        else {
+            var rid = $('#gridChargeDetails').data("kendoGrid").dataSource._data[0].Rid;
+            if (rid == $('#Rid').val() || rid == $('#RegdId').val()) {
+                $('#divChallanGrid').show();
+                $('.row-challan-print').show();
+            }
+            else {
+                $('#divChallanGrid').css("display", "none");
+                $('.row-challan-print').css("display", "none");
+            }
+        }
+    }
+
+    function ChangeRegistrationType() {
+        var radiobtnVal = $('input[name=RegistrationType]:checked', '#div-allottee-type').val();
+        if (radiobtnVal == '@RegistationType.UnRegistered') {
+            ShowRId();
+            ClearFieldValue();
+            var sector = $('#Sector_Id').val();
+            var block = $('#Block_Id').val();
+            var plot = $('#Plot_No').val();
+            var action = "UnRegistered";
+            if (sector != "" && plot != "") {
+                GetPropertyDetail(action);
+            }
+        }
+        else if (radiobtnVal == "@RegistationType.Registered") {
+            ShowRId();
+            ClearFieldValue();
+            var rid = $('#RId').val()
+            var action = "Registered";
+            if (rid != "" && rid.length == 8) {
+                ChangeRegistrationIdEvent();
+            }
+        }
+    }
+
+    function FilterRegistrationIdParam() {
+        var radiobtnVal = $('input[name=RegistrationType]:checked', '#div-allottee-type').val();
+        var rbtnDues = $('input[name=DuesType]:checked').val();
+        return {
+            Rid: radiobtnVal == '@RegistationType.Registered' ? $("#Rid").val() == null ? 0 : $("#Rid").val() : $("#RegdId").val() == null ? 0 : $("#RegdId").val(),
+            ActionType: rbtnDues
+        }
+    }
+
+    function FilterBankId() {
+        return {
+            bankId: $("#Bank_Id").val()
+        };
+    }
+    function FilterAccountHeadId() {
+        return {
+            id: $("#ReceiptHeadId").val()
+        };
+    }
+    function filterBankAccounts() {
+        return {
+            bankId: $("#Bank_Id").val(),
+            branchId: $("#Branch_Id").val()
+        };
+    }
+
+
+    function FilterSectorParameter() {
+        return {
+            ActionType: "Sector",
+            Sector_Id: $('#Sector_Id').val(),
+            //BlockId: $('#BlockId').val()
+        };
+    }
+
+    function ChangeInSector() {
+        $('#Block_Id').data('kendoDropDownList').dataSource.read();
+        $('#Plot_No').data('kendoDropDownList').dataSource.read();
+    }
+
+    function FilterBlockParameter() {
+        return {
+            ActionType: "Block",
+            Sector_Id: $('#Sector_Id').val(),
+            //BlockId: $('#BlockId').val()
+        };
+    }
+
+    function ChangeInBlock() {
+        $('#Plot_No').data('kendoDropDownList').dataSource.read();
+    }
+
+    function FilterPlotParameter() {
+        return {
+            ActionType: "Plot",
+            Sector_Id: $('#Sector_Id').val(),
+            Block_Id: $('#Block_Id').val()
+        };
+    }
+
+    function ChangeInPlotNo() {
+        var action = $('input[name=RegistrationType]:checked', '#div-allottee-type').val();
+        if (action == '@RegistationType.UnRegistered') {
+            if ($('#Plot_No').val() != "") {
+                GetPropertyDetail(action);
+                ChallanGridEvent();
+            }
+        }
+    }
+
+
+    function AddChallanDetail() {
+        var radiobtnVal = $('input[name=RegistrationType]:checked', '#div-allottee-type').val();
+        if (radiobtnVal == '@RegistationType.UnRegistered') {
+            if ($("#RegdId").val() == "") {
+                alertify.error("Please select RegistrationId.");
+                return false;
+            }
+        }
+        if (radiobtnVal == '@RegistationType.Registered') {
+            if ($("#Rid").val() == "") {
+                alertify.error("Please select RegistrationId.");
+                return false;
+            }
+        }
+
+        if ($("#ReceiptHeadId").val() == "") {
+            alertify.error("Please select Account Head.");
+            return false;
+        }
+        if ($("#ReceiptSubHeadId").val() == "") {
+            alertify.error("Please select Sub Account Head.");
+            return false;
+        }
+        if ($("#HeadAmount").val() == "") {
+            alertify.error("Please enter  Amount.");
+            return false;
+        }
+
+        var challan = {
+            Rid: radiobtnVal == '@RegistationType.Registered' ? $("#Rid").val() == null ? 0 : $("#Rid").val() : $("#RegdId").val() == null ? 0 : $("#RegdId").val(),
+            ReceiptHeadId: $("#ReceiptHeadId").val(),
+            ReceiptSubHeadId: $("#ReceiptSubHeadId").val(),
+            ReceiptHead: $("#ReceiptHeadId").data("kendoDropDownList").text(),
+            ReceiptSubHead: $("#ReceiptSubHeadId").data("kendoDropDownList").text(),
+            HeadAmount: $("#HeadAmount").val(),
+            ActionType: "Save"
+        };
+        $.ajax({
+            dataType: 'json',
+            type: 'Post',
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify({ model: challan }),
+            url: '/Challan/SaveTempChallanCharges',
+            success: function (result) {
+                if (result.ReturnTypeId == '@ReturnType.Saved') {
+                    $("#ReceiptHeadId").data("kendoDropDownList").value("");
+                    $("#ReceiptSubHeadId").data("kendoDropDownList").value("");
+                    $("#HeadAmount").data("kendoNumericTextBox").value("");
+                    $("#gridChargeDetails").data("kendoGrid").dataSource.read();
+                    $("#gridChargeDetails").show();
+                    $('#divChallanGrid').show();
+                    alertify.success("Data saved successfully.");
+                }
+                else if (result.ReturnTypeId == '@ReturnType.Exist') {
+                    $("#gridChargeDetails").show();
+                    $('#divChallanGrid').show();
+                    alertify.error("Duplicate Receipt Head not allowed");
+                }
+                else if (result.ReturnTypeId == '@ReturnType.None') {
+                    alertify.error("Data is not saved.");
+                }
+            },
+            error: function (ajaxRequest, strError) {
+                var respText = ajaxRequest.responseText;
+                alertify.error("Network error, Please try again later.");
+            }
+        });
+    }
+
+    function RemoveChallanDetails(row) {
+        var tr = $(row).parent().parent();
+        var id = $(tr).children("td:eq(0)").text();
+        var rid = $(tr).children("td:eq(1)").text();
+        var headname = $(tr).children("td:eq(2)").text();
+        var subheadname = $(tr).children("td:eq(3)").text();
+        var amount = $(tr).children("td:eq(4)").text();
+        var removeNotification = confirm('Are you sure to remove this details?');
+        if (removeNotification) {
+            var challan = {
+                Id: id,
+                Rid: rid,
+                ReceiptHead: headname,
+                ReceiptSubHead: subheadname,
+                HeadAmount: amount,
+                ActionType: "Remove"
+            };
+            $.ajax({
+                type: 'POST',
+                data: { model: challan },
+                @*url: '@(Url.Action("RemoveTempChallanChargeDetail", "Challan"))',*@
+                url: '/Challan/SaveTempChallanCharges',
+                success: function (result) {
+                    if (result.ReturnTypeId == '@ReturnType.Removed') {
+                        $('#gridChargeDetails').data('kendoGrid').dataSource.read();
+                        //$('#gridChargeDetails').data('kendoGrid').refresh();
+                        alertify.success("Charges removed successfully.");
+                    }
+                    else if (result.ReturnTypeId == '@ReturnType.None') {
+                        alert("Charge Detail is not removed");
+                        return false;
+                    }
+                }
+            });
+        }
+        else {
+            return false;
+        }
+    }
+
+    function ValidateChallanDetails() {
+        var radiobtnVal = $('input[name=RegistrationType]:checked', '#div-allottee-type').val();
+        //var paytype = $('input[name="challan"]:checked', '#payment-type').val();
+        if (radiobtnVal == '@RegistationType.UnRegistered') {
+            if ($("#RegdId").val() == "") {
+                alertify.error("Please select RegistrationId.");
+                return false;
+            }
+        }
+        if (radiobtnVal == '@RegistationType.Registered') {
+            if ($("#Rid").val() == "") {
+                alertify.error("Please select RegistrationId.");
+                return false;
+            }
+        }
+        if ($("#Allottee").val() == "") {
+            alertify.error("Please enter Allottee Name.");
+            return false;
+        }
+        if ($("#Address").val() == "") {
+            alertify.error("Please enter correspond address.");
+            return false;
+        }
+        if ($("#Mobile_No").val() == "") {
+            alertify.error("Please enter mobile No.");
+            return false;
+        }
+        //if (paytype != 'Online') {
+        //    if ($("#BankId").val() == "") {
+        //        alertify.error("Please select Bank.");
+        //        return false;
+        //    }
+        //    if ($("#BranchId").val() == "") {
+        //        alertify.error("Please select branch.");
+        //        return false;
+        //    }
+        //}
+        if ($("#Bank_Id").val() == "") {
+            alertify.error("Please select Bank.");
+            return false;
+        }
+        if ($("#Branch_Id").val() == "") {
+            alertify.error("Please select branch.");
+            return false;
+        }
+        if ($("#Account_Number").val() != "") {
+            if ($("#Account_Number").val().length < 6) {
+                alertify.error("Please enter atleast 6 digits in Account No.");
+                return false;
+            }
+        }
+
+        //var rbtnReftype = $('input[name=reference-type]:checked').val();
+        //var flag = rbtnReftype != 'PAN' ? (rbtnReftype != 'GST' ? false : true) : true
+        ////if (rbtnReftype != 'PAN' || rbtnReftype != 'GST') {
+        //if (flag == false) {
+        //    alertify.error("Please select and enter PAN or GST.");
+        //    return false;
+        //}
+        //else {
+        //    if (rbtnReftype == 'PAN' && $('#ReferenceNo').val() == 'NA') {
+        //        alertify.error("Please enter PAN in correnct format.");
+        //        return false;
+        //    }
+        //}
+
+        CheckChallanSessionData();
+
+        //var grid = $("#gridChargeDetails").data("kendoGrid");
+        //var totalRecords = grid.dataSource.total();
+        //if (totalRecords == 0) {
+        //    alertify.error("Please enter atleast one record in Charge Details section.");
+        //    return false;
+        //}
+    }
+
+
+
+    function GenerateParsedChallan() {
+        var radiobtnVal = $('input[name=RegistrationType]:checked', '#div-allottee-type').val();
+        var radiobtnRefNo = $('input[name=reference-type]:checked').val();
+        //var paytype = $('input[name="challan"]:checked', '#payment-type').val();
+        var challan = {
+            Rid: radiobtnVal == '@RegistationType.Registered' ? $("#Rid").val() == null ? 0 : $("#Rid").val() : $("#RegdId").val() == null ? 0 : $("#RegdId").val(),
+            Department_Id: $("#Department_Id").val(),
+            DepartmentName: $("#DepartmentName").val(),
+            Sector_Id: $("#Sector_Id").val(),
+            Sector: radiobtnVal == '@RegistationType.Registered' ?  $("#Sector").val() : $("#Sector_Id").data("kendoDropDownList").text(),
+            Block_Id: $("#Block_Id").val(),
+            Block: radiobtnVal == '@RegistationType.Registered' ? $("#Block").val() : $("#Block_Id").data("kendoDropDownList").text(),
+            Plot_No: radiobtnVal == '@RegistationType.Registered' ? $("#Plot").val() : $("#Plot_No").val(),
+            //BankId: paytype == 'Online' ? 67 : $("#BankId").val(),
+            //BankName: paytype == 'Online' ? 'HDFC Bank' : $("#BankId").data("kendoDropDownList").text(),
+            //BranchId: paytype == 'Online' ? 81 : $("#BranchId").val(),
+            //BranchName: paytype == 'Online' ? 'Sector-18 Noida' : $("#BranchId").data("kendoDropDownList").text(),
+            Bank_Id: $("#Bank_Id").val(),
+            BankName: $("#Bank_Id").data("kendoDropDownList").text(),
+            Branch_Id: $("#Branch_Id").val(),
+            BranchName: $("#Branch_Id").data("kendoDropDownList").text(),
+            Mobile_No: $("#Mobile_No").val(),
+            Email: $("#Email").val(),
+            //ServiceRequestId: $("#ServiceRequestId").val(),
+            ReferenceNo: (radiobtnRefNo == undefined || radiobtnRefNo == "") ? null : $("#ReferenceNo").val(),
+            ReferenceType: (radiobtnRefNo == undefined || radiobtnRefNo == "") ? null : radiobtnRefNo,
+            //FilterType: (radiobtnRefNo == undefined || radiobtnRefNo == "") ? null : radiobtnRefNo,
+            //AccountNo: paytype == 'Online' ? '15921450000040' : $("#AccountNo").val(),
+            //IFSCCode: paytype == 'Online' ? 'HDFC0001592' : $("#IFSCCode").val(),
+            Account_Number: $("#Account_Number").val(),
+            IFSCCode: $("#IFSCCode").val(),
+            Allottee: $('#Allottee').val(),
+            Address: $("#Address").val(),
+            //PropertyType: $("#PropertyType").val(),
+            ActionType: radiobtnVal,
+            FilterType : $('input[name=challan]:checked').val()
+        };
+        var cnfmsg = confirm("Are You sure to create a challan?");
+        if (cnfmsg) {
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ model: challan }),
+                //url: '/Member/Authority/GetGeneratedChallanByRegistrationId',
+                url: '/Challan/SaveChallanDetails',
+                success: function (result) {
+                    if (result != null) {
+                        if (result.ReturnTypeId == '@ReturnType.Mismatch') {
+                            alertify.error("Registration Id mismatch.");
+                        }
+                        else {
+                            $('#gridChargeDetails').data('kendoGrid').dataSource.read();
+                            $('#gridChargeDetails').data('kendoGrid').refresh();
+                            $("#divChallanBody").html(result.HtmlContent);
+                            $('#divPrintChallan').modal('show');
+                        }
+                    }
+                    else {
+                        alertify.error("Provider failed to create challan, try again.");
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    alertify.error("Network Error, please try again later.");
+                }
+            });
+        }        
+    }
+
+
+    function ChangeRegistrationIdEvent() {
+        var action = $('input[name=RegistrationType]:checked', '#div-allottee-type').val();
+        if (action == '@RegistationType.Registered') {
+            if ($("#Rid").val() != "") {
+                GetPropertyDetail(action);
+            }
+        }
+    }
+
+    function GetPropertyDetail(actiontype) {
+        var pmodel = {
+            Rid: $("#Rid").val(),
+            Sector_Id: $("#Sector_Id").val(),
+            Block_Id: $("#Block_Id").val(),
+            Plot_No: $("#Plot_No").val(),
+            ActionType: actiontype
+        };
+        $.ajax({
+            dataType: 'json',
+            type: 'Post',
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify({ model: pmodel }),
+            url: '/Challan/GetPropertyDetailById',
+            success: function (result) {
+                if (result != null) {
+                    $("#PropertyId").val(result.PropertyId);
+                    $("#DepartmentName").val(result.DepartmentName);
+                    $("#Allottee").val(result.Allottee);
+                    $("#Department_Id").val(result.Department_Id);
+                    $('#Mobile_No').val(result.Mobile_No);
+                    $('#Email').val(result.Email);
+                    $('#PropertyType').val(result.PropertyType);
+                    $("#Address").val(result.Address);
+                    $("#PAN").val(result.PAN);
+                    $("#GST_No").val(result.GST_No);
+                    if (actiontype == '@RegistationType.Registered') {
+                        $('#Sector').val(result.Sector);
+                        $('#Block').val(result.Block);
+                        $('#Plot').val(result.Plot_No);
+                    }
+                    if (actiontype == '@RegistationType.UnRegistered') {
+                        $('#RegdId').val(result.Rid);
+                    }
+                    //for pan or gst
+                    //if (result.GSTNo != null) {
+                    //    $('input[name=reference-type][value=PAN]').prop('checked', false);
+                    //    $('input[name=reference-type][value=GST]').prop('checked', true);
+                    //    $('#ReferenceNo').val(result.GSTNo);
+                    //}
+                    //else {
+                    //    if (result.PAN != null) {
+                    //        $('input[name=reference-type][value=PAN]').prop('checked', true);
+                    //        $('input[name=reference-type][value=GST]').prop('checked', false);
+                    //        $('#ReferenceNo').val(result.PAN);
+                    //    }
+                    //    else {
+                    //        $('input[name=reference-type][value=PAN]').prop('checked', false);
+                    //        $('input[name=reference-type][value=GST]').prop('checked', false);
+                    //        $('#ReferenceNo').val('');
+                    //    }
+                    //}
+                    $("#gridChargeDetails").data("kendoGrid").dataSource.read();
+                    //$('#divChallanGrid').show();
+                    //if ($("#gridChargeDetails").data("kendoGrid").dataSource.total() > 0) {
+                    //    $('#divChallanGrid').show()
+                    //}
+                }
+                else {
+                    $('#divChallanGrid').css("display", "none");
+                    alertify.error("provider failed, Please try again.");
+                }
+            },
+            error: function (obj) {
+                alertify.error("Property not found");
+            }
+        });
+    }
+
+    function CheckChallanSessionData() {
+        var flag = false;
+        if ($('#Rid').val() != "" || $("#RegdId").val() != "") {
+            var action = $('input[name=RegistrationType]:checked', '#div-allottee-type').val();
+            var rid = action == '@RegistationType.Registered' ? $('#Rid').val() : $("#RegdId").val();
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ Rid: rid }),
+                url: '/Challan/CheckChallanSessionDataById',
+                success: function (result) {
+                    if (result == '@ReturnType.Exist') {
+                        flag = true;
+                        $('#divChallanGrid').show();
+                        //$('#gridChargeDetails').data('kendoGrid').dataSource.read();
+                        //$('#gridChargeDetails').data('kendoGrid').refresh();
+                        GenerateParsedChallan();
+                    }
+                    else if (result == '@ReturnType.NotExist') {
+                        $('#divChallanGrid').css("display", "none");
+                        alertify.error("Add amount on this rid: " + $('#Rid').val());
+                    }
+                    else if (result == '@ReturnType.None') {
+                        $('#divChallanGrid').css("display", "none");
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    alertify.error("Network Error, please try again later.");
+                }
+            });
+        }
+        return flag;
+    }
+
+
+    function ToJavaScriptDate(value) {
+        var pattern = /Date\(([^)]+)\)/;
+        var results = pattern.exec(value);
+        if (results != null) {
+            var dt = new Date(parseFloat(results[1]));
+            return (dt.getMonth() + 1) + "/" + dt.getDate() + "/" + dt.getFullYear();
+        }
+    }
+
+
+    function ClearFieldValue() {
+        $("#Rid").data("kendoDropDownList").value('');
+        $("#PropertyNo").val('');
+        $("#RegdId").val('');
+        $("#Sector").val('');
+        $("#Block").val('');
+        $("#Plot").val('');
+        $("#Department").val('');
+        $("#Allottee").val('');
+        $("#Sector_Id").data("kendoDropDownList").value('');
+        $("#Block_Id").data("kendoDropDownList").value('');
+        $("#Plot_No").data("kendoDropDownList").value('');
+        $("#Mobile_No").val('');
+        $("#Email").val('');
+        //$("#ServiceRequestId").val('');
+        $("#Address").val('');
+        $("#Bank_Id").data("kendoDropDownList").value('');
+        $("#Branch_Id").data("kendoDropDownList").value('');
+        $('#Account_Number').val('');
+        $("#IFSCCode").val('');
+        $("#ReceiptHeadId").data("kendoDropDownList").value('');
+        $("#ReceiptSubHeadId").data("kendoDropDownList").value('');
+        $("#TotalAmount").val('');
+        $("#gridChargeDetails").css("display", "none");
+        //$("#gridChargeDetails").data("kendoGrid").dataSource.read();
+        $('input[name=reference-type]').prop('checked', false);
+        $("#ReferenceNo").val('');
+    }
+</script>

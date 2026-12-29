@@ -1,0 +1,139 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Budget Transfer Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var dateFormat = NST.Noida.ERP.FMS.Common.FMSConstant.DD_MM_YYYY;
+    var culture = System.Threading.Thread.CurrentThread.CurrentCulture.ToString();
+}
+
+
+<style>
+    .k-picker-wrap, .k-dropdown-wrap {
+        border-radius: 0 !important;
+        border-color: #939393 !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="page-title d-block mb-1 pr-0">
+            <h1 class="page-title text-uppercase pb-2">Budget Transfer Report</h1>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        @using (Html.BeginForm("WorkCodeBudgetTransferReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "WorkCodeBudgetTransferForm" }))
+        {
+            <div class="row">
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+
+                @Html.HiddenFor(m => m.FinancialYearCode)
+                @Html.HiddenFor(m => m.DepartmentName)
+            </div>
+            <div class="row">
+                <div class="col-md-3" id="divFinancialYear">
+                    <label id="" class="required font-weight-bold mb-2">Financial Year</label>
+                    @(Html.Kendo().DropDownListFor(m => m.FinancialYearId)
+                                    .Filter("contains")
+                                    .DataTextField("FYYearCode")
+                                    .DataValueField("Id")
+                                    .OptionLabel("-- Select --")
+                                    .DataSource(source =>
+                                    {
+                                        source.Custom()
+                                        .ServerFiltering(true)
+                                        .ServerPaging(true)
+                                        .Type("aspnetmvc-ajax")
+                                        .Transport(transport => transport.Read(read => read.Action("GetFinancialYearListAsDataSource", "Report")))
+                                        .Schema(schema => schema.Data("Data").Total("Total"))
+                                        .PageSize(100);
+                                    })
+                                    .HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                    )
+                    @Html.ValidationMessageFor(model => model.FinancialYearId, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divDepartment">
+                    <label id="lblDepartment" class="required font-weight-bold mb-2">Department</label>
+                    @(Html.Kendo().DropDownListFor(m => m.DepartmentId)
+                                .Filter("contains")
+                                .DataTextField("Division")
+                                .DataValueField("DivisionId")
+                                .OptionLabel("-- Select --")
+                                .DataSource(source =>
+                                {
+                                    source.Custom()
+                                    .ServerFiltering(true)
+                                    .ServerPaging(true)
+                                    .Type("aspnetmvc-ajax")
+                                    .Transport(transport => transport.Read(read => read.Action("GetDivisionListAsDataSource", "Common")))
+                                    .Schema(schema => schema.Data("Data").Total("Total"))
+                                    .PageSize(100);
+                                })
+                                .HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                    )
+                    @Html.ValidationMessageFor(model => model.DepartmentId, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divStartDate">
+                    <label class="required font-weight-bold mb-2">Start Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.LedgerDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.LedgerDate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divEndDate">
+                    <label class="required font-weight-bold mb-2">End Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.EndDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+            <div class="row mx-0 mt-3 col-md-3 pl-0 pr-0">
+                <div class="col-6 pl-0">
+                    <input type="button" value="Cancel" id="btn-cancel" class="btn btn-secondary btn-sm btn-cancel w-100" />
+                </div>
+                <div class="col-6 pl-0">
+                    <input type="button" value="Search" id="btn-search" class="btn btn-success btn-sm btn-submit w-100" />
+                </div>
+            </div>
+        }
+    </div>
+
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+    kendo.culture("@culture");
+    $(document).ready(function () {
+
+    })
+
+    $("#btn-cancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    $("#btn-search").click(function () {
+        var _startDate = $("#LedgerDate").val();
+        var _endDate = $("#EndDate").val();
+        $("#FinancialYearCode").val($("#FinancialYearId").data("kendoDropDownList").text());
+        $("#DepartmentName").val($("#DepartmentId").data("kendoDropDownList").text());
+
+        if (_startDate == "") {
+            Common.DisplayError("start date is required.");
+            return false;
+        }
+
+        if (_endDate == "") {
+            Common.DisplayError("end date is required.");
+            return false;
+        }
+
+        if (DateRangeValidation(_startDate, _endDate) == true)
+            $("#WorkCodeBudgetTransferForm").submit();
+
+    })
+
+</script>

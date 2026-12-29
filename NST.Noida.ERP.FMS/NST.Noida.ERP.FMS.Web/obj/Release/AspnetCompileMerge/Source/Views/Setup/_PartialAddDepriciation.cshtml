@@ -1,0 +1,59 @@
+﻿<style type="text/css">
+    .topSpace {
+        padding-top: 2%;
+    }
+
+    .leftMargin {
+        margin-left: 7%;
+    }
+
+    .centerMargin {
+        margin-left: 59.5%;
+    }
+
+    .widthVal {
+        width: 94%;
+    }
+
+    .newLeftMargin {
+        margin-left: 45px;
+    }
+
+    .oldMarginLeft {
+        margin-left: 30px;
+    }
+</style>
+@*<form id="FADepPartial">*@
+    <div class="row pr-0 ml-0 mr-0 pl-0 pr-0">
+        <div class="col-md-4 pl-0 pr-0 oldMarginLeft">
+            <label class="required">Fixed Asset Name</label>
+            <div class="validate[required]" data-bind="value: depriciate.FADepriciationData().AssetId">
+                <input class="form-control widthVal w-100" data-bind="kendoComboBox: { data: depriciate.FixedAssetDropDown, dataTextField  :'AssentName', dataValueField  :'AssetId', value: depriciate.FADepriciationData().AssetId, selectedOptions: '--Select Fixed Asset--'}" />
+            </div>
+        </div>
+        <div class="col-md-4 pl-0 pr-0 newLeftMargin">
+            <label class="required">Depriciation Rate (in %)</label>
+            <input class="form-control widthVal w-100 validate[required, custom[price]]" maxlength="30" data-bind="value: depriciate.FADepriciationData().DepriciationRate" />
+        </div>
+    </div>
+    <div class="row topSpace">
+        <div class="col-md-5 pl-0">
+            <div class="col-12 text-center centerMargin">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: depriciate.Cancel" />
+                <input type="submit" value="Submit" class="btn btn-custom btn-submit text-uppercase" data-bind="click: depriciate.SaveData" />
+            </div>
+        </div>
+    </div>
+@*</form>
+<script src="~/Scripts/Custom/Setup/PartialFADepriciationKOVM.js"></script>
+<script type="text/javascript">
+    var depriciat = new FADepriciationVM();
+    ko.applyBindings(depriciat, document.getElementById('FADepPartial'));
+
+    $(document).ready(function () {
+    });
+
+    $("#FADepPartial").validationEngine('attach');
+</script>*@
+
+

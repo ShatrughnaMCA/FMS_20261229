@@ -1,0 +1,455 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ChallanViewModel
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common;
+@using NST.Noida.ERP.FMS.Common.Constants;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "NOIDA RECEIPT CHALLAN";
+
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+    var UserList = new List<int>() { 1613, 1466, 1467, 1587, 1589, 1590 };
+}
+
+
+<style>
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    .bdr-top-green {
+        border-top: 1px solid #7dc34a;
+    }
+
+    .k-loading-image {
+        background-image: url('/Content/images/loading-image.gif') !important;
+    }
+
+
+    input, textarea, .k-dropdwon, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .lbl-bg-blue {
+        border-radius: 0;
+        color: #fff;
+        font-weight: 600;
+        background-color: #006cac;
+    }
+
+    .lbl-80 {
+        max-width: 80%;
+        float: left;
+        color: #fff;
+        padding-left: 10px;
+        margin-top: 0.35rem;
+        margin-bottom: 0.35rem;
+        vertical-align: middle !important;
+    }
+
+    .lbl-20 {
+        max-width: 20%;
+        float: right;
+        color: #fff;
+        padding-right: 10px;
+        margin-top: 0.35rem;
+        margin-bottom: 0.35rem;
+        vertical-align: middle !important;
+    }
+
+
+    .k-grid-header th.k-header {
+        color: white;
+        font-weight: normal !important;
+    }
+
+    td label {
+        margin-bottom: 0px !important;
+    }
+
+    input[type="radio"] {
+        transform: scale(1.5); /* Makes the radio button 50% larger */
+        vertical-align: middle; /* Optional: Adjust vertical alignment if it shifts */
+    }
+
+    .lbl-bold {
+        font-weight: bold !important;
+    }
+
+    .col-md-3.col-25 {
+        min-width: 25% !important;
+        padding: 0;
+    }
+</style>
+
+<form class="content-area page-spcaing" id="challan-form-content">
+    <div class="col-md-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-9 p-0 page-title d-block">
+                <h1 class="page-title text-uppercase m-0 p-0 mt-1"> Create Challan </h1>
+            </div>
+            <div class="col-md-3 p-0">
+                <div class="input-group mb-2">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text lbl-bg-blue text-uppercase" id="basic-addon1" style="">Challan Type</span>
+                    </div>
+                    <select class="selectpicker form-control rounded-0" name="ChallanTypeId" id="ChallanTypeSelectOption"
+                            data-bind="options: _vvm.ChallanTypeList, optionsText: 'Text', optionsValue: 'Id', value: _vvm.ChallanVM().ChallanTypeId"></select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 tab-content panel p-0">
+        <div class="panel-body">
+            <div class="row" data-bind="">
+                <div class="col-md-3" id="divDropDownRid">
+                    <label class="lbl-rid" data-bind="css: _vvm.ChallanVM().ChallanTypeId() != 5 ? 'required' :''">Registration Id</label>
+                    <div class="" data-bind="value: _vvm.ChallanVM().Rid, css: _vvm.ChallanVM().ChallanTypeId() != 5 ? 'validate[required]' :''">
+                        <input id="RegistrationIdDropDownList" class="form-control full-width" data-bind="value: _vvm.ChallanVM().Rid" />
+                    </div>
+                </div>
+                <div class="col-md-3" data-bind="css: _vvm.ChallanVM().ChallanTypeId() != 5 ? '' :'di-none'">
+                    <label class="required">Department</label>
+                    <input readonly class="form-control validate[required]" id="DepartmentName" name="DepartmentName" data-bind="value: _vvm.ChallanVM().DepartmentName" />
+                </div>
+                <div class="col-md-3" data-bind="css: _vvm.ChallanVM().ChallanTypeId() != 5 ? 'di-none' :''">
+                    <label class="required" for="Department">Department</label>
+                    <div class="validate[required]" data-bind="value: _vvm.ChallanVM().Department_Id">
+                        <input id="DepartmentDropDownList" class="form-control full-width" data-bind="value: _vvm.ChallanVM().Department_Id" />
+                    </div>
+                </div>
+                <div class="col-md-2" data-bind="css: _vvm.ChallanVM().ChallanTypeId() != 5 ? '' :'di-none'">
+                    <label class="required">Sector</label>
+                    <input class="form-control validate[required]" id="Sector" name="Sector" data-bind="value: _vvm.ChallanVM().Sector" />
+                </div>
+                <div class="col-md-2" data-bind="css: _vvm.ChallanVM().ChallanTypeId() != 5 ? 'di-none' :''">
+                    <label class="required">Sector</label>
+                    <div class="validate[required]" data-bind="value: _vvm.ChallanVM().Sector_Id">
+                        <input id="SectorDropDownList" class="form-control full-width" data-bind="value: _vvm.ChallanVM().Sector_Id" />
+                    </div>
+                </div>
+                <div class="col-md-2" data-bind="css: _vvm.ChallanVM().ChallanTypeId() != 5 ? '' :'di-none'">
+                    <label class="required">Block</label>
+                    <input class="form-control validate[required]" id="Block" name="Block" data-bind="value: _vvm.ChallanVM().Block" />
+                </div>
+                <div class="col-md-2" data-bind="css: _vvm.ChallanVM().ChallanTypeId() != 5 ? 'di-none' :''">
+                    <label class="required">Block</label>
+                    <div class="validate[required]" data-bind="value: _vvm.ChallanVM().Block_Id">
+                        <input id="BlockDropDownList" class="form-control full-width" data-bind="value: _vvm.ChallanVM().Block_Id" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="required">Flat/Plot No</label>
+                    <input class="form-control validate[required]" id="Plot_No" name="Plot_No" type="text" maxlength="50" data-bind="value: _vvm.ChallanVM().Plot_No" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="required lbl-division" for="Division">Division</label>
+                    <div class="validate[required]" data-bind="value: _vvm.ChallanVM().DivisionId">
+                        <input id="DivisionDropDownList" class="form-control full-width" data-bind="value: _vvm.ChallanVM().DivisionId" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Property Type</label>
+                    <div class="validate[required]" data-bind="value: _vvm.ChallanVM().PropertyTypeId">
+                        <input id="PropertyTypeDropDownList" class="form-control full-width" data-bind="value: _vvm.ChallanVM().PropertyTypeId" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="">Start Date</label>
+                    <div class="" data-provide="datepicker">
+                        <input id="StartDate" name="StartDate" data-role="datepicker" class="form-control full-width rounded-0 " data-bind="kendoDatePicker:{ value: _vvm.ChallanVM().StartDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="">End Date</label>
+                    <div class="" data-provide="datepicker">
+                        <input id="EndDate" name="EndDate" data-role="datepicker" class="form-control full-width rounded-0 " data-bind="kendoDatePicker:{ value: _vvm.ChallanVM().EndDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="required">Due Date</label>
+                    <div class="validate[required]" data-provide="datepicker" data-bind="value: _vvm.ChallanVM().DueDate">
+                        <input id="DueDate" name="DueDate" data-role="datepicker" class="form-control full-width rounded-0 " data-bind="kendoDatePicker:{ value: _vvm.ChallanVM().DueDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="lbl-mobile required">Mobile No</label>
+                    <input class="form-control validate[required]" id="Mobile_No" maxlength="10" minlength="10" name="Mobile_No" type="number" data-bind="value: _vvm.ChallanVM().Mobile_No" />
+                </div>
+                <div class="col-md-3">
+                    <label>Email</label>
+                    <input class="form-control" id="Email" maxlength="50" name="Email" type="text" data-bind="value: _vvm.ChallanVM().Email" />
+                </div>
+                <div class="col-md-3">
+                    <label>PAN</label>
+                    <input class="form-control" id="PAN" maxlength="16" name="PAN" type="text" data-bind="value: _vvm.ChallanVM().PAN" />
+                </div>
+                <div class="col-md-3">
+                    <label class="full-width">GST No </label>
+                    <input class="form-control" id="GST_No" maxlength="15" name="GST_No" style="width:100%;" type="text" data-bind="value: _vvm.ChallanVM().GST_No" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="lbl-Allottee required" for="Allottee_Name">Allottee Name</label>
+                    <input class="form-control validate[required]" id="Allottee" name="Allottee" maxlength="100" data-bind="value: _vvm.ChallanVM().Allottee" />
+                </div>
+                <div class="col-md-6">
+                    <label class="required" for="Address">Allottee Address</label>
+                    <input class="form-control validate[required]" id="Address" name="Address" maxlength="100" data-bind="value: _vvm.ChallanVM().Address" />
+                </div>
+            </div>
+            <div class="row row-salary-bill" data-bind="css: _vvm.ChallanVM().ChallanTypeId()=='4' ? '' : 'di-none'">
+                <div class="col-md-3">
+                    <label class="required">Received From(Bank)</label>
+                    <input class="form-control" id="ReceivedBank" name="ReceivedBank" style="" type="text" value="" />
+                </div>
+                <div class="col-md-3">
+                    <label class="required">Received From(Org)</label>
+                    <input class="form-control" id="ReceivedOrg" name="ReceivedOrg" style="" type="text" value="" />
+                </div>
+                <div class="col-md-2">
+                    <label class="required">Cheque Number</label>
+                    <input class="form-control" id="ChequeNumber" maxlength="50" name="ChequeNumber" style="" type="text" value="" />
+                </div>
+                <div class="col-md-2">
+                    <label class="required">Cheque Date</label>
+                    <div class="" data-provide="datepicker">
+                        <input id="ChequeDate" name="ChequeDate" data-role="datepicker" class="form-control full-width rounded-0 " data-bind="kendoDatePicker:{ value: _vvm.ChallanVM().ChequeDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="required">Received Amount(₹)</label>
+                    <input id="DepositedAmount" name="DepositedAmount" class="form-control  text-right" max="99999999999999" maxlength="14" data-bind="value: _vvm.ChallanVM().DepositedAmount" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="full-width">Application/Form No</label>
+                    <input class="form-control" id="FormNumber" maxlength="25" name="FormNumber" type="text" data-bind="value: _vvm.ChallanVM().FormNumber" />
+                </div>
+                <div class="col-md-3">
+                    <label class="full-width">Control No</label>
+                    <input class="form-control" id="ControlNo" max="99999" maxlength="5" name="ControlNo" style="" type="number" data-bind="value: _vvm.ChallanVM().ControlNo" />
+                </div>
+                <div class="col-md-3">
+                    <label>Vending Zone</label>
+                    <div class="" data-bind="">
+                        <input id="VendingZoneDropDownList" class="form-control full-width" data-bind="value: _vvm.ChallanVM().VendingZoneId" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required full-width">Total Amount</label>
+                    <input readonly class="form-control text-right validate[required]" id="TotalAmount" name="TotalAmount" type="number" data-bind="value: _vvm.ChallanVM().TotalAmount" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-md-12 tab-content panel p-0 mt-3" id="div-receipt-head">
+        <div class="panel-heading" style="margin-top:10px;">
+            <h6 class="h6-rcpt-hdr text-uppercase" style="color:green"><b>Receipt Transaction Detail</b></h6>
+        </div>
+        <div class="panel-body bdr-top-green">
+            <div class="row m-0">
+                <div class="col-md-12 p-0 k-content">
+                    <div id="ReceiptKendoGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                data: _vvm.ReceiptHeadAmountList,
+                                columns: [
+                                        { field:'EmployeeName', title: 'APPLICANT'},
+                                        { field:'ReceiptHead', title: 'RECEIPT TYPE'},
+                                        { field:'ReceiptSubHead', title: 'RECEIPT HEAD'},
+                                        { field:'HeadAmount', title: 'AMOUNT', width: '12%'},
+                                        { title: '', width: '5%'}
+                                ],
+                                noRecords: { template: 'No Records Found.' },
+                                rowTemplate: 'ReceiptHeadTemplate',
+                                useKOTemplates: true ,
+                                scrollable: false
+                                }"></div>
+
+                    <script id="ReceiptHeadTemplate" type="text/html">
+                        <tr class="">
+                            <td class="forrelative" data-bind="css: _vvm.IsEmployeeBasedChallan()==true ? '' : 'di-none'">
+                                <label class="full-width rounded-0" data-bind="text: EmployeeName"></label>
+                            </td>
+                            <td class="forrelative">
+                                <label class="full-width rounded-0" data-bind="text: ReceiptHead" />
+                            </td>
+                            <td class="forrelative">
+                                <label class="full-width rounded-0" data-bind="text: ReceiptSubHead" />
+                            </td>
+                            <td class="forrelative text-right">
+                                <label class="full-width rounded-0" data-bind="text: HeadAmount" />
+                            </td>
+                            <td class="forrelative" style="text-align:center;">
+                                <span data-bind="click:_vvm.RemoveReceiptHeadAmount"><i class="fa fa-trash"></i></span>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+
+                <div class="col-md-12 p-0 col-sum" style="vertical-align:middle;background-color: #006cac !important;">
+                    <label class="text-uppercase lbl-80" style="" data-bind="text: _vvm.TotalAmountInWords()">Amount In Words: </label>
+                    <label class="text-uppercase lbl-20" style="" data-bind="text: 'Total Amount:' + _vvm.ChallanVM().TotalAmount()"></label>
+
+                </div>
+            </div>
+            <div class="row receipt-amount-row mb-2">
+                <div class="col-md-3 mt-2">
+                    <label class="required" for="Receipt_Type">Receipt Type</label>
+                    <div class="" data-bind="">
+                        <input id="ReceiptTypeDropDownList" class="form-control full-width" data-bind="value: _vvm.ReceiptVM().ReceiptHeadId" />
+                    </div>
+                </div>
+                <div class="col-md-4 mt-2">
+                    <label class="required" for="Receipt_Head">Receipt Head</label>
+                    <div class="" data-bind="">
+                        <input id="ReceiptHeadDropDownList" class="form-control full-width" data-bind="value: _vvm.ReceiptVM().ReceiptSubHeadId" />
+                    </div>
+                </div>
+                <div class="col-md-3 mt-2">
+                    <label class="required">Head Amount(₹)</label>
+                    <input id="HeadAmount" name="HeadAmount" class="form-control  text-right" type="number" max="999999999999" maxlength="12" min="0" data-bind="value: _vvm.ReceiptVM().HeadAmount" />
+                </div>
+                <div class="col-md-2 mt-2">
+                    <label class="full-width hdn-visibility" style="margin-bottom:0.35rem;">Add Amount</label>
+                    <input type="button" value="Add Head Amount" class="btn btn-primary" data-bind="click: _vvm.AddReceiptHeadAmount" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 panel p-0 mt-3 panel-bank-account">
+        <div class="panel-heading bank-header di-none" style="margin-top:12px;">
+            <h6 class="h6-rcpt-hdr text-uppercase" style="color:green"><b>Payment Mode</b></h6>
+        </div>
+        <div class="panel-body">
+            <div class="row m-0 mt-2 bdr-top-green bdr-btm-green">
+                <div class="col-md-4 mt-2 pl-0">
+                    <h6 class="h6-rcpt-hdr text-uppercase" style="color:green"><b>Payment Mode</b></h6>
+                </div>
+                <div class="col-md-8 mt-1">
+                    <input type="radio" group="pay-type-group" class="" name="pay-type" value="DD/Cash/Fund Transfer" data-bind="checked: _vvm.ChallanVM().PaymentMode" />&nbsp;<b>DD/CASH/FUND TRANSFER</b>&nbsp;&nbsp;
+                    <input type="radio" group="pay-type-group" class="" name="pay-type" value="RTGS/NEFT" data-bind="checked: _vvm.ChallanVM().PaymentMode" />&nbsp;<b>RTGS/NEFT</b>
+                </div>
+            </div>
+            <div class="row row-bank">
+                <div class="col-md-3">
+                    <label class="required" for="Bank_Name">Bank Name</label>
+                    <div class="validate[required]" data-bind="value: _vvm.ChallanVM().Bank_Id">
+                        <input id="BankDropDownList" class="form-control full-width" data-bind="value: _vvm.ChallanVM().Bank_Id" />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="required" for="Branch_Address">Branch Address</label>
+                    <input class="form-control" id="BranchName" name="BranchName" readonly="readonly" data-bind="value: _vvm.ChallanVM().BranchName" />
+                </div>
+
+                <div class="col-md-2">
+                    <label for="IFSC_Code" id="lblAccountddl">IFSC Code</label>
+                    <input class="form-control" id="IFSCCode" name="IFSCCode" readonly="readonly" data-bind="value: _vvm.ChallanVM().IFSCCode" />
+                </div>
+                <div class="col-md-3">
+                    <label for="IFSC_Code" id="lblAccountddl">Account No</label>
+                    <input class="form-control" id="AccountNo" name="AccountNo" readonly="readonly" data-bind="value: _vvm.ChallanVM().Account_Number" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 mt-2">
+                    <label class="required text-uppercase"><b>Declaration</b></label>
+                    <p style="font-size:small;" id="declaration-text">
+                        <input type="checkbox" id="checkbox-declaration" class="" />
+                        <b id="dt">
+                            I/We hereby declare that all the information provided is true and correct to the best of my/our
+                            knowledge and belief. In case any of the above information is found to be false or untrue or misleading or misrepresenting, I am/we are aware that I/we may be held liable
+                            for it.
+                        </b>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 panel p-0 panel-bank-account bdr-top-green">
+        <div class="panel-body" style="margin-top:12px;margin-bottom:20px;">
+            <div class="row row-challan-print">
+                <div class="col-md-6 text-left">
+                    <input type="button" value="Cancel" class="btn btn-cancel" id="btn-generate-challan" data-bind="" />
+                </div>
+                <div class="col-md-6 text-right">
+                    <input type="button" value="Generate Challan" class="btn btn-form-submit" id="btn-generate-challan2" data-bind="click: _vvm.GenerateChallan" />
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div id="divPrintChallan" class="modal " tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="padding-top:40px;">
+    <div class="modal-dialog" style="width: 70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title"></h4>
+            </div>
+            <div class="modal-body" style="overflow:auto; height:400px;" oncontextmenu="return false;">
+                <style>
+                    .td-amount {
+                        padding-right: 30px;
+                    }
+
+                    #divChallanBody {
+                        padding: 5px;
+                    }
+
+                    #authorityChallan {
+                        border: 1px solid black;
+                        padding: 5px;
+                    }
+                </style>
+                <div id="divChallanBody"></div>
+            </div>
+            <div class="modal-footer" style="text-align: center;">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" data-bind="click: _vvm.PrintChallan">Print</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/KendoJS/2016.2/cultures/kendo.culture.en-IN.min.js"></script>
+
+<script src="~/Scripts/Custom/Challan/AChallanKOVM.js"></script>
+
+<script type="text/javascript">
+    kendo.culture("en-IN");
+
+    var _vvm = new NoidaChallanVVM();
+    ko.applyBindings(_vvm, document.getElementById('challan-form-content'));
+    ko.applyBindings(_vvm, document.getElementById('divPrintChallan'));
+    $("#challan-form-content").validationEngine('attach');
+
+    $(document).ready(function () {
+
+        _vvm.BindPrimaryData(1);
+
+        const th_Amount = document.querySelector('[data-field="HeadAmount"]');
+        th_Amount.style.textAlign = "right";
+    });
+    
+
+</script>

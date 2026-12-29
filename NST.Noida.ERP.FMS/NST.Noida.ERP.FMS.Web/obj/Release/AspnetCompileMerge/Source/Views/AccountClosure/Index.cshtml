@@ -1,0 +1,267 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.AccountClosureVM
+@{
+    ViewBag.Title = "Account Closure";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    /* Hide all steps by default: */
+    .tab {
+        display: none;
+    }
+
+    button {
+        background-color: #4CAF50;
+        color: #ffffff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 17px;
+        font-family: Raleway;
+        cursor: pointer;
+    }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+    #prevBtn {
+        background-color: #bbbbbb;
+    }
+
+
+    /* Make circles that indicate the steps of the form: */
+    .step {
+        height: 25px;
+        width: 140px;
+        margin: 0 2px;
+        background-color: #bbbbbb;
+        border: none;
+        border-radius: 5%;
+        display: inline-block;
+        opacity: 0.5;
+        color: #fff;
+    }
+
+        .step.active {
+            opacity: 1;
+        }
+
+        /* Mark the steps that are finished and valid: */
+        .step.finish {
+            background-color: #4CAF50;
+        }
+
+    .mid-head {
+        text-decoration: underline;
+    }
+</style>
+<div class="content-area">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+                    <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3"> Account Closure</h2>
+                </div>
+                @{
+                    if (Model.AccountClosureId == 0)
+                    {
+                        <div class="row" id="InitiateProcess">
+                            <div class="col-md-12">
+                                <h2 class="blue sub-title di-blck text-uppercase pb-2 mb-3  text-center"> Do you want to initiate the <span class="mid-head">Account Closure</span> process?</h2>
+                                <input type="button" id="InitiateBtnYes" value="Yes" class="btn btn-custom btn-submit text-uppercase" data-bind="click: accountClosureKOVM.InitiateBtnYes" />
+                                <input type="button" id="InitiateBtnNo" value="No" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: accountClosureKOVM.InitiateBtnNo" />
+                            </div>
+                        </div>
+                    }
+                }
+                @{
+                    if (Model.AccountClosureId > 0 && Model.IsApproved == true)
+                    {
+                        <div class="row" id="InitiateProcess">
+                            <div class="col-md-12">
+                                <h2 class="blue sub-title di-blck text-uppercase pb-2 mb-3  text-center">
+                                    <span class="mid-head">Account Closure</span> process has been completed. All accounts has been closed.
+                                </h2>
+                                <h2 class="blue sub-title di-blck text-uppercase pb-2 mb-3 ">Account Closure Initiated Date: @Html.DisplayFor(m => m.ClosureIntiatedDate)  </h2>
+                                <h2 class="blue sub-title di-blck text-uppercase pb-2 mb-3">Account Closure Date: @Html.DisplayFor(m => m.ClosureDate)  </h2>
+                                <input type="button" id="btnCancel" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: accountClosureKOVM.InitiateBtnNo" />
+                            </div>
+                        </div>
+                    }
+                }
+                @{
+                    if (Model.AccountClosureId > 0 && Model.IsApproved == false)
+                    {
+                        <div class="col-12 mb-3" id="ProcessInitiated">
+                            <form id="frmAccountClosure" action="/AccountClosure/SubmitAccountClosure" method="post">
+                                @Html.HiddenFor(m => m.AccountClosureId)
+                                <div class="row">
+                                    <div class="col-12 pl-0 pr-0">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <!-- Circles which indicates the steps of the form: -->
+                                                <div style="text-align:center;margin-bottom:10px;">
+                                                    <span class="step">1:REVENUE</span>
+                                                    <span class="step">2:EXPENSE</span>
+                                                    <span class="step">3:PNL</span>
+                                                </div>
+                                                <div class="tab">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-condensed table-sm">
+                                                            <thead style="background-color:#006cac; color:white; font-size:14px; font-weight:600;">
+                                                                <tr class="">
+                                                                    <th class="text-center"><input type="checkbox" data-bind="click: selectAll, checked: allSelected" /></th>
+                                                                    <th>Primary Account</th>
+                                                                    <th>Schedule No</th>
+                                                                    <th>Amount</th>
+                                                                    <th>Status</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody data-bind="foreach:accountClosureKOVM.PNLList()">
+                                                                <tr data-bind="if:AccountHead()=='REVENUE'">
+                                                                    <td>
+                                                                        <div class="action text-center">
+                                                                            <span data-bind="if:AccountClosureTransId()==0">
+                                                                                <input type="checkbox" data-bind="checked: IsVerified" />&nbsp;
+                                                                            </span>
+                                                                            <span data-bind="if:AccountClosureTransId()>0">
+                                                                                <input disabled type="checkbox" data-bind="checked: IsVerified" />&nbsp;
+                                                                            </span>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="col-12 pl-1" data-bind="">
+                                                                            <span data-bind="text:PrimaryAccount()"></span>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="col-12 pl-1" data-bind="">
+                                                                            <a href="" target="_blank" data-bind="attr: { href: '/Report/BalanceSheetReportSearch/?ReportTypeId=2&FinancialYearId=1&AccountHeadId='+ PrimaryAccountId() }"><span data-bind="text:ScheduleNumber()"></span></a>
+                                                                            <a href="" target="_blank" data-bind="attr: { href: '/Report/BalanceSheetReportSearch/?ReportTypeId=2&FinancialYearId=1&AccountHeadId='+ PrimaryAccountId() }"><span class="badge text-success">view schedule</span></a>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="col-12 pl-1 text-right" data-bind="">
+                                                                            <span id="accountHeadAmountRevenue"  data-bind="text:LedgerAmount()"></span>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="text-center">
+                                                                            <span data-bind="if:AccountClosureTransId()==0">
+                                                                                <span class=" badge badge-danger">Not Verified</span>
+                                                                            </span>
+                                                                            <span data-bind="if:AccountClosureTransId()>0">
+                                                                                <span class=" badge badge-success">Verified</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <div class="tab">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-condensed table-sm">
+                                                            <thead style="background-color:#006cac; color:white; font-size:14px; font-weight:600;">
+                                                                <tr>
+                                                                    <th class="text-center"><input type="checkbox" data-bind="click: selectAll, checked: allSelected" /></th>
+                                                                    <th>Primary Account</th>
+                                                                    <th>Schedule No</th>
+                                                                    <th>Amount</th>
+                                                                    <th>Status</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody data-bind="foreach:accountClosureKOVM.PNLList()">
+                                                                <tr data-bind="if:AccountHead()=='EXPENSE'">
+                                                                    <td>
+                                                                        <div class="action text-center">
+                                                                            <span data-bind="if:AccountClosureTransId()==0">
+                                                                                <input type="checkbox" data-bind="checked: IsVerified" />&nbsp;
+                                                                            </span>
+                                                                            <span data-bind="if:AccountClosureTransId()>0">
+                                                                                <input disabled type="checkbox" data-bind="checked: IsVerified" />&nbsp;
+                                                                            </span>
+
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="col-12 pl-1" data-bind="">
+                                                                            <span data-bind="text:PrimaryAccount()"></span>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="col-12 pl-1" data-bind="">
+                                                                            <a href="" target="_blank" data-bind="attr: { href: '/Report/BalanceSheetReportSearch/?ReportTypeId=2&FinancialYearId=1&AccountHeadId='+ PrimaryAccountId() }"><span data-bind="text:ScheduleNumber()"></span></a>
+                                                                            <a href="" target="_blank" data-bind="attr: { href: '/Report/BalanceSheetReportSearch/?ReportTypeId=2&FinancialYearId=1&AccountHeadId='+ PrimaryAccountId() }"><span class="badge text-success">view schedule</span></a>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="col-12 pl-1 text-right" data-bind="">
+                                                                            <span class="accountAmount" id="accountHeadAmountExpense" data-bind="text:LedgerAmount()"></span>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="text-center">
+                                                                            <span data-bind="if:AccountClosureTransId()==0">
+                                                                                <span class=" badge badge-danger">Not Verified</span>
+                                                                            </span>
+                                                                            <span data-bind="if:AccountClosureTransId()>0">
+                                                                                <span class=" badge badge-success">Verified</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </td>
+
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <div class="tab">
+                                                    <div class="modal-body" id="myPnlView">
+                                                    </div>
+                                                </div>
+                                                <div style="overflow:auto;">
+                                                    <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: accountClosureKOVM.CancelData" />
+                                                    <div style="float:right;">
+                                                        <input type="button" id="VerifyAccounts" value="Verify Selected" class="btn btn-custom btn-submit text-uppercase" data-bind="click: accountClosureKOVM.VerifySelected" />
+                                                        <button type="button" id="prevBtn" class="btn btn-custom btn-submit text-uppercase" onclick="nextPrev(-1)">Previous</button>
+                                                        <button type="button" id="nextBtn" class="btn btn-custom btn-submit text-uppercase" onclick="nextPrev(1)">Next</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal ajs-fade" id="myPnl">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Profit and Loss</h3>
+                <a href="#" class="close" data-dismiss="modal" style="float:right">&times;</a>
+            </div>
+            <div class="modal-body" id="myPnlView">
+
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/AcctClosure/AccountClosureKOVM.js"></script>
+<script src="~/Scripts/Custom/AcctClosure/AccountClosureWizard.js"></script>
+<script type="text/javascript">
+
+    var currentTab = 0; // Current tab is set to be the first tab (0)
+    showTab(currentTab); // Display the current tab
+
+    var accountClosureKOVM = new AccountClosureKOVM();
+    ko.applyBindings(accountClosureKOVM, document.getElementById('frmAccountClosure'));
+</script>

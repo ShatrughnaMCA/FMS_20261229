@@ -1,0 +1,1668 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{33C0BE47-6261-4FA9-BBA2-83DA58C3D5E3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NST.Noida.ERP.FMS.Model</RootNamespace>
+    <AssemblyName>NST.Noida.ERP.FMS.Model</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AccountClosure.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AccountClosureTran.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AccountTransaction.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AccountTransactionOther.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AdminApprovalRight.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AllocationPenalty.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AllocationPenaltyRequest.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AllocationPropertyPayment.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AllocationPropertyRent.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AllocationPropertyRentRequest.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AllocationRentMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AllocationRentSchedule.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AllotmentPenaltyDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AllotteDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AllottedPropertyPayment.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AnnualBudgetMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\APILog.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AssetReceivableDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AssetReceivableMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AuthorityEmployee.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\AuthorityProjectMst.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BankMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BankPaymentMode.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\Bank_DemandDraft.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\Bank_UserMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BasicPayDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BasicPayDetails66.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BasicPayDetails77.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\Block.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BlockMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BranchMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BudgetAccountDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BudgetAccountTypeMst.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BudgetAllocationApproval.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BudgetAllocationDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BudgetEstimationDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BudgetHeadAccountMst.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BudgetMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BudgetSummary.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BudgetTransferMst.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\BudgetTypeMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\CancelledChequeMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\CashVoucherDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\CashVoucherMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\CategoryMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ChallanExtension.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ChallanMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ChallanOnlineReceipt.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ChallanTran.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ChallanTransactionDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ChangeRequestType.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ChequeIssueRTGSDispatch.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ClientRequest.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\COAAccountType.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\COACategoryMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\COALedgerDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\Configuration.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ConfigurationMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ContractBondDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\DARateMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\DARateMaster66.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\DemandLetterData.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\DepartmentMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\DivisionAreaMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\DivisionMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\DocumentNomenclature.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\DocumentNumberingScheme.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\EmployeeBasicInfo.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\EmployeeDesignation.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\EmployeeMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\EmployeePayscale.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\EmployeeWorkProfile.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ERPActionInformation.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ExpenseDeduction.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ExpenseVoucherDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ExpenseVoucherExtension.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ExpenseVoucherHistory.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ExpenseVoucherMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ExpenseVoucherOrderDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ExpenseVoucherRefundDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ExpenseVoucherWorkDetailsRelation.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\FinancialYear.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\FinancialYearOpeningBalance.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\FMSConfiguration.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\FMSEntityModels.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\GeneralCategoryMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\GeneralDataConfig.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\GeneralPropertyAllotment.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\GeneralPropertyMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\GeneralPropertyPayment.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\GeneralSchemeMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\GrossPayPayout66.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\GSTMasterDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\GST_TDSPaymentCA_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\IntermediatoryCostCenter.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\InvoiceDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\InvoiceDocument.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\InvoiceHeader.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\JalConsumer.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\JalPaymentMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\JalPaymentMasterTran.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\JournalVoucherDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\JournalVoucherMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\LandMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ManageVendor.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\MCLR.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ModifiedChallanTran.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\NoidaChallan.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\NoidaChallanDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\NomenclatureInfo.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\OnlinePaymentRefund.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\OriginalChallan.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\OverviewStatusDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PartyInfoMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PartyMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentAccountDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentDispatchMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentMode.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentSchedule.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentScheduleDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentSchedule_Challan.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentSchedule_ChallanDeleted.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentTermMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentVoucherOtherDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentVoucherOtherMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentVoucherPartyDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentVoucherReversal.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentVoucherVendorCancelledCheque.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentVoucherVendorDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PaymentVoucherVendorMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PayrollDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PayrollDetails66.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PayrollDetails77.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PayrollReferenceEndDate.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PayrollReferenceEndDate66.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PayrollReferenceEndDate77.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\Penalty.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PendingChallanInfo.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PIMSChallanExtension.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PIMSChallanMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PIMSChallanOnlineReceipt.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PMSConfiguration.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\Policy.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PrimaryAnnualBudget.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PrimaryBudget.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PrimaryBudgetAllocationDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PrimaryBudgetDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PrimaryBudgetEstimationDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PrimaryBudgetType.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PrimaryReceiptType.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ProjectInformation.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ProjectInvoiceInfo.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ProjectMileStone.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ProjectOverViewImage.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ProjectRisk.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ProjectSubCategory.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ProjectTask.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ProjectVariation.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropertyAllocation.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropertyCancellationDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropertyCategory.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropertyDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropertyMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropertyMaster_FMS.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropertyRule.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropertyStatusMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropertyType.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropertyTypeMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropPayment.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\PropPaymentRequest.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\pro_ApprovedLogHistory.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptAmountTran.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptChallanAlteration.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptDue.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptDueDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptGSTEnablement.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptHead.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptHeadMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptHeadMst.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptIncome.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptIncomeDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptIncomeOnline.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptSubHead.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptSubHeadMst.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReceiptTypeMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\RECEIPT_SUB_HEAD.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\RECIEPT_HEAD.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ReversePaymentVoucher.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\RTGSDispatchExtension.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\RTGSDispatchMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\SchemeMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\SchemeNotification.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\Sector.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\SectorMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ServiceStatusMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\sp_GetCalculatedSchduleDataByAllocationID_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\Sp_GetWorkCodeWiseBudgetBalance_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\SP_TrialBalanceAcGroupWiseAsOnDate_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\SP_TrialBalanceLedgerWiseAsOnDate_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\SubCategory.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\TDSCategoryA.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\TDSTypeMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\TransactionMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\UserChangeRequest.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\UserMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\UserRoleMapping.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\UserWorkCircleMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_accountHeadDetailReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_AddPayrollDetails66_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_AddPayrollDetails77_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_AddPayrollDetails_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_AdministrativeExpenseReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_AdministrativeExpenseSummaryReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_BankAccountBalanceReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_BankAccountReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_BankChallanStatementReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_bankReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_BankWiseReceiptReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_BudgetBalanceReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_BudgetDivisionalReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_budgetReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_BudgetSummaryReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_BudgetTypePaymentReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_CentralAccountPaymentReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ChallanReceiptReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ChallanStatusReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ChequeSummaryReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_COADetails_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ContractBondTransaction_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DCReceiptReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DepartmentalPIReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DepartmentByHeadPIReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DepartmentMasterPIReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DepartmentReceiptReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_DepartmentWiseBudgetReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DivisionalBudgetTypePayment_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DivisionalBudgetTypePIReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DivisionalDetailPIReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DivisionalFinancialReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DivisionalPIReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DivisionalProjectReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_DivisionalWorkCodeBudgetTypePayment_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_ERPCommonDashboardDetail_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_ERPCommonDashboard_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ExVoucherTransaction_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_FMSPIReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_FMS_DashBoardCharts_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GeneralPropertyLedger_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetAllPayment_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetBalanceSheetReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetBalanceSheetScheduleReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetBudgetSummary_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_getCashBook_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetChartOfAccountReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetChequeRTGSPayment_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetCustomerLedger_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_GetERPDetailReports_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_GetERPReports_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetGSTPayable_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetGSTReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_GetPaymentAccountHead_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetPIRReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetProfitandLossReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetPropertyLedger_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_GetReportAsHTML_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_GetRetainedEarningBalance_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetTDSPayable_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetVendorLedger_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_getWorkCodeBudgetDetails_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GetWorkCodeBudgetTransferReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GSTChallanReceipt_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GSTPaymentReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_GST_TDSPaymentReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_HeadWisePIReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_HeadWiseReceiptReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_JalDivisionalReceiptReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_JalReceiptDetailReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_LandChecklistReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_LandChecklistSummaryReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_Ledgers_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_mapLedger_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_OneDayCashPaymentReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_OnlineSchemeReceiptReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_OutsourcingPaymentReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_OutsourcingPaymentSummary_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_PaidChequeListReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_PartyLedgerReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_PartyLedgerSummaryReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_PaymentChecklistDetailReportCA_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_PaymentChecklistReportCA_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_PaymentChecklistReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_PaymentDeductionReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_ProjectAllReports_s_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ProjectPaymentSummaryReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_ProjectReportsByWorkCircle_new_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ProjectStatusReportByEndDate_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ProjectStatusReportByEntryDate_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ProjectStatusReportByStartDate_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ProjectStatusReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ProjectSummaryReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_PropertyLedgerDetail_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_PropertyLedgerReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_PropertyLedgerSummary_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_PyVoucherTransaction_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ReceiptAmountReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ReceiptDetailReportByAmount_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ReceiptDetailReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ReceiptHeadWiseReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_receiptReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_ReceiptSummaryReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_RTGSPaymentDetail_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_RTGSReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_RTGSSummaryReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_StatusSummaryReportByEndDate_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_StatusSummaryReportByEntryDate_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_StatusSummaryReportByStartDate_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_TaxSummary_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_TDSPayableReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_TDSPaymentReportCA_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_TDS_SummaryReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\usp_WorkCodeClosureReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\USP_WorkSupplyOrderSummaryReport_Result.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VendingZoneMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ViewBudgetSummary.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\ViewDivisionalWorkCodeBudgetBalance.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\viewWorkCodeBudgetBalance.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\Village.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VoucherApprovalHierarchy.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VoucherInvoiceMaster.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VoucherInvoicePartyDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VoucherViewDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUApplicationUser.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUApplicationUserDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUChequeDemandDraftReceiptDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUContractBondPaymentSummary.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUGeneralPropertySummary.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUOnlinePropertySchemeFormSummary.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUPaymentVoucherSummary.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUPrimaryBudgetBalanceReport.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUProjectBondSummary.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUProjectPaymentSummary.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUPropertyAllotmentSummary.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUPropertyBlock.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUPropertySchemeSummary.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUPropertySector.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUUserDepartmentDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUWorkCodeBudgetBalance.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\VUWorkCodePMSBudgetBalance.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\vw_BudgetAllocationDetails.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\vw_PaymentVoucherSummary.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\WorkAndSupplyOrderInfo.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\WorkCode.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\FMSEntityDataModel\WorkCodeDetail.cs">
+      <DependentUpon>FMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\AccountHeadMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\AccountSubHeadMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\AllDefaulterList.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\AllotmentMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ApplicationDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ApplicationPaymentDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Applicationresult.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Audit.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Auto_Schedule.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\BankMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\BlockMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\BranchMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Building_Plan_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Building_Plan_Trans.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ChecklistMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ChecklistTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ChecklistTypeMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\CircleRateMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\CitizenService_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Common_Config.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Completion_Details.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\CustomerMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Customer_ServiceRequest.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\DemandNoteDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\DepartmentMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Director_Request_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Document_Mst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ExcessAreaDetailMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Extension_Details.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Firm_Director_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Firm_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Firm_Type_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\FloorMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\FunctionalDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\GPA.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\GroupHousingProjectMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\housing.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Industrial.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\InstallmentDuesPayment.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\InstallmentDuesPaymentTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Instutional.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\InterestMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Interview_Details.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\KYADetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\LeaseRentPayment.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\LeaseRentPaymentTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Letter_History.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Letter_History_new.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Letter_Signing_Authority.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\LocationChargeDetailMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\LocationMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\MediaTypeMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Merge_Property_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Merge_Property_Trans.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\MortgageDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\NDCDetailMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\NICsingalwindowSystem.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\NOC_MASTER.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Nominee_Details.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\NotificationMediaTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\NotificationPaymentModeTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Noting_File_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Noting_File_Trans.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OccupationMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineApplicationDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineApplicationDetails_trans.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineApplicationProcessDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineAreawithRegisandProcfee.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineCheckListMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineCheckLisTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineExtensionDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineFirmDirectorMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineFirmRequestMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineFunctionalDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineGPA.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineMortgageDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlinePropertyCancellationDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineRentPermissionDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineSchemeDraw.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\OnlineTransferMutation.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\online_Director_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PaymentDetailMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PaymentDetailTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PaymentLeaseRentMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PaymentLeaseRentTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PaymentModeMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PaymentReceiptMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PaymentReceiptTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PaymentScheduleMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PaymentScheduleTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PaymentSubTypeMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PaymentTypeMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PIMSEntityModels.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PossessionDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PRE_FULL_PAYMENT_NDC.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PRE_FULL_PAYMENT_NDC_NEW.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PRE_PROP_HIRE_PURCHASE.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Process_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Product_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Project_report.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PropertyCompensationMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PropertyLocationChargesTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PropertyRateMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PropertyTransaction.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\PropertyTypeMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Property_Cancellation_Details.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Property_Ledger.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\QuotaMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\RebateMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\RECEIPTBEFORE2009.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\RECEIPT_AMOUNT_TRANS.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\RECEIPT_DETAIL_MASTER.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\RegistryDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ReligionMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\RentPermissionDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SchemeBankTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SchemeCostTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SchemeDepartmentTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SchemeMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SchemeNotifTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SchemePropTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SchemeQuotaTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SchemeRebateTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SchemeRefundTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SchemeTypeMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SectorMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ServiceCheckList_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ServiceRequest_Documents.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SigningOfficerMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SpAccountLedger_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SpAllotteeListPaymentSchedule_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SpAllotteeList_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SplitString_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Sp_AccountReport_list_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\sp_ChallanServicesGraph_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Sp_DashboardPropertyData_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Sp_DuesCalculationTillDate_New_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\sp_helpdiagramdefinition_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\sp_helpdiagrams_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SP_KYADashboardGraph_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Sp_PaymentDemand_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Sp_PaymentDemand_test_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Sp_ServiceReportDepartmentWise_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\sp_ServiceRequestGraph_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\StampDutyMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\StatusMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\SubDepartmentMst.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Succ_Mut_Trans.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\sysdiagram.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\TemplateMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\temp_cal.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Transfer_Type.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\UmApplicationMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\UmDepartmentMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\UmMenuMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\UmRoleAppTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\UmRoleMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\UmRoleMasterTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\UmUserDepartmentTran.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\UmUserMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\UmUserMasterRole.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\UnsuccessfulApplicantListMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\usp_GetServiceCIC_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\usp_GetServiceExtensionFunction_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\usp_GetServiceGPA_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\usp_GetServiceMortgage_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\usp_GetServiceMutation_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\usp_GetServiceRent_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\usp_GetServiceRequestDetails_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\usp_GetServiceTransfer_Result.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\VecantPropertyList.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ViewAllPropertyDetail.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ViewLeaseRentCheck.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ViewLeaseRentPayment.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\ViewUmUserMaster.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbContextEntities\PIMSEntityDataModel\Village_Master.cs">
+      <DependentUpon>PIMSEntityModels.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="DbContextEntities\FMSEntityDataModel\FMSEntityModels.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>FMSEntityModels.cs</LastGenOutput>
+    </Content>
+    <Content Include="DbContextEntities\PIMSEntityDataModel\PIMSEntityModels.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>PIMSEntityModels.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

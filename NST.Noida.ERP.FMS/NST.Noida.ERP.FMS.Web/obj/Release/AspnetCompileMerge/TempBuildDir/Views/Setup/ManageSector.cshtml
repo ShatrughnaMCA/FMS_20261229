@@ -1,0 +1,129 @@
+﻿@using Kendo.Mvc.UI;
+@using NST.Noida.ERP.FMS.ViewModel;
+
+@{
+    ViewBag.Title = "Manage Sector";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pt-2 pb-2 px-0">Manage Sector</h2>
+            <div class="text-right d-inline-block float-right">
+                @*<a class="btn btn-success btn-sm btn-submit text-uppercase pull-right" href="#" onclick="javascript:DisplayWindowNew()">Add Sector</a>*@
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <form  id="form-container">
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="required">Sector Name</label>
+                    <input class="form-control rounded-0 validate[required]" maxlength="30" data-bind="value: _vvm.SectorVM().NewSectorName" />
+                </div>
+                <div class="col-md-5">
+                    <label class="required">Status</label>
+                    <div class="form-group">
+                        <div class="rdio-inr-cont p-0 m-0">
+                            <label class="chk-inr-cont">
+                                <input type="radio" name="flavorGroup" value="true" data-bind="checked: _vvm.SectorVM().IsActive" />
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Active</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                <input type="radio" name="flavorGroup" value="false" data-bind="checked: _vvm.SectorVM().IsActive" />
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">In-Active</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="full-width hdn-visibility">Action Button</label>
+                    <input type="button" value="Cancel" class="btn btn-primary" data-bind="click: _vvm.Cancel" />
+                    <input type="submit" value="Submit" class="btn btn-form-submit" data-bind="click: _vvm.SaveSectorInfo" />
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="k-content">
+            @(Html.Kendo().Grid<SectorVM>()
+                        .Name("SectorGrid")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(e => e.SectorId).Hidden(true);
+                            columns.Bound(e => e.SectorName).Title("SECTOR NAME");
+                            columns.Bound(e => e.IsActive).Title("STATUS").ClientTemplate("# if(IsActive == true){# <span class='badge badge-success white' >Active</span>#}else if(IsActive == null){#<span class='badge badge-success white' >Active</span> #}else{#<span class='badge badge-danger white' >Inactive</span> #}#");
+                            columns.Bound(e => e.SectorId).Title(" ").ClientTemplate("<a onclick='javascript: DisplayWindow(#=SectorId#)'><i class='fa fa-edit'></i></a>").Width(70).Filterable(false).Sortable(false);
+                        })
+                        .Sortable().Filterable().Resizable(resize => resize.Columns(true))
+                        .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 5, 10, 20, 50, 100 }).ButtonCount(5).Input(true))
+                        .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .Sort(m => m.Add("SectorId").Ascending())
+                        .PageSize(10)
+                        .Read(read => read.Action("GetSectorListAsDataSource", "Setup"))
+                        )
+            )
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/Custom/Setup/PartialSectorKOVM.js"></script> 
+<script type="text/javascript">
+    var _vvm = new SectorVVM();
+    ko.applyBindings(_vvm, document.getElementById('form-container'));
+    _vvm.InitializeBasicInfo();
+
+    $(document).ready(function () {
+       
+
+        //$('.kendo-popup-window').kendoWindow({
+        //    modal: true,
+        //    title: "Add Sector",
+        //    actions: ["Close"],
+        //    visible: false,
+        //    position: {
+        //        top: 60, // or "100px"
+        //        left: "30%"
+        //    },
+        //    width: "60%",// height: "35%"
+        //});
+    });
+
+    //function DisplayWindowNew() {
+    //    $('.kendo-popup-window').data("kendoWindow").open();
+    //    $('.kendo-popup-window').data("kendoWindow").center();
+    //    _vvm.IsUpdate(false);
+    //    _vvm.SectorVM().IsActive("true");
+    //}
+
+    function DisplayWindow(SectorId) {
+        _vvm.SectorVM().SectorId(parseInt(SectorId));
+        $.each(_vvm.SectorInfoList(), function (index, val) {
+            if (val.SectorId() == SectorId) {
+                if (val.IsActive() || val.IsActive() == null)
+                    _vvm.SectorVM().IsActive("true");
+                else
+                    _vvm.SectorVM().IsActive("false");
+                _vvm.SectorVM().NewSectorName(val.SectorName());
+                return false;
+            }
+        });
+        _vvm.IsUpdate(true);
+        //$('.kendo-popup-window').data("kendoWindow").open();
+        //$('.kendo-popup-window').data("kendoWindow").center();
+    }
+
+</script>
+

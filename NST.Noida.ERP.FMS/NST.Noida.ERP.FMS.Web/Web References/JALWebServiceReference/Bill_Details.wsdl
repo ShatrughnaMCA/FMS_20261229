@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="NOIDAAUTHORITY" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="NOIDAAUTHORITY" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="NOIDAAUTHORITY">
+      <s:element name="BillDetailsJSON">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ConsumerNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BillDetailsJSONResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BillDetailsJSONResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="BillDetailsJSONSoapIn">
+    <wsdl:part name="parameters" element="tns:BillDetailsJSON" />
+  </wsdl:message>
+  <wsdl:message name="BillDetailsJSONSoapOut">
+    <wsdl:part name="parameters" element="tns:BillDetailsJSONResponse" />
+  </wsdl:message>
+  <wsdl:message name="BillDetailsJSONHttpGetIn">
+    <wsdl:part name="ConsumerNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="BillDetailsJSONHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="BillDetailsJSONHttpPostIn">
+    <wsdl:part name="ConsumerNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="BillDetailsJSONHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="Bill_DetailsSoap">
+    <wsdl:operation name="BillDetailsJSON">
+      <wsdl:input message="tns:BillDetailsJSONSoapIn" />
+      <wsdl:output message="tns:BillDetailsJSONSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="Bill_DetailsHttpGet">
+    <wsdl:operation name="BillDetailsJSON">
+      <wsdl:input message="tns:BillDetailsJSONHttpGetIn" />
+      <wsdl:output message="tns:BillDetailsJSONHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="Bill_DetailsHttpPost">
+    <wsdl:operation name="BillDetailsJSON">
+      <wsdl:input message="tns:BillDetailsJSONHttpPostIn" />
+      <wsdl:output message="tns:BillDetailsJSONHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Bill_DetailsSoap" type="tns:Bill_DetailsSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="BillDetailsJSON">
+      <soap:operation soapAction="NOIDAAUTHORITY/BillDetailsJSON" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="Bill_DetailsSoap12" type="tns:Bill_DetailsSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="BillDetailsJSON">
+      <soap12:operation soapAction="NOIDAAUTHORITY/BillDetailsJSON" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="Bill_DetailsHttpGet" type="tns:Bill_DetailsHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="BillDetailsJSON">
+      <http:operation location="/BillDetailsJSON" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="Bill_DetailsHttpPost" type="tns:Bill_DetailsHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="BillDetailsJSON">
+      <http:operation location="/BillDetailsJSON" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Bill_Details">
+    <wsdl:port name="Bill_DetailsSoap" binding="tns:Bill_DetailsSoap">
+      <soap:address location="http://108.60.209.117:8084/Bill_Details.asmx" />
+    </wsdl:port>
+    <wsdl:port name="Bill_DetailsSoap12" binding="tns:Bill_DetailsSoap12">
+      <soap12:address location="http://108.60.209.117:8084/Bill_Details.asmx" />
+    </wsdl:port>
+    <wsdl:port name="Bill_DetailsHttpGet" binding="tns:Bill_DetailsHttpGet">
+      <http:address location="http://108.60.209.117:8084/Bill_Details.asmx" />
+    </wsdl:port>
+    <wsdl:port name="Bill_DetailsHttpPost" binding="tns:Bill_DetailsHttpPost">
+      <http:address location="http://108.60.209.117:8084/Bill_Details.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,236 @@
+﻿@using Kendo.Mvc.UI
+@using Kendo.Mvc.Extensions
+@{
+    ViewBag.Title = "RTGS PAYMENT";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    i{
+        cursor:pointer;
+    }
+    .td-dispatched {
+        color: #fff;
+        background-color: #28a745;
+        border: 0.5px solid #f8f9fa !important;
+    }
+
+    .td-not-dispatched {
+        color: #fff;
+        background-color: #dc3545;
+        border: 0.5px solid #f8f9fa !important;
+    }
+    td.td-5 {
+        width: 5% !important;
+    }
+    td.td-10 {
+        width: 10% !important;
+    }
+    td.td-15 {
+        width: 15% !important;
+    }
+    td.td-20 {
+        width: 20% !important;
+    }
+    td.td-25 {
+        width: 25% !important;
+    }
+    table>thead>tr th{
+        text-align:center !important;
+        color: #fff !important;
+    }
+</style>
+<div id="rtgs-content" class="content-area page-spcaing">
+   
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Manage Locked Vouchers (Add/Remove)</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.RTGSVM().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row mx-0">
+            <div class="col-md-3 pl-0">
+                <label class="">Lock Id</label>
+                <input id="LockIdDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.RTGSVM().Id" />
+            </div>
+            <div class="col-md-3">
+                <label class="">Voucher Number</label>
+                <span style="min-height:30px;" readonly type="text" data-bind="text:_vvm.RTGSVM().RTGS_VoucherNo()" class="form-control rounded-0 mb-1 pt-1 text-left"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="">Bank Name</label>
+                <span readonly type="text" data-bind="text:_vvm.RTGSVM().BankName(),css:{'pt-4':_vvm.RTGSVM().RTGS_ChequeAmount()==undefined}" class="form-control rounded-0 mb-1 pt-1 text-left"></span>
+            </div>
+            <div class="col-md-3 pr-0">
+                <label class="">Cheque Amount </label>
+                <span readonly data-bind="text:_vvm.RTGSVM().RTGS_ChequeAmount(),css:{'pt-4':_vvm.RTGSVM().RTGS_ChequeAmount()==undefined}" class="form-control rounded-0 mb-1 text-right"></span>
+            </div>
+        </div>
+        <div class="row m-0 mt-3">
+            <div class="col-12 k-content p-0">
+                <div id="ChequeIssueRTGSDispatchGrid" class="custom-grid" data-bind="kendoGrid: {
+                        data: _vvm.LockedPyVoucherList,
+                        columns: [
+                            { field:'VoucherNumber()', title: 'Voucher Number',width: '15%'},
+                            { field:'VoucherDate()', title: 'PyV Date',width: '10%'},
+                            { field:'PartyName()', title: 'Party Name',width: '25%'},
+                            { field:'PartyCode()', title: 'Party Code',width: '10%'},
+                            { field:'BankName()', title: 'Bank Name',width: '15%'},
+                            { field:'BankCode()', title: 'Bank Code',width: '10%'},
+                            { field:'PaidAmount()', title: 'Amount', filterable:false,width: '10%'},
+                            { field:'IsDispatched()', title: 'Status',width: '10%'},
+                            {  title: ' ',width: '5%'}
+                        ],
+                        noRecords: { template: 'No Records Found.' },
+                        rowTemplate: 'ChequePaymentVoucherTmpl',
+                        useKOTemplates: true
+                        }">
+                </div>
+
+                <script id="ChequePaymentVoucherTmpl" type="text/html">
+                    <tr class="header">
+                        <td class="td-15 text-center">
+                            <span data-bind="text: VoucherNumber()"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: VoucherDate()!=undefined? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>
+                        </td>
+                        <td class="td-25">
+                            <span data-bind="text: PartyName()"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: PartyCode()"></span>
+                        </td>
+
+                        <td class="td-15 text-center">
+                            <span data-bind="text: BankName()"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: BankCode()"></span>
+                        </td>
+                        <td class="td-10 text-right">
+                            <span data-bind="text: PaidAmount()"></span>
+                        </td>
+                        <td class="td-10 text-center" data-bind="css: IsDispatched()==true ? 'td-dispatched' : 'td-not-dispatched'">
+                            @*<span data-bind="if: IsDispatched()==true"><span class="">Dispatched</span></span>
+        <span data-bind="if: IsDispatched()==false"><span class="badge badge-danger">Not Dispatched</span></span>*@
+                            <span data-bind="if: parseInt(StatusId())==0"><span class="">INITIATE</span></span>
+                            <span data-bind="if: parseInt(StatusId())==1"><span class="">DISPATCHED</span></span>
+                            <span data-bind="if: parseInt(StatusId())==2"><span class="badge badge-danger">IN-PROCESS</span></span>
+                        </td>
+                        <td class="td-5 text-center">
+                            <span data-bind="if: IsPaidByBank() == true">
+                                <span data-bind="click:_vvm.UndoPyVoucherInLockedList"><i class="fa fa-undo"></i></span>
+                            </span>
+                            <span data-bind="if: IsPaidByBank() == null">
+                                <span data-bind="click:_vvm.RemoveVoucherFromLockedList"><i class="fa fa-trash"></i></span>
+                            </span>
+                        </td>
+                    </tr>
+                </script>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0" data-bind="css: _vvm.IsCurrentFinancialYear() == true ? '' : 'di-none'">
+        <div class="row m-0">
+            <div class="col-12 p-0 mt-4">
+                <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green mb-0">Payment Voucher</h2>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3 pl-0">
+                <label class="">Payment Voucher</label>
+                <input id="PaymentVoucherDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.RTGSVM().PaymentId" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-12 k-content p-0 mt-2">
+                <div id="PaymentVoucherGrid" class="custom-grid" data-bind="kendoGrid: {
+                        data: _vvm.PaymentVoucherList,
+                        columns: [
+                            { field:'VoucherNumber()', title: 'Voucher Number',width: '15%'},
+                            { field:'VoucherDate()', title: 'PyV Date',width: '10%'},
+                            { field:'PartyName()', title: 'Party Name',width: '25%'},
+                            { field:'PartyCode()', title: 'Party Code',width: '10%'},
+                            { field:'BankName()', title: 'Bank Name',width: '15%'},
+                            { field:'BankCode()', title: 'Bank Code',width: '10%'},
+                            { field:'PaidAmount()', title: 'Amount', filterable:false,width: '10%'},
+                            { title: ' ',width: '5%'}
+                        ],
+                        noRecords: { template: 'No Records Found.' },
+                        rowTemplate: 'PaymentVoucherTmpl',
+                        useKOTemplates: true
+                        }"></div>
+
+                <script id="PaymentVoucherTmpl" type="text/html">
+                    <tr class="header">
+                        <td class="td-15 text-center">
+                            <span data-bind="text: VoucherNumber()"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: VoucherDate()!=undefined? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>
+                        </td>
+                        <td class="td-25">
+                            <span data-bind="text: PartyName()"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: PartyCode()"></span>
+                        </td>
+                        <td class="td-15 text-center">
+                            <span data-bind="text: BankName()"></span>
+                        </td>
+                        <td class="td-10 text-center">
+                            <span data-bind="text: BankCode()"></span>
+                        </td>
+                        <td class="td-10 text-right">
+                            <span data-bind="text: PaidAmount()"></span>
+                        </td>
+                        <td class="td-5 text-center">
+                            <span data-bind="click:_vvm.AddPyVoucherInLockedList"><i class="fa fa-plus"></i></span>
+                        </td>
+                    </tr>
+                </script>
+            </div>
+        </div>
+
+        <div class="row m-0">
+            <div class="col-12 text-center p-0 mt-3 mb-3">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _vvm.CancelData" />
+                <input type="button" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _vvm.SaveLockedVouchers, enable: _vvm.IsCurrentFinancialYear" />
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/RTGSPaymentKOVM.js"></script>
+<script type="text/javascript">
+    var lockId = '@ViewBag.Id' != '' ? '@ViewBag.Id' : '';
+    //var _vvm = new AddRemovePaymentVouchers();
+    //ko.applyBindings(_vvm, document.getElementById('rtgs-content'));
+    //_vvm.InitializeBasicData();
+    //_voucher._voucher.RTGSVM().ID(parseInt(lockId));
+
+
+    var _vvm = new RTGSKOVM();
+    ko.applyBindings(_vvm, document.getElementById('rtgs-content'));
+    _vvm.InitializeLockedRTGSPage();
+
+</script>

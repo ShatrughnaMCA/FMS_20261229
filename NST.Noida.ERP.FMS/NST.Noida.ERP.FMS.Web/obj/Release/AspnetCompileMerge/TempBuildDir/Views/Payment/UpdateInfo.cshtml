@@ -1,0 +1,197 @@
+﻿
+@{
+    ViewBag.Title = "Update Info";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .panel-body {
+        padding: 5px 5px !important;
+        background-color: #e9ecef !important;
+    }
+
+    .k-dropdown-wrap {
+        border-radius: 0;
+        border-color: #939393 !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .page-title {
+        cursor: pointer !important;
+        color: blue !important;
+    }
+
+    i {
+        cursor: pointer;
+    }
+</style>
+
+<div id="ChequeInfoContainer" class="content-area page-spcaing">
+    <div class="col-12 p-0 panel-group ui-accordion" id="accordion">
+        <div class="panel panel-default">
+            <div class="panel-heading bdr-btm-green">
+                <div class="row m-0">
+                    <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                        <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2" data-toggle="collapse" data-parent="#accordion" href="#collapse1">Payment Info</h1>
+                    </div>
+                    <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                        <div class="financial-year input-group">
+                            <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                                <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                                <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _voucher.PaymentVM().FinancialYearCode" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="collapse1" class="panel-collapse collapse bdr-btm-green">
+                <div class="col-12 p-0 panel-body">
+                    <div class="row m-0">
+                        <div class="col-md-12 bdr-btm-green" style="text-align:center;">
+                            <div class="rdio-inr-cont pl-0">
+                                <label class="chk-inr-cont">
+                                    <input id="rbtn-party-cheque" type="radio" name="ChequeTypeCode" value="29" data-bind="checked : _voucher.PaymentVM().PaymentModeId">
+                                    <span class="circmark"></span>
+                                </label>
+                                <label style="vertical-align: middle;" for="rbtn-party-cheque"><b>PARTY CHEQUE</b></label>
+                            </div>
+                            <div class="rdio-inr-cont">
+                                <label class="chk-inr-cont">
+                                    <input id="rbtn-rtgs-cheque" type="radio" name="ChequeTypeCode" value="31" data-bind="checked : _voucher.PaymentVM().PaymentModeId">
+                                    <span class="circmark"></span>
+                                </label>
+                                <label style="vertical-align: middle;" for="rbtn-rtgs-cheque"><b>RTGS CHEQUE</b></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-3 pl-0">
+                            <label>Payment Voucher</label>
+                            <input id="VoucherDropDownList" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().VoucherCode" />
+                        </div>
+                        <div class="col-3 col-20 pl-0">
+                            <label>Bank Name</label>
+                            <input id="BankName" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().BankName" />
+                        </div>
+                        <div class="col-3 col-20 pl-0">
+                            <label>Branch Address</label>
+                            <input id="BranchName" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().BranchName" />
+                        </div>
+                        <div class="col-3 col-20 pr-0">
+                            <label>Amount</label>
+                            <input id="PaidAmount" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().PaidAmount" />
+                        </div>
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-3 pl-0">
+                            <label>Party Code</label>
+                            <input id="PartyCode" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().PartyCode" />
+                        </div>
+                        <div class="col-9 col-20 pl-0 pr-0">
+                            <label>Party Name</label>
+                            <input id="PartyName" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().PartyName" />
+                        </div>
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-3 col-20 pl-0">
+                            <label>Bank Name</label>
+                            <input id="BankDropDownList" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().BankCode" />
+                        </div>
+                        <div class="col-3 col-20 pl-0">
+                            <label>Branch Address</label>
+                            <input id="BankBranchDropDownList" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().BranchCode" />
+                        </div>
+                        <div class="col-3 col-20 pl-0">
+                            <label>Mode Of Payment</label>
+                            <input id="PaymentModeDropDownList" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().ModeOfPaymentCode" />
+                        </div>
+                        <div class="col-3 col-20 pr-0">
+                            <label class="full-width" style="visibility:hidden">Search Tax Detail</label>
+                            <input title="submit" id="btn-submit" type="button" value="Add for Update" class="btn btn-primary btn-sm btn-submit w-100 text-uppercase" data-bind="click: _voucher.AddModifiedVoucher" />
+                        </div>
+                    </div>
+
+                    <div class="row m-0">
+                        <div class="col-12 k-content p-0 mt-2">
+                            <div id="PaymentVoucherGrid" class="custom-grid" data-bind="kendoGrid: {
+                        data: _voucher.PaymentVoucherTempList,
+                        columns: [
+                            { field:'VoucherNumber()', title: 'Voucher Number'},
+                            { field:'VoucherDate()', title: 'Voucher Date'},
+                            { field:'BankCode()', title: 'Bank'},
+                            { field:'BranchCode()', title: 'Branch'},
+                            { field:'PaidAmount()', title: 'Amount'},
+                            {  title: 'Action',width: '7%'}
+                        ],
+                        noRecords: { template: 'No Records Found.' },
+                        rowTemplate: 'PaymentVoucherTmpl',
+                        useKOTemplates: true
+                        }"></div>
+                        </div>
+                    </div>
+                    <script id="PaymentVoucherTmpl" type="text/html">
+                        <tr class="header">
+                            <td>
+                                <span data-bind="text: VoucherNumber()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: VoucherDate()!=undefined? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: BankName()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: BranchName()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: PaidAmount()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="click:_voucher.RemoveVoucher"><i class="fa fa-trash"></i></span>
+                            </td>
+                        </tr>
+                    </script>
+                    <div class="row m-0">
+                        <div class="col-12 text-center p-0 mt-3 mb-4">
+                            <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _voucher.Back" />
+                            <input type="button" value="Update" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _voucher.SavePaymentVoucher" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading bdr-btm-green">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2" data-toggle="collapse" data-parent="#accordion" href="#collapse2">Exp Voucher Deduction</h1>
+            </div>
+            <div id="collapse2" class="panel-collapse collapse bdr-btm-green">
+                <div class="col-12 p-0 panel-body bdr-btm-green">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/UpdateInfoKOVM.js"></script>
+<script>
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2000, 1, 1)//,
+        //max: new Date(2015, 11, 31)
+    }
+    var _voucher = new PaymentVoucherVM();
+    ko.applyBindings(_voucher, document.getElementById('PaymentContainer'));
+    //$("#PaymentContainer").validationEngine('attach');
+
+    $(document).ready(function () {
+        _voucher.InitializeBasicData();
+    });
+</script>

@@ -1,0 +1,235 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Trial Balance Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var dateFormat = NST.Noida.ERP.FMS.Common.FMSConstant.DD_MM_YYYY;
+}
+
+<div class="content-area">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+                    <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3">Trial Balance</h2>
+                </div>
+                <div class="col-12 mb-3">
+                    @using (Html.BeginForm("TrialBalanceReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "TrailBalanceForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true)
+                        <div class="row">
+                            <div class="col-12 pl-0 pr-0">
+                                <div class="row">
+                                    @Html.HiddenFor(m => m.ReportTypeId)
+                                    <div class="col-md-12">
+                                        <label class="required font-weight-bold">Report Data Type</label>
+                                        <div class="form-group mt-2">
+                                            <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                                                <label class="chk-inr-cont">
+                                                    @(Html.RadioButtonFor(m => m.ReportDataTypeId, (int)ReportDataType.AsOnDate, htmlAttributes: new { @class = "", @checked = true, @id = "AsOnDate" }))
+                                                    <span class="circmark"></span>
+                                                </label>
+                                                <label style="vertical-align: middle;" for="AsOnDate">As On Date</label>
+                                            </div>
+                                            <div class="rdio-inr-cont">
+                                                <label class="chk-inr-cont">
+                                                    @(Html.RadioButtonFor(m => m.ReportDataTypeId, (int)ReportDataType.FinancialYear, htmlAttributes: new { @class = "", @id = "FinancialYear" }))
+
+                                                    <span class="circmark"></span>
+                                                </label>
+                                                <label style="vertical-align: middle;" for="FinancialYear">Financial Year</label>
+                                            </div>
+                                            <div class="rdio-inr-cont">
+                                                <label class="chk-inr-cont">
+                                                    @(Html.RadioButtonFor(m => m.ReportDataTypeId, (int)ReportDataType.Periodic, htmlAttributes: new { @class = "", @id = "Periodic" }))
+                                                    <span class="circmark"></span>
+                                                </label>
+                                                <label style="vertical-align: middle;" for="Periodic">Periodic</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3" id="divStartDate">
+                                        <label class="required mb-2 font-weight-bold" id="lblStartDate">Start Date</label>
+                                        @(Html.Kendo().DatePickerFor(model => model.LedgerDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                                        @Html.ValidationMessageFor(model => model.LedgerDate, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-3" id="divEndDate">
+                                        <label class="required mb-2 font-weight-bold">End Date</label>
+                                        @(Html.Kendo().DatePickerFor(model => model.EndDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                                        @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-3" id="divFinancialYear">
+                                        <label class="required mb-2">Financial Year</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.FinancialYearId)
+                                                .Filter("contains")
+                                                .DataTextField("FYYearCode")
+                                                .DataValueField("Id")
+                                                .OptionLabel("-- Select --")
+                                                .DataSource(source =>
+                                                {
+                                                    source.Custom()
+                                                    .ServerFiltering(true)
+                                                    .ServerPaging(true)
+                                                    .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                                    .Transport(transport => transport.Read(read => read.Action("GetFinancialYearListAsDataSource", "Report")))
+                                                    .Schema(schema => schema.Data("Data").Total("Total"))
+                                                    .PageSize(100);
+                                                })
+                                                .HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                                        )
+                                        @Html.ValidationMessageFor(model => model.FinancialYearId, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-3" id="divDepartment">
+                                        <label id="lblDepartment" class="font-weight-bold mb-2">Department</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.DepartmentId)
+                                                .Filter("contains")
+                                                .DataTextField("DepartmentName")
+                                                .DataValueField("DepartmentId")
+                                                .OptionLabel("-- Select --")
+                                                .DataSource(source =>
+                                                {
+                                                    source.Custom()
+                                                    .ServerFiltering(true)
+                                                    .ServerPaging(true)
+                                                    .Type("aspnetmvc-ajax")
+                                                    .Transport(transport => transport.Read(read => read.Action("GetDepartment", "Report")))
+                                                    .Schema(schema => schema.Data("Data").Total("Total"))
+                                                    .PageSize(100);
+                                                })
+                                                .HtmlAttributes(new { @class = "input-disabled", style = "width:100%;" })
+                                        )
+                                        @Html.ValidationMessageFor(model => model.DepartmentId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                               
+                                @Html.HiddenFor(m => m.FinancialYearCode)
+                                @Html.HiddenFor(m => m.DepartmentName)
+                                <div class="row mx-0 mt-3 col-md-3 pl-0 pr-0">
+                                    <div class="col-6 pl-0">
+                                        <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel w-100" />
+                                    </div>
+                                    <div class="col-6 pl-0">
+                                        <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit w-100" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $("#ReportTypeId").val(1);
+        var _reportDataTypeId = $("input:radio[name='ReportDataTypeId']:checked").val();
+        ClearValues(_reportDataTypeId);
+        if (_reportDataTypeId == '@((int)ReportDataType.Periodic)') {
+            $("#divEndDate").show();
+            $("#divFinancialYear").hide();
+            $("#divStartDate").show();
+            $("#lblStartDate").html("Start Date");
+        }
+        else if (_reportDataTypeId == '@((int)ReportDataType.FinancialYear)') {
+            $("#divFinancialYear").show();
+            $("#divStartDate").hide();
+            $("#divEndDate").hide();
+        }
+        else {
+            $("#divStartDate").show();
+            $("#divEndDate").hide();
+            $("#divFinancialYear").hide();
+            $("#lblStartDate").html("Date");
+        }
+    })
+
+    $("input:radio[name='ReportDataTypeId']").change(function () {
+        ClearValues(this.value);
+        if (this.checked && this.value == '@((int)ReportDataType.Periodic)') {
+            $("#divEndDate").show();
+            $("#divFinancialYear").hide();
+            $("#divStartDate").show();
+            $("#lblStartDate").html("Start Date");
+        }
+        else if (this.checked && this.value == '@((int)ReportDataType.FinancialYear)') {
+            $("#divFinancialYear").show();
+            $("#divStartDate").hide();
+            $("#divEndDate").hide();
+        }
+        else {
+            $("#divStartDate").show();
+            $("#divEndDate").hide();
+            $("#divFinancialYear").hide();
+            $("#lblStartDate").html("Date");
+        }
+    })
+
+    function ClearValues(reportDataTypeId) {
+        var _reportDataTypeId = reportDataTypeId;
+        if (reportDataTypeId > 0) {
+             if (_reportDataTypeId == '@((int)ReportDataType.Periodic)') {
+
+                 $("#FinancialYearId").data("kendoDropDownList").value('');
+        }
+        else if (_reportDataTypeId == '@((int)ReportDataType.FinancialYear)') {
+                 $("#LedgerDate").val('');
+                 $("#EndDate").val('');
+        }
+        else {
+                 $("#EndDate").val('');
+                 $("#FinancialYearId").data("kendoDropDownList").value('');
+        }
+        }
+    }
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    $("#btnSave").click(function () {
+        var _startDate = $("#LedgerDate").val();
+        var _endDate = $("#EndDate").val();
+        var _financialYearId = $("#FinancialYearId").val();
+        var _reportDataTypeId = $("input:radio[name='ReportDataTypeId']:checked").val();
+
+        if (_reportDataTypeId == '@((int)ReportDataType.Periodic)') {
+            if (_startDate == "") {
+                Common.DisplayError("start date is required.");
+                return false;
+            }
+
+            if (_endDate == "") {
+                Common.DisplayError("end date is required.");
+                return false;
+            }
+
+            DateRangeValidation(_startDate, _endDate);
+        }
+        else if (_reportDataTypeId == '@((int)ReportDataType.FinancialYear)') {
+            if (_financialYearId == "") {
+                Common.DisplayError("financial year is required.");
+                return false;
+            }
+
+        } else {
+            if (_startDate == "") {
+                Common.DisplayError("start date is required.");
+                return false;
+            }
+        }
+
+        $("#FinancialYearCode").val($("#FinancialYearId").data("kendoDropDownList").text());
+        $("#DepartmentName").val($("#DepartmentId").data("kendoDropDownList").text());
+        $("#StrLedgerDate").val($("#LedgerDate").val());
+        $("#StrEndDate").val($("#EndDate").val());
+
+           $("#TrailBalanceForm").submit();
+    })
+
+</script>

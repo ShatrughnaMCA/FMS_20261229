@@ -1,0 +1,156 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Division & Area";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="division-content-area" class="content-area page-spcaing">
+    <div class="col-12 p-0">
+        <div class="d-block bdr-btm-green pb-1 pr-3">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2" data-bind="text: _vvm.PageHeader()">Add Work Circle</h1>
+        </div>
+    </div>
+    <div class="col-12 p-0 pb-3 mb-2" style="border: 1px solid #edd2d2">
+        <form id="division-content">
+            <div class="row m-0">
+                <div class="col-md-3">
+                    <label class="full-width required">Department</label>
+                    <div class="validate[required]" data-bind="value: _vvm.DivisionVM().DepartmentId">
+                        <input id="DepartmentDropDownList" class="form-control full-width rounded-0  " data-bind="value: _vvm.DivisionVM().DepartmentId" />
+                    </div>
+                    
+                </div>
+                <div class="col-md-3">
+                    <label class="full-width required">Division</label>
+                    <div class="validate[required]" data-bind="value: _vvm.DivisionVM().DivisionId">
+                        <input id="DivisionDropDownList" class="form-control full-width rounded-0  " data-bind="value: _vvm.DivisionVM().DivisionId" />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="full-width required">Division</label>
+                    <input class="form-control full-width rounded-0 validate[required, maxSize[100]]" maxlength="100" type="text" data-bind="value:_vvm.DivisionVM().DivisionName" />
+                </div>
+                <div class="col-md-2">
+                    <label style="visibility:hidden" class="full-width">Status Option</label>
+                    <div>
+                        <label class="rdio-inr-cont">
+                            Active
+                            <input type="radio" data-bind="checked: _vvm.DivisionVM().IsActive, checkedValue: true" />
+                            <span class="circmark"></span>
+                        </label>
+                        <label class="rdio-inr-cont">
+                            In Active
+                            <input type="radio" data-bind="checked: _vvm.DivisionVM().IsActive, checkedValue: false" />
+                            <span class="circmark"></span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row m-0">
+                <div class="col-md-12 mt-2 text-right">
+                    <input type="button" class="btn btn-sm btn-success btn-submit text-uppercase" value="Save Division" data-bind="click:_vvm.SaveDivisionData" />
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-12 p-0 mt-1">
+        <div class="row mt-3">
+            <div class="col-12 text-right">
+                <span data-icon="" data-toggle="tooltip" title="Add sector / village" class="pl-0" data-bind="click:_vvm.AddDivisionAreaList ">
+                    <i class="fa fa-plus-circle text-custom"></i>
+                </span>
+            </div>
+            <div class="col-12">
+                <form id="division-area-content" class="table-responsive">
+                    <table class="table table-bordered table-condensed table-sm">
+                        <thead style="background-color:#006cac; color:white; font-size:14px; font-weight:600;">
+                            <tr>
+                                <th>Division</th>
+                                <th>Area Type</th>
+                                <th>Sector / Village</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody data-bind="foreach:_vvm.DivisionAreaList()">
+                            <tr>
+                                <td style="width:25%;">
+                                    <div class="k-content">
+                                        <label type="hidden" class="full-width validate[required]" data-bind="value: DivisionId" />
+                                        <input id="DivisionDropDownList2" class="form-control full-width rounded-0  " data-bind="kendoDropDownList: { data: _vvm.DivisionList, dataTextField: 'Division', dataValueField: 'DivisionId',value: DivisionId, filter:'contains',  optionLabel : 'Select Division'}" />
+                                    </div>
+                                </td>
+                                <td style="width:15%;">
+                                    <div class="k-content">
+                                        <label type="hidden" class="full-width validate[required]" data-bind="value: AreaType" />
+                                        <input id="AreaDropDownList" class="form-control full-width rounded-0  " data-bind="kendoDropDownList: { data: _vvm.AreaTypeList, dataTextField: 'Text', dataValueField: 'Value',value: AreaType}" />
+                                    </div>
+                                </td>
+                                <td style="width:30%;">
+                                    <div class="col-12 pl-1" data-bind="css: AreaType()=='VILLAGE' ? '' : 'di-none'">
+                                        <div class="col-12 pl-0 pr-0" data-bind="value: VillageId">
+                                            <input id="txtVillage" class="form-control full-width rounded-0 mb-1"
+                                                   type="text" data-bind="kendoDropDownList: { data: _vvm.VillageList, dataTextField  :'VillageName', dataValueField  :'VillageId', value: VillageId, filter:'contains', optionLabel : ' -- Select --'}" />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 pl-1" data-bind="css: AreaType()=='SECTOR' ? '' : 'di-none'">
+                                        <div class="col-12 pl-0 pr-0" data-bind="value: SectorId">
+                                            <input id="txtSector" class="form-control full-width rounded-0 mb-1"
+                                                   type="text" data-bind="kendoDropDownList: { data: _vvm.SectorList, dataTextField  :'SectorName', dataValueField  :'SectorId', value: SectorId, filter: 'contains', optionLabel : ' -- Select --'}" />
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="width:25%; text-align:center;">
+                                    <div class="text-center full-width">
+                                        <label class="rdio-inr-cont">
+                                            Active
+                                            <input type="radio" data-bind="checked: IsActive, checkedValue: true" />
+                                            <span class="circmark"></span>
+                                        </label>
+
+                                        <label class="rdio-inr-cont">
+                                            In Active
+                                            <input type="radio" data-bind="checked: IsActive, checkedValue: false" />
+                                            <span class="circmark"></span>
+                                        </label>
+                                    </div>
+                                </td>
+                                <td style="width:10%;">
+                                    <div class="action">
+                                        <a href="#" class="clear" style="z-index:999" data-icon="clear" data-bind="click:_vvm.RemoveAreaFromDivisionAreaList"></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </form>
+            </div>
+        </div>
+        <div class="col-12 mx-0 mt-2 mb-2">
+            <div class="row mx-0">
+                <div class="col-12 text-center moveRight pl-0 pr-0">
+                    <input type="button" value="Cancel" class="btn btn-sm btn-success btn-custom btn-cancel text-uppercase" data-bind="click: _vvm.CancelData" />
+                    <input type="submit" value="Save" class="btn btn-sm btn-success btn-custom btn-submit text-uppercase" data-bind="click: _vvm.SaveData" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/Custom/Setup/DivisionKOVM.js"></script>
+<script type="text/javascript">
+      var _divisionId = '@ViewBag.DivisionId' != '' ? '@ViewBag.DivisionId' : '';
+    
+    var _vvm = new DivisionVVM();
+    ko.applyBindings(_vvm, document.getElementById('division-content-area'));
+
+    $(document).ready(function () {
+        $("#division-content-area").validationEngine('attach');
+        _vvm.InitializeBasicInfo(_divisionId);
+    });
+
+</script>

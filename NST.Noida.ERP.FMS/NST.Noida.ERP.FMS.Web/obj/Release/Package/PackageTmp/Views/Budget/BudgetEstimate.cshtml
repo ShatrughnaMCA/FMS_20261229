@@ -1,0 +1,281 @@
+﻿@{
+    ViewBag.Title = "Budget Estimate";
+    var YearId = ViewBag.YearId;
+    var budgetGridIds = ViewBag.BudgetGridId;
+    var approverId = ViewBag.ApproverId;
+    var approver1 = ViewBag.Approver1;
+    var approver2 = ViewBag.Approver2;
+    var approver3 = ViewBag.Approver3;
+    var approver4 = ViewBag.Approver4;
+    var UserName = ViewBag.UserName;
+}
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .moveCenter {
+        padding-left: 40%;
+        padding-top: 2%;
+    }
+
+    .moveCenter1 {
+        padding-left: 28%;
+        padding-top: 2%;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+</style>
+
+<!-- inner content wrapper starts here  -->
+<div class="content-area">
+    <form class="content-area" id="BudgetAllocate">
+        <div class="col-12 mb-3 page-spcaing">
+            <div class="page-title d-block bdr-btm-green">
+                <h1 class="page-title text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 pull-left">BUDGET ESTIMATION</h1>
+            </div>
+        </div>
+        <input type="hidden" name="YearIdVal" data-bind="value: budgetAllocation.FinancialYear().Id()" />
+        <div class="row mt-3 mx-0 ">
+            <div class="col-12 " data-bind="css: '@YearId' == '' ? '' : 'di-none'">
+                <div class="row page-spcaing">
+                    <div class="col-12 pl-0 pr-0">
+                        <ul class="nav nav-tabs full-width tabs" data-bind="foreach: FinancialYears">
+                            <li>
+                                <a href="#" class="" data-bind="click:function(){ $root.displayBudget(Id,FYYearCode)}, css: Id() == budgetAllocation.FinancialYear().Id() ? 'active show' : ''">
+                                    <span data-bind="text:FYYearCode"></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 pl-0 pr-0" data-bind="css: '@YearId' != '' ? '' : 'di-none'">
+            <div class="row page-spcaing">
+                <div class="col-12">
+                    <ul class="nav nav-tabs full-width tabs" data-bind="foreach: FinancialYears">
+                        <li data-bind=" css: Id() == parseInt(@YearId) ? '' : 'di-none'">
+                            <a href="#" class="" data-bind=" css: Id() == budgetAllocation.FinancialYear().Id() ? 'active show' : ''">
+                                <span data-bind="text:FYYearCode"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12 page-spcaing mt-3">
+            <div class="col-md-12 border pt-0 pb-0 pl-0 pr-0">
+                <div class="col-12 page-spcaing pl-0 pr-0">
+                    <ul class="breadcrumb rounded-0 breadcrumb-custom pt-0 pb-0 mb-2 ">
+                        <li class="breadcrumb-item pt-1 pb-1" style="color: #706f6f; font-size: .85rem;" data-bind="visible:budgetAllocation.budgetAllocationData().DepartmentId() > 0, text:budgetAllocation.departmentName()"></li>
+                        <li class="breadcrumb-item pt-1 pb-1" style="color: #706f6f; font-size: .85rem;" data-bind="visible:budgetAllocation.budgetAllocationData().WorkCodeId() > 0, text:budgetAllocation.workCodeName()"></li>
+                    </ul>
+                </div>
+
+                <div class="row ml-0 mr-0 pb-2" data-bind="css: '@budgetGridIds' == ''  ? '' : 'di-none'">
+                    <div class="col-md-4">
+                        <label>Financial Year</label>
+                        <input type="text" disabled class="form-control rounded-0 mb-1 disabled" data-bind="value:budgetAllocation.FinancialYear().FinancialYear" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Total Available Budget(in Rs.)</label>
+                        <input type="text" disabled class="form-control rounded-0 mb-1"
+                               data-bind="value: budgetAllocation.totalAvailableBudgetAmt" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Balance (in Rs.)</label>
+                        <input type="text" disabled class="form-control rounded-0 mb-1  disabled" data-bind="value: budgetAllocation.TotlaAvailableBudgetForYear" readonly>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-12 mt-1 pr-0 pl-0">
+                <div class="tab-content full-width">
+                    <div id="fyTab1" class="tab-pane fade in ">
+                        <div class="row mt-2 mb-2"></div>
+                    </div>
+                    <div id="fyTab2" class="tab-pane fade in ">
+                        <div class="row mt-2 mb-2"></div>
+                    </div>
+                    <div id="fyTab3" class="tab-pane fade in ">
+                        <div class="row mt-2 mb-2"></div>
+                    </div>
+                    <div id="fyTab4" class="tab-pane fade in active show">
+                        <div class="row ">
+                            <div class="col-12 pl-0 pr-0">
+                                <div class="row m-0 mt-2">
+                                    <div class="col-9 tab-content">
+                                        <div id="tab1" class="tab-pane fade active show" role="tabpanel">
+
+                                            <div class="row" data-bind="css: '@budgetGridIds' != '' ? '' : 'di-none'">
+                                                <div class="col-md-4">
+                                                    <label class="s-label font-weight-bold">Financial Year</label>
+                                                    <label id="FYear" class="bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: budgetAllocation.FinancialYear().FinancialYear() , attr: {title: budgetAllocation.FinancialYear().FinancialYear()}"></label>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="s-label font-weight-bold">Total Available Budget(in Rs.)</label>
+                                                    <label id="OBalance" class="bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: budgetAllocation.totalAvailableBudgetAmt() , attr: {title: budgetAllocation.totalAvailableBudgetAmt()}"></label>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="s-label font-weight-bold">Balance (in Rs.)</label>
+                                                    <label id="OBalance" class="bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: budgetAllocation.TotlaAvailableBudgetForYear()"></label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2 mt-2" data-bind="css: '@budgetGridIds' == '' ? '' : 'di-none'">
+                            <div class="row m-0 paddingValTop">
+                                <div class="col-12 pl-0 pr-0">
+                                    <div class="row p-0">
+                                        <div class="col-md-3">
+                                            <label class="required">Department</label>
+                                            <div class="validate[required]" data-bind="value: budgetAllocation.budgetAllocationData().DepartmentId">
+                                                <input class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: budgetAllocation.DepartmentDropDown, dataTextField   :'DepartmentName', dataValueField  :'DepartmentId', value: budgetAllocation.budgetAllocationData().DepartmentId, optionLabel : ' -- Select --'}" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="required">Project Type</label>
+                                            <div class="" data-bind="value: budgetAllocation.budgetAllocationData().TypeId,css:{'validate[required]':IsWorkCodeExists()}">
+                                                <input class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: budgetAllocation.ProjectTypeDropDown, dataTextField   :'config_MasterDataValue', dataValueField  :'config_Id', value: budgetAllocation.budgetAllocationData().TypeId, optionLabel : ' -- Select --'}" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3" data-bind="visible:IsWorkCodeExists(),css: budgetAllocation.IsRemainingDropDown() == true ? '' : ''">
+                                            <label class="required">Work Circle</label>
+                                            <div class="" data-bind="value: budgetAllocation.budgetAllocationData().WorkCircleId,css:{'validate[required]':IsWorkCodeExists()}">
+                                                <input class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: budgetAllocation.WorkCircleDropDown, dataTextField   :'ConfigText', dataValueField  :'ConfigurationId', value: budgetAllocation.budgetAllocationData().WorkCircleId, optionLabel : ' -- Select --'}" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="required">Work Code </label>
+                                            <div class="validate[required]" data-bind="value: budgetAllocation.budgetAllocationData().WorkCodeId">
+                                                <input class="form-control full-width rounded-0 setWidth" data-bind="kendoComboBox: { data: budgetAllocation.WorkCodeDropDown, dataTextField   :'WorkCodeId', dataValueField  :'WorkId', value: budgetAllocation.budgetAllocationData().WorkCodeId, optionLabel : ' -- Select --'}" />
+                                            </div>
+                                            <label><small data-bind="text:budgetAllocation.workCodeDescriptionName()"> </small></label>
+                                        </div>
+                                        <div class="col-md-3 Correspondence_tootlip">
+                                            <label class="required">Budget Amount</label>
+                                            <input class="form-control text-right rounded-0 validate[required, custom[price]]" data-bind="value: budgetAllocation.budgetAllocationData().BudgetAmount, css: parseInt(budgetAllocation.budgetAllocationData().BudgetAmount()) > parseInt(budgetAllocation.TotlaAvailableBudgetForYear()) ? 'validate[required, custom[price], custom[LessThanBudget]]' : 'validate[required, custom[price]]'" />
+                                        </div>
+                                        <div class="row mx-0 mt-3 text-center col-12" data-bind="css: budgetAllocation.IsRemainingDropDown() == true ? '' : 'di-none'">
+                                            <div class="col-12 text-center">
+                                                <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: budgetAllocation.BackToGrid" />
+                                                <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase ml-2" data-bind="click: budgetAllocation.SaveData, enable: budgetAllocation.IsBudgetDataExist" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mx-0 mt-3" style="padding-top: 0.5%;" data-bind="css: budgetAllocation.IsRemainingDropDown() == false ? '' : 'di-none'">
+                                        <div class="col-12 text-center">
+                                            <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: budgetAllocation.BackToGrid" />
+                                            <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase ml-2" data-bind="click: budgetAllocation.SaveData, enable: budgetAllocation.IsBudgetDataExist" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3" data-bind="css: '@budgetGridIds' != '' ? '' : 'di-none'">
+                            <div class="row m-0 paddingValTop">
+                                <div class="col-12 pl-0 pr-0">
+                                    <div class="row p-0">
+                                        <div class="col-md-3">
+                                            <label class="s-label font-weight-bold">Department</label>
+                                            <label id="WCircle" class="bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: budgetAllocation.budgetAllocationData().DepartmentName() , attr: {title: budgetAllocation.budgetAllocationData().DepartmentName()}"></label>
+                                        </div>
+                                        <div class="col-md-3" data-bind="css: budgetAllocation.budgetAllocationData().ProjectTypeName() == '' ? 'di-none' : ''">
+                                            <label class="s-label font-weight-bold">Project Type</label>
+                                            <label id="Type" class="bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: budgetAllocation.budgetAllocationData().ProjectTypeName() , attr: {title: budgetAllocation.budgetAllocationData().ProjectTypeName()}"></label>
+                                        </div>
+                                        <div class="col-md-3" data-bind="css: budgetAllocation.budgetAllocationData().WorkCircle() == '' ? 'di-none' : ''">
+                                            <label class="s-label font-weight-bold">Work Circle</label>
+                                            <label id="WCircle" class="bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: budgetAllocation.budgetAllocationData().WorkCircle() , attr: {title: budgetAllocation.budgetAllocationData().WorkCircle()}"></label>
+                                        </div>
+                                        <div class="col-md-3" data-bind="css: budgetAllocation.budgetAllocationData().WorkCode() == '' ? 'di-none' : ''">
+                                            <label class="s-label font-weight-bold">Work Code</label>
+                                            <label id="WCode" class="bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: budgetAllocation.budgetAllocationData().WorkCode() , attr: {title: budgetAllocation.budgetAllocationData().WorkCode()}"></label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="s-label font-weight-bold">Budget Amount</label>
+                                            <label id="BudgetAmt" class="bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: budgetAllocation.budgetAllocationData().BudgetAmount() , attr: {title: budgetAllocation.budgetAllocationData().BudgetAmount()}"></label>
+                                        </div>
+                                        <div class="row mx-0 mt-3 moveCenter" data-bind="css : ('@approverId' != '@approver1' && '@approverId' != '@approver2' && '@approverId' != '@approver3' && '@approverId' != '@approver4') ? '' : 'di-none'">
+                                            <div class="col-12 text-center">
+                                                <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: budgetAllocation.BackToGrid" />
+                                                @*<input type="submit" value="Save" class="btn btn-custom btn-submit" data-bind="click: budgetAllocation.SaveData, enable: budgetAllocation.IsBudgetDataExist" />*@
+                                            </div>
+                                        </div>
+                                        <div class="row mx-0 mt-3 moveCenter1" data-bind="css : ('@approverId' == '@approver1' || '@approverId' == '@approver2' || '@approverId' == '@approver3' || '@approverId' == '@approver4') ? '' : 'di-none'">
+                                            <div class="col-12 text-center">
+                                                <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: budgetAllocation.BackToGrid" />
+                                                <input type="submit" value="Approve" class="btn btn-custom btn-submit text-uppercase" />
+                                                <input type="submit" value="Reject" class="btn btn-custom btn-submit text-uppercase" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+<!-- inner content wrapper ends here  -->
+<!-- include javascript files -->
+<script src="~/Scripts/Custom/Budget/BudgetEstimate.js"></script>
+
+<script>
+    var approved = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_APPROVED)';
+    var rejected = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_REJECTED)';
+    var waiting_for_approval = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_WAITING)';
+
+    var budgetAllocation = new BudgetAllocation();
+    ko.applyBindings(budgetAllocation, document.getElementById('BudgetAllocate'));
+
+    /**/
+    /**/
+    var BudgetGridId = '@ViewBag.BudgetGridId' != '' ? '@ViewBag.BudgetGridId' : '';
+    /**/
+    /**/
+    /**/
+    /**/
+    /**/
+    var YearId = '@ViewBag.YearId' != '' ? '@ViewBag.YearId' : '';
+    /**/
+    /**/
+
+    if (BudgetGridId != '') {
+        budgetAllocation.GetBudgetData(BudgetGridId);
+        budgetAllocation.BudgetEstimateStatus().BudgetEstimateId(parseInt(BudgetGridId));
+    }
+
+    $(document).ready(function () {
+        $("#frmWorkCodePopUp").validationEngine('attach');
+
+        $('#frmWorkCodePopUp').on('hidden.bs.modal', function () {
+            $("#txtWorkCode").val("");
+            $("#txtAccountCode").val("");
+            $("#txtWorkCodeDesc").val("");
+        });
+
+        budgetAllocation.displayBudgetOnEdit(YearId);
+    });
+
+    $("#BudgetAllocate").validationEngine('attach');
+
+</script>

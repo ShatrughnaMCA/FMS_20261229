@@ -1,0 +1,355 @@
+﻿
+@{
+    ViewBag.Title = "Challan Api";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-dropdown-wrap {
+        border-radius: 0;
+        border-color: #939393 !important;
+    }
+
+    .txt-green {
+        color: green !important;
+    }
+
+    input {
+        border-radius: 0 !important;
+    }
+
+    .k-dropdown .k-dropdown-wrap {
+        border-radius: 0 !important;
+        height: 27px !important;
+    }
+
+    .panel h1 {
+        font-size: 16px !important;
+        cursor: pointer !important;
+    }
+
+    .btn-sm {
+        padding: 0.15rem 0.5rem !important;
+    }
+
+    .panel-hd-bg1 {
+        background-color: #d8eee9;
+    }
+
+    .panel-hd-bg2 {
+        background-color: #76e8f3;
+    }
+
+    i {
+        cursor: pointer !important;
+    }
+</style>
+
+<div id="api-content-form" class="content-area page-spcaing">
+    <div class="col-md-12 bdr-btm-green p-0">
+        <div class="row m-0">
+            <div class="col-md-12 pl-0 d-block" style="">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2">ERP Api</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label>User Name</label>
+                <input id="UserDropDownList" class="form-control full-width" data-bind="value: _vm.ApiCredential().username" />
+            </div>
+            <div class="col-md-3">
+                <label>Password</label>
+                <input type="text" class="form-control" data-bind="value: _vm.ApiCredential().password" />
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;">Token Status</label>
+                <label class="full-width" id="lbl-token-status" style="color:blue;font-size:14px;">Token Not Generated!</label>
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;">Token Button</label>
+                <input type="button" class="btn btn-success btn-sm btn-submit w-100 text-uppercase" data-bind="click: _vm.GenerateApiToken, value: 'Generate Token'" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <input type="hidden" id="lbl-token" class="form-control" style="word-wrap:normal;min-height:30px;" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-3 panel panel-default">
+        <div class="panel-heading bdr-btm-green bdr-top-green panel-hd-bg1">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 pl-2 p-0 pt-2 pb-2">Create Challan</h1>
+        </div>
+        <div class="panel-body bdr-btm-green">
+            <div class="row">
+                <div class="col-md-2">
+                    <label class="required">Challan Type</label>
+                    <select class="selectpicker form-control rounded-0" data-bind="options: _vm.ChallanTypeList, optionsText: 'Text', optionsValue: 'Id', value: _vm.ExChallanVM().ChallanTypeId"></select>
+                </div>
+                <div class="col-md-2">
+                    <label>Registration Id</label>
+                    <input type="number" id="txt-registration-id" class="form-control" data-bind="value: _vm.ExChallanVM().Rid" />
+                </div>
+                <div class="col-md-2">
+                    <label class="required">Department</label>
+                    <input id="DepartmentDropDownList" class="form-control" data-bind="value: _vm.ExChallanVM().Department_Id" />
+                </div>
+                <div class="col-md-2">
+                    <label>Sector</label>
+                    <input id="SectorDropDownList" class="form-control full-width" data-bind="value: _vm.ExChallanVM().Sector_Id" />
+                </div>
+                <div class="col-md-2">
+                    <label>Block</label>
+                    <input id="BlockDropDownList" class="form-control full-width" data-bind="value: _vm.ExChallanVM().Block_Id" />
+                </div>
+                <div class="col-md-2">
+                    <label>Plot No</label>
+                    <input type="text" id="Plot_No" class="form-control" data-bind="value: _vm.ExChallanVM().Plot_No" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <label class="required">Applicant</label>
+                    <input type="text" id="txt-allottee" class="form-control" data-bind="value: _vm.ExChallanVM().Allottee" />
+                </div>
+                <div class="col-md-4">
+                    <label class="required">Applicant Address</label>
+                    <input type="text" id="txt-address" class="form-control" data-bind="value: _vm.ExChallanVM().Address" />
+                </div>
+                <div class="col-md-2">
+                    <label class="required">Mobile No</label>
+                    <input type="number" id="txt-mobile-no" class="form-control" data-bind="value: _vm.ExChallanVM().Mobile_No" />
+                </div>
+                <div class="col-md-2">
+                    <label>Email</label>
+                    <input type="email" id="txt-email" class="form-control" data-bind="value: _vm.ExChallanVM().Email" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-2">
+                    <label>PAN</label>
+                    <input type="text" id="txt-pan" class="form-control" data-bind="value: _vm.ExChallanVM().PAN" />
+                </div>
+                <div class="col-md-2">
+                    <label>GST No</label>
+                    <input type="text" id="dt-gst-no" class="form-control" data-bind="value: _vm.ExChallanVM().GST_No" />
+                </div>
+                <div class="col-md-2">
+                    <label>Division</label>
+                    <input id="DivisionDropDownList" class="form-control full-width" data-bind="value: _vm.ExChallanVM().CategoryTypeId" />
+                </div>
+                <div class="col-md-2">
+                    <label class="required">Form No</label>
+                    <input type="text" id="txt-form-no" class="form-control" data-bind="value: _vm.ExChallanVM().FormNumber" />
+                </div>
+                <div class="col-md-2">
+                    <label>Consumer No</label>
+                    <input type="text" id="txt-consumer-no" class="form-control" data-bind="value: _vm.ExChallanVM().ConsumerNo" />
+                </div>
+                <div class="col-md-2">
+                    <label>Jal Challan Id</label>
+                    <input type="text" id="txt-jal-challan-id" class="form-control" data-bind="value: _vm.ExChallanVM().OldChallanId" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-2">
+                    <label>Consumer Type</label>
+                    <input type="text" id="txt-customer-type" class="form-control" data-bind="value: _vm.ExChallanVM().CustomerType" />
+                </div>
+                <div class="col-md-2">
+                    <label>Connection Type</label>
+                    <input type="text" id="txt-jal-connection-type" class="form-control" data-bind="value: _vm.ExChallanVM().ConnectionType" />
+                </div>
+                <div class="col-md-2">
+                    <label>Bill Due Date</label>
+                    <input type="text" id="txt-jal-connection-type" class="form-control" data-bind="value: _vm.ExChallanVM().DueDate" />
+                </div>
+                <div class="col-md-6">
+                    <label>Bill Period</label>
+                    <input type="text" id="txt-jal-connection-type" class="form-control" data-bind="value: _vm.ExChallanVM().BillPeriod" />
+                </div>
+            </div>
+
+            <div class="row m-0">
+                <div class="col-md-12 panel-heading mt-2 pl-0 bdr-btm-green">
+                    <h6 class="text-uppercase mt-2 mb-1" style="color:green"><b>Receipt Head And Amount</b></h6>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Receipt Type</label>
+                    <div class="validate[required]" data-bind="value: _vm.Receipt().HeadName">
+                        <input id="ReceiptHeadDropDownList" class="form-control full-width rounded-0 setWidth" data-bind="value: _vm.ExChallanChargeVM().HeadId">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Receipt Head</label>
+                    <div class="validate[required]" data-bind="value: _vm.Receipt().SubHeadName">
+                        <input id="ReceiptSubHeadDropDownList" class="form-control full-width rounded-0 setWidth" data-bind="value: _vm.ExChallanChargeVM().SubheadId">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Head Amount</label>
+                    <input id="HeadAmount" type="text" class="form-control rounded-0 mb-1 text-right" data-bind="value: _vm.ExChallanChargeVM().Amount">
+                </div>
+                <div class="col-md-3">
+                    <label style="visibility:hidden">Add Amount</label>
+                    <input type="button" value="Add Amount" class="btn btn-sm w-100" id="btn-add-amount" data-bind="click: _vm.AddExChallanChargeAmount" style="border-radius:0;background:#006cac;color:white;" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 mt-3">
+                    <div id="ReceiptKendoGrid" class="custom-grid colorwhite k-content" data-bind="kendoGrid: {
+                                data: _vm.ExChallanVM().ChallanChargesVM,
+                                columns: [
+                                        { field:'ReceiptHead', title: 'Receipt Type'},
+                                        { field:'ReceiptSubHead', title: 'Receipt Head'},
+                                        { field:'Amount', title: 'Amount', width: '12%'},
+                                        { title: '', width: '8%'}
+                                ],
+                                noRecords: { template: 'No Records Found.' },
+                                rowTemplate: 'ReceiptHeadAmountTempl',
+                                useKOTemplates: true ,
+                                scrollable: false
+                                }"></div>
+                    <script id="ReceiptHeadAmountTempl" type="text/html">
+                        <tr class="">
+                            <td class="forrelative">
+                                <label class="full-width rounded-0 setWidth" data-bind="text: HeadName" />
+                            </td>
+                            <td class="forrelative">
+                                <label class="full-width rounded-0 setWidth" data-bind="text: SubHeadName" />
+                            </td>
+                            <td class="forrelative">
+                                <label class="full-width rounded-0 setWidth" data-bind="text: Amount" />
+                            </td>
+                            <td class="forrelative" style="text-align:center;">
+                                <span data-bind="click: _vm.RemoveExChallanHeadAmount"><i class="fa fa-trash"></i></span>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Bank Name</label>
+                    <input id="BankDropDownList" class="form-control full-width" data-bind="value: _vm.ExChallanVM().BankId" />
+                </div>
+                <div class="col-md-3">
+                    <label>Branch Address</label>
+                    <input id="BranchDropDownList" class="form-control full-width" data-bind="value: _vm.ExChallanVM().BranchId" />
+                </div>
+                <div class="col-md-2">
+                    <label>IFSC</label>
+                    <input id="IFSC" class="form-control full-width" data-bind="value: _vm.ExChallanVM().IFSC" />
+                </div>
+                <div class="col-md-2">
+                    <label>Account No</label>
+                    <input id="AccountNo" class="form-control full-width" data-bind="value: _vm.ExChallanVM().AccountNo" />
+                </div>
+                <div class="col-md-2">
+                    <label class="full-width">Bank Code</label>
+                    <input type="text" class="form-control full-width" data-bind="value: _vm.ExChallanVM().BankCode" />
+                </div>
+            </div>
+            <div class="row pt-3">
+                <div class="col-md-3">
+                    <label>Payment Mode</label>
+                </div>
+                <div class="col-md-9" style="">
+                    <div class="rdio-inr-cont" style="margin-bottom:0;">
+                        <label class="chk-inr-cont">
+                            <input id="rbtn-dd-cash-fund" type="radio" name="sourceType2" value="2" data-bind="checked: _vm.ExChallanVM().PaymentModeId">
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="rbtn-dd-cash-fund">DD/CASH/FUND TRANSFER</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            <input id="rbtn-rtgs-neft" type="radio" name="sourceType2" value="1" data-bind="checked: _vm.ExChallanVM().PaymentModeId">
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="rbtn-rtgs-neft">RTGS/NEFT</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            <input id="rbtn-online" type="radio" name="sourceType2" value="3" data-bind="checked: _vm.ExChallanVM().PaymentModeId">
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="rbtn-online">ONLINE</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-5">
+                <div class="col-12 text-right">
+                    <label class="full-width" style="visibility:hidden;">Post Button</label>
+                    <input type="button" class="btn btn-success btn-sm btn-submit text-uppercase" data-bind="value: 'Create Challan', click: _vm.CreateExApiChallan" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="divPrintChallan" class="modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="padding-top:40px;">
+        <div class="modal-dialog" style="width: 70%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title"></h4>
+                </div>
+                <div class="modal-body" style="overflow:auto; height:400px;" oncontextmenu="return false;">
+                    <style>
+                        .td-amount {
+                            padding-right: 30px;
+                        }
+
+                        #divChallanBody {
+                            padding: 5px;
+                        }
+
+                        #authorityChallan {
+                            border: 1px solid black;
+                            padding: 5px;
+                        }
+                    </style>
+                    <div id="divChallanBody"></div>
+                </div>
+                <div class="modal-footer" style="text-align: center;">
+                    <button type="submit" id="btnPrintDiv" class="k-button" data-dismiss="modal" data-bind="click : _vm.PrintChallan">Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<script src="~/Scripts/Custom/Receipt/ApiChallanKOVM.js"></script>
+<script>
+    var _vm = new ApiReceiptChallanVVM();
+    ko.applyBindings(_vm, document.getElementById('api-content-form'));
+
+    $(document).ready(function () {
+        //_vm.ERPApiServer("LOCALHOST");
+        //_vm.ERPApiServer("UAT");
+        _vm.ERPApiServer("PRODUCTION");
+        _vm.ActivePage("CHALLANAPI");
+        _vm.InitializeChallanApiPage();
+    });
+
+
+
+</script>
+
+
+

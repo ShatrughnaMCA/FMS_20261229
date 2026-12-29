@@ -1,0 +1,690 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ChallanViewModel
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Constants;
+@using NST.Noida.ERP.FMS.Common.Enums;
+@{
+    ViewBag.Title = "Edit Challan";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .pad {
+        padding: 5px;
+    }
+
+    .subBlock {
+        border: 1px solid gray;
+        padding: 10px;
+    }
+</style>
+
+
+<div class="content-area" style="margin-bottom:5px;">
+    <form class="content-area page-spcaing">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="page-title d-block bdr-btm-green">
+                    <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0 pr-0">Edit Challan</h1>
+                </div>
+            </div>
+        </div>
+        @Html.HiddenFor(m => m.Id)
+        @Html.HiddenFor(m => m.ChallanTypeId)
+        @Html.HiddenFor(m => m.Is_Edited)
+        @Html.HiddenFor(m => m.RoleId)
+        @Html.HiddenFor(m => m.Department_Id)
+
+        <div class="row pad">
+            <div class="col-md-3">
+                <label class="">Challan No</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.Challan_Id, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+            <div class="col-md-3">
+                <label class="">Challan Type</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.ChallanType, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+        </div>
+        <div class="row pad">
+            <div class="col-md-3">
+                <label class="">Allotee Name</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.Allottee, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+            <div class="col-md-3">
+                <label class="">Registration No</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.Rid, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+        </div>
+        <div class="row pad">
+            <div class="col-md-3">
+                <label class="">Address</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextAreaFor(model => model.Address, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+            <div class="col-md-3">
+                <label class="">Mobile No</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.Mobile_No, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+        </div>
+        <div class="row pad">
+            <div class="col-md-3">
+                <label class="">GST</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.GST_No, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+            <div class="col-md-3">
+                <label class="">PAN No</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.PAN, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+        </div>
+        <div class="row pad">
+            <div class="col-md-3">
+                <label class="">Bank Name</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.BankName, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+            <div class="col-md-3">
+                <label class="">Branch Name</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.BranchName, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+        </div>
+        <div class="row pad">
+            <div class="col-md-3">
+                <label class="">Bank Account No</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.BankAccountNumber, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+            <div class="col-md-3">
+                <label class="">Virtual Account No</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.Account_Number, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+        </div>
+        <div class="row pad">
+            <div class="col-md-3">
+                <label class="">Payment Type</label>
+            </div>
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.PaymentMode, htmlAttributes: new { @class = "form-control", style = "", @readonly = "readonly" })
+            </div>
+            <div class="col-md-3">
+                <label class="">Total Amount</label>
+            </div>
+            <div class="col-md-3">
+                @(Html.Kendo().NumericTextBoxFor(m => m.TotalAmount)
+                                                                      .Min(0).Max(999999999999999999)
+                                                                      .Spinners(false).Step(0).Enable(true)
+                                                                      .HtmlAttributes(new { style = "width: 100%; ", @maxlength = "18", @class = "form-control  text-right", @readonly = "readonly" })
+                )
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel-heading " style="margin-top:20px;">
+                    <h6 class="h6-rcpt-hdr" style="color:green"><b>Existing Charges</b></h6>
+                </div>
+            </div>
+        </div>
+        <div class="row" id="">
+            <div class="col-md-12">
+                <div class="k-content" style="">
+                    @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.ChallanViewModel>()
+                                                                                                  .Name("gridExChargeDetails")
+                                                                                                  .Columns(columns =>
+                                                                                                  {
+                                                                                                      columns.Bound(c => c.Id).Hidden(true); //.Title("SL No").Width(60).Filterable(false).Sortable(false);
+                                                                                                          columns.Bound(c => c.Rid).Hidden(true);
+                                                                                                          //columns.Bound(c => c.Allottee).Title("Applicant");
+                                                                                                          //columns.Bound(c => c.Allottee).Title("Applicant").ClientTemplate("#if(ChallanTypeId == '4') {#<label> #= Allottee # </label>#}else {#<label> #= Rid # </label>#}#");
+                                                                                                          columns.Bound(c => c.ReceiptHeadId).Hidden(true);
+                                                                                                      columns.Bound(c => c.ReceiptSubHeadId).Hidden(true);
+                                                                                                      columns.Bound(c => c.ReceiptHead).Title("Receipt Head");
+                                                                                                      columns.Bound(c => c.ReceiptSubHead).Title("Receipt Sub Head").ClientFooterTemplate("<div>Total Amount(₹) :-</div>");
+                                                                                                          //columns.Bound(c => c.Amount).Title("Dues Amount(₹)").Format("{0:n}").ClientFooterTemplate("<div><i class='fa fa-inr'></i> #= kendo.toString(sum, 'n') #</div>").HtmlAttributes(new { style = "text-align:right; " }).HeaderHtmlAttributes(new { style = "text-align:right; " }).FooterHtmlAttributes(new { style = "text-align:right; " });
+                                                                                                          columns.Bound(c => c.HeadAmount).Title("Head Amount(₹)").Format("{0:n}").ClientFooterTemplate("<div><span class='fa fa-rupee'></span> #= kendo.toString(sum, 'n') #</div>").HtmlAttributes(new { style = "text-align:right; " }).HeaderHtmlAttributes(new { style = "text-align:right; " }).FooterHtmlAttributes(new { style = "text-align:right; " });
+                                                                                                          //columns.Bound(c => c.Is_Active).Title("Action").Width(110).ClientTemplate("#if(IsDuesExist==true){#<span></span>#}else{#<a class='hyperlink' onclick='javascript:RemoveChallanDetails(this);'style='color:blue;'>Remove</a>#}#").Filterable(false).Sortable(false);
+                                                                                                      })
+                                                                                                  .Resizable(resize => resize.Columns(true)).AutoBind(false)
+                                                                                                  //.Events(e => e.DataBound("ChallanGridEvent"))
+                                                                                                  .DataSource(dataSource => dataSource
+                                                                                                  .Ajax().Model(model => model.Id(c => c.Id))
+                                                                                                  .ServerOperation(true)
+                                                                                                  .Read(read => read.Action("GetChallanChargeDetailsForEdit", "Challan").Data("FilterRegistrationIdParam"))
+                                                                                                  .Aggregates(aggregates =>
+                                                                                                  {
+                                                                                                      aggregates.Add(p => p.HeadAmount).Sum();
+                                                                                                  })
+                                                                                                  )
+                    )
+                </div>
+            </div>
+        </div>
+        <div class="row update_div ">
+            <div class="col-md-12">
+                <div class="panel-heading bdr-btm-green" style="margin-top:10px;">
+                    <h6 class="h6-rcpt-hdr" style="color:green"><b> Update Charges Detail</b></h6>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="panel-body subBlock">
+                    <div class="row receipt-amount-row" style="margin-bottom:20px;">
+                        <div class="col-md-3 col-sm-3 col-xs-12 mt-2">
+                            @Html.Label("Receipt Head", htmlAttributes: new { @class = "required" })
+                            @(Html.Kendo().DropDownListFor(model => model.ReceiptHeadId)
+                                                                                                  .DataTextField("Text")
+                                                                                                  .DataValueField("Id")
+                                                                                                  .OptionLabel("---select---")
+                                                                                                  .Filter("contains").AutoBind(false)
+                                                                                                  .DataSource(source =>
+                                                                                                  {
+                                                                                                      source.Custom().ServerFiltering(true).ServerPaging(true).Type("aspnetmvc-ajax")
+                                                                                                      //.Transport(transport => transport.Read("GetReceiptHeadList", "challan"))
+                                                                                                      .Transport(transport => { transport.Read(read => read.Action("GetRegistrationIdListAsDataSource", "Challan").Data("FilterReceiptHeadList")); })
+                                                                                                      .Schema(schema => schema.Data("Data").Total("Total"))
+                                                                                                      .PageSize(100);
+                                                                                                  })
+                                                                                                  .HtmlAttributes(new { style = "width: 100%;" })
+                            )
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-12 mt-2">
+                            @Html.Label("Receipt Subhead", htmlAttributes: new { @class = "required" })
+                            @(Html.Kendo().DropDownListFor(model => model.ReceiptSubHeadId)
+                                                                                  .DataTextField("Text")
+                                                                                  .DataValueField("Id")
+                                                                                  .OptionLabel("---select---").AutoBind(false)
+                                                                                  .DataSource(source =>
+                                                                                  {
+                                                                                      source.Custom().ServerFiltering(true)//.ServerPaging(true).Type("aspnetmvc-ajax")
+                                                                                                                           //.Transport(transport => transport.Read(read => read.Action("GetreceiptSubHeadList", "Challan").Data("FilterAccountHeadId")))
+                                                                                      .Transport(transport => { transport.Read(read => read.Action("GetRegistrationIdListAsDataSource", "Challan").Data("FilterReceiptSubHead")); })
+                                                                                      .Schema(schema => schema.Data("Data").Total("Total"))
+                                                                                      .PageSize(100);
+                                                                                  })
+                                                                                  .CascadeFrom("ReceiptHeadId")
+                                                                                  //.Events(model => model.Change("HideShowBranch").DataBound("onDataBound"))
+                                                                                  .HtmlAttributes(new { style = "width: 100%;" })
+                            )
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-12 mt-2">
+                            @Html.Label("Head Amount(₹)", htmlAttributes: new { @id = "lblAccountddl", @class = "required" })
+                            @(Html.Kendo().NumericTextBoxFor(m => m.HeadAmount)
+                                                                                          .Min(0).Max(999999999999999999)
+                                                                                          .Spinners(false).Step(0).Enable(true)
+                                                                                          .HtmlAttributes(new { style = "width: 100%; ", @maxlength = "18", @class = "form-control  text-right" })
+                            )
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-12 mt-2">
+                            <label style="visibility:hidden">Add Amount</label>
+                            <input type="button" value="Add Amount" class="btn btn-sm w-100" id="btn-add-amount" style="border-radius:0;background:#006cac;color:white;" />
+                        </div>
+                    </div>
+                    @*<div class="row existRow">
+                        <div class="col-md-12">
+                            <div class="panel-heading " style="margin-top:20px;">
+                                <h6 class="h6-rcpt-hdr" style="color:green"><b>Existing Charges</b></h6>
+                            </div>
+                        </div>
+                    </div>*@
+                    <div class="row" id="ses_div">
+                        <div class="col-md-12">
+                            <div class="k-content" style="">
+                                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.ChallanViewModel>()
+                                                                                                                      .Name("gridChargeDetails")
+                                                                                                                      .Columns(columns =>
+                                                                                                                      {
+                                                                                                                          columns.Bound(c => c.Id).Hidden(true); //.Title("SL No").Width(60).Filterable(false).Sortable(false);
+                                                                                                                                          columns.Bound(c => c.Rid).Hidden(true);
+                                                                                                                                          //columns.Bound(c => c.Allottee).Title("Applicant");
+                                                                                                                                          //columns.Bound(c => c.Allottee).Title("Applicant").ClientTemplate("#if(ChallanTypeId == '4') {#<label> #= Allottee # </label>#}else {#<label> #= Rid # </label>#}#");
+                                                                                                                                          columns.Bound(c => c.ReceiptHeadId).Hidden(true);
+                                                                                                                          columns.Bound(c => c.ReceiptSubHeadId).Hidden(true);
+                                                                                                                          columns.Bound(c => c.ReceiptHead).Title("Receipt Head");
+                                                                                                                          columns.Bound(c => c.ReceiptSubHead).Title("Receipt Sub Head").ClientFooterTemplate("<div>Total Amount(₹) :-</div>");
+                                                                                                                                          //columns.Bound(c => c.Amount).Title("Dues Amount(₹)").Format("{0:n}").ClientFooterTemplate("<div><i class='fa fa-inr'></i> #= kendo.toString(sum, 'n') #</div>").HtmlAttributes(new { style = "text-align:right; " }).HeaderHtmlAttributes(new { style = "text-align:right; " }).FooterHtmlAttributes(new { style = "text-align:right; " });
+                                                                                                                                          columns.Bound(c => c.HeadAmount).Title("Head Amount(₹)").Format("{0:n}").ClientFooterTemplate("<div><span class='fa fa-rupee'></span> #= kendo.toString(sum, 'n') #</div>").HtmlAttributes(new { style = "text-align:right; " }).HeaderHtmlAttributes(new { style = "text-align:right; " }).FooterHtmlAttributes(new { style = "text-align:right; " });
+                                                                                                                          columns.Bound(c => c.Is_Active).Title("Action").Width(110).ClientTemplate("#if(IsDuesExist==true){#<span></span>#}else{#<a class='hyperlink' onclick='javascript:RemoveChallanDetails(this);'style='color:blue;'>Remove</a>#}#").Filterable(false).Sortable(false);
+                                                                                                                      })
+                                                                                                                      .Resizable(resize => resize.Columns(true)).AutoBind(false)
+                                                                                                                      //.Events(e => e.DataBound("ChallanGridEvent"))
+                                                                                                                      .DataSource(dataSource => dataSource
+                                                                                                                      .Ajax().Model(model => model.Id(c => c.Id))
+                                                                                                                      .ServerOperation(true)
+                                                                                                                      .Read(read => read.Action("GetChallanChargeDetailsForEdit", "Challan").Data("FilterEditParam"))
+                                                                                                                      .Aggregates(aggregates =>
+                                                                                                                      {
+                                                                                                                          aggregates.Add(p => p.HeadAmount).Sum();
+                                                                                                                      })
+                                                                                                                      )
+                                )
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row modify_div">
+            <div class="col-md-12 modRow">
+                <div class="panel-heading " style="margin-top:20px;">
+                    <h6 class="h6-rcpt-hdr" style="color:green"><b>Modified Charges</b></h6>
+                </div>
+            </div>
+            <div class="col-md-12" id="tempChargesRow">
+                <div class="k-content">
+                    @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.ChallanViewModel>()
+                                                                                                          .Name("gridTempChargeDetails")
+                                                                                                          .Columns(columns =>
+                                                                                                          {
+                                                                                                              columns.Bound(c => c.Id).Hidden(true);
+                                                                                                              columns.Bound(c => c.Rid).Hidden(true);
+                                                                                                              columns.Bound(c => c.ReceiptHeadId).Hidden(true);
+                                                                                                              columns.Bound(c => c.ReceiptSubHeadId).Hidden(true);
+                                                                                                              columns.Bound(c => c.ReceiptHead).Title("Receipt Head");
+                                                                                                              columns.Bound(c => c.ReceiptSubHead).Title("Receipt Sub Head").ClientFooterTemplate("<div>Total Amount(₹) :-</div>");
+                                                                                                              columns.Bound(c => c.HeadAmount).Title("Head Amount(₹)").Format("{0:n}").ClientFooterTemplate("<div><span class='fa fa-rupee'></span> #= kendo.toString(sum, 'n') #</div>").HtmlAttributes(new { style = "text-align:right; " }).HeaderHtmlAttributes(new { style = "text-align:right; " }).FooterHtmlAttributes(new { style = "text-align:right; " });
+                                                                                                          })
+                                                                                                          //.Resizable(resize => resize.Columns(true))
+                                                                                                          .AutoBind(false)
+                                                                                                          .DataSource(dataSource => dataSource
+                                                                                                          .Ajax()
+                                                                                                          .Model(model => model.Id(c => c.Id))
+                                                                                                          .ServerOperation(true)
+                                                                                                          .Read(read => read.Action("GetModifiedChallanChargeDetails", "Challan").Data("FilterRegistrationIdParam"))
+                                                                                                          .Aggregates(aggregates =>
+                                                                                                          {
+                                                                                                              aggregates.Add(p => p.HeadAmount).Sum();
+                                                                                                          })
+                                                                                                          )
+                    )
+                </div>
+            </div>
+        </div>
+        <div class="row pad">
+            <div class="col-md-12" style="text-align:center;">
+                <input id="btn-update-challan" type="button" value="Update" class=" rounded-0 btn-success" style="min-width:110px;" />
+                <input id="btn-approve-challan" type="button" value="Approve/Reject" class=" rounded-0 btn-success" style="min-width:110px;" />
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="col-md-12 popup-window" id="ChallanWindow" style="height:470px; overflow:auto;">
+
+    <div class="row form-group">
+        <div class="col-md-6">
+            @Html.Label("Approval Status", htmlAttributes: new { @class = "required" })
+        </div>
+        <div class="col-md-6">
+            @(Html.Kendo().DropDownList()
+                                                                  .Name("DDLStatusType")
+                                                                  .DataTextField("Text")
+                                                                  .DataValueField("Value")
+                                                                  //.OptionLabel(" --- Select ---")
+                                                                  .BindTo(new List<SelectListItem>() {
+                                                            new SelectListItem() { Text = "Approve", Value = "1" },
+                                                            new SelectListItem() { Text = "Reject", Value = "2" }
+                                                                  })
+                                                                  .HtmlAttributes(new { style = "width: 100%;" })
+            )
+        </div>
+    </div>
+    <div class="row form-group">
+        <div class="col-md-6">
+            @Html.Label("Remark", htmlAttributes: new { @class = "required" })
+        </div>
+        <div class="col-md-6">
+            @Html.TextAreaFor(model => model.Remarks, htmlAttributes: new { @class = "form-control", style = "" })
+        </div>
+    </div>
+    <div class="row form-group">
+        <div class="col-md-12" style="text-align:center">
+            <button type="button" class="k-button" onclick="UpdateChallan();" style="width:100px;">Update</button>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#gridExChargeDetails').data('kendoGrid').dataSource.read();
+        DisplayFields();
+        $('.popup-window').kendoWindow({
+            modal: true,
+            title: "Approve Challan Charges",
+            position: {
+                top: 60, // or "100px"
+                left: "15%"
+            },
+            visible: false,
+            width: "50%",
+            height: "50%"
+        });
+
+        $("#btn-update-challan").click(function () {
+            var totalAmount = $("#TotalAmount").val();
+            var newAmount = $("#HeadAmount").val();
+            var chaId = $("#Id").val();
+            if ($('#gridChargeDetails').data("kendoGrid").dataSource.total() == 0) {
+                alertify.error("Please insert atleast one record in the charge table.");
+                return false;
+            }
+            if (totalAmount != null || totalAmount != 0 || totalAmount != "") {
+                $.ajax({
+                    dataType: 'json',
+                    type: 'Post',
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify({ amount: '0', challanId: chaId }),
+                    url: '/Challan/GetTotalTempChallanAmount',
+                    success: function (result) {
+                        if (result > totalAmount || result < totalAmount) {
+                            alertify.error("The sum of charges mismatch with Total Amount.");
+                            return false;
+                        }
+                        else {
+                            SaveChallanForApproval();
+                        }
+                    },
+                    error: function (ajaxRequest, strError) {
+                        var respText = ajaxRequest.responseText;
+                        alertify.error("Network error, Please try again later.");
+                    }
+                });
+            }
+        });
+        $("#btn-approve-challan").click(function () {
+            $(".popup-window").data("kendoWindow").open();
+            $(".popup-window").data("kendoWindow").center();
+            $('.popup-window').animate({ scrollTop: "0px" });
+        });
+        $("#btn-add-amount").click(function () {
+            ValidateChallanDetails();
+        });
+    });
+    function DisplayFields() {
+        //var grid = $("#gridChargeDetails").data("kendoGrid");
+
+        if ($("#Is_Edited").val() == "True") {
+            $('#gridTempChargeDetails').data('kendoGrid').dataSource.read();
+            if ($("#RoleId").val() == '2224') {
+                $("#btn-approve-challan").show();
+            }
+            else {
+                $("#btn-approve-challan").hide();
+            }
+
+            $(".update_div").hide();
+            $(".modify_div").show();
+            $("#btn-update-challan").hide();
+            //$(".existRow").hide();
+            //$(".modRow").show();
+            //$("#tempChargesRow").show();
+            //grid.hideColumn("Is_Active");
+            //$(".receipt-amount-row").hide();
+        }
+        else {
+            $('#gridChargeDetails').data('kendoGrid').dataSource.read();
+            $(".update_div").show();
+            $(".modify_div").hide();
+            $("#btn-approve-challan").hide();
+            $("#btn-update-challan").show();
+
+            //$(".existRow").hide();
+            //$("#tempChargesRow").hide();
+            //$(".modRow").hide();
+            //$(".receipt-amount-row").show();
+            //grid.showColumn("Is_Active");
+        }
+    }
+    function AddChallanDetails() {
+
+        var challan = {
+            Rid: $("#Rid").val(),
+            Challan_Master_Id: $("#Id").val(),
+            ReceiptHeadId: $("#ReceiptHeadId").val(),
+            ReceiptSubHeadId: $("#ReceiptSubHeadId").val(),
+            ReceiptHead: $("#ReceiptHeadId").data("kendoDropDownList").text(),
+            ReceiptSubHead: $("#ReceiptSubHeadId").data("kendoDropDownList").text(),
+            //HeadAmount: $("#HeadAmount").val(),
+            HeadAmount: Math.ceil($("#HeadAmount").val()),
+            ChallanTypeId: $("#ChallanTypeId").val(),
+            FilterType: "Property",
+            TotalAmount: Math.ceil($("#TotalAmount").val())
+        };
+        $.ajax({
+            dataType: 'json',
+            type: 'Post',
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify({ model: challan }),
+            url: '/Challan/SaveTempChallanChargesForEdit',
+            success: function (result) {
+                if (result.ReturnTypeId == '@ReturnType.Saved') {
+                    $("#ReceiptHeadId").data("kendoDropDownList").value("");
+                    $("#ReceiptSubHeadId").data("kendoDropDownList").value("");
+                    $("#HeadAmount").data("kendoNumericTextBox").value("");
+                    $("#gridChargeDetails").data("kendoGrid").dataSource.read();
+                    $("#gridChargeDetails").show();
+                    $('#divChallanGrid').show();
+                    $('#div-receipt-grid').show();
+                    alertify.success("Data saved successfully.");
+                }
+                else if (result.ReturnTypeId == '@ReturnType.Exist') {
+                    //$("#gridChargeDetails").show();
+                    //$('#divChallanGrid').show();
+                    alertify.error("This Receipt already added.");
+                }
+                else if (result.ReturnTypeId == '@ReturnType.None') {
+                    alertify.error("Data is not saved.");
+                }
+            },
+            error: function (ajaxRequest, strError) {
+                var respText = ajaxRequest.responseText;
+                alertify.error("Network error, Please try again later.");
+            }
+        });
+    }
+    function ValidateChallanDetails() {
+        var totalAmount = $("#TotalAmount").val();
+        var newAmount = $("#HeadAmount").val();
+        var chaId = $("#Id").val();
+
+        if ($("#ReceiptHeadId").val() == "") {
+            alertify.error("Please select Receipt Head.");
+            return false;
+        }
+        if ($("#ReceiptSubHeadId").val() == "") {
+            alertify.error("Please select Sub Receipt Head.");
+            return false;
+        }
+        if ($("#HeadAmount").val() == "") {
+            alertify.error("Please enter Head Amount.");
+            return false;
+        }
+        if ($("#HeadAmount").val() < 0 || $("#HeadAmount").val() == 0) {
+            alertify.error("Please enter a valid Amount.");
+            return false;
+        }
+        if (totalAmount != null || totalAmount != 0 || totalAmount != "") {
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ amount: newAmount, challanId: chaId}),
+                url: '/Challan/GetTotalTempChallanAmount',
+                success: function (result) {
+                    if (result > totalAmount) {
+                        alertify.error("The sum of charges is greater than Total Amount.");
+                        return false;
+                    }
+                    else {
+                        AddChallanDetails();
+                        //SaveChallanForApproval();
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    alertify.error("Network error, Please try again later.");
+                }
+            });
+        }
+    }
+    function FilterRegistrationIdParam() {
+        return {
+            Challan_Master_Id: $("#Id").val(),
+            Id: $("#Id").val()
+        }
+    }
+    function FilterEditParam() {
+        return {
+            Challan_Master_Id: $("#Id").val(),
+            Id: $("#Id").val(),
+            FilterType:"Edit"
+        }
+    }
+    function UpdateChallan() {
+        if ($("#DDLStatusType").val() == "") {
+            alertify.error("Please select Status Type.");
+            return false;
+        }
+        if ($("#Remarks").val() == "") {
+            alertify.error("Please select Remarks");
+            return false;
+        }
+        var challan = {
+            Id: $("#Id").val(),
+            ApprovalStatusId: $("#DDLStatusType").val(),
+            Remarks: $("#Remarks").val()
+        };
+        $.ajax({
+            dataType: 'json',
+            type: 'Post',
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify({ model: challan }),
+            url: '/Challan/UpdateChallanDetails',
+            success: function (result) {
+                if (result != null) {
+                    alertify.success("Challan Updated successfully.");
+                    $(".popup-window").data("kendoWindow").close();
+                    window.location.href = "/Receipt/ChallanHistory";
+                }
+                else if (result != null) {
+                    alertify.success("Challan modification Rejected successfully.");
+                }
+                else {
+                    alertify.error("Provider failed to update challan, try again.");
+                }
+            },
+            error: function (ajaxRequest, strError) {
+                var respText = ajaxRequest.responseText;
+                alertify.error("Network Error, please try again later.");
+            }
+        });
+    }
+    function FilterReceiptHeadList() {
+        var typeid = $('#ChallanTypeId').val();
+        var id = typeid == 2 ? 7 : (typeid == 3 ? 8 : (typeid == 4 ? 9 : (typeid == 5 ? $('#Department_Id').val() : ($('#Department_Id').val() == 7 ? 3 : $('#Department_Id').val()))));
+        return {
+            FilterType: "ReceiptHead",
+            Id: id,
+            //RefId: id
+        };
+    }
+
+    function FilterReceiptSubHead() {
+        var headId = $('#ReceiptHeadId').val();
+        return {
+            FilterType: "ReceiptSubHead",
+            Id: headId
+        };
+    }
+
+    function RemoveChallanDetails(row) {
+        var tr = $(row).parent().parent();
+        var id = $(tr).children("td:eq(0)").text();
+        var rid = $(tr).children("td:eq(1)").text();
+        var headname = $(tr).children("td:eq(2)").text();
+        var subheadname = $(tr).children("td:eq(3)").text();
+        var amount = $(tr).children("td:eq(4)").text();
+        var removeNotification = confirm('Are you sure to remove this details?');
+        if (removeNotification) {
+            var challan = {
+                Id: id,
+                Rid: rid,
+                ReceiptHead: headname,
+                ReceiptSubHead: subheadname,
+                HeadAmount: amount,
+                ActionType: "Remove"
+            };
+            $.ajax({
+                type: 'POST',
+                data: { model: challan },
+                url: '/Challan/SaveTempChallanChargesForEdit',
+                success: function (result) {
+                    if (result.ReturnTypeId == '@ReturnType.Removed') {
+                        $('#gridChargeDetails').data('kendoGrid').dataSource.read();
+                        alertify.success("Charges removed successfully.");
+
+                    }
+                    else if (result.ReturnTypeId == '@ReturnType.None') {
+                        alert("Charge Detail is not removed");
+                        return false;
+                    }
+                }
+            });
+        }
+        else {
+            return false;
+        }
+    }
+    function SaveChallanForApproval() {
+        var challan = {
+                Id: $("#Id").val()
+            };
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ model: challan }),
+                url: '/Challan/SaveUpdatedChallanForApproval',
+                success: function (result) {
+                    if (result != null) {
+                        if (result.ReturnTypeId == '@ReturnType.Saved') {
+                            alertify.success("Challan Updated successfully.");
+                            window.location.href = "/Receipt/ChallanHistory";
+                        }
+                        else if (result.ReturnTypeId == '@ReturnType.Exist') {
+                            alertify.error("Challan is already pending for Approval.");
+                        }
+                        else {
+                            alertify.error("Challan Updation failed.");
+                        }
+                    }
+                    else {
+                        alertify.error("Provider failed to update challan charges, try again.");
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    alertify.error("Network Error, please try again later.");
+                }
+            });
+    }
+
+</script>

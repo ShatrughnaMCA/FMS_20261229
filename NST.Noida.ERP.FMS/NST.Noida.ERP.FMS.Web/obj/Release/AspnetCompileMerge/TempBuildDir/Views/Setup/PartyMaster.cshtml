@@ -1,0 +1,271 @@
+﻿@using NST.Noida.ERP.FMS.Common.Constants
+
+@{
+    ViewBag.Title = "Party Master";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .k-dropdown, .k-dropdown-wrap{
+        border-radius: 0 !important;
+    }
+
+    li .tmpl-ddl-inactive{
+        background-color: #000 !important;
+        color: #fff !important;
+    }
+
+    .radio-inline {
+        font-size: 15px;
+        font-weight: 800;
+        padding-right: 35px;
+    }
+
+    input[type="radio"] {
+        -ms-transform: scale(1.5); /* IE 9 */
+        -webkit-transform: scale(1.5); /* Chrome, Safari, Opera */
+        transform: scale(1.5);
+    }
+</style>
+
+<script type="text/javascript">
+    var _duplicateRecord = '@ReturnType.Exist';
+    var party_contractor = '@PartyTypeIds.Contractor';
+    var party_employee = '@PartyTypeIds.Employee';
+    var party_allottee = '@PartyTypeIds.Allottee';
+</script>
+
+<form id="party-fields-content" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row">
+            <div class="col-md-7">
+                <h2 class="blue sub-title di-blck text-uppercase pt-2">Party Info</h2>
+            </div>
+            <div class="col-md-5">
+                <div class="input-group pl-0 pr-0 pt-2 pb-2">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text text-uppercase" style="border-radius:0;color:#fff;font-weight:600;background:#006cac;min-width:115px;">Party/Vendor:</span>
+                    </div>
+                    <input id="PartyDropDownList" class="form-control rounded-0" data-bind="value: _vvm.PartyVM().PartyId" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Party Type</label>
+                <div class="validate[required]" data-bind="value: _vvm.PartyVM().PartyTypeId">
+                    <input id="PartyTypeDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.PartyVM().PartyTypeId" />
+                </div>
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="required">Type</label>
+                <div class="validate[required]" data-bind="value: _vvm.PartyVM().EntityTypeId">
+                    <input id="EntityTypeDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.PartyVM().EntityTypeId" />
+                </div>
+            </div>
+            <div class="" data-bind="css: _vvm.PartyVM().PartyTypeId() == 28 ? 'col-md-3' : 'col-md-6'">
+                <label class="required">Party Name</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().PartyName" maxlength="300" class="form-control rounded-0 mb-1 text-left validate[required]">
+            </div>
+
+            <div class="col-md-3" id="DivEmployee" data-bind="if:(_vvm.PartyVM().PartyTypeId() == 28 && _vvm.PartyVM().PartyTypeId() != undefined)">
+                <label class="">Employee Id</label>
+                <input type="text" data-bind="value:PartyVM().EmployeeId" maxlength="50" class="form-control rounded-0 mb-1 text-left ">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="">Mobile Number</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().MobileNo" maxlength="10" class="form-control rounded-0 mb-1 text-left validate[custom[mobileNo]]">
+            </div>
+            <div class="col-md-3">
+                <label class="">Phone Number</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().PhoneNo" maxlength="11" class="form-control rounded-0 mb-1 text-left validate[custom[phoneNo]]">
+            </div>
+            <div class="col-md-3">
+                <label class="">Email Id</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().EmailId" maxlength="60" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3">
+                <label class="">PAN</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().PanNo" maxlength="10" class="form-control rounded-0 mb-1 text-left validate[custom[panNo]]">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <label class="">GST Number</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().GSTNo" maxlength="15" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3">
+                <label class="">Control No</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().TinTanNo" maxlength="5" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3">
+                <label class="">Party Code</label>
+                <input id="txt_partyCode" type="text" data-bind="value:_vvm.PartyVM().PartyCode" maxlength="10" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;">Party Status</label>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rbtn-active" type="radio" name="IsActive" data-bind="checked :_vvm.PartyVM().IsActive, checkedValue: true">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-active">Active</label>
+                </div>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rbtn-inactive" type="radio" name="IsActive" data-bind="checked :_vvm.PartyVM().IsActive, checkedValue: false">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-inactive">In Active</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="">Bank Name</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().BankName" maxlength="100" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3">
+                <label class="">Branch Address</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().BranchName" maxlength="200" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3">
+                <label class="">IFSC Code</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().IFSCode" maxlength="25" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3 Correspondence_tootlip">
+                <label class="">Party Account No</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().PartyAcno" maxlength="35" class="form-control rounded-0 mb-1 text-left">
+            </div>
+        </div>
+
+        <div class="row" id="DivIndiviual" data-bind="if:(_vvm.PartyVM().EntityTypeId() == 75 && _vvm.PartyVM().PartyTypeId() == 32 && _vvm.PartyVM().EntityTypeId() != undefined)">
+            <div class="col-md-3">
+                <label class="">Gender</label>
+                <div class="" data-bind="value: _vvm.PartyVM().Gender">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _vvm.GenderTypeDropDownList, dataTextField   :'GenderType', dataValueField  :'GenderId', value: PartyVM().Gender, optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">Date of Birth</label>
+                <div type="hidden" class="validate[custom[date]]" data-bind="value: _vvm.PartyVM().DateofBirth()!=null? moment(_vvm.PartyVM().DateofBirth()).format('DD-MM-YYYY'):_vvm.PartyVM().DateofBirth">
+                    <div class="k-content" data-provide="datepicker">
+                        <input onchange="this.focus()" id="dateofBirth"
+                               class="form-control full-width rounded-0 setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.PartyVM().DateofBirth, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">Father's Name</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().FatherName" maxlength="200" class="form-control rounded-0 mb-1 text-left ">
+            </div>
+            <div class="col-md-3">
+                <label class="">Mother's Name</label>
+                <input type="text" data-bind="value:_vvm.PartyVM().MotherName" maxlength="200" class="form-control rounded-0 mb-1 text-left ">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label class="required">Permanent Address</label>
+                <input type="text" maxlength="300" data-bind="value:_vvm.PartyVM().PartyAddress" class="form-control rounded-0 mb-1 text-left validate[required]" />
+            </div>
+            <div class="col-md-6 Correspondence_tootlip">
+                <label class="required">Correspond Address</label>
+                <input type="text" maxlength="300" data-bind="value:_vvm.PartyVM().CorrespondenceAddress" class="form-control rounded-0 mb-1 text-left validate[required]" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <label class="radio-inline mt-2"> IS PARTY HAS BENEFICIARY </label>
+                <label class="radio-inline mt-2">
+                    <input type="radio" name="IsBeneficiary" data-bind="checked: _vvm.PartyVM().IsBeneficiary" value="TRUE">
+                    <span style="padding-left:10px;">YES</span>
+                </label>
+                <label class="radio-inline mt-2">
+                    <input type="radio" name="IsBeneficiary" data-bind="checked: _vvm.PartyVM().IsBeneficiary" value="FALSE">
+                    <span style="padding-left:10px;">NO</span>
+                </label>
+            </div>
+        </div>
+        <div class="row" data-bind="css: _vvm.PartyVM().IsBeneficiary() == 'TRUE' ? '' : 'di-none'">
+            <div class="col-md-6">
+                <label class="required">Beneficiary Name</label>
+                <input type="text" data-bind="value:PartyVM().BeneficiaryName" maxlength="100" class="form-control rounded-0 mb-1, css: _vvm.PartyVM().IsBeneficiary() == 'TRUE' ? validate[required] : ''">
+            </div>
+            <div class="col-md-3">
+                <label class="required">Mobile No</label>
+                <input type="number" data-bind="value:PartyVM().BeneficiaryMobileNo" maxlength="10" class="form-control rounded-0 mb-1, css: _vvm.PartyVM().IsBeneficiary() == 'TRUE' ? validate[required] : ''">
+            </div>
+            <div class="col-md-3">
+                <label class="">Email Id</label>
+                <input type="text" data-bind="value:PartyVM().BeneficiaryEmail" maxlength="60" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-6">
+                <label class="required">Beneficiary Address</label>
+                <input maxlength="500" data-bind="value:PartyVM().BeneficiaryAddress" class="form-control rounded-0 mb-1, css: _vvm.PartyVM().IsBeneficiary() == 'TRUE' ? validate[required] : ''" />
+            </div>
+            <div class="col-md-3">
+                <label class="">PAN</label>
+                <input type="text" data-bind="value:PartyVM().BeneficiaryPAN" maxlength="10" class="form-control rounded-0 mb-1 , css: _vvm.PartyVM().IsBeneficiary() == 'TRUE' ? validate[required] : ''">
+            </div>
+            <div class="col-md-3">
+                <label class="">GST No</label>
+                <input type="text" data-bind="value:PartyVM().BeneficiaryGSTNo" maxlength="20" class="form-control rounded-0 mb-1, css: _vvm.PartyVM().IsBeneficiary() == 'TRUE' ? validate[required] : ''">
+            </div>
+
+            <div class="col-md-3">
+                <label class="">Bank Name</label>
+                <input type="text" data-bind="value:PartyVM().BeneficiaryBank,enable: _vvm.IsAdministrator()" maxlength="100" class="form-control rounded-0 mb-1, css: _vvm.PartyVM().IsBeneficiary() == 'TRUE' ? validate[required] : ''">
+            </div>
+            <div class="col-md-3">
+                <label class="">Branch Address</label>
+                <input type="text" data-bind="value:PartyVM().BeneficiaryBankBranch,enable: _vvm.IsAdministrator()" maxlength="200" class="form-control rounded-0 mb-1, css: _vvm.PartyVM().IsBeneficiary() == 'TRUE' ? validate[required] : ''">
+            </div>
+            <div class="col-md-3">
+                <label class="">IFSC</label>
+                <input type="text" data-bind="value:PartyVM().BeneficiaryIFSC,enable: _vvm.IsAdministrator()" maxlength="25" class="form-control rounded-0 mb-1, css: _vvm.PartyVM().IsBeneficiary() == 'TRUE' ? validate[required] : ''">
+            </div>
+            <div class="col-md-3">
+                <label class="">Beneficiary Account No</label>
+                <input type="text" data-bind="value:PartyVM().BeneficiaryAccountNo,enable: _vvm.IsAdministrator()" maxlength="25" class="form-control rounded-0 mb-1, css: _vvm.PartyVM().IsBeneficiary() == 'TRUE' ? validate[required] : ''">
+            </div>
+        </div>
+
+    </div>
+    <div class="col-12 mb-4 mt-3">
+        <div class="row">
+            <div class="col-md-6 text-left pl-0">
+                <input type="submit" value="Download" class="btn btn-primary" data-bind="click: _vvm.DownloadPartyInfo" />
+            </div>
+            <div class="col-6 text-right pr-0">
+                <input type="button" value="Cancel" class="btn btn-cancel" data-bind="click: _vvm.CancelData" />
+                <input type="submit" value="Save" class="btn btn-submit" data-bind="click: _vvm.SaveData" />
+                
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Setup/PartyMasterKOVM.js"></script>
+
+<script type="text/javascript">
+
+    var partyId = '@ViewBag.PartyId' != '' ? '@ViewBag.PartyId' : '';
+    var _vvm = new PartyKOVM();
+    ko.applyBindings(_vvm, document.getElementById('party-fields-content'));
+
+    $(document).ready(function () {
+        $("#party-fields-content").validationEngine('attach');
+        _vvm.IsAdministrator(true);
+        _vvm.InitializePartyMasterPage(partyId);
+    
+    })
+    //$("#PaymentVoucher").validationEngine('validate', { validateNonVisibleFields: false })
+</script>

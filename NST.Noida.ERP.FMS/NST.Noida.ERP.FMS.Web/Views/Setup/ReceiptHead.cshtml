@@ -1,0 +1,204 @@
+﻿@using Kendo.Mvc.UI;
+@using NST.Noida.ERP.FMS.ViewModel;
+@{
+    ViewBag.Title = "Receipt Head";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .fa.fa-edit{
+        cursor: pointer !important;
+    }
+    .alertify .ajs-header {
+        padding: 0.75rem 2rem;
+        border-bottom: none;
+        /*border-radius: 5px 5px 0 0;*/
+        border-radius: 0;
+        color: #555;
+        background-color: #fff;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 1.6em;
+        font-weight: 700;
+    }
+    .alertify .ajs-footer {
+        background-color: #fff;
+        padding: 0.75rem 2rem;
+        border-top: none;
+        border-radius: 0;
+    }
+    .alertify .ajs-button {
+        cursor: pointer;
+    }
+</style>
+
+<div class="content-area page-spcaing" id="receipt-fields-content">
+    <div class="col-12 p-0 bdr-btm-green">
+       <div class="row">
+            <div class="col-md-7">
+                <h2 class="blue sub-title di-blck d-inline-block text-uppercase pt-2 pb-2 mb-0">Receipt Head</h2>
+            </div>
+            <div class="col-md-5">
+                <div class="input-group pl-0 pr-0 pt-2 pb-2">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="border-radius:0;color:#fff;font-weight:600;background:#006cac;min-width:115px;">Receipt Type:</span>
+                    </div>
+                    <input id="ReceiptTypeDropDownList" class="form-control rounded-0" data-bind="value: _vvm.ReceiptVM().ReceiptRefId" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-6">
+                <label>Receipt Head</label>
+                <input class="form-control full-width rounded-0" maxlength="150" data-bind="value: _vvm.ReceiptVM().ReceiptHead"/>
+            </div>
+            <div class="col-md-4">
+                <label>Ledger</label>
+                <input id="LedgerComboBox" class="form-control full-width rounded-0"  data-bind="value: _vvm.ReceiptVM().LedgerId"/>
+            </div>
+            <div class="col-md-2">
+                <label>Is Active</label>
+                <div class="validate[required]" data-bind="value:_vvm.ReceiptVM().IsActive">
+                    <input id="StatusDropDownList" class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: _vvm.StatusDropDownList, dataTextField   :'Text', dataValueField  :'Value', value: _vvm.ReceiptVM().IsActive, optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <label class="full-width" style="visibility:hidden;"> Check boxes for Department</label>
+                <label><input type="checkbox" data-bind="checked: _vvm.ReceiptVM().IsInstitutional" /> Institutional</label> &nbsp;&nbsp;&nbsp;
+                <label><input type="checkbox" data-bind="checked: _vvm.ReceiptVM().IsCommercial" /> Commercial</label> &nbsp;&nbsp;&nbsp;
+                <label><input type="checkbox" data-bind="checked: _vvm.ReceiptVM().IsResidential" /> Residential</label> &nbsp;&nbsp;&nbsp;
+                <label><input type="checkbox" data-bind="checked: _vvm.ReceiptVM().IsIndustrial" /> Industrial</label> &nbsp;&nbsp;&nbsp;
+                <label><input type="checkbox" data-bind="checked: _vvm.ReceiptVM().IsHousing" /> Housing</label> &nbsp;&nbsp;&nbsp;
+                <label><input type="checkbox" data-bind="checked: _vvm.ReceiptVM().IsGroupHousing" /> Group Housing</label> &nbsp;&nbsp;&nbsp;
+                <label><input type="checkbox" data-bind="checked: _vvm.ReceiptVM().IsGeneralAdmin" /> General Admin</label> &nbsp;&nbsp;&nbsp;
+                <label><input type="checkbox" data-bind="checked: _vvm.ReceiptVM().IsSalaryAndBill" /> Salary & Bill</label> &nbsp;&nbsp;&nbsp;
+                <label><input type="checkbox" data-bind="checked: _vvm.ReceiptVM().IsJal" /> Jal</label> &nbsp;&nbsp;&nbsp;
+                <label><input type="checkbox" data-bind="checked: _vvm.ReceiptVM().IsOther" /> Other</label>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3"></div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3 text-right">
+                <input type="button" class="btn btn-sm btn-custom btn-success text-uppercase" data-bind="value: 'submit', click: _vvm.SaveReceiptSubHead" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        <div class="k-content">
+            <div id="ReceiptKendoGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                         data: _vvm.ReceiptHeadMasterList,
+                          columns: [
+                                { field:'ReceiptId()', title: 'Id', width: '5%'},
+                                { field:'ReceiptHead()', title: 'Receipt Head', width: '30%'},
+                                { field:'IsInstitutional()', title: 'Inst', width: '6%'},
+                                { field:'IsCommercial()', title: 'Comm', width: '6%'},
+                                { field:'IsResidential()', title: 'Res', width: '6%'},
+                                { field:'IsIndustrial()', title: 'Ind', width: '6%'},
+                                { field:'IsHousing()', title: 'Hous', width: '6%'},
+                                { field:'IsGroupHousing()', title: 'GH', width: '6%'},
+                                { field:'IsJal()', title: 'Jal', width: '6%'},
+                                { field:'IsGeneralAdmin()', title: 'GA', width: '6%'},
+                                { field:'IsSalaryAndBill()', title: 'SB', width: '6%'},
+                                { field:'IsOther()', title: 'OT', width: '6%'},
+                                {  title: '', width: '5%'}
+                         ],
+                         noRecords: { template: 'No Records Found.' },
+                         rowTemplate: 'receiptTemplate',
+                         useKOTemplates: true ,
+                         scrollable: true
+                         }"></div>
+            <script id="receiptTemplate" type="text/html">
+                <tr class="header">
+                    <td class="">
+                        <span data-bind="text: ReceiptId"></span>
+                    </td>
+                    <td>
+                        <span data-bind="text: ReceiptHead"></span>
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" data-bind="checked: IsInstitutional()" disabled />
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" data-bind="checked: IsCommercial()" disabled />
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" data-bind="checked: IsResidential()" disabled />
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" data-bind="checked: IsIndustrial()" disabled />
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" data-bind="checked: IsHousing()" disabled />
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" data-bind="checked: IsGroupHousing()" disabled />
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" data-bind="checked: IsJal()" disabled />
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" data-bind="checked: IsGeneralAdmin()" disabled />
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" data-bind="checked: IsSalaryAndBill()" disabled />
+                    </td>
+                    <td class="text-center">
+                        <input type="checkbox" data-bind="checked: IsOther()" disabled />
+                    </td>
+                    <td class="text-center">
+                        <span class="fa fa-edit" data-bind="click: _vvm.EditReceiptHeadMaster"></span>
+                    </td>
+                </tr>
+            </script>
+        </div>
+    </div>
+    
+</div>
+
+<script src="~/Scripts/Custom/Setup/ReceiptHeadKOVM.js"></script>
+
+<script type="text/javascript">
+
+    var _vvm = new ReceiptVVM();
+    ko.applyBindings(_vvm, document.getElementById('receipt-fields-content'));
+
+    $(document).ready(function () {
+        //$("#party-fields-content").validationEngine('attach');
+        
+        _vvm.InitializeReceiptHeadPage();
+    });
+    
+    //function EditReceiptSubHead(e) {
+    //    var grid = $("#ReceiptHeadKendoGrid").data("kendoGrid");
+    //    var tr = $(event.target).closest("tr"); 
+    //    //var data = this.dataItem(tr);
+    //    var data = grid.dataItem($(event.target).closest("tr"));
+    //    _vvm.ReceiptVM().Id(data.Id);
+    //    _vvm.ReceiptVM().ReceiptRefId(data.ReceiptRefId);
+    //    //_vvm.ReceiptVM().ReceiptHead(data.ReceiptHead);
+    //    _vvm.ReceiptVM().ReceiptSubHeadId(data.ReceiptSubHeadId);
+    //    _vvm.ReceiptVM().ReceiptSubHead(data.ReceiptSubHead);
+    //    _vvm.ReceiptVM().LedgerId(data.LedgerId);
+    //    //_vvm.ReceiptVM().LedgerName(data.LedgerName);
+    //    _vvm.ReceiptVM().IsActive(data.IsActive);
+    //    _vvm.ReceiptVM().IsGSTApplied(data.IsGSTApplied);
+    //    //ko.mapping.fromJS(data, {}, _vvm.ReceiptVM);
+
+    //    $('#ReceiptRefTypeComboBox').data("kendoDropDownList").value(data.ReceiptRefId);
+    //    $('#ReceiptSubHeadComboBox').data("kendoComboBox").value(data.ReceiptSubHeadId);
+    //    $('#LedgerComboBox').data("kendoDropDownList").value(data.LedgerId);
+    //    //alert('edit');
+    //}
+
+</script>
+
+
+

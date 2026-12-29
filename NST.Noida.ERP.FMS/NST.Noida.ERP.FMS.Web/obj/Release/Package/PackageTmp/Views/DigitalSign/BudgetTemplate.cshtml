@@ -1,0 +1,9 @@
+﻿
+@{
+    ViewBag.Title = ViewBag.PageName;
+}
+@using ReportViewerForMvc;
+<div class="col-12 pl-0 pr-0">
+    
+    @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { height = "100%", width = "100%", style = "border:0px" })
+</div>

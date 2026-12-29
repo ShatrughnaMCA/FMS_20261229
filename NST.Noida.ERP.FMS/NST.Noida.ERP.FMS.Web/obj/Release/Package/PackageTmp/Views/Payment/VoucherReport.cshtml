@@ -1,0 +1,132 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Payment Voucher";
+}
+
+<!-- inner content wrapper starts here  -->
+<form class="col-12 content-area page-spcaing" id="PaymentVoucher">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title d-block bdr-btm-green pb-1 pl-0 pr-0">
+                <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2">Payment Voucher</h1>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4" style="margin:15px 0 15px 0;">
+            @*<input type="text" class="form-control full-width" id="ddl-voucher-code" data-bind="value: vendorPaymentVoucher.VoucherCode" />*@
+            @(Html.Kendo().DropDownList()
+                .Name("ddl-voucher-code")
+                .DataTextField("Text")
+                .DataValueField("Id")
+                .OptionLabel("---select---")
+                .Enable(true)
+                .HtmlAttributes(new { style = "width:100%" })
+                .Filter("contains")
+                .DataSource(source =>
+                {
+                    source
+                    .Custom()
+                    .ServerFiltering(true)
+                    .ServerPaging(true)
+                    .PageSize(100)
+                    .Type("aspnetmvc-ajax")
+                    .Transport(transport => transport.Read("GetDropDownPaymentVoucherListAsDataSource", "Payment"))
+                    .Schema(schema => schema.Data("Data").Total("Total"));
+                })
+                .Events(e => e.Select("PaymentVoucherSelectEvent"))
+            )
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Invoices for Payment</h6>
+        </div>
+        <div class="col-12">
+            <div class="k-content">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.VoucherMasterViewModel>()
+                        .Name("PaymentVoucherKendoGrid")
+                        .ToolBar(tools => { tools.Excel(); tools.Pdf(); })
+                        .Excel(excel => excel.FileName("PaymentVoucher.xlsx").Filterable(true))
+                        .Pdf(pdf => pdf
+                            .AvoidLinks()
+                            .PaperSize("Letter")
+                            .Scale(0.6)
+                            .Margin("2cm", "1cm", "1cm", "1cm")
+                            .Landscape()
+                            .RepeatHeaders()
+                            .FileName("PaymentVoucher.pdf")
+                        )
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.VoucherCode).Hidden(true);
+                            columns.Bound(c => c.VoucherNumber).Width(120).Title("Py Voucher No");
+                            columns.Bound(c => c.ExVoucherNumber).Width(120).Title("Ex Voucher No");
+                            //columns.Bound(c => c.VoucherDate).Width(120).Title("Voucher Date").ClientTemplate("#= kendo.toString(VoucherDate==null?'':VoucherDate, \"dd-MMM-yyyy\") #");
+                            columns.Bound(c => c.VendorName).Width(150).Title("Vendor Name");
+                            columns.Bound(c => c.PaidAmount).Width(120).Title("Paid Amount").Format("{0:n0}");
+                            columns.Bound(c => c.AmountInWords).Title("");
+                        })
+                        .HtmlAttributes(new { style = "height: auto;" })
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .ServerFiltering(true).ServerPaging(true)
+                            .Type("aspnetmvc-ajax")
+                            .Transport(transport => { transport.Read(read => read.Action("GetPaidVoucherReportListByIdAsDataSource", "Payment").Data("FilterVoucherCode")); })
+                            .Schema(schema => { schema.Data("Data").Total("Total"); }).PageSize(10);
+                        })
+                        .Events(e=>e.DataBound("VoucherReportGridDataBoundEvent"))
+                )
+            </div>
+        </div>
+      
+    </div>
+</form>
+
+<!-- inner content wrapper ends here  -->
+@*<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/VoucherReport.js"></script>*@
+
+
+<script type="text/javascript">
+
+        var cd = new Date();
+        var nd = new Date(cd.setDate(cd.getDate() - 30));
+        ko.bindingHandlers.kendoDatePicker.options = {
+            min: new Date(nd),
+            max: new Date()
+        };
+
+        $(document).ready(function () {
+            //$("#vendorKO").validationEngine('attach');
+
+             //var paymentVoucher = new PaymentVoucher(null);
+            //ko.applyBindings(paymentVoucher);
+        })
+
+
+    //var vendorPaymentVoucher = new VendorPaymentVoucher(null);
+    //vendorPaymentVoucher.InitializeBasicData();
+    //vendorPaymentVoucher.GetVendorPaymentVoucher();
+    //ko.applyBindings(vendorPaymentVoucher, document.getElementById("vendorKO"));
+
+    function FilterVoucherCode() {
+        return {
+            VoucherCode: $('#ddl-voucher-code').val()
+        }
+    }
+
+    function PaymentVoucherSelectEvent(e) {
+        $('#PaymentVoucherKendoGrid').data("kendoGrid").dataSource.read();
+    }
+
+    function VoucherReportGridDataBoundEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+
+
+</script>

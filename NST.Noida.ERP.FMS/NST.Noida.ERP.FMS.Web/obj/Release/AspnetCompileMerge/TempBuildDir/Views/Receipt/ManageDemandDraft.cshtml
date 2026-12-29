@@ -1,0 +1,186 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Manage Demand Draft";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-grid {
+        overflow-x: auto !important;
+    }
+</style>
+<form id="ReceiptForm" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2">Manage Cheque/Demand Draft</h1>
+
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label>Bank Name</label>
+                <input id="BankDropDownList" class="form-control rounded-0 full-width" data-bind="" />
+            </div>
+            <div class="col-md-3">
+                <label>From Date</label>
+                <div class="k-content">
+                    <input id="StartDate" onchange="this.focus()" data-role="datepicker"
+                           class="form-control full-width rounded-0 voucherDate" onkeydown="event.preventDefault()" data-bind="" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>To Date</label>
+                <div class="k-content">
+                    <input id="EndDate" onchange="this.focus()" data-role="datepicker"
+                           class="form-control full-width rounded-0 voucherDate" onkeydown="event.preventDefault()" data-bind="" />
+                </div>
+            </div>
+            <div class="col-md-3 text-right">
+                <label class="full-width" style="visibility:hidden">Button</label>
+                <input id="btn-search" type="button" class="btn btn-sm btn-success btn-custom btn-submit" value="Search" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 pl-0 pr-0 mt-3">
+        <div class="row m-0">
+            <div class="col-md-12 pl-0 pr-0 k-content">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.DemandDraftViewModel>()
+                            .Name("ReceiptKendoGrid")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(e => e.ChallanId).Title("Challan").Width(130);
+                                columns.Bound(e => e.PaymentMode).Title("Mode").Width(110);
+                                columns.Bound(e => e.DemandDraftNo).Title("Cheque/DD No").Width(130);
+                                columns.Bound(e => e.ChallanAmount).Title("Amount(₹)").Width(130).Format("{0:n}").HtmlAttributes(new { style = "text-align:right; " });
+                                columns.Bound(e => e.RegistrationId).Title("RID").Width(130);
+                                columns.Bound(e => e.ReceiptDate).Title("Receipt Date").Width(130).Format("{0:dd-MMM-yyyy}");
+                                columns.Bound(e => e.DepositeDate).Title("Deposit").Width(130).Format("{0:dd-MMM-yyyy}");
+                                columns.Bound(e => e.ClearanceDate).Title("Clearence").Width(130).Format("{0:dd-MMM-yyyy}");
+                                columns.Bound(e => e.DDStatus).Title("Status").Width(110);
+                                columns.Bound(e => e.Applicant).Title("Applicant").Width(250);
+                                columns.Bound(e => e.BankName).Title("Bank Name").Width(180);
+                                columns.Bound(e => e.ReceiptNo).Title("Receipt No").Width(180);
+                                columns.Bound(e => e.ReceiptMode).Title("Receipt Mode").Width(180);
+                                //columns.Bound(e => e.ReceiptIncomeId).Title("Action").Width(110).ClientTemplate("#if(CanEditReceipt){#<a href='/Receipt/History/${ReceiptIncomeId}'>View</a>#}#").Width(110).Filterable(false);
+                            })
+                            .Sortable().Scrollable().Filterable().AutoBind(true)
+                            .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100, 500 }).Input(true).ButtonCount(5))
+                            .Events(e => e.DataBinding("ReceiptGridDataBindingEvent").DataBound("AutoFitColumnDataBoundEvent"))
+                            .DataSource(dataSource =>
+                            {
+                                dataSource.Ajax().ServerOperation(true)
+                                        .Read(read => read.Action("GeChequeDemandDrafttReceiptAsDataSource", "Receipt").Data("FilterSearchParameter"))
+                                        .Model(m => m.Id(n => n.Id)).Sort(s=>s.Add(x=>x.ChallanId).Descending())
+                                        .PageSize(10);
+                            })
+                            .Resizable(resize => resize.Columns(true))
+                            .Excel(excel => excel.FileName("ReceiptList.xlsx").AllPages(true).Filterable(true))
+                            .ToolBar(toolsExcel => toolsExcel.Excel())
+                )
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+
+    var _FY = "2024-25";
+
+    jQuery("#FinancialYearDropDownList").kendoDropDownList({
+        "dataBound": FinancialYearDataBoundEvent,
+        "change": FinancialYearDropDownChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": { "read": { "url": "/Common/GetFinanialYearListAsDataSource" } },
+            "pageSize": 999, "page": 0, "total": 0,
+            "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "FYYearCode",
+        "dataValueField": "FYYearCode",
+        "filter": "contains",
+        "optionLabel": "--select--",
+        "height": 290,
+        "minLength": 3
+    });
+
+    function FinancialYearDataBoundEvent(e) {
+        if (e.sender != undefined) {
+            var FY = e.sender.dataSource._data.find(x => x.IsCurrentFinancialYear == true);
+            _FY = FY.FYYearCode;
+            jQuery("#FinancialYearDropDownList").data("kendoDropDownList").value(FY.FYYearCode);
+        }
+    }
+
+    function FinancialYearDropDownChangeEvent(e) {
+        SearchChequeDemandReceipt();
+    }
+
+    jQuery("#BankDropDownList").kendoDropDownList({
+        "change": FinancialYearDropDownChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": { "read": { "url": "/Common/GetBankListAsDataSource" } },
+            "pageSize": 999, "page": 0, "total": 0,
+            "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "BankName",
+        "dataValueField": "BankId",
+        "filter": "contains",
+        "optionLabel": "--select--",
+        "height": 290,
+        "minLength": 3
+    });
+
+    $("#StartDate").kendoDatePicker({
+        format: "dd-MMM-yyyy"
+    });
+    $("#EndDate").kendoDatePicker({
+        format: "dd-MMM-yyyy"
+    });
+
+    $('#btn-search').click(function () {
+        SearchChequeDemandReceipt()();
+    });
+
+    function FilterSearchParameter() {
+        return {
+            FinancialYear: $('#FinancialYearDropDownList').val() == '' ? _FY : $('#FinancialYearDropDownList').val(),
+            BankId: $('#BankDropDownList').val(),
+            StartDate: $('#StartDate').val(),
+            EndDate: $('#EndDate').val()
+        };
+    }
+
+    function AutoFitColumnDataBoundEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+
+    function ReceiptGridDataBindingEvent(e) {
+        if (e.items.length > 0) { $('#div-receipt-search-grid').show(); }
+        else { $('#div-receipt-search-grid').css("display", "none"); }
+    }
+
+    function SearchChequeDemandReceipt() {
+        $('#ReceiptKendoGrid').data("kendoGrid").dataSource.read();
+    }
+
+</script>

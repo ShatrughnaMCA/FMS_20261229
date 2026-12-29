@@ -1,0 +1,393 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReceiptDetailModelVM
+@using Kendo.Mvc.UI;
+@using NST.Noida.ERP.FMS.Common.Constants;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+
+@{
+    ViewBag.Title = "Search Challan";
+}
+
+<style>
+
+
+    .shift_left {
+        margin-left: -11%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .moveRight {
+        margin-left: 3.5%;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+</style>
+<style>
+    .top-margin {
+        margin-top: 6px;
+        width: 80px;
+    }
+
+    .lbl-status-action {
+        cursor: pointer;
+        color: blue;
+    }
+
+    .glyphicon-print {
+        cursor: pointer;
+    }
+
+    #ChallanWindow {
+        display: none;
+    }
+
+    .hyperlink.verify {
+        font-weight: bold;
+        color: blue;
+    }
+
+    .hyperlink.cancel {
+        font-weight: bold;
+        color: darkred;
+    }
+
+    .k-grid .k-grid-header .k-header .k-link {
+        overflow: visible !important;
+        white-space: normal !important;
+        /*text-align: center;*/
+    }
+
+    .k-link.k-pager-nav.k-state-disabled {
+        pointer-events: all !important;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+</style>
+
+<!-- inner content wrapper starts here  -->
+<div class="content-area">
+    <form class="content-area" id="ReceiptForm">
+        <div class="col-12 page-spcaing">
+            <div class="page-title d-block">
+                <h1 class="page-title text-uppercase mb-0 col-lg-pull-0 pl-0 pr-0 pt-2 pb-2">
+                    Search Challan
+                    @*<div style="float:right">
+                            <a class="btn btn-success btn-sm btn-submit w-100" href="/Receipt/Due">Generate Demand</a>
+                        </div>*@
+                </h1>
+            </div>
+        </div>
+
+
+        <div class="row mt-2 mx-0 ">
+            <div class="tab-content full-width tab-contnt-bdr-tp page-spcaing py-0">
+                <div id="incomeTab" class="tab-pane fade in active show">
+                    <div class="row mt-3 mb-0">
+                        @*<div class="col-12">
+                                <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-2 ">Challan View - Search</h6>
+                            </div>*@
+                        <div class="col-12">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label>Challan No.</label>
+                                    <input type="text" class="form-control rounded-0 mb-1" id="valChallanNo"
+                                           data-bind="value: viewModel.AccountChartData().ChallanNo">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="">Bank Name</label>
+                                    <input class="form-control full-width rounded-0 setWidth" id="valBankId"
+                                           data-bind="kendoDropDownList: { data: viewModel.AccountCategoryDropDown, dataTextField   :'BankName', dataValueField  :'BankId', value: viewModel.AccountChartData().BankId, optionLabel : ' -- Select --'}" />
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="">Bank Code</label>
+                                    <input class="form-control full-width rounded-0 setWidth" id="valBranchId"
+                                           data-bind="kendoDropDownList: { data: viewModel.AccountHeadCombo, dataTextField  :'Bank_BranchCode', dataValueField  :'BranchId', value: viewModel.AccountChartData().BankCodeId, optionLabel: '--Select--'}" />
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="">Department</label>
+                                    <input class="form-control full-width rounded-0 setWidth" id="valDepartmentId"
+                                           data-bind="kendoDropDownList: { data: viewModel.DepartmentSourceCombo, dataTextField   :'DepartmentName', dataValueField  :'DepartmentId', value: viewModel.AccountChartData().DepartmentId, optionLabel : ' -- Select --'}" />
+                                </div>
+                            </div>
+                        </div>
+                        @*<div class="col-12">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label>Deposit Date</label>
+                                        <div class="k-content DepositeDate" data-provide="datepicker">
+                                            <input onchange="this.focus()"
+                                                   class="form-control full-width rounded-0" onkeydown="event.preventDefault()"
+                                                   data-bind="kendoDatePicker:{ value: viewModel.AccountChartData().DepositeDate, format: 'MMM-dd-yyyy' }" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">Payment Recieved Via</label>
+                                        <input class="form-control full-width rounded-0 setWidth"
+                                               data-bind="kendoDropDownList: { data: viewModel.PaymentSourceCombo, dataTextField   :'ConfigText', dataValueField  :'ConfigurationId', value: viewModel.AccountChartData().PaymentReceivedViaTypeId, optionLabel : ' -- Select --'}" />
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Depositer Name</label>
+                                        <input class="form-control full-width rounded-0 setWidth"
+                                               data-bind="kendoDropDownList: { data: viewModel.DepositorSourceCombo, dataTextField   :'PartyName', dataValueField  :'PartyId', value: viewModel.AccountChartData().PartyId, optionLabel : ' -- Select --'}" />
+                                    </div>
+
+                                </div>
+                            </div>*@
+                        <div class="col-12">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label>From Date</label>
+                                    <div class="k-content DepositeDate" data-provide="datepicker">
+                                        <input onchange="this.focus()"
+                                               class="form-control full-width rounded-0" onkeydown="event.preventDefault()"
+                                               data-bind="kendoDatePicker:{ value: viewModel.AccountChartData().DepositeDate, format: 'MMM-dd-yyyy' }" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>To Date</label>
+                                    <div class="k-content DepositeDate" data-provide="datepicker">
+                                        <input onchange="this.focus()"
+                                               class="form-control full-width rounded-0" onkeydown="event.preventDefault()"
+                                               data-bind="kendoDatePicker:{ value: viewModel.AccountChartData().DepositeDate, format: 'MMM-dd-yyyy' }" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6 pl-0 pr-0">
+                                    <label style="visibility:hidden;">Party Name</label>
+                                    <div class="row mr-0 ml-0">
+                                        <div class="btn-wrap pb-3 col-md-4 ">
+                                            <input type="button" value="Cancel" class="btn btn-secondary btn-sm btn-cancel w-100" data-bind="click: viewModel.CancelData" />
+                                        </div>
+                                        <div class="btn-wrap pb-3 col-md-4 ">
+                                            <input type="button" value="Reset" class="btn btn-secondary btn-sm btn-cancel w-100" data-bind="click: viewModel.ResetData" /> @*data-bind="click: viewModel.ResetData"*@
+                                        </div>
+                                        <div class="btn-wrap pb-3 col-md-4 ">
+                                            <input type="button" value="Search" class="btn btn-success btn-sm btn-submit w-100" id="btnSearchChallan" /> @*data-bind="click: viewModel.SearchData"*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        @*data-bind="visible: viewModel.AccountChartData().SearchResult"*@
+                        <div class="col-12">
+                            <h6 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3 ">Search Result</h6>
+                        </div>
+                        <div class="col-12 mb mb-5">
+                            <div class="k-content RV-SearchFirstChild">
+                                @(Html.Kendo().Grid<ChallanViewModel>()
+                                                .Name("AccountCategory")
+                                                .Columns(columns =>
+                                                {
+                                                    columns.Bound(c => c.Id).Hidden();
+                                                    columns.Bound(c => c.Department_Id).Hidden();
+                                                    columns.Bound(c => c.Content).Hidden();
+                                                    columns.Bound(c => c.Rid).Title("RId");
+                                                    columns.Bound(c => c.Allottee).Title("Applicant");
+                                                    columns.Bound(c => c.Challan_Id).Title("Challan").ClientTemplate("<a  href='\\#' oncontextmenu='return false;' onclick='javascript:DisplayChallan(this)'>#=Challan_Id#</a>");
+                                                    columns.Bound(c => c.BankName).Title("Bank");
+                                                    columns.Bound(c => c.BranchName).Title("Branch");
+                                                    columns.Bound(c => c.DepartmentName).Title("Department");
+                                                    columns.Bound(c => c.ChallanTypeId).Hidden();
+                                                })
+                                                .Sortable().Scrollable().Filterable()
+                                                //.Pageable(pageable => pageable.Enabled(true).Refresh(true).PageSizes(true))
+                                                .Pageable(pageable => pageable.ButtonCount(5).Input(true))
+                                                .HtmlAttributes(new { style = "height:610px;" })
+                                                .DataSource(dataSource => dataSource
+                                                .Ajax().ServerOperation(true)
+                                                .Read(read => read.Action("SearchChallanData", "Receipt", new { area = "" }).Data("FilterSearchParameter"))
+                                                .PageSize(10)
+                                                .Sort(s => s.Add(r => r.Id).Descending())
+                                                )
+                                )
+
+
+                            </div>
+
+
+                            <div class="col-md-12 popup-window" id="ChallanWindow" style="height:470px;background:url(/Content/Images/boxed-bg.jpg) repeat; overflow:auto;">
+
+                                <div class="row form-group" style="overflow:auto">
+                                    <style>
+                                        .td-amount {
+                                            padding-right: 30px;
+                                        }
+
+                                        #divChallanBody2 {
+                                            padding: 20px;
+                                            border: 1px solid black;
+                                        }
+                                    </style>
+                                    <div id="divChallanBody2"></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col-md-12" style="text-align:center">
+                                        @*<button type="button" class="k-button" onclick="PrintChallan();" style="width:100px;">Print</button>*@
+                                        @*<button type="button" class="k-button" onclick="CloseChallan();" style="width:100px;">Close</button>*@
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<!-- inner content wrapper ends here  -->
+<script src="~/Scripts/Custom/Due/searchDue.js"></script>
+<script type="text/javascript">
+
+    var viewModel = new receiptVM();
+    ko.applyBindings(viewModel, document.getElementById('ReceiptForm'));
+
+    $(document).ready(function () {
+        // viewModel.SearchData();
+
+        $('.popup-window').kendoWindow({
+            modal: true,
+            title: "Noida Authority Challan",
+            //actions: false, // [ "Minimize", "Maximize"],
+            position: {
+                top: 60, // or "100px"
+                left: "15%"
+            },
+            visible: false,
+            position: { top: "50px", left: "20%" },
+            //autoFocus: true,
+            width: "70%"
+        });
+
+    });
+    $('#btnSearchChallan').click(function () {
+        $("#AccountCategory").data("kendoGrid").dataSource.read();
+    });
+    // $("#ReceiptForm").validationEngine('attach');
+
+</script>
+<script>
+    var viewModels = kendo.observable({
+        selectedDate1: null,
+        selectedDate2: null,
+        selectedDate3: null,
+        selectedDate4: null,
+        isEnabled: true,
+        isVisible: true,
+        onChange: function () {
+            kendoConsole.log("event :: change (" + kendo.toString(this.get("selectedDate"), "D") + ")");
+        }
+    });
+    try {
+        kendo.bind($(".voucherDate"), viewModels);
+    }
+    catch (e) { console.log(e) }
+    try {
+        kendo.bind($(".DepositeDate"), viewModels);
+    }
+    catch (e) { console.log(e) }
+
+    function valueMapper(options) {
+        $.ajax({
+            url: "@Url.Action("Party_ValueMapper", "Receipt")",
+            data: convertValues(options.value),
+            success: function (data) {
+                options.success(data);
+            }
+        });
+    }
+    function DisplayChallan(row) {
+        var tr = $(row).parent().parent();
+        var content = $(tr).children("td:eq(2)").text();
+        var chalId = $(tr).children("td:eq(5)").text();
+        var chalTypeId = $(tr).children("td:eq(9)").text();
+        if (chalTypeId == "4") {
+            $("#divChallanBody2").html($(tr).children("td:eq(2)").text());
+            $(".popup-window").data("kendoWindow").open();
+            $(".popup-window").data("kendoWindow").center();
+            $('.popup-window').animate({ scrollTop: "0px" });
+        }
+        else {
+            var model = {
+            DisplayType: "View",
+            Challan_Id: chalId
+        };
+        $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ model: model }),
+            url: '/Challan/GetChallanDetailsForDisplay',
+                success: function (result) {
+                    if (result != null) {
+                        if (result.ReturnTypeId == '@ReturnType.Mismatch') {
+                            alertify.error("Record not Found.");
+                        }
+                        else {
+                            $("#divChallanBody2").html(result.HtmlContent);
+                            $(".popup-window").data("kendoWindow").open();
+                            $(".popup-window").data("kendoWindow").center();
+                            $('.popup-window').animate({ scrollTop: "0px" });
+                        }
+                    }
+                    else {
+                        alertify.error("Provider failed to create challan, try again.");
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    alertify.error("Network Error, please try again later.");
+                }
+            });
+        }
+    }
+    function CloseChallan() {
+        $(".popup-window").data("kendoWindow").close();
+    }
+    function convertValues(value) {
+        var data = {};
+
+        value = $.isArray(value) ? value : [value];
+
+        for (var idx = 0; idx < value.length; idx++) {
+            data["values[" + idx + "]"] = value[idx];
+        }
+
+        return data;
+    }
+
+    function onSelect(e) {
+        if (this.dataItem(e.item) != undefined) {
+            viewModel.AccountChartData().PartyId(this.dataItem(e.item).PartyId);
+        }
+        else {
+            viewModel.AccountChartData().PartyId("");
+            $("#PartyNameList").data("kendoComboBox").value("");
+        }
+        }
+    function FilterSearchParameter() {
+        return {
+            DepartmentId: $('#valDepartmentId').val(),
+            ChallanNo: $('#valChallanNo').val(),
+            BankId: $('#valBankId').val(),
+            BankCodeId: $('#valBranchId').val()
+        };
+    }
+</script>
+

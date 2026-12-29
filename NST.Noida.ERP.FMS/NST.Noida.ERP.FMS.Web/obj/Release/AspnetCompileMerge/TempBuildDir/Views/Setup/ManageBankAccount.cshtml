@@ -1,0 +1,164 @@
+﻿@using Kendo.Mvc.UI;
+@using NST.Noida.ERP.FMS.ViewModel;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Manage Bank & Branch Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ISessionProvider iSession = new SessionProvider();
+    var _UserInfo = iSession.SessionCurrentUserDetail;
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .k-picker-wrap, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+    .fa.fa-edit{
+        color:blue !important;
+    }
+    .td-inactive{
+        background-color: black;
+        color:#fff;
+    }
+    td.td-inactive {
+        border-bottom: 1px solid #fff;
+    }
+</style>
+<form id="account-content" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 px-0">Manage Bank/Branch Account</h2>
+            <div class="text-right d-inline-block float-right">
+                <a class="btn btn-submit pull-right" href="/Setup/BankAccount">Add Bank Account</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        @{
+            if (_UserInfo.UserID == 1613)
+            {
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="required">Bank Name</label>
+                        <input maxlength="100" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.AccountVM().BankName" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="required full-width">Status</label>
+                        <div class="form-group">
+                            <div class="rdio-inr-cont p-0 m-0">
+                                <label class="chk-inr-cont">
+                                    <input type="radio" name="account-status" value="TRUE" data-bind="checked: _vvm.AccountVM().IsBankActive" />
+                                    <span class="circmark"></span>
+                                </label>
+                                <label style="vertical-align: middle;" for="Normal">Active</label>
+                            </div>
+                            <div class="rdio-inr-cont p-0 m-0" style="">
+                                <label class="chk-inr-cont">
+                                    <input type="radio" name="account-status" value="FALSE" data-bind="checked: _vvm.AccountVM().IsBankActive" />
+                                    <span class="circmark"></span>
+                                </label>
+                                <label style="vertical-align: middle;" for="Normal">In-Active</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-right">
+                        <label class="full-width hdn-visibility">Action Button</label>
+                        <input type="button" value="Clear" class="btn btn-cancel" data-bind="click: _vvm.ClearAccountInfo" />
+                        <input type="submit" value="Submit" class="btn btn-submit" data-bind="click: _vvm.SaveBankAccount" />
+                    </div>
+
+                </div>
+            }
+        }
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-12 mb-4">
+                @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BankAccountViewModel>()
+                        .Name("Bank-k-Grid")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.BankId).Title("Id").Width(70);
+                            columns.Bound(c => c.BankName).Title("Bank Name");
+                            columns.Bound(c => c.IsBankActive).Title("Status").Width(100).ClientTemplate("#if(IsBankActive==true){# ACTIVE #}else{# INACTIVE #}#").HtmlAttributes(new { @class="#if(IsBankActive==false){# td-inactive #}# text-center"});
+                            if(_UserInfo.UserID == 1613)
+                            {
+                                columns.Bound(c => c.BankType).Title("Type").Width(100).HtmlAttributes(new { @class = "text-center" });
+                                columns.Bound(e => e.BankId).Title("").ClientTemplate("<a onclick='javascript: EditBankInfo(#=BankId#)'><i class='fa fa-edit'></i></a>").Width(50).HtmlAttributes(new { @class = "text-center" }).Filterable(false).Sortable(false);
+                            }
+                        })
+                            .Sortable().Filterable().Scrollable().Resizable(resize => resize.Columns(true))
+                            .ClientDetailTemplateId("branchTemplate").AutoBind(true)
+                            .Pageable(pageable => pageable.Enabled(true).Refresh(true).PageSizes(new[] { 10, 50, 100, 500 }).ButtonCount(5).Input(true))
+                            .DataSource
+                            (
+                                dataSource => dataSource
+                                .Ajax().ServerOperation(true)
+                                .Model(model => model.Id(p => p.BankId))
+                                .Read(read => read.Action("GetBankListAsDataSource", "Setup"))
+                                .Sort(s=>s.Add(t=>t.BankId).Ascending())
+                                .PageSize(10)
+                            )
+                )
+
+                <script id="branchTemplate" type="text/kendo-tmpl">
+                    @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BankAccountViewModel>()
+                            .Name("gridBranch_#=BankId#") // template expression, to be evaluated in the master context
+                            .Columns(columns =>
+                            {
+                                columns.Bound(c => c.BranchId).Title("Id").Width(50);
+                                columns.Bound(c => c.AccountNo).Title("Account No.").Width(180);
+                                columns.Bound(c => c.IFSC).Title("IFSC Code").Width(150);
+                                columns.Bound(c => c.BranchAddress).Title("Branch Address").Width(300);
+                                columns.Bound(c => c.BankAccountCode).Title("Branch Code").Width(100);
+                                columns.Bound(c => c.IsBranchActive).Title("Status").Width(100).ClientTemplate("#if(IsBranchActive==true){# ACTIVE #}else{# INACTIVE #}#").HtmlAttributes(new { @class = "#if(IsBranchActive==false){# td-inactive #}# text-center" });
+                            })
+                            .DataSource(dataSource => dataSource
+                                //.Ajax().Read(read => read.Action("GetBranchDetailListByBankId", "Setup", new { Id = "#=BankId#" }))
+                                .Ajax().Read(read => read.Action("GetBranchAccountListAsDataSource", "Setup", new { BankId = "#=BankId#" }))
+                            )
+                            .ToClientTemplate()
+                    )
+                </script>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script src="~/Scripts/Custom/Setup/BankAccountKOVM.js"></script>
+<script type="text/javascript">
+    var _vvm = new BankAccountVVM();
+    ko.applyBindings(_vvm, document.getElementById('account-content'));
+
+
+    $(document).ready(function () {
+        _vvm.InitializeManageBankAccountPage();
+    });
+
+    //function DisplayWindow() {
+    //    $('.kendo-popup-window').data("kendoWindow").open();
+    //    $('.kendo-popup-window').data("kendoWindow").center();
+    //}
+
+    //function LineItems_Databound(IsActive1) {
+    //    alert(IsActive1);
+    //    var _status = '';
+    //    if (IsActive1 == 'true') {
+    //        _status = 'Active';
+    //        return _status;
+    //    }
+    //    else {
+    //        _status = 'In Active';
+    //        return _status;
+    //    }
+    //}
+
+    function EditBankInfo(id) {
+        _vvm.EditBankInfo(id);
+    }
+
+</script>

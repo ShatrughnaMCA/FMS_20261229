@@ -1,0 +1,129 @@
+﻿@using Kendo.Mvc.UI
+@using System.Linq
+@using NST.Noida.ERP.FMS.ViewModel
+
+<style>
+    .k-grid {
+        /*overflow-x: auto !important;*/
+        font-size: 11px !important;
+    }
+
+    #gridDetailProject.k-grid {
+        overflow-x: auto !important;
+    }
+</style>
+
+<div id="ProjectReport">
+    <div class="row">
+        <div class="col-md-12 k-grid-content">
+            @(Html.Kendo().Grid<USP_ProjectStatusReportVM>()
+                                .Name("gridProjectMaster")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(c => c.DivisionId).Hidden(true);
+                                    columns.Bound(c => c.SNo).Title("SNo").Width(50);
+                                    columns.Bound(c => c.Division).Title("Department").Width(150).ClientTemplate("<label style='font-weight:bold;'>#= Division #</label>").ClientFooterTemplate("Total:").FooterHtmlAttributes(new { style = "text-align:right" });
+                                    columns.Bound(c => c.TotalProject).Title("Total").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,1,\"#= Division #\")'>#= TotalProject #</label>").ClientFooterTemplate("#=sum#").HtmlAttributes(new { style = "text-align:center" }).FooterHtmlAttributes(new { style = "text-align:center" }); //1
+                                columns.Bound(c => c.ActiveProject).Title("Active").HtmlAttributes(new { style = "text-align:center" });
+                                    columns.Bound(c => c.ClosedProject).Title("Closed").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,2,\"#= Division #\")'>#= ClosedProject #</label>").ClientFooterTemplate("#=sum#").HtmlAttributes(new { style = "text-align:center" }).FooterHtmlAttributes(new { style = "text-align:center" }); //2
+                                columns.Bound(c => c.DelayedProject).Title("Delayed").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,3,\"#= Division #\")'>#= DelayedProject #</label>").ClientFooterTemplate("#=sum#").HtmlAttributes(new { style = "text-align:center" }).FooterHtmlAttributes(new { style = "text-align:center" }); //3
+                                columns.Bound(c => c.InspectedProject).Title("Inspected").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,4,\"#= Division #\")'>#= InspectedProject #</label>").HtmlAttributes(new { style = "text-align:center" }).ClientFooterTemplate("#=sum#").FooterHtmlAttributes(new { style = "text-align:center" }); //4
+                                columns.Bound(c => c.NonInspectedProject).Title("Non Inspected").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,5,\"#= Division #\")'>#= NonInspectedProject #</label>").HtmlAttributes(new { style = "text-align:center" }).ClientFooterTemplate("#=sum#").FooterHtmlAttributes(new { style = "text-align:center" }); //5
+                                columns.Bound(c => c.PendingProject).Title("Pending").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,6,\"#= Division #\")'>#= PendingProject #</label>").HtmlAttributes(new { style = "text-align:center" }).ClientFooterTemplate("#=sum#").FooterHtmlAttributes(new { style = "text-align:center" }); //6
+                                columns.Bound(c => c.HoldOnProject).Title("On Hold").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,7,\"#= Division #\")'>#= HoldOnProject #</label>").HtmlAttributes(new { style = "text-align:center" }).ClientFooterTemplate("#=sum#").FooterHtmlAttributes(new { style = "text-align:center" });//7
+                            })
+                                .AutoBind(false)
+                                .DataSource(dataSource => dataSource
+                                    .Ajax()
+                                    .ServerOperation(true).AutoSync(true)
+                                    .Read(read => read.Action("GetProjectStatusReportAsDataSource", "Report").Data("FilterparamMst"))
+                                    .Aggregates(aggregates =>
+                                    {
+                                        aggregates.Add(p => p.TotalProject).Sum();
+                                    //aggregates.Add(p => p.ActiveProject).Sum();
+                                    aggregates.Add(p => p.ClosedProject).Sum();
+                                        aggregates.Add(p => p.DelayedProject).Sum();
+                                        aggregates.Add(p => p.InspectedProject).Sum();
+                                        aggregates.Add(p => p.NonInspectedProject).Sum();
+                                        aggregates.Add(p => p.PendingProject).Sum();
+                                        aggregates.Add(p => p.HoldOnProject).Sum();
+                                    })
+                                )
+            )
+        </div>
+    </div>
+
+    <br />
+
+    <div class="row m-0" id="projectDetails_row">
+        <div class="col-md-12 p-0" style="border-bottom:solid green 1px;">
+            <h6 class="h6-alot-hdr text-uppercase" style="color:green" id="proDetailHeading"><b>Revenue Detail</b></h6>
+        </div>
+    </div>
+
+    <div class="row" id="ProDetailCatWise">
+        <input type="hidden" id="prohdType" />
+        <input type="hidden" id="Category_Id" />
+        <div class="col-md-12 k-grid-content">
+            @(Html.Kendo().Grid<USP_ProjectSummaryReportVM>()
+                    .Name("gridDetailProject")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.ProjectId).Hidden(true);
+                        columns.Bound(c => c.ContractBondNo).Title("Contract Bond No").Width(200);
+                        columns.Bound(c => c.ProjectName).Title("Project").Width(350).HtmlAttributes(new { @class = "td-small" });//.ClientTemplate("<a href='javascript: void(0);' onclick=\"ViewProject(event,'#= pro_projectId#');\">#= ProjectName #</a>");
+                        columns.Bound(c => c.StartDate).Width(110).Title("Start Date").Format("{0:dd-MMM-yyyy}");
+                        columns.Bound(c => c.EndDate).Width(110).Title("End Date").Format("{0:dd-MMM-yyyy}");
+                        columns.Bound(c => c.PartyCode).Width(100).Title("Party Code");
+                        columns.Bound(c => c.PartyName).Width(250).Title("Party Name");
+                        columns.Bound(c => c.ProjectType).Width(180).Title("Type");
+                        columns.Bound(c => c.Status).Width(100).Title("Status");//.ClientTemplate("#if(pro_Status_Name == 'active' && is_Draft_Name != 'Rejected'){# <span class='badge badge-success white' >Active</span> #}else if(pro_Status_Name == 'monitored' && is_Draft_Name != 'Rejected'){# <span class='badge badge-warning white' >Monitored</span> #}else if(pro_Status_Name == 'Under Tender Process' && is_Draft_Name != 'Rejected'){# <span class='badge badge-info white' >Tentative</span> #}else if(pro_Status_Name == 'closed'){# <span class='badge badge-danger white' >Closed</span> #}else{# <span class='badge badge-danger white' >Closed</span> #}#");
+                    })
+                    .Scrollable()
+                    .Pageable(pageable => pageable.Enabled(true).Refresh(true).PageSizes(new[] { 10, 50, 100, 500, 1000 }).ButtonCount(5).Input(true))
+                    .AutoBind(false)
+                    .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .ServerOperation(true)
+                        .PageSize(10)
+                        .Read(read => read.Action("GetProjectStatusByDivisionAsDatasSource", "Report").Data("FilterParamPro"))
+                    )
+            )
+        </div>
+
+    </div>
+</div>
+
+<script type="text/javascript">
+    function FilterParamPro() {
+        return {
+            DivisionId: $('#Category_Id').val(),
+            StatusId: $('#prohdType').val()
+        }
+    }
+
+    function FilterparamMst() {
+        return {
+            ReportTypeId: 1,
+            StartDate: '2025-04-01',
+            EndDate: '2026-06-10'
+        }
+    }
+
+    function ViewProject(evt, Id) {
+        // evt.preventDefault();
+        /**/
+        window.location = 'https://pms.mynoida.in/Project/Project/ViewProject/' + Id;
+        //window.location = 'http://localhost:60314/Project/Project/ViewProject/' + Id;
+        /**/
+    }
+    function ProjectDetailsByCatId(catId, type, cat_Name) {
+        $('#Category_Id').val(catId);
+        $('#prohdType').val(type);
+        $('#gridDetailProject').data("kendoGrid").dataSource.read();
+        $('#ProDetailCatWise').show();
+        $('#projectDetails_row').show();
+        $('#proDetailHeading').html('Project Details (' + cat_Name + ')');
+        location.href = "#gridDetailProject";
+    }
+</script>

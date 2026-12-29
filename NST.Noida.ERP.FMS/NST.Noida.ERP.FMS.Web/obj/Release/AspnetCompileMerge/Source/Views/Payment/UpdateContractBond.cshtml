@@ -1,0 +1,131 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Contract Bond";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .k-dropdown-wrap, .k-datepicker, .k-picker-wrap, .form-control {
+        border-radius: 0 !important;
+    }
+
+
+    label {
+        font-weight: bold !important;
+    }
+</style>
+<div id="cb-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        @*<h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Contract Bond</h1>*@
+        <div class="row full-width page-title pl-0 pr-0" style="margin:0;">
+            <div class="col-md-9 pl-0 pr-0">
+                <h1 class="page-title text-uppercase mb-0 p-0 pt-2 pb-2 pl-0">Update Contract Bond</h1>
+            </div>
+            <div class="col-md-3 pl-0 pr-0">
+                <div class="description-sec input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Division</div>
+                        </div>
+                        <input id="DivisionComboBox" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ContractVM().DivisionId" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-4">
+                <label>Contract Bond No</label>
+                <input id="ContractBondComboBox" class="form-control full-width rounded-0" data-bind="value: _vvm.ContractVM().ContractBondNo" />
+            </div>
+            <div class="col-md-6">
+                <label>Party/Contractor</label>
+                <input id="" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.CBPartyName" />
+            </div>
+            <div class="col-md-2">
+                <label>PartyCode</label>
+                <input id="" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.CBPartyCode" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <label>Party/Contractor</label>
+                <input id="PartyComboBox" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.ContractVM().PartyId" />
+            </div>
+            <div class="col-md-6">
+                <label>Party/Contractor</label>
+                <input id="" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.PartyName" />
+            </div>
+            <div class="col-md-2">
+                <label>PartyCode</label>
+                <input id="" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.PartyCode" />
+            </div>
+        </div>
+
+
+        <div class="row" style="padding-bottom: 15px;">
+            <div class="col-md-10">
+            </div>
+            <div class="col-md-2">
+                <label style="visibility:hidden;">Submit Button</label>
+                <input type="button" class="btn btn-submit btn-custom full-width text-uppercase" value="Add" data-bind="click: _vvm.AddContractBondParty" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="k-content">
+                    <div id="CBDetailKendoGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                data: _vvm.ContractBondList,
+                                columns: [
+                                    { field:'ContractBondNo()', title: 'Contract Bond', width: '35%'},
+                                    { field:'PartyName()', title: 'Party/Contractor', width: '43%'},
+                                    { field:'PartyCode()', title: 'Party Code', width: '15%'},
+                                    { title: 'Action', width:'7%'}
+                                ],
+                                noRecords: {template: 'No Records Found.'},
+                                rowTemplate: 'ContractBondTmpl',
+                                useKOTemplates: true,
+                                scrollable: true
+                         }"></div>
+                    <script id="ContractBondTmpl" type="text/html">
+                        <tr class="header">
+                            <td class="">
+                                <span data-bind="text: ContractBondNo"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: PartyName"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: PartyCode"></span>
+                            </td>
+                            <td data-bind="" class="action">
+                                <span data-icon="clear" class="delete cursur" data-bind="click: _vvm.RemoveContractBond"></span>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" style="margin-bottom: 15px;">
+            <div class="col-md-10">
+            </div>
+            <div class="col-md-2">
+                <label style="visibility:hidden;">Submit Button</label>
+                <input type="button" class="btn btn-success btn-custom full-width text-uppercase" value="Submit"  data-bind="click: _vvm.UpdateContractBond" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/Custom/Payment/ContractBondKOVM.js"></script>
+<script>
+    var _vvm = new ContractBondVVM();
+    ko.applyBindings(_vvm, document.getElementById('cb-container'));
+    _vvm.InitializeForUpdateContractBond();
+</script>

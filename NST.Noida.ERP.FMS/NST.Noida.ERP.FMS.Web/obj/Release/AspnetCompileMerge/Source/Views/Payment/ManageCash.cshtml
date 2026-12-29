@@ -1,0 +1,267 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "MANAGE CASH PAYMENT";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ISessionProvider iSession = new SessionProvider();
+    var _userinfo = iSession.SessionCurrentUserDetail;
+}
+
+<style>
+    /* Page Template for the exported PDF */
+    .page-template {
+        font-family: "DejaVu Sans", "Arial", sans-serif;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+    }
+
+        .page-template .header {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            border-bottom: 1px solid #888;
+            color: #888;
+        }
+
+        .page-template .footer {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+            border-top: 1px solid #888;
+            text-align: center;
+            color: #888;
+        }
+
+        .page-template .watermark {
+            font-weight: bold;
+            font-size: 400%;
+            text-align: center;
+            margin-top: 30%;
+            color: #aaaaaa;
+            opacity: 0.1;
+            transform: rotate(-35deg) scale(1.7, 1.5);
+        }
+
+    /* Content styling */
+    .customer-photo {
+        display: inline-block;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background-size: 32px 35px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 32px;
+        box-shadow: inset 0 0 1px #999, inset 0 0 10px rgba(0,0,0,.2);
+        margin-left: 5px;
+    }
+
+    .customer-name {
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 32px;
+        padding-left: 3px;
+    }
+</style>
+<style>
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    .modal, .modal-content {
+        top: 110px !important;
+    }
+
+    .modal-header {
+        padding: 20px 15px 2px 15px !important;
+    }
+
+    .modal-footer {
+        padding: 5px 15px 2px 15px !important;
+    }
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+    .k-grid{
+        overflow-x: auto !important;
+        text-transform: uppercase !important;
+    }
+    .col-rejected{
+        background-color: red;
+    }
+    .tr-rejected {
+        background: #ff0000 !important;
+        border-bottom: 1px solid #28a745 !important;
+        /*font-size: .85rem !important;*/
+        color: #fff !important;
+        /*text-transform: uppercase !important;*/
+    }
+    .w-50{
+        max-width:40% !important;
+    }
+    .btn-sm-c {
+        padding: .10rem .5rem;
+        font-size: .875rem;
+        line-height: 1.5;
+    }
+</style>
+
+<div id="cash-voucher-content" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Manage Cash Payment</h1>
+                <div class="text-right d-inline-block float-right">
+                    <a href="/Payment/CashV" target="_blank" class="btn btn-success btn-sm btn-submit w-100 text-uppercase mt-6" style="margin-top:6px;">Add Cash Voucher</a>
+                </div>
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="value: _jvvm.VoucherMasterVM().FinancialYearCode">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _jvvm.VoucherMasterVM().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label class="">Start Date</label>
+                <div class="k-content" data-provide="datepicker" data-bind="value: _jvvm.VoucherMasterVM().StartDate">
+                    <input id="StartDate" name="StartDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _jvvm.VoucherMasterVM().StartDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">End Date</label>
+                <div class="k-content" data-provide="datepicker" data-bind="value: _jvvm.VoucherMasterVM().EndDate">
+                    <input id="EndDate" name="EndDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _jvvm.VoucherMasterVM().EndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <label>Vendor/Party</label>
+                <input id="PartyNameList" class="full-width rounded-0" data-bind="value: _jvvm.VoucherMasterVM().VendorId">
+            </div>
+            <div class="col-md-3 pr-0">
+                <label class="full-width" style="margin-bottom: 1.4rem;"> </label>
+                <input type="button" value="Search" class="btn btn-success btn-sm-c btn-submit w-50 text-uppercase" data-bind="click: _jvvm.SearchCashPaymentDetail" />
+                @{
+                    if (_userinfo.UserID == 1613)
+                    {
+                        <input type="button" value="Update" class="btn btn-success btn-sm-c btn-submit w-50 text-uppercase" data-bind="click: _jvvm.UpdateCashPaymentAndBalance" />
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mt-3 p-0 k-content">
+        @(Html.Kendo().Grid<CashVoucherViewModel>()
+                                .Name("CashVoucherKendoGrid")
+                                .ToolBar(tools => tools.Excel())
+                                .Excel(excel => excel.FileName("ExpenseVoucher.xlsx").Filterable(true))
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(c => c.VoucherCode).Width(110).Title("Voucher Code").Hidden(true);
+                                    columns.Bound(c => c.VoucherNumber).Width(150).Title("Voucher No");
+                                    columns.Bound(c => c.VoucherDate).Width(120).Title("Pay Date").ClientTemplate("#= kendo.toString(VoucherDate==null?'':VoucherDate, \"dd-MMM-yyyy\") #");
+                                    columns.Bound(c => c.VendorName).Width(250).Title("Vendor Name");
+                                    columns.Bound(c => c.Description).Width(250).Title("Description");
+                                    columns.Bound(c => c.WorkCode).Width(150).Title("WorkCode");
+                                    columns.Bound(c => c.RegisterNo).Width(110).Title("Reg No");
+                                    columns.Bound(c => c.Debit).Width(120).Title("Debit").Format("{0:n}").HtmlAttributes(new { @class = "text-right" }).HeaderHtmlAttributes(new { style = "text-align:right" }).Sortable(false);
+                                    columns.Bound(c => c.Credit).Width(140).Title("Credit").Format("{0:n}").HtmlAttributes(new { @class = "text-right" }).HeaderHtmlAttributes(new { style = "text-align:right" }).Sortable(false);
+                                    columns.Bound(c => c.ClosingBalance).Width(140).Title("Balance").Format("{0:n}").HtmlAttributes(new { @class = "text-right" }).HeaderHtmlAttributes(new { style = "text-align:right" }).Sortable(false);
+                                    columns.Bound(c => c.Status).Width(120).Title("Status").ClientTemplate("#if(Status==0){# REJECTED #}else{# PAID #}#").HtmlAttributes(new { @class = "#if(Status==0){# col-rejected #}#" });
+                                    //columns.Bound(c => c.VoucherCode).Width(50).Title(" ").ClientTemplate("<a href='/Payment/CashV?id=#=VoucherCode#'><i class='fa fa-edit font-weight-normal'></i></a>").Sortable(false).Filterable(false);
+                                    columns.Bound(c => c.VoucherCode).Width(50).Title(" ").ClientTemplate("<a href='' onclick='UpdatePaymentStatus(#=VoucherCode#)'><i class='fa fa-edit font-weight-normal'></i></a>").Sortable(false).Filterable(false);
+                                })
+                                .HtmlAttributes(new { style = "height: auto;" })
+                                .Scrollable().Filterable().Sortable()
+                                .Pageable(pageable =>
+                                {
+                                    pageable.Refresh(true);
+                                    pageable.PageSizes(new[] { 10, 50, 100, 500, 1000 });
+                                    pageable.PreviousNext(true);
+                                    pageable.ButtonCount(5);
+                                    pageable.Input(true);
+                                    pageable.Numeric(true);
+                                })
+                                .DataSource(source =>
+                                {
+                                    source.Custom()
+                                    .ServerFiltering(true).ServerPaging(true).PageSize(10)
+                                    .Type("aspnetmvc-ajax")
+                                    .Transport(transport => { transport.Read(read => read.Action("GetCashPaymentDetailAsDataSource", "Payment").Data("AdditionalData")); })
+                                    .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                    .Sort(s => s.Add(x => x.VoucherCode).Ascending());
+                                    //.Sort(s => s.Add(x => x.VoucherDate).Descending());
+                                })
+                                .Events(e => e.DataBound("GridDataBoundColumnAutofitEvent"))
+        )
+    </div>
+</div>
+
+<script src="~/Scripts/Custom/Payment/CashVoucherKOVM.js"></script>
+
+<script>
+    var currentFY = "2025-26"
+    var _jvvm = new CashVoucherVVM();
+    ko.applyBindings(_jvvm, document.getElementById('cash-voucher-content'));
+    _jvvm.InitilizeManageCashPage();
+
+
+    function AdditionalData() {
+        var yearcode = _jvvm.VoucherMasterVM().FinancialYearCode;
+        return {
+            StartDate: $('#StartDate').val(),// _jvvm.VoucherMasterVM().StartDate,
+            EndDate: $('#EndDate').val(),//_jvvm.VoucherMasterVM().EndDate,
+            FinancialYearCode: (yearcode == "" || yearcode == undefined) ? currentFY : yearcode
+        };
+    }
+
+    function GridDataBoundColumnAutofitEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+
+        var ptr = $('.col-rejected').parent();
+        ptr.addClass("tr-rejected");
+    }
+
+    function UpdatePaymentStatus(voucherCode) {
+        _jvvm.UpdateCashPaymentStatus(voucherCode);
+    }
+</script>
+
+
+
+

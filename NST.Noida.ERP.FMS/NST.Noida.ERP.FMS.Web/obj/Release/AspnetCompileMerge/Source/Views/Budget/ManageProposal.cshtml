@@ -1,0 +1,140 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@{
+    ViewBag.Title = "Manage Proposal";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn.a-btn {
+        background: #356cac !important;
+        color: #ffffff !important;
+        padding: 3px 8px;
+        border-radius: 0;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+
+    #BudgetGridData {
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+    }
+
+    .k-pager-nav.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+</style>
+
+<div id="budget-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row">
+            <div class="d-block  col-md-9">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Budget Proposal</h1>
+            </div>
+            <div class="col-3 text-right float-right">
+                <a href="/Budget/Proposal"class="btn btn-submit a-btn text-uppercase" target="_blank">Add Proposal</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Financial Year</label>
+                <input id="FinancialYearDropDownList" class="form-control rounded-0 full-width" data-bind="value: _vvm.BudgetVM().FinancialYear" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Division</label>
+                <input id="DivisionDropDownList" class="form-control full-width" data-bind="value: _vvm.BudgetVM().DivisionId" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Budget Type</label>
+                <input id="BudgetTypeDropDownList" class="form-control full-width" data-bind="value: _vvm.BudgetVM().BudgetTypeId" />
+            </div>
+            
+            <div class="col-md-3 text-right">
+                <label class="full-width" style="visibility:hidden;">Button</label>
+                <input type="button" value="Search" class="btn btn-custom btn-success" data-bind="click: _vvm.ReadBudgetMasterKendoGrid" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-3">
+        <div class="row m-0">
+            @(Html.Kendo().Grid<BudgetMasterVM>()
+                                    .Name("BudgetGridData")
+                                    .Columns(columns =>
+                                    {
+                                        columns.Bound(e => e.Division).Title("Division");
+                                        columns.Bound(e => e.BudgetType).Title("Budget Type");
+                                        columns.Bound(e => e.WorkCode).Title("Budget/Work Code");
+                                        columns.Bound(e => e.WorkCodeDescription).Title("Description");
+                                        columns.Bound(e => e.SecondLastYearProposed).Title("II-Last Year Proposed").Width(120).Format("{0:n}").HtmlAttributes(new { @class="text-right"});
+                                        columns.Bound(e => e.SecondLastYearRevised).Title("II-Last Year Revised").Width(120).Format("{0:n}").HtmlAttributes(new { @class = "text-right" });
+                                        columns.Bound(e => e.SecondLastYearExpense).Title("II-Last Year Expense").Width(120).Format("{0:n}").HtmlAttributes(new { @class = "text-right" });
+                                        columns.Bound(e => e.LastYearProposed).Title("Last Year Proposed").Width(120).Format("{0:n}").HtmlAttributes(new { @class = "text-right" });
+                                        columns.Bound(e => e.LastYearRevised).Title("Last Year Revised").Width(120).Format("{0:n}").HtmlAttributes(new { @class = "text-right" });
+                                        columns.Bound(e => e.LastYearExpense).Title("Last Year Expense").Width(120).Format("{0:n}").HtmlAttributes(new { @class = "text-right" });
+                                        columns.Bound(e => e.CurrentYearProposed).Title("Current Year Proposed").Width(120).Format("{0:n}").HtmlAttributes(new { @class = "text-right" });
+                                        columns.Bound(e => e.CurrentYearRevised).Title("Current Year Revised").Width(120).Format("{0:n}").HtmlAttributes(new { @class = "text-right" });
+                                        columns.Bound(e => e.CurrentYearExpense).Title("Current Year Expense").Width(120).Format("{0:n}").HtmlAttributes(new { @class = "text-right" });
+                                        columns.Bound(e => e.NextYearProposed).Title("Next Year Proposed").Width(120).Format("{0:n}").HtmlAttributes(new { @class = "text-right" });
+                                    })
+                                    .Scrollable().Sortable().Filterable()
+                                    .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 100, 200, 500, 1000 }).ButtonCount(5).Input(true))
+                                    .DataSource(source =>
+                                    {
+                                        source.Custom()
+                                        .ServerFiltering(true)
+                                        .ServerPaging(true)
+                                        .Type("aspnetmvc-ajax") 
+                                        .Transport(transport => { transport.Read(read => read.Action("GetAnnualBudgetMasterDataAsDataSource", "Budget").Data("FilterSearchParameter")); })
+                                        .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                        .Sort(s => s.Add(o => o.Id).Descending())
+                                        .PageSize(10);
+                                    })
+                                    .Events(e => e.DataBound("BudgetGridDataBoundEvent"))
+                                    //.ClientDetailTemplateId("template1")
+            )
+            
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/Custom/Budget/ProposalKOVM.js"></script>
+<script>
+    var _vvm = new BudgetMasterVVM();
+    ko.applyBindings(_vvm, document.getElementById('budget-container'));
+    _vvm.InitializeManageProposalPage();
+
+    function BudgetGridDataBoundEvent(e) {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+
+    //function dataBound() {
+    //    this.expandRow(this.tbody.find("tr.k-master-row").first());
+    //    //var dataSource = this.dataSource;
+    //    //this.element.find('tr.k-master-row').each(function () {
+    //    //    var row = $(this);
+    //    //    var data = dataSource.getByUid(row.data('uid'));
+    //    //    if (!data.get('ChildCount')) {
+    //    //        //row.find('.k-hierarchy-cell a').css({ opacity: 0, cursor: 'default' });
+    //    //        //row.find('.k-hierarchy-cell a').css({ opacity: 0, cursor: 'default' }).click(function (e) { e.stopImmediatePropagation(); return false; });
+    //    //        //row.find('.k-hierarchy-cell a').click(function (e) { e.stopImmediatePropagation(); return true; });
+    //    //    }
+    //    //});
+    //}
+
+    function FilterSearchParameter() {
+        return {
+            FinancialYear: _vvm.BudgetVM().FinancialYear,
+            DivisionId: _vvm.BudgetVM().DivisionId,
+            BudgetTypeId: _vvm.BudgetVM().BudgetTypeId,
+        }
+    }
+</script>

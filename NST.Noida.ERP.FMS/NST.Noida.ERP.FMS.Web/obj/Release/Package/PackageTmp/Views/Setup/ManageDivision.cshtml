@@ -1,0 +1,100 @@
+﻿@using Kendo.Mvc.UI;
+@using NST.Noida.ERP.FMS.ViewModel;
+
+@{
+    ViewBag.Title = "Manage Division";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+    .wc-not-active {
+        background: #000000;
+        color: #fff;
+        border: solid #fff !important;
+        border-width: 1px 0 1px 0 !important;
+        text-align: center !important;
+    }
+
+    .wc-active {
+        background: #245feb;
+        color: #fff;
+        border: solid #fff !important;
+        border-width: 1px 0 1px 0 !important;
+        text-align: center !important;
+    }
+    .d-area-not-active {
+        background: #000000;
+        color: #fff;
+        border: solid #fff !important;
+        border-width: 1px 0 1px 0 !important;
+        text-align: center !important;
+    }
+    .d-area-active {
+        background-color: #28a745;
+        color: #fff;
+        border: solid #fff !important;
+        border-width: 1px 0 1px 0 !important;
+        text-align: center !important;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0">
+        <div class="d-block bdr-btm-green pb-1  bdr-btm-green">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2 px-0">Manage Division</h2>
+            <div class="text-right d-inline-block float-right">
+                <a class="btn btn-success btn-sm btn-submit text-uppercase pull-right" href="/Setup/Division" target="_blank">Add Division</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mb-3 mt-2 pl-0 pr-0">
+        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.DepartmentDivisionVM>()
+                    .Name("gridWorkCircle")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.DivisionId).Title("Id").Width(100);
+                        columns.Bound(c => c.Division).Title("Division");
+                        columns.Bound(c => c.Department).Title("Department");
+                        columns.Bound(c => c.IsActive).Title("Status").Width(100).HtmlAttributes(new { @class= "#if(IsActive == true){# wc-active #}else{# wc-not-active #}#" }).ClientTemplate("#if(IsActive){# Active #} else {# InActive #}#");
+                        columns.Bound(e => e.IsActive).Title("Edit").Width(50).HtmlAttributes(new { @class="text-center"}).ClientTemplate("<a  href='/Setup/Division/#=DivisionId#'><i class='fa fa-edit'></i></a>").Filterable(false);
+                    })
+                        .Sortable().Filterable().Scrollable().Resizable(resize => resize.Columns(true))
+                        .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100, 500 }).ButtonCount(5).Input(true))
+                        .ClientDetailTemplateId("DivisionAreaTemplate").AutoBind(true)
+                        .DataSource
+                        (
+                            dataSource => dataSource
+                            .Ajax().ServerOperation(true)
+                            .Model(model => model.Id(p => p.Id))
+                            .Read(read => read.Action("GetDivisionListAsDataSource", "Setup"))
+                            .Sort(s=>s.Add(c=>c.DivisionId))
+                            .PageSize(10)
+                        )
+        )
+    </div>
+
+
+</div>
+
+<script id="DivisionAreaTemplate" type="text/kendo-tmpl">
+    @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.DivisionAreaMasterVM>()
+    .Name("gridWorkCircle_#=DivisionId#") // template expression, to be evaluated in the master context
+    .Columns(columns =>
+    {
+        columns.Bound(c => c.Id).Hidden(true);
+        columns.Bound(c => c.DivisionId).Title("Division Id").Width(110);
+        columns.Bound(c => c.Division).Title("Division").Width(150);
+        columns.Bound(c => c.AreaType).Title("Area Type").Width(120);
+        columns.Bound(c => c.Sector).Title("Sector");
+        columns.Bound(c => c.Village).Title("Village");
+        columns.Bound(c => c.IsActive).Title("Status").Width(100).HtmlAttributes(new { @class = "#if(IsActive == true){# d-area-active #}else{# d-area-not-active #}#" }).ClientTemplate("#if(IsActive){# Active #} else {# InActive #}#");
+
+    })
+    .Scrollable()
+    .DataSource(dataSource => dataSource.Ajax().Read(read => read.Action("GetDivisionAreaListAsDataSource", "Setup", new { DivisionId = "#=DivisionId#" })))
+    .ToClientTemplate()
+    )
+</script>
+
+

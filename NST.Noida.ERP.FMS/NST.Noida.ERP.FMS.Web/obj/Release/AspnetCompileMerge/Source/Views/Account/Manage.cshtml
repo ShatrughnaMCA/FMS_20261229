@@ -1,0 +1,288 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@{
+    ViewBag.Title = "Chart of Account";
+}
+<style>
+    /*.k-grid tbody .k-grid .k-grid-header .k-header {
+        height: 0;
+        border-bottom-width: 0;
+        display: none;
+        overflow: hidden;
+    }
+
+    .k-grid tbody .k-grid tbody .k-grid .k-grid-header .k-header {
+        height: 0;
+        border-bottom-width: 0;
+        display: none;
+        overflow: hidden;
+    }
+
+    .k-grid tbody .k-grid tbody .k-grid tbody .k-grid .k-grid-header .k-header {
+        height: 0;
+        border-bottom-width: 0;
+        display: none;
+        overflow: hidden;
+    }
+
+    .k-grid tbody .k-grid tbody .k-grid tbody .k-grid tbody .k-grid .k-grid-header .k-header {
+        height: 0;
+        border-bottom-width: 0;
+        display: none;
+        overflow: hidden;
+    }*/
+
+    .shift_left {
+        margin-left: -11%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .setWidth {
+        width: 100%;
+    }
+
+    .moveRight {
+        margin-left: 3.5%;
+    }
+
+    .required:after {
+        content: "*";
+        font-weight: bold;
+        color: red;
+        padding-left: 2px;
+        font-size: .80rem;
+    }
+
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+
+    .btn-group-sm > .btn, .btn-sm {
+        padding: .18rem .5rem !important;
+    }
+
+    a.btn {
+        margin-top: 7px;
+    }
+</style>
+
+<!-- inner content wrapper starts here  -->
+<div class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green d-block">
+        <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">Chart Of Accounts</h1>
+        <div class="text-right d-inline-block float-right">
+            <a class="btn btn-success btn-sm btn-submit text-uppercase pull-right" href="/Account/Closure">Initiate Financial Year Closure</a>
+        </div>
+    </div>
+    <div class="col-12 pl-0 pr-0">
+        <form class="content-area" id="AccountChart">
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="required">Category Type</label>
+                    <div class="validate[required]" data-bind="value: chartOfAccount.AccountChartData().CategoryTypeId">
+                        <input class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: chartOfAccount.AccountCategoryDropDown, dataTextField   :'AccountCategoryDescription', dataValueField  :'AccountCategoryId', value: chartOfAccount.AccountChartData().CategoryTypeId, optionLabel : ' -- Select --'}" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Account Head</label>
+                    <input class="form-control full-width rounded-0 setWidth paddingright"
+                           data-bind="kendoComboBox: { data: chartOfAccount.AccountHeadCombo, dataTextField  :'LedgerName', dataValueField  :'LedgerId', value: chartOfAccount.AccountChartData().AccountHead, selectedOptions: '--Select--'}" />
+                </div>
+                <div class="col-md-3">
+                    <label>Primary Account</label>
+                    <input class="form-control full-width rounded-0 setWidth"
+                           data-bind="kendoComboBox: { data: chartOfAccount.PrimaryAccountCombo, dataTextField  :'LedgerName', dataValueField  :'LedgerId', value: chartOfAccount.AccountChartData().PrimaryAccount, selectedOptions: '--Select--'}" />
+                </div>
+                <div class="col-md-3">
+                    <label>Intermediate Account</label>
+                    <input class="form-control full-width rounded-0 setWidth"
+                           data-bind="kendoComboBox: { data: chartOfAccount.IntermediateAccountCombo, dataTextField  :'LedgerName', dataValueField  :'LedgerId', value: chartOfAccount.AccountChartData().IntermediateAccount, selectedOptions: '--Select--'}" />
+                </div>
+            </div>
+            <div class="row pt-2">
+                <div class="col-md-3">
+                    <label>Divisional Account</label>
+                    <input class="form-control rounded-0 setWidth"
+                           data-bind="kendoComboBox: { data: chartOfAccount.DivisionalAccountCombo, dataTextField  :'LedgerName', dataValueField  :'LedgerId', value: chartOfAccount.AccountChartData().DivisionalAccount, selectedOptions: '--Select--'}" />
+                </div>
+                <div class="col-md-3">
+                    <label>Opening Balance (in Rs.)</label>
+                    <input class="form-control text-right rounded-0 validate[custom[price]]" data-bind="value: chartOfAccount.AccountChartData().OpeningBalance" />
+                </div>
+                <div class="col-md-3">
+                    <label>Description</label>
+                    <textarea class="form-control rounded-0 validate[maxSize[500]]" data-bind="value: chartOfAccount.AccountChartData().Description" style="height:27px;"></textarea>
+                </div>
+                <div class="col-md-3">
+                    <label class="full-width" style="visibility:hidden">Save Accounts</label>
+                    <input type="button" value="Cancel" class="btn btn-sm btn-secondary btn-cancel text-uppercase" data-bind="click: chartOfAccount.CancelData" style="width:49%;float:left;" />
+                    <input type="submit" value="Save" class="btn btn-sm btn-success btn-submit text-uppercase" data-bind="click: chartOfAccount.SaveData" style="width:49%;float:right;" />
+                </div>
+
+            </div>
+        </form>
+    </div>
+    <div class="col-12 pl-0 pr-0">
+        <div class="row m-0">
+            <div class="col-md-12 p-0 mt-4 mb-3 k-content">
+                @(Html.Kendo().Grid<ChartOfAccountGridVM>()
+                            .Name("AccountCategory")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(e => e.AccountLedegerCode).Title("Code").Width(100);
+                                columns.Bound(e => e.LedgerName).Title("Particulars");
+                                columns.Bound(e => e.OpeningBalance);
+                                columns.Bound(e => e.AmountDebit);
+                                columns.Bound(e => e.AmountCredit);
+                                columns.Bound(e => e.ClosingBalance);
+                            })
+                            .Sortable().Scrollable()
+                            .ClientDetailTemplateId("template1")
+                            .HtmlAttributes(new { style = "height:600px;" })
+                            .DataSource(dataSource => dataSource
+                                .Ajax().Read(read => read.Action("GetAccountCategoryData", "ChartOfAccount"))
+                            )
+                            .Events(events => events.DataBound("dataBound"))
+                )
+
+                <script id="template1" type="text/kendo-tmpl">
+                    @(Html.Kendo().Grid<ChartOfAccountGridVM>()
+                                .Name("AccountHead_#=LedgerId#")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(o => o.AccountLedegerCode).Title("Code").Width(100);
+                                    columns.Bound(o => o.LedgerName).Title("Particulars");
+                                    columns.Bound(o => o.OpeningBalance);
+                                    columns.Bound(o => o.AmountDebit);
+                                    columns.Bound(o => o.AmountCredit);
+                                    columns.Bound(o => o.ClosingBalance);
+                                })
+                                .DataSource(dataSource => dataSource
+                                    .Ajax().Read(read => read.Action("GetAccountHeadData", "ChartOfAccount", new { AccountCategoryId = "#=LedgerId#" }))
+                                )
+                                .HtmlAttributes(new { @class = "AccountHead" })
+                                .Scrollable().Sortable()
+                                .Events(events => events.DataBound("dataBound"))
+                                .ClientDetailTemplateId("template2")
+                                .ToClientTemplate()
+                    )
+
+
+                </script>
+                <script id="template2" type="text/kendo-tmpl">
+                    @(Html.Kendo().Grid<ChartOfAccountGridVM>()
+                                .Name("PrimaryAccount_#=LedgerId#")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(o => o.AccountLedegerCode).Title("Code").Width(100);
+                                    columns.Bound(o => o.LedgerName).Title("Particulars");
+                                    columns.Bound(o => o.OpeningBalance);
+                                    columns.Bound(o => o.AmountDebit);
+                                    columns.Bound(o => o.AmountCredit);
+                                    columns.Bound(o => o.ClosingBalance);
+                                })
+                                .DataSource(dataSource => dataSource
+                                    .Ajax().Read(read => read.Action("GetPrimaryAccountData", "ChartOfAccount", new { AccountCategoryId = "#=LedgerId#" }))
+                                )
+                                .HtmlAttributes(new { @class = "AccountPrimary" })
+                                .Scrollable().Sortable()
+                                .Events(events => events.DataBound("dataBound"))
+                                .ClientDetailTemplateId("template3")
+                                .ToClientTemplate()
+                    )
+
+                </script>
+                <script id="template3" type="text/kendo-tmpl">
+                    @(Html.Kendo().Grid<ChartOfAccountGridVM>()
+                                .Name("IntermediateAccount_#=LedgerId#")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(o => o.AccountLedegerCode).Title("Code").Width(100);
+                                    columns.Bound(o => o.LedgerName).Title("Particulars");
+                                    columns.Bound(o => o.OpeningBalance);
+                                    columns.Bound(o => o.AmountDebit);
+                                    columns.Bound(o => o.AmountCredit);
+                                    columns.Bound(o => o.ClosingBalance);
+                                })
+                                .DataSource(dataSource => dataSource
+                                    .Ajax().Read(read => read.Action("GetIntermediateAccountData", "ChartOfAccount", new { AccountHeadId = "#=LedgerId#" }))
+                                )
+                                .HtmlAttributes(new { @class = "AccountIntermediate" })
+                                .Scrollable().Filterable().Sortable()
+                                .Events(events => events.DataBound("dataBound"))
+                                .ClientDetailTemplateId("template4")
+                                .ToClientTemplate()
+                    )
+
+                </script>
+                <script id="template4" type="text/kendo-tmpl">
+                    @(Html.Kendo().Grid<ChartOfAccountGridVM>()
+                                .Name("DivisionalAccount_#=LedgerId#")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(o => o.AccountLedegerCode).Title("Code").Width(100);
+                                    columns.Bound(o => o.LedgerName).Title("Particulars");
+                                    columns.Bound(o => o.OpeningBalance);
+                                    columns.Bound(o => o.AmountDebit);
+                                    columns.Bound(o => o.AmountCredit);
+                                    columns.Bound(o => o.ClosingBalance);
+                                })
+                                .DataSource(dataSource => dataSource
+                                    .Ajax().Read(read => read.Action("GetDivisionalAccountData", "ChartOfAccount", new { PrimaryAccountId = "#=LedgerId#" }))
+                                )
+                                .HtmlAttributes(new { @class = "AccountDivisional" })
+                                .Scrollable().Sortable()
+                                .ToClientTemplate()
+                    )
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- inner content wrapper ends here  -->
+<!-- include javascript files -->
+<script src="~/Scripts/Custom/Account/AccountsLedgerKOVM.js"></script>
+
+<script>
+
+    var chartOfAccount = new chartOfAccounts();
+    ko.applyBindings(chartOfAccount, document.getElementById('AccountChart'));
+
+    $(document).ready(function () {
+
+    });
+
+    $("#AccountChart").validationEngine('attach');
+
+    function dataBound() {
+        var dataSource = this.dataSource;
+        this.element.find('tr.k-master-row').each(function () {
+            var row = $(this);
+            var data = dataSource.getByUid(row.data('uid'));
+            if (!data.get('ChildCount')) {
+                row.find('.k-hierarchy-cell a').css({ opacity: 0, cursor: 'default' }).click(function (e) { e.stopImmediatePropagation(); return false; });
+            }
+        });
+    }
+</script>
+
+

@@ -1,0 +1,180 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Manage Cash Voucher";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ISessionProvider iSession = new SessionProvider();
+    var userinfo = iSession.SessionCurrentUserDetail;
+}
+
+<style>
+    /* Page Template for the exported PDF */
+    .page-template {
+        font-family: "DejaVu Sans", "Arial", sans-serif;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+    }
+
+        .page-template .header {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            border-bottom: 1px solid #888;
+            color: #888;
+        }
+
+        .page-template .footer {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+            border-top: 1px solid #888;
+            text-align: center;
+            color: #888;
+        }
+
+        .page-template .watermark {
+            font-weight: bold;
+            font-size: 400%;
+            text-align: center;
+            margin-top: 30%;
+            color: #aaaaaa;
+            opacity: 0.1;
+            transform: rotate(-35deg) scale(1.7, 1.5);
+        }
+
+    /* Content styling */
+    .customer-photo {
+        display: inline-block;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background-size: 32px 35px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 32px;
+        box-shadow: inset 0 0 1px #999, inset 0 0 10px rgba(0,0,0,.2);
+        margin-left: 5px;
+    }
+
+    .customer-name {
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 32px;
+        padding-left: 3px;
+    }
+</style>
+<style>
+    .fade {
+        opacity: 1;
+    }
+
+    .modal-backdrop.fade.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    .modal, .modal-content {
+        top: 110px !important;
+    }
+
+    .modal-header {
+        padding: 20px 15px 2px 15px !important;
+    }
+
+    .modal-footer {
+        padding: 5px 15px 2px 15px !important;
+    }
+</style>
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+    .k-grid{
+        overflow-x: auto !important;
+        text-transform: uppercase;
+    }
+</style>
+<div id="cash-voucher-content" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Manage Cash Voucher</h1>
+                <div class="text-right d-inline-block float-right">
+                    <a href="/Payment/CashVoucher" target="_blank" class="btn btn-success btn-sm btn-submit w-100 text-uppercase mt-6" style="margin-top:6px;">Add Cash Voucher</a>
+                </div>
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="value: _jvvm.VoucherMasterVM().FinancialYearCode">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _jvvm.VoucherMasterVM().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label class="">Start Date</label>
+                <div class="k-content" data-provide="datepicker" data-bind="value: _jvvm.VoucherMasterVM().StartDate">
+                    <input id="StartDate" name="StartDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _jvvm.VoucherMasterVM().StartDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="">End Date</label>
+                <div class="k-content" data-provide="datepicker" data-bind="value: _jvvm.VoucherMasterVM().EndDate">
+                    <input id="EndDate" name="EndDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _jvvm.VoucherMasterVM().EndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label>Vendor/Party</label>
+                <input id="PartyNameList" class="full-width rounded-0" data-bind="value: _jvvm.VoucherMasterVM().VendorId">
+            </div>
+            <div class="col-md-2 pr-0">
+                <label style="margin-bottom: 1.4rem;"> </label>
+                <input type="button" value="Search" class="btn btn-success btn-sm btn-submit w-100 text-uppercase" data-bind="click: _jvvm.SearchCashVoucherMasterData" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-3">
+        <div id="CashVoucherKendoGrid"></div>
+    </div>
+
+</div>
+
+<script src="~/Scripts/Custom/Payment/CashVoucherKOVM.js"></script>
+
+<script>
+
+    var _jvvm = new CashVoucherVVM();
+    ko.applyBindings(_jvvm, document.getElementById('cash-voucher-content'));
+    _jvvm.InitilizeManageCashVoucher();
+
+</script>
+
+
+
+

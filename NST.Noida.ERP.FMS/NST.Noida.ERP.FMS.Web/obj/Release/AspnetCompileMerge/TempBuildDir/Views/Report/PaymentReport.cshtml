@@ -1,0 +1,196 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Payment Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var dateFormat = NST.Noida.ERP.FMS.Common.FMSConstant.DD_MM_YYYY;
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-dropdown-wrap, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <h2 class="blue sub-title di-blck text-uppercase pb-2 mb-3">Payment Report</h2>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        @using (Html.BeginForm("PaymentReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "PaymentForm" }))
+        {
+            <div>
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(m => m.DepartmentName)
+                @Html.HiddenFor(m => m.Division)
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="required font-weight-bold full-width">Report Type</label>
+                    <div class="rdio-inr-cont pl-0">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 1, htmlAttributes: new { @class = "", @checked = true, @id = "PaymentChecklist" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">Payment CheckList</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 2, htmlAttributes: new { @class = "", @id = "PartyCheckReport" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">Party Cheque Report</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 3, htmlAttributes: new { @class = "", @id = "RTGSReport" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">RTGS Report</label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 4, htmlAttributes: new { @class = "", @id = "ChequeAndRTGSReport" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">Cheque & RTGS Report </label>
+                    </div>
+                    <div class="rdio-inr-cont">
+                        <label class="chk-inr-cont">
+                            @(Html.RadioButtonFor(m => m.ReportTypeId, 5, htmlAttributes: new { @class = "", @id = "DeductionReport" }))
+                            <span class="circmark"></span>
+                        </label>
+                        <label style="vertical-align: middle;" for="Normal">Deductions</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3" id="divStartDate">
+                    <label class="required font-weight-bold mb-2">Start Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.LedgerDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.LedgerDate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divEndDate">
+                    <label class="required font-weight-bold mb-2">End Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.EndDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                    @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="divDivision">
+                    <label class=" font-weight-bold mb-2">Division</label>
+                    @(Html.Kendo().DropDownListFor(m => m.DivisionId)
+                                            .Name("DivisionId")
+                                            .HtmlAttributes(new { style = "width:100%" })
+                                            .OptionLabel("-- Select --")
+                                            .Filter("contains")
+                                            .DataTextField("Division")
+                                            .DataValueField("DivisionId")
+                                            .DataSource(source =>
+                                            {
+                                                source.Custom()
+                                                .ServerFiltering(true)
+                                                .ServerPaging(true)
+                                                .PageSize(100)
+                                                .Type("aspnetmvc-ajax")
+                                                .Transport(transport => transport.Read("GetDivisionListAsDataSource", "Common"))
+                                                .Schema(schema => schema.Data("Data").Total("Total"));
+                                            }).AutoBind(true)
+                    )
+                    @Html.ValidationMessageFor(model => model.DivisionId, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-3" id="div-deduction">
+                    <label class=" font-weight-bold mb-2">Deductions</label>
+                    @(Html.Kendo().DropDownListFor(m => m.DeductionTypeId)
+                                            .Name("DeductionTypeId")
+                                            .HtmlAttributes(new { style = "width:100%" })
+                                            .OptionLabel("-- Select --")
+                                            .Filter("contains")
+                                            .DataTextField("DeductionName")
+                                            .DataValueField("DeductionId")
+                                            .DataSource(source =>
+                                            {
+                                                source.Custom()
+                                                .ServerFiltering(true)
+                                                .ServerPaging(true)
+                                                .PageSize(100)
+                                                .Type("aspnetmvc-ajax")
+                                                .Transport(transport => transport.Read("GetTaxDeductionListAsDataSource", "Report"))
+                                                .Schema(schema => schema.Data("Data").Total("Total"));
+                                            }).AutoBind(true)
+                    )
+                    @Html.ValidationMessageFor(model => model.DeductionTypeId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mx-0 mt-4">
+                <div class="col-2 pl-0">
+                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel w-100" />
+                </div>
+                <div class="col-2 pl-0">
+                    <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit w-100" />
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+
+    var items = "#divDivisionalAccountHead,#divIntermidiateAccountHead,#divPrimaryAccountHead,#divAccountHead,#divAccountCategory,#divDepartment";
+    $(document).ready(function () {
+        $(items).hide();
+        $('#div-deduction').css("display", "none");
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    });
+
+    $("#btnSave").click(function () {
+        var _startDate = $("#LedgerDate").val();
+        var _endDate = $("#EndDate").val();
+        var _division = $('#DivisionId').val();
+
+        $("#DepartmentName").val($("#DivisionId").data("kendoDropDownList").text());
+        //$("#AccountCategoryName").val($("#AccountCategoryId").data("kendoDropDownList").text());
+        //$("#AccountHeadName").val($("#AccountHeadId").data("kendoDropDownList").text());
+        //$("#PrimaryAccountName").val($("#PrimaryAccountId").data("kendoDropDownList").text());
+        //$("#IntermediateAccountName").val($("#IntermediateAccountId").data("kendoDropDownList").text());
+        //$("#DivisionalAccountName").val($("#DivisionalAccountId").data("kendoDropDownList").text());
+
+
+        if (_startDate == "") {
+            Common.DisplayError("start date is required.");
+            return false;
+        }
+
+        if (_endDate == "") {
+            Common.DisplayError("end date is required.");
+            return false;
+        }
+
+        //if (_division == "") {
+        //    Common.DisplayError("Please select Division.");
+        //    return false;
+        //}
+
+        if (DateRangeValidation(_startDate, _endDate) == true)
+            $("#PaymentForm").submit();
+    })
+
+
+    $("input[name=ReportTypeId]").click(function () {
+        if ($('#DeductionReport').is(':checked')) {
+            $('#div-deduction').css("display", "block");
+        }
+        else {
+            $('#div-deduction').css("display", "none");
+        }
+    });
+
+</script>

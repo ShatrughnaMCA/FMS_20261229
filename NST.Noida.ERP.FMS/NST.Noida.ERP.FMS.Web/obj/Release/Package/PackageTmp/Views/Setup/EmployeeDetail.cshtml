@@ -1,0 +1,483 @@
+﻿@using Kendo.Mvc.UI
+@using Kendo.Mvc.Extensions
+@{
+    ViewBag.Title = "Employee Detail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .sidebar {
+        width: 100%;
+    }
+
+    li {
+        list-style: none;
+    }
+
+    .sidebar ul li {
+        display: block !important;
+        width: 100% !important;
+        margin-bottom: 2px;
+        position: relative;
+    }
+
+    .tabs li a {
+        background: #006cac;
+        border: solid #bdd6d9;
+        border-width: 0;
+        padding: 8px 12px;
+        font-size: .85rem;
+        color: #fff;
+        min-width: 151px;
+        display: inline-block;
+        text-align: center;
+        margin-right: 5px;
+        text-transform: uppercase;
+    }
+
+    .sidebar .tabs li.active {
+        background: #006cac;
+        height: auto;
+        position: relative;
+        bottom: initial;
+        color: #fff !important;
+    }
+
+        .sidebar .tabs li.active::after {
+            position: absolute;
+            right: -18px;
+            top: 0;
+            content: "";
+            width: 0;
+            height: 0;
+            border-top: 18px solid transparent;
+            border-left: 18px solid #006cac;
+            border-bottom: 18px solid transparent;
+            z-index: 10;
+        }
+
+    .tab-pane {
+        padding-left: 15px !important;
+    }
+
+    .k-combobox .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+
+    table thead tr th {
+        color: #fff !important;
+    }
+
+    .col-md-3.col-20 {
+        max-width: 20% !important;
+        flex: 20% !important;
+    }
+
+    .col-md-9.col-80 {
+        max-width: 80% !important;
+        flex: 80% !important;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="row m-0 bdr-btm-green">
+        <div class="d-block pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pt-2 pb-2 px-0">Employee Information</h2>
+        </div>
+    </div>
+    <div class="row m-0">
+        <div class="col-md-3 col-20 pl-0 pr-0 pt-2" style="background:#e9ecef">
+            <div class="sidebar" id="sampleTabs">
+                <ul class="nav nav-tabs full-width tabs custom-tabs p-0 mb-3">
+                    <li class="active">
+                        <a class="full-width float-left" id="lnk-project-info" data-toggle="tab" href="#tab1" role="tab" aria-controls="tab1">
+                            <span class="float-left">Basic Info</span><span style="text-align:right" class="float-right addIcon1" aria-hidden="true"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="full-width float-left" id="lnk-contract-bond" data-toggle="tab" href="#tab2" role="tab" aria-controls="tab2">
+                            <span class="float-left">Work Profile</span><span style="text-align:right" class="float-right addIcon2" aria-hidden="true"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="full-width float-left" id="lnk-contract-bond" data-toggle="tab" href="#tab3" role="tab" aria-controls="tab3">
+                            <span class="float-left">Payscale</span><span style="text-align:right" class="float-right addIcon2" aria-hidden="true"></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-9 col-80 pr-0 tab-content" style="">
+            <div class="tab-pane fade active show" id="tab1" role="tab">
+                <form id="emp-basic-info">
+                    <div class="row m-0">
+                        <div class="col-12 pl-0 bdr-btm-green">
+                            <div class="d-block pb-1 pr-3">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Basic Information</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="required">Employee Type</label>
+                            <div class="validate[required]" data-bind="value: _vvm.BasicInfoVM().EmployeeTypeId">
+                                <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _vvm.EmployeeTypeDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.BasicInfoVM().EmployeeTypeId}" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Employee Id</label>
+                            <input type="number" max="99999" maxlength="5" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.BasicInfoVM().EmployeeId" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="required">Employee Name</label>
+                            <input type="text" maxlength="200" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.BasicInfoVM().EmployeeName" />
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="required">Category</label>
+                            <div class="validate[required]" data-bind="value: _vvm.BasicInfoVM().CategoryId">
+                                <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _vvm.CategoryDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.BasicInfoVM().CategoryId}" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Gender</label>
+                            <div class="validate[required]" data-bind="value: _vvm.BasicInfoVM().Gender">
+                                <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _vvm.GenderDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.BasicInfoVM().Gender}" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Mobile No</label>
+                            <input type="text" maxlength="10" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.BasicInfoVM().MobileNo" />
+                        </div>
+                        <div class="col-md-3">
+                            <label>Email</label>
+                            <input type="text" maxlength="50" class="form-control rounded-0" data-bind="value: _vvm.BasicInfoVM().Email" />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label>Bank Name</label>
+                            <input type="text" maxlength="50" class="form-control rounded-0" data-bind="value: _vvm.BasicInfoVM().BankName" />
+                        </div>
+                        <div class="col-md-3">
+                            <label>Branch Address</label>
+                            <input type="text" maxlength="100" class="form-control rounded-0" data-bind="value: _vvm.BasicInfoVM().BranchAddress" />
+                        </div>
+                        <div class="col-md-3">
+                            <label>IFSC</label>
+                            <input type="text" maxlength="15" class="form-control rounded-0" data-bind="value: _vvm.BasicInfoVM().IFSCCode" />
+                        </div>
+                        <div class="col-md-3">
+                            <label>Account No</label>
+                            <input type="text" maxlength="20" class="form-control rounded-0" data-bind="value: _vvm.BasicInfoVM().AccountNo" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label>PAN</label>
+                            <input type="text" maxlength="15" class="form-control rounded-0" data-bind="value: _vvm.BasicInfoVM().PAN" />
+                        </div>
+                        <div class="col-md-3">
+                            <label>Aadhar No</label>
+                            <input type="text" maxlength="16" class="form-control rounded-0" data-bind="value: _vvm.BasicInfoVM().AadharNo" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Date Of Birth</label>
+                            <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.BasicInfoVM().DateOfBirth">
+                                <input class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.BasicInfoVM().DateOfBirth, format: 'dd-MMM-yyyy'}" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Date Of Joining</label>
+                            <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.BasicInfoVM().JoiningDate">
+                                <input class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.BasicInfoVM().JoiningDate, format: 'dd-MMM-yyyy'}" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="required">Permanent Address</label>
+                            <input type="text" maxlength="200" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.BasicInfoVM().PermanentAddress" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="required">Correspond Address</label>
+                            <input type="text" maxlength="200" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.BasicInfoVM().CorrespondAddress" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="required">Service Status</label>
+                            <div class="validate[required]" data-bind="value: _vvm.BasicInfoVM().ServiceStatusId">
+                                <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _vvm.ServiceStatusDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.BasicInfoVM().ServiceStatusId}" />
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <label>Description</label>
+                            <input type="text" maxlength="200" class="form-control rounded-0" data-bind="value: _vvm.BasicInfoVM().Description" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 btn-wrap pb-5 pt-3 text-center">
+                            <input type="button" id="btn-closure-cancel" class="btn btn-custom btn-cancel btn-success text-uppercase" value="Cancel" data-bind="click: _vvm.EmployeeCancelButtonAction" />
+                            <input type="button" id="btn-closure-submit" class="btn btn-custom btn-submit btn-success text-uppercase" value="Submit" data-bind="click: _vvm.SaveEmployeeBasicInfo" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tab-pane" id="tab2" role="tab">
+                <form id="emp-work-profile">
+                    <div class="row m-0">
+                        <div class="col-12 pl-0 bdr-btm-green">
+                            <div class="d-block pb-1 pr-3">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Work Profile</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="required">Department</label>
+                            <div class="validate[required]" data-bind="value: _vvm.ProfileVM().DepartmentId">
+                                <input id="DepartmentComboBox" class="full-width rounded-0" data-bind="value: _vvm.ProfileVM().DepartmentId" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Division</label>
+                            <div class="validate[required]" data-bind="value: _vvm.ProfileVM().DivisionId">
+                                <input id="DivisionComboBox" class="form-control full-width rounded-0" data-bind="value: _vvm.ProfileVM().DivisionId" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Start Date</label>
+                            <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.ProfileVM().StartDate">
+                                <input class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ProfileVM().StartDate, format: 'dd-MMM-yyyy'}" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">End Date</label>
+                            <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.ProfileVM().EndDate">
+                                <input class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ProfileVM().EndDate, format: 'dd-MMM-yyyy'}" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="required">Designation</label>
+                            <div class="validate[required]" data-bind="value: _vvm.ProfileVM().DesignationId">
+                                <input id="DesignationComboBox" class="full-width rounded-0" data-bind="value: _vvm.ProfileVM().DesignationId" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Employee Class</label>
+                            <div class="validate[required]" data-bind="value: _vvm.ProfileVM().EmployeeClassId">
+                                <input id="EmployeeClassDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.ProfileVM().EmployeeClassId" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Is Active</label>
+                            <div class="validate[required]" data-bind="value: _vvm.ProfileVM().IsActive">
+                                <input id="WorkingStatusDropDownList" class="form-control full-width rounded-0" data-bind="value: _vvm.ProfileVM().IsActive" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Description</label>
+                            <input type="text" maxlength="200" class="form-control rounded-0" data-bind="value: _vvm.ProfileVM().Description" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 btn-wrap pb-3 pt-3 text-right">
+                            <input type="button" class="btn btn-sm btn-custom btn-submit btn-success text-uppercase" value="Add Profile" data-bind="click: _vvm.AddEmployeeWorkProfile" style="width:150px;margin-right:0;" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <div id="profile-k-grid" class="custom-grid" data-bind="kendoGrid: {
+                                    data : _vvm.EmployeeWorkProfileList,
+                                    columns :[
+                                    { field: 'Division', title: 'Division', width: '15%'},
+                                    { field: 'StartDate', title: 'StartDate', width: '15%'},
+                                    { field: 'EndDate', title: 'End Date', width: '15%'},
+                                    { field: 'Designation', title: 'Designation', width: '15%'},
+                                    { field :'EmployeeClass',title: 'Empl Class', width: '15%'},
+                                    { field :'Status',title: 'Status', width: '15%'},
+                                    { title: 'Action', width: '10%'}
+                                ],
+                                noRecords: {template: 'No Records Found.'},
+                                rowTemplate: 'rowProfileTemplate',
+                                useKOTemplates: true }">
+                            </div>
+                            <script id="rowProfileTemplate" type="text/html">
+                                <tr>
+                                    <td>
+                                        <span data-bind="text:Division"></span>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(StartDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(EndDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text:Designation"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: EmployeeClass"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: Status"></span>
+                                    </td>
+                                    <td class="action">
+                                        <span data-icon="edit" class="edit handCursor" data-bind="click: _vvm.EditEmployeeProfile"></span>
+                                    </td>
+                                </tr>
+
+                            </script>
+                        </div>
+
+                        <div class="col-md-12 btn-wrap mb-5 text-center">
+                            <input type="button" id="btn-closure-cancel" class="btn btn-custom btn-cancel btn-success text-uppercase" value="Cancel" data-bind="click: _vvm.EmployeeCancelButtonAction" />
+                            <input type="button" id="btn-closure-submit" class="btn btn-custom btn-submit btn-success text-uppercase" value="Submit" data-bind="click: _vvm.SaveEmployeeWorkProfile" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tab-pane" id="tab3" role="tab">
+                <form id="emp-pay-scale">
+                    <div class="row m-0">
+                        <div class="col-12 p-0 bdr-btm-green">
+                            <div class="d-block pb-1 pr-3">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">PayScale</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="required">Payscale</label>
+                            <input type="text" class="form-control rounded-0 validate[required]" placeholder="2000-5000" data-bind="value: _vvm.PayscaleVM().PayScale" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Grade Pay</label>
+                            <input type="number" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.PayscaleVM().GradePay" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Start Date</label>
+                            <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.PayscaleVM().ScaleStartDate">
+                                <input class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.PayscaleVM().ScaleStartDate, format: 'dd-MMM-yyyy'}" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">End Date</label>
+                            <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.PayscaleVM().ScaleEndDate">
+                                <input class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.PayscaleVM().ScaleEndDate, format: 'dd-MMM-yyyy'}" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="required">Payscale Revision</label>
+                            <input type="number" max="99" maxlength="2" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.PayscaleVM().PayRevisionId" placeholder="12" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">GLIS</label>
+                            <input type="number" max="99999" maxlength="5" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.PayscaleVM().GLIS" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="">GLIS Date</label>
+                            <div class="k-content" data-provide="datepicker" data-bind="value: _vvm.PayscaleVM().GLIS_FeeDate">
+                                <input class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.PayscaleVM().GLIS_FeeDate, format: 'dd-MMM-yyyy'}" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="required">Designation</label>
+                            <div class="validate[required]" data-bind="value: _vvm.ProfileVM().DesignationId">
+                                <input id="PayscaleDesignationComboBox" class="full-width rounded-0" data-bind="value: _vvm.PayscaleVM().DesignationId" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 btn-wrap pb-3 pt-3 text-right">
+                            <input type="button" class="btn btn-custom btn-submit btn-success text-uppercase" value="Add Payscale" data-bind="click: _vvm.AddEmployeePayscale" style="margin-right:0;min-width:150px;" />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div id="profile-k-grid" class="custom-grid" data-bind="kendoGrid: {
+                                    data : _vvm.EmployeePayscaleList,
+                                    columns :[
+                                    { field: 'PayScale', title: 'Payscale', width: '15%'},
+                                    { field: 'GradePay', title: 'GradePay', width: '15%'},
+                                    { field :'GLIS',title: 'GLIS', width: '13%'},
+                                    { field: 'ScaleStartDate', title: 'StartDate', width: '15%'},
+                                    { field: 'ScaleEndDate', title: 'End Date', width: '15%'},
+                                    { field: 'Designation', title: 'Designation', width: '15%'},
+                                    { title: 'Action', width: '10%'}
+                                ],
+                                noRecords: {template: 'No Records Found.'},
+                                rowTemplate: 'rowPayscaleTemplate',
+                                useKOTemplates: true }">
+                            </div>
+                            <script id="rowPayscaleTemplate" type="text/html">
+                                <tr>
+                                    <td>
+                                        <span data-bind="text:PayScale"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: GradePay"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: GLIS"></span>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(ScaleStartDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(ScaleEndDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text:Designation"></span>
+                                    </td>
+                                    <td class="action">
+                                        <span data-icon="edit" class="edit handCursor" data-bind="click: _vvm.EditEmployeePayscale"></span>
+                                    </td>
+                                </tr>
+
+                            </script>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 btn-wrap pb-5 pt-3 text-center">
+                            <input type="button" id="btn-closure-cancel" class="btn btn-custom btn-cancel btn-success text-uppercase" value="Cancel" data-bind="click: _vvm.EmployeeCancelButtonAction" />
+                            <input type="button" id="btn-closure-submit" class="btn btn-custom btn-submit btn-success text-uppercase" value="Submit" data-bind="click: _vvm.SaveEmployeePayscale" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Setup/EmpolyeeKOVM.js"></script>
+
+<script>
+    var _empRefId = '@ViewBag.EmployeeRefId';
+    var _vvm = new EmployeeDetailsVVM();
+    ko.applyBindings(_vvm, document.getElementById('emp-basic-info'));
+    $("#emp-basic-info").validationEngine('attach');
+
+    ko.applyBindings(_vvm, document.getElementById('emp-work-profile'));
+    $("#emp-work-profile").validationEngine('attach');
+
+    ko.applyBindings(_vvm, document.getElementById('emp-pay-scale'));
+    $("#emp-pay-scale").validationEngine('attach');
+
+    //_vvm.InitializeEmployeePage();
+    _vvm.InitializeEmployeeDetailPage(_empRefId);
+
+</script>

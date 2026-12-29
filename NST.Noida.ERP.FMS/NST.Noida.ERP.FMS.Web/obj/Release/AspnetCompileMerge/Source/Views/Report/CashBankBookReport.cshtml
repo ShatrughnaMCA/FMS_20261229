@@ -1,0 +1,155 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Cash Bank Book Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var dateFormat = NST.Noida.ERP.FMS.Common.FMSConstant.DD_MM_YYYY;
+}
+
+<div class="content-area">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+                    <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3">Cash/Bank Book Report</h2>
+                </div>
+                <div class="col-12 mb-3">
+                    @using (Html.BeginForm("CashBankBookReportSearch", "Report", FormMethod.Post, new { enctype = "multipart/form-data", id = "CashBankForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true)
+                        <div class="row">
+                            <div class="col-12 pl-0 pr-0">
+                                <div class="row">
+                                    <div class="col-md-12 ">
+                                        <label class="required font-weight-bold">Report Type</label>
+                                        <div class="form-group mt-2">
+                                            <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                                                <label class="chk-inr-cont">
+                                                    @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.Normal, htmlAttributes: new { @class = "", @checked = true, @id = "Normal" }))
+                                                    <span class="circmark"></span>
+                                                </label>
+                                                <label style="vertical-align: middle;" for="Normal">Normal</label>
+                                            </div>
+                                            <div class="rdio-inr-cont">
+                                                <label class="chk-inr-cont">
+                                                    @(Html.RadioButtonFor(m => m.ReportTypeId, (int)ReportFilterType.Group, htmlAttributes: new { @class = "", @id = "Summary" }))
+                                                    <span class="circmark"></span>
+                                                </label>
+                                                <label style="vertical-align: middle;" for="Normal">Summary</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3" id="divStartDate">
+                                        <label class="required font-weight-bold mb-2">Start Date</label>
+                                        @(Html.Kendo().DatePickerFor(model => model.LedgerDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                                        @Html.ValidationMessageFor(model => model.LedgerDate, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-3" id="divEndDate">
+                                        <label class="required font-weight-bold mb-2">End Date</label>
+                                        @(Html.Kendo().DatePickerFor(model => model.EndDate).Format(dateFormat).HtmlAttributes(new { style = "width: 100%; ", @class = "DisableKeyboardInput" }))
+                                        @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-3" id="divBank">
+                                        <label class="font-weight-bold mb-2">Bank</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.BankID)
+                   .Name("BankID")
+                   .HtmlAttributes(new { style = "width:100%" })
+                   .OptionLabel("-- Select --")
+                   .DataTextField("BankName")
+                   .DataValueField("BankId")
+                   .DataSource(source =>
+                   {
+                       source.Read(read =>
+                                            {
+                                                read.Action("GetBank", "Report");
+                                            });
+                   })
+                                        )
+                                        @Html.ValidationMessageFor(model => model.BankID, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <div class="col-md-3" id="divBranch">
+                                        <label class="font-weight-bold mb-2">Branch</label>
+                                        @(Html.Kendo().DropDownListFor(m => m.BranchID)
+                        .Name("BranchID")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .OptionLabel("-- Select --")
+                        .DataTextField("BranchName")
+                        .DataValueField("BranchId")
+                    .DataSource(source =>
+                    {
+                        source.Read(read =>
+                                   {
+                                       read.Action("GetBranch", "Report")
+                                                                           .Data("filterState");
+                                   })
+                                   .ServerFiltering(true);
+                    })
+                    //.Enable(false)
+                    .AutoBind(false)
+                    .CascadeFrom("BankID")
+                                        )
+                                        @Html.ValidationMessageFor(model => model.BranchID, "", new { @class = "text-danger" })
+                                    </div>
+                                    @Html.HiddenFor(m => m.BankName)
+                                    @Html.HiddenFor(m => m.BranchName)
+                                </div>
+                                <div class="row mx-0 mt-3 col-md-3 pl-0 pr-0">
+                                    <div class="col-6 pl-0">
+                                        <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel w-100" />
+                                    </div>
+                                    <div class="col-6 pl-0">
+                                        <input type="button" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit w-100" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/Custom/common.js"></script>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+    })
+
+    $("#btnCancel").click(function () {
+        window.location.href = "/Report/";
+    })
+
+    function filterState() {
+        return {
+            BankID: $("#BankID").val()
+        };
+    }  
+
+    $("#btnSave").click(function () {
+        var _startDate = $("#LedgerDate").val();
+        var _endDate = $("#EndDate").val();
+
+        $("#BankName").val($("#BankID").data("kendoDropDownList").text());
+        $("#BranchName").val($("#BranchID").data("kendoDropDownList").text());
+
+        if (_startDate == "") {
+            Common.DisplayError("start date is required.");
+            return false;
+        }
+
+        if (_endDate == "") {
+            Common.DisplayError("end date is required.");
+            return false;
+        }
+
+        if (DateRangeValidation(_startDate, _endDate) == true)
+            $("#CashBankForm").submit();
+
+    })
+
+</script>

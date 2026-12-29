@@ -1,0 +1,128 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "BudgetClosure";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-grid-content{
+        overflow-x: auto !important;
+        font-size: 12px;
+    }
+    .col-md-3.col-20{
+        width: 20% !important;
+        flex: 20%;
+    }
+</style>
+<form id="budget-container" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2" data-bind="text: ('Budget Closure [' +_vvm.ClosureVM().ClosureStatus() + ']')">Budget Closure</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.ClosureVM().FinancialYear"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3 col-20">
+                <label>Budget Type</label>
+                <input type="text" class="form-control rounded-0" data-bind="value: 'RECEIPT'" readonly/>
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Approved Budget</label>
+                <input type="number" class="form-control rounded-0" data-bind="value: _vvm.ClosureVM().FyReceiptBudget" readonly/>
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Revised Budget</label>
+                <input type="number" class="form-control rounded-0" data-bind="value: _vvm.ClosureVM().FyReceiptBudget" readonly/>
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Total Received</label>
+                <input type="number" class="form-control rounded-0" data-bind="value: _vvm.ClosureVM().TotalReceiptAmount" readonly/>
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Outstanding</label>
+                <input type="number" class="form-control rounded-0" data-bind="value: _vvm.ClosureVM().OutstandingReceipt" readonly/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-20">
+                <label>Budget Type</label>
+                <input type="text" class="form-control rounded-0" data-bind="value: 'EXPENSE'" readonly/>
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Approved Budget</label>
+                <input type="number" class="form-control rounded-0" data-bind="value: _vvm.ClosureVM().ApprovedBudget" readonly/>
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Revised Budget</label>
+                <input type="number" class="form-control rounded-0" data-bind="value: _vvm.ClosureVM().RevisedBudget" readonly/>
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Budget Expense</label>
+                <input type="number" class="form-control rounded-0" data-bind="value: _vvm.ClosureVM().BudgetExpense" readonly/>
+            </div>
+            <div class="col-md-3 col-20">
+                <label>Budget Balance</label>
+                <input type="number" class="form-control rounded-0" data-bind="value: _vvm.ClosureVM().BudgetBalance" readonly/>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-2">
+        @(Html.Kendo().Grid<NST.Noida.ERP.FMS.ViewModel.BudgetMasterVM>()
+                            .Name("BudgetGridClosure")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(e => e.FinancialYear).Title("Financial Year").Width(130).Hidden(true);
+                                columns.Bound(e => e.Division).Width(130);
+                                columns.Bound(e => e.BudgetType).Width(200);
+                                columns.Bound(e => e.WorkCode).Width(130);
+                                columns.Bound(e => e.WorkCodeDescription).Width(350);
+                                columns.Bound(e => e.WorkCodeProposedBudget).Title("Approved").Width(130);
+                                columns.Bound(e => e.WorkCodeBudgetAmount).Title("Revised").Width(130);
+                                columns.Bound(e => e.WorkCodeExpenseAmount).Title("Expnese").Width(130);
+                                columns.Bound(e => e.WorkCodeBalanceAmount).Title("Balance").Width(130);
+                            })
+                            .Scrollable().Sortable().Filterable()
+                            .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100, 1000 }))
+                            .DataSource(dataSource => dataSource
+                                .Ajax()
+                                .ServerOperation(false)
+                                .Read(read => read.Action("GetBudgetClosureReportAsDataSource", "Budget").Data("FilterFinancialYear"))
+                            )
+        )
+
+
+    </div>
+    <div class="col-md-12 mt-3 mb-3 text-center" data-bind="css: _vvm.ClosureVM().IsBudgetClosed()==true ? 'di-none' : ''">
+        <input type="button" id="btn-closure-action" value="Close Budget" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _vvm.BudgetClosureAction" />
+        <input type="button" id="btn-closure-cancel" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _vvm.BudgetClosureCancel" />
+    </div>
+</form>
+
+<script src="~/Scripts/Custom/Budget/BudgetClosureKOVM.js"></script>
+<script type="text/javascript">
+
+    var _vvm = new BudgetClosureVVM();
+    ko.applyBindings(_vvm, document.getElementById('budget-container'));
+    _vvm.InitializeBasicInfo();
+    
+    function FilterFinancialYear() {
+        return { FinancialYear: _vvm.ClosureVM().FinancialYear() };
+    }
+
+    $(document).ready(function () {
+        
+    });
+</script>

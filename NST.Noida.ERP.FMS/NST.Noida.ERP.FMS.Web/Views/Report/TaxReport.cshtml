@@ -1,0 +1,106 @@
+﻿@model NST.Noida.ERP.FMS.ViewModel.ReportSearchParameter
+@using NST.Noida.ERP.FMS.Common.Enums
+@using Kendo.Mvc.UI
+
+@{
+    ViewBag.Title = "Tax Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var culture = System.Threading.Thread.CurrentThread.CurrentCulture.ToString();
+}
+<script>
+      kendo.culture("@culture");
+</script>
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    .k-grid-footer{
+        padding-right:0px !important;
+    }
+    .k-dropdown, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap.k-state-default {
+        border-radius: 0 !important;
+    }
+</style>
+<div id="TaxReportContainer" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:50%;flex:50% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Tax Report</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:50%;flex:50%;text-align:right;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2" id="TaxHead"><span>[ Income Tax ]</span></h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-3 pl-0">
+                <label>Financial Year</label>
+                <input id="FinancialYearDropDown" class="form-control rounded-0 full-width" data-bind="value: report.TaxReport().FinancialYearCode" />
+            </div>
+            <div class="col-3 pl-0">
+                <label>Division</label>
+                <input id="DivisionDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: report.TaxReport().DivisionId" />
+            </div>
+            <div class="col-3 pl-0">
+                <label>Start Date</label>
+                <input id="StartDate" onchange="this.focus()" data-role="datepicker"
+                       class="full-width rounded-0 k-content" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: report.TaxReport().StartDate, format: 'dd-MM-yyyy' }" />
+            </div>
+            <div class="col-3 pr-0">
+                <label>End Date</label>
+                <input id="EndDate" onchange="this.focus()" data-role="datepicker"
+                       class="full-width rounded-0 k-content" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: report.TaxReport().EndDate, format: 'dd-MM-yyyy' }" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-3 pl-0">
+                <label class="full-width">Tax Type</label>
+                <input id="TaxTypeDropDown" class="form-control rounded-0 setWidth full-width"
+                       data-bind="kendoDropDownList: { data: report.TaxTypeDropDown,dataTextField: 'Text', dataValueField: 'Value', value: report.TaxReport().TaxTypeName }" />
+            </div>
+            <div class="col-3 pl-0" data-bind="css: report.TaxReport().TaxTypeName() == 'Deduction' ? '' : 'di-none'">
+                <label>Deducted Tax Type</label>
+                <input id="DeductedTaxTypeDropDown" class="form-control rounded-0 setWidth full-width" data-bind="value: report.TaxReport().TaxTypeId" />
+            </div>
+            <div class="col-3 pl-0" data-bind="css: report.TaxReport().TaxTypeName() == 'Deduction' ? 'di-none' : ''">
+               
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="full-width" style="visibility:hidden">Tax Summary Report</label>
+                <input title="submit" id="btn-submit" type="button" value="Tax Summary Report" class="btn btn-primary btn-sm btn-submit w-100 text-uppercase" data-bind="click: report.RedirectTaxSummaryReport" />
+            </div>
+            <div class="col-3 pr-0">
+                <label class="full-width" style="visibility:hidden">Search Tax Detail</label>
+                <input title="submit" id="btn-submit" type="button" value="Search Tax Report" class="btn btn-primary btn-sm btn-submit w-100 text-uppercase" data-bind="click: report.SearchDeductedTaxByType" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mt-3 mb-3 p-0">
+        <div id="TaxReportContent"></div>
+    </div>
+
+
+</div>
+
+
+<script src="~/Scripts/Custom/Reports/TaxReportKOVM.js"></script>
+<script type="text/javascript">
+   
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2000, 1, 1)//,
+        //max: new Date(2015, 11, 31)
+    }
+
+    $('.kendo-date').kendoDatePicker();
+
+    var report = new TaxReportVVM();
+    ko.applyBindings(report, document.getElementById('TaxReportContainer'));
+    //$("#TaxReportContainer").validationEngine('attach');
+
+    $(document).ready(function () {
+        report.InitializeBasicData();
+    });
+
+</script>

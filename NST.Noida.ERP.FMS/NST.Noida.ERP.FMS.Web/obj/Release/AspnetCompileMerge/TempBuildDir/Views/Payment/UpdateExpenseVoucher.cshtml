@@ -1,0 +1,303 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.FMS.ViewModel;
+@{
+    ViewBag.Title = "Update Expense Voucher";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+    input{
+        border-radius: 0 !important;
+    }
+    .k-dropdown .k-dropdown-wrap{
+        border-radius:0 !important;
+        height: 27px !important;
+    }
+    .panel h1 {
+        font-size: 16px !important;
+        cursor: pointer !important;
+    }
+    .btn-sm {
+        padding: 0.15rem 0.5rem !important;
+    }
+
+    .panel-hd-bg1 {
+        background-color: #d8eee9;
+    }
+
+    .panel-hd-bg2 {
+        background-color: #76e8f3;
+    }
+
+    i {
+        cursor: pointer !important;
+    }
+</style>
+
+<div id="div-expense-voucher" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2" style="font-family:Impact;color:#34308d">Expense Voucher Update</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _expense.VoucherVM().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 panel-group" id="accordion">
+        <div class="panel panel-default">
+            <div class="panel-heading bdr-btm-green panel-hd-bg1">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-2 p-0 pt-2 pb-2" data-toggle="collapse" data-parent="#accordion" href="#collapse1" data-bind="">Expense Voucher</h1>
+            </div>
+            <div id="collapse1" class="panel-collapse collapse panel-body bdr-btm-green">
+                <div class="row m-0">
+                    <div class="col-md-3 pl-0">
+                        <label>Voucher No</label>
+                        <input type="text" id="DropDownExVoucherMaster" class="form-control full-width" data-bind="value: _expense.VoucherVM().VoucherCode" />
+                    </div>
+                    <div class="col-md-3 pl-0">
+                        <label>Department</label>
+                        <input type="text" id="Department" class="form-control full-width" data-bind="value: _expense.VoucherVM().Department" />
+                    </div>
+                    <div class="col-md-3 pl-0">
+                        <label>Division</label>
+                        <input type="text" id="Division" class="form-control full-width" data-bind="value: _expense.VoucherVM().DivisionName" />
+                    </div>
+                    <div class="col-md-3 pr-0">
+                        <label>Work Code</label>
+                        <input type="text" class="form-control full-width" data-bind="value: _expense.VoucherVM().WorkCode" />
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <div class="col-md-3 pl-0">
+                        <label>Gross Amount</label>
+                        <input type="text" class="form-control full-width" data-bind="value: _expense.VoucherVM().GrossAmount" />
+                    </div>
+                    <div class="col-md-3 pl-0">
+                        <label>Net Payable</label>
+                        <input type="text" class="form-control full-width" id="DropDownAccountHeadCode" data-bind="value: _expense.VoucherVM().NetPayable" />
+                    </div>
+                    <div class="col-md-3 pl-0">
+                        <label>TDS</label>
+                        <input type="text" class="form-control full-width" data-bind="value: _expense.VoucherVM().TDSAmount" />
+                    </div>
+                    <div class="col-md-3 pr-0">
+                        <label>Deduction</label>
+                        <input type="text" class="form-control full-width" data-bind="value: _expense.VoucherVM().DeductionAmount" />
+                    </div>
+                </div>
+
+                <div class="row m-0">
+                    <div class="col-md-3 pl-0">
+                        <label>Department</label>
+                        <input id="DropDownDepartment" class="form-control full-width" data-bind="value: _expense.VoucherVM().DepartmentId" />
+                    </div>
+                    <div class="col-md-3 pl-0">
+                        <label>Division</label>
+                        <input id="DropDownDivision" class="form-control full-width" data-bind="value: _expense.VoucherVM().DivisionId" />
+                    </div>
+                    <div class="col-md-3 pl-0">
+                        <label>Work Code</label>
+                        <input id="DropDownWorkCode" class="form-control full-width" data-bind="value: _expense.VoucherVM().WorkCodeId" />
+                    </div>
+                    <div class="col-md-3 pr-0">
+                        <label>Reference No</label>
+                        <input type="text" class="form-control full-width" data-bind="value: _expense.VoucherVM().ReferenceNumber" />
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <div class="col-md-9 pl-0">
+                        <label class="required">Narration</label>
+                        <input type="text" class="form-control full-width" data-bind="value: _expense.VoucherVM().Narration" />
+                    </div>
+                    <div class="col-md-3 pr-0">
+                        <label class="full-width" style="visibility:hidden">Search Tax Detail</label>
+                        <input title="submit" id="btn-submit" type="button" value="Add for Update" class="btn btn-primary btn-sm btn-submit w-100 text-uppercase" data-bind="click: _expense.AddModifiedVoucher" />
+                    </div>
+                </div>
+
+                <div class="row m-0">
+                    <div class="col-12 k-content p-0 mt-2">
+                        <div id="ExpenseVoucherGrid" class="custom-grid" data-bind="kendoGrid: {
+                        data: _expense.ExpVoucherList,
+                        columns: [
+                            { field:'VoucherNumber()', title: 'Voucher Number'},
+                            { field:'VoucherDate()', title: 'Voucher Date'},
+                            { field:'DivisionName()', title: 'Division'},
+                            { field:'WorkCode()', title: 'Work Code'},
+                            { field:'GrossAmount()', title: 'Gross Amount'},
+                            {  title: 'Action',width: '7%'}
+                        ],
+                        noRecords: { template: 'No Records Found.' },
+                        rowTemplate: 'ExpenseVoucherTmpl',
+                        useKOTemplates: true
+                        }"></div>
+                    </div>
+                    <script id="ExpenseVoucherTmpl" type="text/html">
+                        <tr class="header">
+                            <td>
+                                <span data-bind="text: VoucherNumber()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: VoucherDate()!=undefined? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: DivisionName()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: WorkCodeName()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: GrossAmount()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="click:_expense.RemoveVoucher"><i class="fa fa-trash"></i></span>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+
+                <div class="row m-0">
+                    <div class="col-12 text-center p-0 mt-3 mb-4">
+                        <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _expense.Back" />
+                        <input type="button" value="Update" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _expense.SaveExpenseVoucher" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading bdr-btm-green panel-hd-bg2">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-2 p-0 pt-2 pb-2" data-toggle="collapse" data-parent="#accordion" href="#collapse2" data-bind="">Expense Voucher Deduction</h1>
+            </div>
+            <div id="collapse2" class="panel-collapse collapse panel-body bdr-btm-green">
+                <div class="row m-0">
+                    <div class="col-md-3 pl-0">
+                        <label>Voucher No</label>
+                        <input type="text" id="DropDownExVoucherMasterII" class="form-control full-width" data-bind="value: _expense.ExVoucherVM().ExpenseVoucherId" />
+                    </div>
+                    <div class="col-md-3 pl-0">
+                        <label>Voucher Date</label>
+                        @*<input type="date" class="form-control full-width" data-bind="value: _expense.ExVoucherVM().ExVoucherDate" />*@
+                        <label class="form-control full-width rounded-0" style="min-height:27px;" data-bind="text: _expense.ExVoucherVM().ExVoucherDate()!=undefined? moment(_expense.ExVoucherVM().ExVoucherDate()).format('DD-MM-YYYY'):_expense.ExVoucherVM().ExVoucherDate()"></label>
+                        @*<span data-bind="text: VoucherDate()!=undefined? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>*@
+                    </div>
+                    <div class="col-md-3 pl-0">
+                        <label>Division</label>
+                        <input type="text" id="Division" class="form-control full-width" data-bind="value: _expense.ExVoucherVM().DivisionName" />
+                    </div>
+                    <div class="col-md-3 pr-0">
+                        <label>Work Code</label>
+                        <input type="text" class="form-control full-width" data-bind="value: _expense.ExVoucherVM().WorkCode" />
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <div class="col-md-3 pl-0">
+                        <label>Gross Amount</label>
+                        <input type="text" class="form-control full-width" data-bind="value: _expense.ExVoucherVM().GrossAmount" />
+                    </div>
+                    <div class="col-md-3 pl-0">
+                        <label>Net Payable</label>
+                        <input type="text" class="form-control full-width" id="DropDownAccountHeadCode" data-bind="value: _expense.ExVoucherVM().NetPayable" />
+                    </div>
+                    <div class="col-md-3 pl-0">
+                        <label>TDS</label>
+                        <input type="text" class="form-control full-width" data-bind="value: _expense.ExVoucherVM().TDSAmount" />
+                    </div>
+                    <div class="col-md-3 pr-0">
+                        <label>Deduction</label>
+                        <input type="text" class="form-control full-width" data-bind="value: _expense.ExVoucherVM().TotalDeduction" />
+                    </div>
+                </div>
+
+                <div class="row m-0">
+                    <div class="col-12 k-content p-0 mt-2">
+                        <div id="ExpVoucherDeductionGrid" class="custom-grid" data-bind="kendoGrid: {
+                        data: _expense.ExpVoucherDeductionList,
+                        columns: [
+                            { field:'DeductionName()', title: 'Deduction Name',width: '80%'},
+                            { field:'DeductionAmount()', title: 'Amount',width: '13%'},
+                            {  title: 'Action',width: '7%'}
+                        ],
+                        noRecords: { template: 'No Records Found.' },
+                        rowTemplate: 'ExpVoucherDeductionTmpl',
+                        useKOTemplates: true
+                        }"></div>
+                    </div>
+                    <script id="ExpVoucherDeductionTmpl" type="text/html">
+                        <tr class="header">
+                            <td>
+                                <span data-bind="text: DeductionName()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="text: DeductionAmount()"></span>
+                            </td>
+                            <td>
+                                <span data-bind="click:_expense.RemoveExVoucherDeduction"><i class="fa fa-trash"></i></span>
+                            </td>
+                        </tr>
+                    </script>
+                </div>
+
+                <div class="row m-0">
+                    <div class="col-md-3 pl-0">
+                        <label class="required">Deduction</label>
+                        <input id="DeductionDropDown" class="form-control full-width" data-bind="value: _expense.ExVoucherVM().DeductionId" />
+                    </div>
+                    <div class="col-md-3 pl-0">
+                        <label class="required">Amount</label>
+                        <input type="number" class="form-control full-width" data-bind="value: _expense.ExVoucherVM().DeductionAmount" />
+                    </div>
+                    <div class="col-md-3 pl-0">
+                       
+                    </div>
+                    <div class="col-md-3 pr-0">
+                        <label class="full-width" style="visibility:hidden">Search Tax Detail</label>
+                        <input id="btn-deduction-add" type="button" value="Add for Update" class="btn btn-primary btn-sm btn-submit w-100 text-uppercase" data-bind="click: _expense.AddExVoucherDeduction" />
+                    </div>
+                </div>
+
+                <div class="row m-0">
+                    <div class="col-md-9 pl-0">
+                        <label class="required">Narration</label>
+                        <input type="text" class="form-control full-width" data-bind="value: _expense.ExVoucherVM().Narration" />
+                    </div>
+                    <div class="col-3 text-center p-0 mb-4">
+                        <label class="full-width" style="visibility:hidden">Search Tax Detail</label>
+                        <input type="button" value="Update Deduction" class="btn btn-custom btn-submit text-uppercase btn-sm w-100" data-bind="click: _expense.SaveExVoucherDeduction" />
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+    </div>
+    
+</div>
+
+
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/ExVoucherUpdate.js"></script>
+<script>
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2000, 1, 1)//,
+        //max: new Date(2015, 11, 31)
+    }
+    var _expense = new ExpenseVoucherVVM();
+    ko.applyBindings(_expense, document.getElementById('div-expense-voucher'));
+    //$("#div-expense-voucher").validationEngine('attach');
+
+    $(document).ready(function () {
+        _expense.InitializeBasicData();
+    });
+</script>

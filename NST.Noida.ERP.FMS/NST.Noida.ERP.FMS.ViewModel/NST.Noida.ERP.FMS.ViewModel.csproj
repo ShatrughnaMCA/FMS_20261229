@@ -1,0 +1,268 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3FF31DE8-FCD7-456D-9641-CD285AD7D684}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NST.Noida.ERP.FMS.ViewModel</RootNamespace>
+    <AssemblyName>NST.Noida.ERP.FMS.ViewModel</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="log4net">
+      <HintPath>..\packages\log4net.2.0.9\lib\net45\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AcctClosure\AccountClosureTransVM.cs" />
+    <Compile Include="AcctClosure\AccountClosureVM.cs" />
+    <Compile Include="AcctClosure\FinancialYearOpeningBalanceVM.cs" />
+    <Compile Include="AcctClosure\PnLVM.cs" />
+    <Compile Include="Budget\BudgetAccountDetailsVM.cs" />
+    <Compile Include="Budget\BudgetAllocationGetVM.cs" />
+    <Compile Include="Budget\BudgetAnnualSaveVM.cs" />
+    <Compile Include="Budget\BudgetClosureDataVM.cs" />
+    <Compile Include="Budget\BudgetClosureVM.cs" />
+    <Compile Include="Budget\BudgetDetailVM.cs" />
+    <Compile Include="Budget\BudgetAnnualGetVM.cs" />
+    <Compile Include="Budget\BudgetEstimateApproverDataVM.cs" />
+    <Compile Include="Budget\BudgetEstimateRemarkStatusVM.cs" />
+    <Compile Include="Budget\BudgetEstimationGridDataVM.cs" />
+    <Compile Include="Budget\BudgetGetVMBase.cs" />
+    <Compile Include="Budget\BudgetMasterViewModel.cs" />
+    <Compile Include="Budget\BudgetMasterVM.cs" />
+    <Compile Include="Budget\BudgetTransferVM.cs" />
+    <Compile Include="Budget\BudgetTypeViewModel.cs" />
+    <Compile Include="Budget\CostCenterMasterVM.cs" />
+    <Compile Include="Budget\CostCenterSaveVM.cs" />
+    <Compile Include="Budget\PrimaryAnnualBudgetViewModel.cs" />
+    <Compile Include="Budget\PrimaryBudgetAllocationDetailByIDVM.cs" />
+    <Compile Include="Budget\RetainedEarningBalanceVM.cs" />
+    <Compile Include="Common\BankViewModel.cs" />
+    <Compile Include="Common\Bank_UserMasterVM.cs" />
+    <Compile Include="Common\CategoryMasterVM.cs" />
+    <Compile Include="Common\ClientServiceViewModel.cs" />
+    <Compile Include="Common\CommonVM.cs" />
+    <Compile Include="Common\ERPApiViewModel.cs" />
+    <Compile Include="Common\PaymentModeVM.cs" />
+    <Compile Include="Common\ProjectMasterViewModel.cs" />
+    <Compile Include="Common\PropertyTypeVM.cs" />
+    <Compile Include="DigitalSign\SignatureVM.cs" />
+    <Compile Include="Budget\WorkCodeBugetDetailVM.cs" />
+    <Compile Include="ChartOfAccount\ChartOfAccountVM.cs" />
+    <Compile Include="Common\BlockVM.cs" />
+    <Compile Include="Common\PaymentAccountHeadVM.cs" />
+    <Compile Include="Common\TDSCategoryAVM.cs" />
+    <Compile Include="Common\InvoiceDetailVM.cs" />
+    <Compile Include="Common\ContractorVM.cs" />
+    <Compile Include="Common\DepartmentMasterVM.cs" />
+    <Compile Include="Common\ActionResponseVM.cs" />
+    <Compile Include="Common\UmUserMasterVM.cs" />
+    <Compile Include="Common\UserWorkCircleMasterVM.cs" />
+    <Compile Include="Common\VillageVM.cs" />
+    <Compile Include="Common\WorkCircleDetailsVM.cs" />
+    <Compile Include="Common\WorkCircleMasterVM.cs" />
+    <Compile Include="Common\WorkCircleVM.cs" />
+    <Compile Include="Common\WorkCodeSaveResultVM.cs" />
+    <Compile Include="Common\WorkCodeVM.cs" />
+    <Compile Include="Common\AccountTransactionVM.cs" />
+    <Compile Include="Home\LogApplication.cs" />
+    <Compile Include="LMSModel\AllottedPropertyVM.cs" />
+    <Compile Include="LMSModel\AllocationPenaltyVM.cs" />
+    <Compile Include="LMSModel\PaymentScheduleVM.cs" />
+    <Compile Include="LMSModel\PropertyAllocationVM.cs" />
+    <Compile Include="Payment\BankWiseRTGSVM.cs" />
+    <Compile Include="Payment\CashVoucherViewModel.cs" />
+    <Compile Include="Payment\ChequeMasterViewModel.cs" />
+    <Compile Include="Payment\ContractBondViewModel.cs" />
+    <Compile Include="Payment\ExpenseDeductionVM.cs" />
+    <Compile Include="Payment\ExpenseVoucherOrderDetailVM.cs" />
+    <Compile Include="Payment\InvoiceViewModel.cs" />
+    <Compile Include="Payment\PaymentDispatchMasterVM.cs" />
+    <Compile Include="Payment\ProjectPartyDetailVM.cs" />
+    <Compile Include="Payment\RTGSDispatchPaymentViewModel.cs" />
+    <Compile Include="Payment\VoucherApprovalHierarchyVM.cs" />
+    <Compile Include="Payment\ExpenseVoucherHistoryVM.cs" />
+    <Compile Include="Payment\ExpensePartyMasterVM.cs" />
+    <Compile Include="Payment\JournalVocherTestVM.cs" />
+    <Compile Include="Payment\PaymentAccountTransactionVM.cs" />
+    <Compile Include="Payment\ExpenseVoucherDetailsVM.cs" />
+    <Compile Include="Payment\ExpenseVoucherMasterVM.cs" />
+    <Compile Include="Payment\ExpenseVoucherVM.cs" />
+    <Compile Include="Payment\ExpenseVoucherWorkDetailsRelationVM.cs" />
+    <Compile Include="Budget\PrimaryBudgetAllocationDetailVM.cs" />
+    <Compile Include="Budget\PrimaryBudgetAllocationVM.cs" />
+    <Compile Include="Budget\PrimaryBudgetVM.cs" />
+    <Compile Include="ChartOfAccount\ChartOfAccountViewModel.cs" />
+    <Compile Include="ChartOfAccount\COACategoryMasterVM.cs" />
+    <Compile Include="ChartOfAccount\COALedgerDetailVM.cs" />
+    <Compile Include="Common\ConfigurationVM.cs" />
+    <Compile Include="Common\FinancialYearVM.cs" />
+    <Compile Include="Common\MasterDataConfigVM.cs" />
+    <Compile Include="Common\SectorVM.cs" />
+    <Compile Include="PIMS\ApplicationMasterViewModel.cs" />
+    <Compile Include="PIMS\DepartmentMstVM.cs" />
+    <Compile Include="Home\HomeIndexVM.cs" />
+    <Compile Include="Payment\JournalVoucherDetailsVM.cs" />
+    <Compile Include="Payment\JournalVoucherMasterVM.cs" />
+    <Compile Include="Payment\JournalVoucherVM.cs" />
+    <Compile Include="Payment\PaymentTermMasterVM.cs" />
+    <Compile Include="Payment\PaymentVoucherOtherDetailsVM.cs" />
+    <Compile Include="Payment\PaymentVoucherOtherMasterVM.cs" />
+    <Compile Include="Payment\PaymentVoucherOtherVM.cs" />
+    <Compile Include="Payment\PaymentVoucherVendorDetailsVM.cs" />
+    <Compile Include="Payment\PaymentVoucherVendorGetVM.cs" />
+    <Compile Include="Payment\PaymentVoucherVendorMasterVM.cs" />
+    <Compile Include="Payment\PaymentVoucherVendorSaveVM.cs" />
+    <Compile Include="Payroll\BasicDetailsData66VM.cs" />
+    <Compile Include="Payroll\BasicDetailsData77VM.cs" />
+    <Compile Include="Payroll\BasicDetailsDataVM.cs" />
+    <Compile Include="Payroll\BasicEmployeeGridData66VM.cs" />
+    <Compile Include="Payroll\BasicEmployeeGridData77VM.cs" />
+    <Compile Include="Payroll\BasicEmployeeGridDataVM.cs" />
+    <Compile Include="Payroll\EmpIncomeTaxVM.cs" />
+    <Compile Include="Payroll\EmployeeDetailDataVM.cs" />
+    <Compile Include="Payroll\EmployeeDetailsVM.cs" />
+    <Compile Include="Payroll\PayrollCreateData66VM.cs" />
+    <Compile Include="Payroll\PayrollCreateData77VM.cs" />
+    <Compile Include="Payroll\PayrollCreateDataVM.cs" />
+    <Compile Include="Payroll\PayrollDetails66VM.cs" />
+    <Compile Include="Payroll\PayrollDetails77VM.cs" />
+    <Compile Include="Payroll\PayrollDetailsVM.cs" />
+    <Compile Include="Payroll\PayrollReferenceEndDateVM.cs" />
+    <Compile Include="Payroll\PayrollSaveDataVM.cs" />
+    <Compile Include="Payroll\ReferenceDataVM.cs" />
+    <Compile Include="Payroll\ReferenceEditDataVM.cs" />
+    <Compile Include="PIMS\UserViewModel.cs" />
+    <Compile Include="PMSModel\BookingInvoiceDeductionVm.cs" />
+    <Compile Include="PMSModel\BookingInvoiceDetailVM.cs" />
+    <Compile Include="PMSModel\BookingInvoiceOtherDeductionVM.cs" />
+    <Compile Include="PMSModel\BookingInvoiceVM.cs" />
+    <Compile Include="PMSModel\BookingVM.cs" />
+    <Compile Include="PMSModel\BookingWorkcodeVM.cs" />
+    <Compile Include="PMSModel\InvoiceDocumentVM.cs" />
+    <Compile Include="Print\ExpenseVoucherVMPrint.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Receipt\ApiReceiptReportViewModel.cs" />
+    <Compile Include="Receipt\BankNameListVM.cs" />
+    <Compile Include="Receipt\JalPaymentMasterVM.cs" />
+    <Compile Include="Receipt\PropertyDetailVM.cs" />
+    <Compile Include="Receipt\ReceiptDetailModelVM.cs" />
+    <Compile Include="Receipt\ReceiptIncomeDetailModelVM.cs" />
+    <Compile Include="Receipt\ReceiptDetailOtherModelVM.cs" />
+    <Compile Include="Receipt\ReceiptMasterViewModel.cs" />
+    <Compile Include="Report\AccountHeadDetailVM.cs" />
+    <Compile Include="Report\BalanceSheetReportVM.cs" />
+    <Compile Include="Report\BudgetReportVM.cs" />
+    <Compile Include="Report\CashBankBookReportVM.cs" />
+    <Compile Include="Report\BankReportVM.cs" />
+    <Compile Include="Report\CashPaymentReportVM.cs" />
+    <Compile Include="Report\COALedgerDetailReportVM.cs" />
+    <Compile Include="Report\DepartmentDetailVM.cs" />
+    <Compile Include="Report\GSTMasterDetailVM.cs" />
+    <Compile Include="Report\LandReportVM.cs" />
+    <Compile Include="Report\MCLRViewModel.cs" />
+    <Compile Include="Report\PartyLedgerReportVM.cs" />
+    <Compile Include="Report\RevenueReportViewModel.cs" />
+    <Compile Include="Report\TaxReportVM.cs" />
+    <Compile Include="Report\GSTPayableReportVM.cs" />
+    <Compile Include="Report\LedgerReportVM.cs" />
+    <Compile Include="Report\PaymentReportVM.cs" />
+    <Compile Include="Report\PayrollReportVM.cs" />
+    <Compile Include="Report\PIRReportVM.cs" />
+    <Compile Include="Report\PropertyLedgerReportVM.cs" />
+    <Compile Include="Report\ReceiptReportVM.cs" />
+    <Compile Include="Report\DepartmentBudgetReportVM.cs" />
+    <Compile Include="Report\ReportSearchParameter.cs" />
+    <Compile Include="Report\RequiredIfAttribute.cs" />
+    <Compile Include="Report\RTGSReportVM.cs" />
+    <Compile Include="Report\TDSPayableVM.cs" />
+    <Compile Include="Report\TrialBalanceReportVM.cs" />
+    <Compile Include="Report\USPPaymentChecklistReportVM.cs" />
+    <Compile Include="Report\USPProjectReportViewModel.cs" />
+    <Compile Include="Report\USPReportViewModel.cs" />
+    <Compile Include="Report\VoucherReportViewModel.cs" />
+    <Compile Include="Report\VUPropertyAllotmentSummaryVM.cs" />
+    <Compile Include="Report\VUReportViewModel.cs" />
+    <Compile Include="Report\WorkCodeBudgetTransferReportVM.cs" />
+    <Compile Include="Sessions\CurrentUserSessionDetails.cs" />
+    <Compile Include="Setup\AssetReceivableDetailVM.cs" />
+    <Compile Include="Setup\AssetReceivableMasterVM.cs" />
+    <Compile Include="Setup\BankAccountVM.cs" />
+    <Compile Include="Setup\BankMasterVM.cs" />
+    <Compile Include="Setup\BranchMasterVM.cs" />
+    <Compile Include="Setup\ChangeRequestViewModel.cs" />
+    <Compile Include="Setup\DARateMaster66VM.cs" />
+    <Compile Include="Setup\DARateMasterVM.cs" />
+    <Compile Include="Setup\DashboardVM.cs" />
+    <Compile Include="Setup\DocumentNumberingSchemeVM.cs" />
+    <Compile Include="Setup\ERPCommonDashboardDetailVM.cs" />
+    <Compile Include="Setup\ERPCommonDashboardVM.cs" />
+    <Compile Include="Setup\GrossPayMaster66VM.cs" />
+    <Compile Include="Setup\PartyMasterVM.cs" />
+    <Compile Include="Setup\ConfigureRoleVM.cs" />
+    <Compile Include="Setup\ProjectReportsWorkCircleWiseVM.cs" />
+    <Compile Include="Setup\ProjectReportVM.cs" />
+    <Compile Include="Setup\UserAmountMasterVM.cs" />
+    <Compile Include="Setup\VUSetupModel.cs" />
+    <Compile Include="User\ApplicationMaster.cs" />
+    <Compile Include="User\CurrentUserDetail.cs" />
+    <Compile Include="User\DepartmentMaster.cs" />
+    <Compile Include="User\MenuMaster.cs" />
+    <Compile Include="User\UmApplicationMaster.cs" />
+    <Compile Include="User\UmDepartmentMaster.cs" />
+    <Compile Include="User\UmMenuMaster.cs" />
+    <Compile Include="User\UmRoleAppTran.cs" />
+    <Compile Include="User\UmRoleMaster.cs" />
+    <Compile Include="User\UmRoleMasterTran.cs" />
+    <Compile Include="User\UmUserDepartmentTran.cs" />
+    <Compile Include="User\UmUserMaster.cs" />
+    <Compile Include="User\UmUserMasterRole.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NST.Noida.ERP.FMS.Model\NST.Noida.ERP.FMS.Model.csproj">
+      <Project>{33C0BE47-6261-4FA9-BBA2-83DA58C3D5E3}</Project>
+      <Name>NST.Noida.ERP.FMS.Model</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,475 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "FMS API";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .form-control {
+        border-radius: 0 !important;
+    }
+
+    .col-md-12.p-0.d-block {
+        background-color: #e6c7e9;
+    }
+</style>
+
+<div id="api-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">FMS API</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-12 p-0 d-block">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-2 pt-2 pb-2">Token Generation</h1>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label>username</label>
+                <input id="username" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>password</label>
+                <input id="password" type="password" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>Grant_type</label>
+                <input id="grant_type" value="password" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;">Grant_type</label>
+                <button id="getTokenBtn" class="btn btn-success btn-sm btn-submit">Get Token with Credentials</button>
+            </div>
+            <div class="col-md-12">
+                Token: <label id="token"></label>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-12 p-0 d-block">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Get Challan Detail Method</h1>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label>Challan Id</label>
+                <input id="ChallanId" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>BankId</label>
+                <input id="BankId" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>Amount</label>
+                <input id="Amount" class="form-control full-width" />
+            </div>
+        </div>
+
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label>OF1</label>
+                <input id="OF1" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>OF2</label>
+                <input id="OF2" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>OF3</label>
+                <input id="OF3" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;">OF4</label>
+                <button id="apiCallBtn" class="btn btn-success btn-sm btn-submit">Api Call GetChallanDetails</button>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-12">
+
+            </div>
+            <div class="col-md-12">
+                <div>Api Result Success:<p id="apiResult"></p></div>
+                <div>Api Result In Error:<p id="apierror"></p></div>
+            </div>
+
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-12 p-0 d-block">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Add Receipt Voucher Method</h1>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label>ClearanceDate(YYYY-MM-DD)</label>
+                <input id="ClearanceDate" class="form-control full-width" type="datetime" />
+            </div>
+            <div class="col-md-3">
+                <label>DepositeDate(YYYY-MM-DD)</label>
+                <input id="DepositeDate" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>BankTransactionNo</label>
+                <input id="BankTransactionNo" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>ChallanNo</label>
+                <input id="ChallanNo" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>PaymentMode</label>
+                <input id="PaymentMode" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>User</label>
+                <input id="User" class="form-control full-width" />
+            </div>
+
+            <div class="col-md-3">
+                <label>Amount</label>
+                <input id="Amount1" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>Status</label>
+                <input id="Status" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>OF1</label>
+                <input id="OF1" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>OF2</label>
+                <input id="OF2" class="form-control full-width" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden">OF2</label>
+                <button id="apiCallBtnp" class="btn btn-success btn-sm btn-submit">Api Call AddReceiptVoucher</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <div class="col-md-12 p-0 d-block">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Other</h1>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <button id="apiCallBtnpc" class="btn btn-success btn-sm btn-submit">Api Call Challan</button>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-3">
+                <label>First(YYYY-MM-DD)</label>
+                <input id="datepicker1" type="datetime" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label>Second(YYYY-MM-DD)</label>
+                <input id="datepicker2" type="datetime" class="form-control full-width" />
+            </div>
+            <div class="col-md-3">
+                <label class="full-width" style="visibility:hidden;">Second(YYYY-MM-DD)</label>
+                <button id="calculate" onclick="cal()" class="btn btn-success btn-sm btn-submit"> Calculate </button>
+            </div>
+        </div>
+
+
+        <div id='z'></div>
+        NDA3262
+        <div>Api Result Success:<p id="apiResultp"></p></div>
+        <div>Api Result In Error:<p id="apierrorp"></p></div>
+        <br />
+
+    </div>
+</div>
+
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>*@
+<script>
+    $('#ClearanceDate').kendoDatePicker();
+    $('#DepositeDate').kendoDatePicker();
+
+    $(document).ready(function () {
+        //$('#datepicker1').kendoDatePicker();
+        //$('#datepicker2').kendoDatePicker();
+    });
+   
+    ////The token end point from where we can retrieve the access token
+    //var tokenEndPoint = "https://bankapi.mynoida.in/token";
+    //var apiUrl = "https://bankapi.mynoida.in/api/Receipt/GetChallanDetails";
+    //var apiUrlPost = "https://bankapi.mynoida.in/api/Receipt/AddReceiptVoucher";
+    //var apichallan = "https://bankapi.mynoida.in/Api/Receipt/CreateChallan"
+
+    var tokenEndPoint = "http://localhost:59233/token";
+    var apiUrl = "http://localhost:59233/api/Receipt/GetChallanDetails";
+    var apiUrlPost = "http://localhost:59233/api/Receipt/AddReceiptVoucher";
+    var apichallan = "http://localhost:59233/Api/Receipt/CreateChallan"
+
+    var client_id = "testApp";
+    var client_secret = "secret";
+
+    var accessToken;
+    var refreshToken;
+
+    $("#getTokenBtn").on("click", getToken);
+    //  $("#getTokenWithRefreshBtn").on("click", getAccessTokenFromRefreshToken);
+    $("#apiCallBtn").on("click", callApi);
+    $("#apiCallBtnp").on("click", callApiPost);
+    $("#apiCallBtnpc").on("click", callApiChallan);
+
+    function getToken() {
+        var username = $('#username').val();
+        var password = $('#password').val();
+        //Call that gets the access and refresh token
+        $.ajax({
+            url: tokenEndPoint,
+            data: {
+                username: username,
+                password: password,
+                grant_type: 'password',
+                //  scope:'openid offline_access',
+            },
+            method: 'POST',
+            success: function (data) {
+                console.log(data.access_token);
+                //console.log(data.refresh_token);
+                $('#token').text(data.access_token);
+                // $('#refreshToken').text(data.refresh_token);
+                accessToken = data.access_token;
+                //refreshToken=data.refresh_token;
+            },
+            error: function (err) {
+                alert(err.responseText);
+            }
+        })
+    }
+    //Call that gets new access and refresh token from the current refresh token
+
+    //Sitefinity Web API call with access token as a bearer token
+    function callApi() {
+        var username = $('#username').val();
+        var password = $('#password').val();
+        var myData = {};
+        myData.ChallanId = $('#ChallanId').val();
+        myData.BankId = $('#BankId').val();
+        myData.Amount = $('#Amount').val();
+        myData.OF1 = $('#OF1').val();
+        myData.OF2 = $('#OF2').val();
+        myData.OF3 = $('#OF3').val();
+
+        $.ajax({
+            url: apiUrl + "?ChallanId=" + $('#ChallanId').val() + "&BankId=" + $('#BankId').val() + "&Amount=" + $('#Amount').val() + "&OF1=" + $('#OF1').val() + "&OF2=" + $('#OF2').val() + "&OF3=" + $('#OF3').val(),
+
+            method: 'Post',
+            //data: myData,
+            //data: { ChallanId: "800007277", BankId: "CAN6",Amount:5040,OF1:"",OF2:"",OF3:""},
+            beforeSend: function (xhr) {
+                xhr.setRequestHeader("Authorization", "Bearer " + accessToken);
+                //	alert(accessToken)
+            },
+            success: function (data) {
+                debugger;
+                //if(data.value.length!==0){
+                $("#apiResultp").text("Item content:" + data.Result)
+                //console.log(data);
+                // alert(data.Result);
+                //}
+                //else{
+                //   $("#apiResult").text("No news items");
+                //} -->
+                // console.log("Response Data ↓");
+                console.log(data);
+                if (data["StatusCode"] == 200) {
+                    var table = $("<table border=1px><tr><th>Responsen</th></tr>");
+                    //table.append("<tr><td>Account_Number:</td><td>" + url + "</td></tr>");
+                    table.append("<tr><td>Account_Number:</td><td>" + data["Account_Number"] + "</td></tr>");
+                    table.append("<tr><td>Allotee:</td><td>" + data["Allotee"] + "</td></tr>");
+                    table.append("<tr><td>BankName:</td><td>" + data["BankName"] + "</td></tr>");
+                    table.append("<tr><td>Block_Name:</td><td>" + data["Block_Name"] + "</td></tr>");
+                    table.append("<tr><td>BranchName</td><td>" + data["BranchName"] + "</td></tr>");
+                    table.append("<tr><td>ChallanDate:</td><td>" + data["ChallanDate"] + "</td></tr>");
+                    table.append("<tr><td>Challan_Id:</td><td>" + data["Challan_Id"] + "</td></tr>");
+                    table.append("<tr><td>Department:</td><td>" + data["Department"] + "</td></tr>");
+                    table.append("<tr><td>IFSCCode</td><td>" + data["IFSCCode"] + "</td></tr>");
+                    table.append("<tr><td>OF1</td><td>" + data["OF1"] + "</td></tr>");
+                    table.append("<tr><td>OF2:</td><td>" + data["OF2"] + "</td></tr>");
+                    table.append("<tr><td>OF3:</td><td>" + data["OF3"] + "</td></tr>");
+                    table.append("<tr><td>Plot_No:</td><td>" + data["Plot_No"] + "</td></tr>");
+                    table.append("<tr><td>RegistrationId</td><td>" + data["RegistrationId"] + "</td></tr>");
+                    table.append("<tr><td>Sector_Name</td><td>" + data["Sector_Name"] + "</td></tr>");
+                    table.append("<tr><td>StatusCode:</td><td>" + data["StatusCode"] + "</td></tr>");
+                    table.append("<tr><td>StatusMessage:</td><td>" + data["StatusMessage"] + "</td></tr>");
+                    $("#apiResult").html(table);
+                    $('#apierror').text("");
+                }
+
+            },
+            error: function (err) {
+                $("#apiResult").text("");
+                var obj = jQuery.parseJSON(err.responseText);
+                debugger;
+                var errTable = $("<table border=1px><tr><th>Responsen</th></tr>");
+                errTable.append("<tr><td>StatusCode:</td><td>" + obj.StatusCode + "</td></tr>");
+                errTable.append("<tr><td>StatusDesc:</td><td>" + obj.statusText + "</td></tr>");
+                errTable.append("<tr><td>StatusMessage:</td><td>" + obj.StatusMessages + "</td></tr>");
+                errTable.append("<tr><td>OF1:</td><td>" + obj.OF1 + "</td></tr>");
+                errTable.append("<tr><td>OF2:</td><td>" + obj.OF2 + "</td></tr>");
+                errTable.append("<tr><td>OF3:</td><td>" + obj.OF3 + "</td></tr>");
+                //$('#apierror').text(err.responseText);
+                //alert(err.responseText);
+                //alert('Request Status: ' + err.status + ' Status Text: ' + err.statusText + ' ' + err.responseText);
+                $("#apierror").html(errTable);
+
+
+            }
+        })
+    }
+    function callApiPost() {
+
+        var username = $('#username').val();
+        var password = $('#password').val();
+        var myData = {};
+        myData.ClearanceDate = $('#ClearanceDate').val();
+        myData.DepositeDate = $('#DepositeDate').val();
+        myData.BankTransactionNo = $('#BankTransactionNo').val();
+        myData.ChallanNo = $('#ChallanNo').val();
+        myData.PaymentMode = $('#PaymentMode').val();
+        myData.User = $('#User').val();
+        myData.Amount = $('#Amount').val();
+        myData.Status = $('#Status').val();
+        myData.OF1 = $('#OF1').val();
+        myData.OF2 = $('#OF2').val();
+        myData.OF3 = $('#OF2').val();
+
+        $.ajax({
+            url: apiUrlPost + "?ClearanceDate=" + $('#ClearanceDate').val() + "&DepositeDate=" + $('#DepositeDate').val() + "&BankTransactionNo=" + $('#BankTransactionNo').val() + "&ChallanNo=" + $('#ChallanNo').val() + "&PaymentMode=" + $('#PaymentMode').val() + "&User=" + $('#User').val() + "&Amount=" + $('#Amount1').val() + "&Status=" + $('#Status').val() + "&OF1=" + $('#OF1').val() + "&OF2=" + $('#OF2').val(),
+            type: 'POST',
+            beforeSend: function (xhr) {
+                xhr.setRequestHeader("Authorization", "Bearer " + accessToken);
+            },
+            success: function (data) {
+                if (data["StatusCode"] == 200) {
+                    var table = $("<table border=1px><tr><th>Responsen</th></tr>");
+                    table.append("<tr><td>OF1</td><td>" + data["OF1"] + "</td></tr>");
+                    table.append("<tr><td>OF2:</td><td>" + data["OF2"] + "</td></tr>");
+                    table.append("<tr><td>OF3:</td><td>" + data["OF3"] + "</td></tr>");
+                    table.append("<tr><td>VoucherNumber:</td><td>" + data["VoucherNumber"] + "</td></tr>");
+                    table.append("<tr><td>StatusCode:</td><td>" + data["StatusCode"] + "</td></tr>");
+                    table.append("<tr><td>StatusMessage:</td><td>" + data["StatusMessage"] + "</td></tr>");
+                    $("#apiResultp").html(table);
+                    $('#apierrorp').text("");
+                }
+
+            },
+            error: function (err) {
+                $("#apiResultp").text("");
+                var obj = jQuery.parseJSON(err.responseText);
+                var errTable = $("<table border=1px><tr><th>Responsen</th></tr>");
+                errTable.append("<tr><td>StatusCode:</td><td>" + obj.StatusCode + "</td></tr>");
+                errTable.append("<tr><td>StatusDesc:</td><td>" + err.statusText + "</td></tr>");
+                errTable.append("<tr><td>StatusMessage:</td><td>" + obj.statusText + "</td></tr>");
+                errTable.append("<tr><td>OF1:</td><td>" + obj.OF1 + "</td></tr>");
+                errTable.append("<tr><td>OF2:</td><td>" + obj.OF2 + "</td></tr>");
+                errTable.append("<tr><td>OF3:</td><td>" + obj.OF3 + "</td></tr>");
+                $("#apierrorp").html(errTable);
+            }
+        })
+
+    }
+    function callApiChallan() {
+
+        /*	var username = $('#username').val();
+                var password = $('#password').val(); */
+        var person = '{"Department_Id":4,"Allottee":"sample string 1","Address":"sample string 2","Mobile_No":"9910088860","BankCode":"HDFC18C","ChallanTypeId":1,"TotalAmount":2,"PaymentModeId":1,"FormNumber":"12345","ChallanChargesVM":[{"Rid":1,"HeadId":1,"SubheadId":1,"Amount":1},{"Rid":1,"HeadId":2,"SubheadId":2,"Amount":1}],"Email":"asd@gmail.com","Rid":1,"Plot_No":"NA","PAN":"BHTMS3456N","GST_No":"ffdj566afj","SectorName":"NA","BlockName":"NA"}';
+
+        $.ajax({
+            url: apichallan,
+            type: 'POST',
+            contentType: "application/json; charset=utf-8",
+
+            data: person,
+            beforeSend: function (xhr) {
+                xhr.setRequestHeader("Authorization", "Bearer " + accessToken);
+            },
+            success: function (data) {
+                if (data["StatusCode"] == 200) {
+                    var data1 = data["ChallanContent"];
+                    $('#z').html(data1);
+                    alert(data1);
+                    var table = $("<table border=1px><tr><th>Responsen</th></tr>");
+                    table.append("<tr><td>OF1</td><td>" + data["OF1"] + "</td></tr>");
+
+                    table.append("<tr><td>VoucherNumber:</td><td>" + data["ChallanNo"] + "</td></tr>");
+                    table.append("<tr><td>StatusCode:</td><td>" + data["StatusCode"] + "</td></tr>");
+                    table.append("<tr><td>StatusMessage:</td><td>" + data["StatusMessage"] + "</td></tr>");
+                    $("#apiResultp").html(table);
+                    $('#apierrorp').text("");
+                }
+
+            },
+            error: function (err) {
+                $("#apiResultp").text("");
+                var obj = jQuery.parseJSON(err.responseText);
+                var errTable = $("<table border=1px><tr><th>Responsen</th></tr>");
+                errTable.append("<tr><td>StatusCode:</td><td>" + obj.StatusCode + "</td></tr>");
+                errTable.append("<tr><td>StatusDesc:</td><td>" + err.statusText + "</td></tr>");
+                errTable.append("<tr><td>StatusMessage:</td><td>" + obj.StatusMessages + "</td></tr>");
+                errTable.append("<tr><td>OF1:</td><td>" + obj.OF1 + "</td></tr>");
+                errTable.append("<tr><td>OF2:</td><td>" + obj.OF2 + "</td></tr>");
+                errTable.append("<tr><td>OF3:</td><td>" + obj.OF3 + "</td></tr>");
+                $("#apierrorp").html(errTable);
+            }
+        })
+
+    }
+    $(function () {
+        // you can change the format to the way you want
+
+        //$("#datepicker1").datepicker({
+        //    yearRange: "-20:+100",
+        //    changeMonth: true,
+        //    changeYear: true,
+        //    dateFormat: "d-M-y"
+        //});
+
+
+
+        //$("#datepicker2").datepicker({
+        //    yearRange: "-20:+100",
+        //    changeMonth: true,
+        //    changeYear: true,
+        //    dateFormat: "d-M-y"
+        //});
+    });
+
+
+    function monthDiff(d1, d2) {
+        var months;
+        months = (d2.getFullYear() - d1.getFullYear()) * 12;
+        months -= d1.getMonth();
+        months += d2.getMonth();
+        return months <= 0 ? 0 : months;
+    }
+
+    function cal() {
+        d1 = new Date($("#datepicker1").val());
+        d2 = new Date($("#datepicker2").val());
+        alert("The difference between two dates is: " + monthDiff(d1, d2));
+    }
+</script>

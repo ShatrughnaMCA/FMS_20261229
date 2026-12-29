@@ -1,0 +1,211 @@
+﻿@using Kendo.Mvc.UI
+@using Kendo.Mvc.Extensions
+@using NST.Noida.ERP.FMS.Common.Helpers
+
+@{
+    ViewBag.Title = "Pending Receipt";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ISessionProvider iSession = new SessionProvider();
+    var _userinfo = iSession.SessionCurrentUserDetail;
+}
+
+<style>
+    label {
+        margin-bottom: 0px !important;
+        font-weight: bold;        
+    }
+    .k-dropdwon, .k-combobox, .k-dropdown-wrap, .k-datepicker, .k-picker-wrap {
+        border-radius: 0 !important;
+    }
+    .table-sm td {
+        padding: .1rem;
+        font-size: 12px !important;
+        vertical-align: central !important;
+    }
+</style>
+
+<!-- inner content wrapper starts here  -->
+<form id="challan-content" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pl-0 p-0 pt-2 pb-2 ">Pending Receipt</h1>
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0" data-bind="">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 " data-bind="value: _vvm.ChallanVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-2">
+                <label class="required">Challan No</label>
+                <div class="validate[required]" data-bind="value: _vvm.ChallanVM().ChallanId">
+                    <input id="PendingChallanDropDownList" class="form-control rounded-0 full-width" data-bind="value: _vvm.ChallanVM().ChallanId" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="required">Total Amount</label>
+                <input type="number" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.ChallanVM().TotalAmount" />
+            </div>
+            <div class="col-md-2">
+                <label class="required">Deposit Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.ChallanVM().DepositDate">
+                    <input id="DepositDate" class="form-control full-width" data-bind="kendoDatePicker:{ value: _vvm.ChallanVM().DepositDate, format: 'dd-MM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="required">Clearance Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.ChallanVM().ClearanceDate">
+                    <input id="ClearanceDate" class="form-control full-width" data-bind="kendoDatePicker:{ value: _vvm.ChallanVM().ClearanceDate, format: 'dd-MM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="required" data-bind="text: _vvm.ChallanVM().PaymentMode">Payment Mode</label>
+                <div class="validate[required]" data-bind="value: _vvm.ChallanVM().PayModeId">
+                    <input id="PaymentModeDropDownList" class="form-control rounded-0 full-width" data-bind="value: _vvm.ChallanVM().PayModeId" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="required">Entry Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.ChallanVM().EntryDate">
+                    <input id="EntryDate" class="form-control full-width" data-bind="kendoDatePicker:{ value: _vvm.ChallanVM().EntryDate, format: 'dd-MM-yyyy' }" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label class="required">Applicant</label>
+                <input type="text" class="form-control rounded-0" data-bind="value: _vvm.ChallanVM().Applicant" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Bank Reference No</label>
+                <input type="text" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.ChallanVM().BankReferenceNo" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Bank Name</label>
+                <input type="text" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.ChallanVM().BankName" />
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label>Description</label>
+                <input type="text" class="form-control rounded-0" data-bind="value: _vvm.ChallanVM().Description" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Source Reference</label>
+                <input type="text" class="form-control rounded-0 validate[required]" data-bind="value: _vvm.ChallanVM().SourceReference" />
+            </div>
+            <div class="col-md-3 text-right">
+                <label class="w-100" style="visibility:hidden;">Button</label>
+                <input type="button" class="btn btn-primary" value="Add Challan" data-bind="click: _vvm.AddPendingChallan" />
+            </div>
+        </div>
+    </div>
+   
+    <div class="col-12 p-0">
+        <div class="row m-0 mt-3">
+            <div class="col-12 p-0 bdr-btm-green">
+                <h6 class="blue sub-title di-blck text-uppercase">Deposit Detail</h6>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="k-content table-responsive" style="overflow:inherit; overflow-x:auto;">
+                    <table class="custom-grid table table-bordered table-sm" id="deposit-details">
+                        <colgroup>
+                            <col />
+                            <col />
+                        </colgroup>
+                        <thead class="table-primary small text-white" style="background-color:#006cac">
+                            <tr>
+                                <th style="width:8%;text-align:center;">Challan No</th>
+                                <th style="width:10%;text-align:right;">Amount</th>
+                                <th style="width:9%;text-align:center;">Deposit</th>
+                                <th style="width:9%;text-align:center;">Clearance</th>
+                                <th style="width:26%">Applicant</th>
+                                <th style="width:17%">Bank Name</th>
+                                <th style="width:17%">Reference No</th>
+                                <th style="width:4%;text-align:center;"></th>
+                            </tr>
+                        </thead>
+                        <tbody data-bind="foreach: _vvm.PendingChallanList">
+                            <tr>
+                                <td class="text-center">
+                                    <label data-bind="text: ChallanId"></label>
+                                </td>
+                                <td class="text-right"> 
+                                    <label data-bind="text: TotalAmount"></label>
+                                </td>
+                                <td class="text-center">
+                                    <label data-bind="text: moment(DepositDate()).format('DD-MMM-YYYY')"></label>
+                                </td>
+                                <td class="text-center">
+                                    <label data-bind="text: moment(ClearanceDate()).format('DD-MMM-YYYY')"></label>
+                                </td>
+                                <td>
+                                    <label data-bind="text: Applicant"></label>
+                                </td>
+                                <td>
+                                    <label data-bind="text: BankName"></label>
+                                </td>
+                                <td class="text-center">
+                                    <label data-bind="text: BankReferenceNo"></label>
+                                </td>
+                                <td  class="text-center">
+                                    <a href="#" class="clear" data-icon="clear" data-bind="click: _vvm.RemoveChallanDetail"></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-5">
+            <div class="col-md-9 input-group">
+                <div class="input-group-prepend rounded-0">
+                    <div class="blue-bg border-blue input-group-text rounded-0 ">Description</div>
+                </div>
+                <input type="text" class="form-control rounded-0" id="#" placeholder="Being amount received. " data-bind="value: _vvm.ChallanVM().Description">
+            </div>
+
+            <div class="col-md-3 text-right">
+                <input type="button" value="Cancel" class="btn btn-cancel" data-bind="click: _vvm.CancelButtonAction" />
+                <input type="button" value="Save" class="btn btn-submit" data-bind="click: _vvm.SaveButtonAction" />
+            </div>
+        </div>
+        
+    </div>
+
+
+</form>
+<!-- inner content wrapper ends here  -->
+
+
+<script src="~/Scripts/Custom/Receipt/PendingChallanKOVM.js"></script>
+<script src="~/Scripts/moment.js"></script>
+<script type="text/javascript">
+    var _fycode = "2026-27";
+
+    var _vvm = new PendingChallanVVM();
+    ko.applyBindings(_vvm, document.getElementById('challan-content'));
+    $("#challan-content").validationEngine('attach');
+
+    $(document).ready(function () {
+        _vvm.InitializePendingChallanPage();
+    });
+    //ko.bindingHandlers.kendoDatePicker.options = {
+    //    min: new Date(2000, 1, 1)//,
+    //    //max: new Date(2015, 11, 31)
+    //}
+</script>
+
+

@@ -1,0 +1,25 @@
+﻿@model System.Web.Mvc.HandleErrorInfo
+
+@{
+    var empl = (string)Session["Employee"];
+    if (empl == "Employee")
+    {
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+    }
+    //Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+    ViewBag.Title = "Error";
+}
+
+<div class="col-md-12 mx-auto page-spcaing">
+    <h1 class="text-danger">Error.</h1>
+    <h2 class="text-danger">An error occurred while processing your request, Please Try Again Later!</h2>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        
+    });
+</script>

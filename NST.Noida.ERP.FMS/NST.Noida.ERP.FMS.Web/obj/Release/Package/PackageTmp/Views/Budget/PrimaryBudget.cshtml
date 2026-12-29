@@ -1,0 +1,149 @@
+﻿@{
+    ViewBag.Title = "Primary Budget";
+    var YearId = ViewBag.YearId;
+    var budgetGridIds = ViewBag.BudgetGridId;
+    var approverId = ViewBag.ApproverId;
+    var approver1 = ViewBag.Approver1;
+    var approver2 = ViewBag.Approver2;
+    var approver3 = ViewBag.Approver3;
+    var approver4 = ViewBag.Approver4;
+    var UserName = ViewBag.UserName;
+}
+<style>
+    .setWidth {
+        width: 100%;
+    }
+
+    .paddingValTop {
+        padding-top: 15px;
+    }
+
+    .moveCenter {
+        padding-left: 40%;
+        padding-top: 2%;
+    }
+
+    .moveCenter1 {
+        padding-left: 28%;
+        padding-top: 2%;
+    }
+
+    .cursur {
+        cursor: pointer;
+    }
+    .k-dropdown, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-grid {
+        overflow-x: auto !important;
+    }
+</style>
+
+<!-- inner content wrapper starts here  -->
+<form class="content-area page-spcaing" id="BudgetAllocate">
+    <div class="col-12 bdr-btm-green pl-0 pr-0">
+        <div class="row ml-0 mr-0">
+            <div class="col-md-8 pl-0">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2">PRIMARY BUDGET</h1>
+            </div>
+            
+            <div class="col-md-4 pr-0">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="DDLFinancialYearList" class="form-control rounded-0 setWidth" data-bind="kendoDropDownList: { data: budgetAllocation.FinancialYearList, dataTextField   :'FinancialYearCode', dataValueField  :'FinancialYearCode', value: budgetAllocation.PrimaryBudget().FinancialYearCode, optionLabel : ' -- Select --', filter: 'contains'}" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 pl-0 pr-0 pb-2">
+        <div class="row p-0">
+            <div class="col-md-3">
+                <label class="required">Department</label>
+                <div class="validate[required]" data-bind="value: budgetAllocation.PrimaryBudget().DepartmentId">
+                    <input id="DepartmentId" class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: budgetAllocation.DepartmentList, dataTextField   :'Text', dataValueField  :'Id', value: budgetAllocation.PrimaryBudget().DepartmentId, optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Sub Department</label>
+                <div class="" data-bind="value: budgetAllocation.PrimaryBudget().DeptConfigId">
+                    <input id="DeptConfigId" class="form-control full-width rounded-0 setWidth" data-bind="kendoDropDownList: { data: budgetAllocation.SubDepartmentList, dataTextField   :'Text', dataValueField  :'Id', value: budgetAllocation.PrimaryBudget().DeptConfigId, optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+            <div class="col-md-3 Correspondence_tootlip">
+                <label class="required">Budget Amount</label>
+                <input class="form-control text-right rounded-0 validate[required, custom[price]]" data-bind="value: budgetAllocation.PrimaryBudget().ProposedAmount" />
+            </div>
+            <div class="col-md-3" data-bind="">
+                <label class="" style="visibility:hidden">Budget Type</label>
+                <ul class="nav nav-tabs" data-bind="foreach: BudgetTypeList" style="border-bottom:0;">
+                    <li>
+                        <input type="radio" name="BudgetType" data-bind="value: Name,checked: budgetAllocation.SelectedBudgetType" />&nbsp;<b><label data-bind="text:Name"></label></b>&nbsp;&nbsp;&nbsp;
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="row mx-0 mt-2">
+            <div class="col-12 text-center">
+                <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="" />
+                <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase ml-2" data-bind="click: budgetAllocation.SaveBudget" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12 pl-0 pr-0">
+        <div class="row m-0">
+            <div class="col-md-12 mt-1 pr-0 pl-0">
+                <div id="AllocatedBudgetGrid"></div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<!-- inner content wrapper ends here  -->
+<!-- include javascript files -->
+<script src="~/Scripts/Custom/Budget/PrimaryBudget.js"></script>
+
+<script>
+    var approved = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_APPROVED)';
+    var rejected = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_REJECTED)';
+    var waiting_for_approval = '@(NST.Noida.ERP.FMS.Common.FMSConstant.APPROVER_WAITING)';
+    var BudgetGridId = '@ViewBag.BudgetGridId' != '' ? '@ViewBag.BudgetGridId' : '';
+     var YearId = '@ViewBag.YearId' != '' ? '@ViewBag.YearId' : '';
+
+
+    var budgetAllocation = new PrimaryBudgetVVM();
+    ko.applyBindings(budgetAllocation, document.getElementById('BudgetAllocate'));
+    //budgetAllocation.DisplayBudget(2, "2020-21");
+    budgetAllocation.BindBasicData(2, "2020-21");
+    if (BudgetGridId != '') {
+        budgetAllocation.DisplayBudget(2,"2020-21");
+        //budgetAllocation.GetBudgetData(BudgetGridId);
+        //budgetAllocation.BudgetEstimateStatus().BudgetEstimateId(parseInt(BudgetGridId));
+    }
+
+    //$(document).ready(function () {
+    //    $("#frmWorkCodePopUp").validationEngine('attach');
+
+    //    $('#frmWorkCodePopUp').on('hidden.bs.modal', function () {
+    //        $("#txtWorkCode").val("");
+    //        $("#txtAccountCode").val("");
+    //        $("#txtWorkCodeDesc").val("");
+    //    });
+
+    //    budgetAllocation.displayBudgetOnEdit(YearId);
+    //});
+
+    //$("#BudgetAllocate").validationEngine('attach');
+
+</script>

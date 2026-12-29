@@ -1,0 +1,190 @@
+﻿@using Kendo.Mvc.UI
+@using System.Linq
+@using NST.Noida.ERP.FMS.ViewModel
+@using NST.Noida.ERP.FMS.Common.Constants;
+
+<div id="RevenueReport">
+
+    <div class="row">
+        <div class="col-md-12 k-grid-content">
+            @(Html.Kendo().Grid<ERPCommonDashboardVM>()
+                        .Name("GridRevenueMaster")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.Department_Id).Hidden(true);
+                            columns.Bound(c => c.DepartmentName).Title("Department").ClientFooterTemplate("Total:");
+                            columns.Bound(c => c.TotalGeneratedChallan).Title("Total Generated Challan").ClientTemplate("<label class='hyperlink' onclick='javascript:RevenueDetailsByCatId(#= Department_Id #,1,\"#= DepartmentName #\")'>#= TotalGeneratedChallan #</label>").HtmlAttributes(new { style = "text-align:center" }).ClientFooterTemplate("#=sum#").FooterHtmlAttributes(new { style = "text-align:center" });
+                            columns.Bound(c => c.TotalChallanAmount).Title("Total Amount").ClientTemplate("₹ " + "#= kendo.toString(TotalChallanAmount, 'n', 'en-IN') #").HtmlAttributes(new { @class = "textalign" }).ClientFooterTemplate("₹ " + "#= kendo.toString(sum, 'n', 'en-IN') #").FooterHtmlAttributes(new { style = "text-align:right" });
+                            columns.Bound(c => c.TotalPaidChallan).Title("Total Paid Challan").ClientTemplate("<label class='hyperlink' onclick='javascript:RevenueDetailsByCatId(#= Department_Id #,2,\"#= DepartmentName #\")'>#= TotalPaidChallan #</label>").HtmlAttributes(new { style = "text-align:center" }).ClientFooterTemplate("<div>#= sum #</div>").FooterHtmlAttributes(new { style = "text-align:center" });
+                            columns.Bound(c => c.TotalPaidChallanAmount).Title("Total Paid Amount").ClientTemplate("₹ " + "#= kendo.toString(TotalPaidChallanAmount, 'n', 'en-IN') #").HtmlAttributes(new { @class = "textalign" }).HeaderHtmlAttributes(new { style = "text-align:right" }).ClientFooterTemplate("₹ " + "#= kendo.toString(sum, 'n', 'en-IN') #").FooterHtmlAttributes(new { style = "text-align:right" });
+                        })
+                        //.Resizable(resize => resize.Columns(true))
+                        .AutoBind(false)
+                        .DataSource
+                        (
+                            dataSource => dataSource
+                            .Ajax()
+                            //.Model(model => model.Id(p => p.Id))
+                            .ServerOperation(true)
+                            .Read(read => read.Action("GetERPCommonReport", "Setup").Data("FilterDateParamRev"))
+                            .Aggregates(aggregates =>
+                            {
+                                aggregates.Add(p => p.TotalGeneratedChallan).Sum();
+                                aggregates.Add(p => p.TotalChallanAmount).Sum();
+                                aggregates.Add(p => p.TotalPaidChallan).Sum();
+                                aggregates.Add(p => p.TotalPaidChallanAmount).Sum();
+                            })
+                        ))
+        </div>
+
+    </div>
+    <br />
+    <div class="row" id="revDetails_row">
+        <div class="col-md-12" style="border-bottom:solid green 1px;">
+            <h6 class="h6-alot-hdr text-uppercase" style="color:green" id="revDetailHeading"><b>Revenue Detail</b></h6>
+        </div>
+    </div>
+    <div class="row" id="RevDetailCatWise">
+        <div class="col-md-12 k-grid-content">
+            <input type="hidden" id="hdType" />
+            <input type="hidden" id="DeptId" />
+            @(Html.Kendo().Grid<ERPCommonDashboardDetailVM>
+            ()
+            .Name("gridRevenueDetail")
+            .Columns(columns =>
+            {
+                columns.Bound(e => e.ReceiptIncomeId).Hidden(true);
+                columns.Bound(e => e.ChallanNo).Title("Challan No").ClientTemplate("<a href='\\#' oncontextmenu='return false;' onclick='javascript:DisplayChallan(#= Challan_Id #)'>#=ChallanNo#</a>");
+                columns.Bound(e => e.Rid).Title("Rid").ClientTemplate("#if(Rid != '0'){#<label>#= Rid #</label>#}#");
+                columns.Bound(c => c.Allottee).Title("Applicant");
+                columns.Bound(c => c.BankName).Title("Bank");
+                columns.Bound(c => c.DepartmentName).Title("Department");
+                columns.Bound(c => c.ChallanCreateDate).Title("Challan Created Date");
+                columns.Bound(c => c.ReceiptVoucherDate).Title("Voucher Date");
+                columns.Bound(c => c.ReceiptDepositeDate).Title("Deposite Date");
+                columns.Bound(c => c.ReceiptClearanceDate).Title("Clearance Date");
+                columns.Bound(c => c.PaymentMode).Title("Payment Mode");
+                columns.Bound(c => c.TotalAmount).Title("Total Amount").ClientTemplate("₹ " + "#= kendo.toString(TotalAmount, 'n', 'en-IN') #").HtmlAttributes(new { @class = "textalign" });
+                columns.Bound(c => c.Challan_Status).Title("Status");
+                columns.Bound(e => e.ReceiptVoucherNo).Title("Receipt No").ClientTemplate("<a target='_blank' href='/Receipt/History/${ReceiptIncomeId}'>#=ReceiptVoucherNo#</a>");//.ClientTemplate("#if(ReceiptVoucherNo != null){#<a href='\\#' onclick='javascript:EditChallan(\"#= Challan_Id #\")'>Edit</a>#}#");//
+            })
+            //.HtmlAttributes(new { style = "height:405px;" })
+            .Pageable(pageable => pageable.Refresh(true))
+            .AutoBind(false)
+            .DataSource(dataSource => dataSource
+            .Ajax()
+            .ServerOperation(true)
+            .PageSize(10)
+            .Read(read => read.Action("GetERPCommonDetailReportByCount", "Setup").Data("RevDetailParam"))
+            )
+            )
+        </div>
+
+    </div>
+</div>
+<div class="col-md-12 popup-window" id="ChallanWindow" style="height:470px; overflow:auto;">
+    <div class="row form-group" style="overflow:auto">
+        @*oncontextmenu="return false;"*@
+        <style>
+            .td-amount {
+                padding-right: 30px;
+            }
+
+            #divChallanBody2 {
+                padding: 20px;
+                border: 1px solid black;
+            }
+        </style>
+        <div id="divChallanBody2"></div>
+    </div>
+    <div class="row form-group">
+        <div class="col-md-12" style="text-align:center">
+            <button type="button" class="k-button" onclick="PrintChallan();" style="width:100px;">Print</button>
+            @*<button type="button" class="k-button" onclick="CloseChallan();" style="width:100px;">Close</button>*@
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $('.popup-window').kendoWindow({
+        modal: true,
+        title: "Noida Authority Challan",
+        position: {
+            top: 60, // or "100px"
+            left: "15%"
+        },
+        visible: false,
+        width: "70%"
+    });
+    function FilterDateParamRev() {
+        var today = new Date().toDateString();
+        return {
+            StartDate: $('#StartDate').val() == "" ? "2020-06-01" : $('#StartDate').val(),
+            EndDate: $('#EndDate').val() == "" ? today : $('#EndDate').val(),
+            ReportType: '1'
+        }
+    }
+    function RevenueDetailsByCatId(dept, type,deptName) {
+
+        $('#RevDetailCatWise').show();
+        $('#hdType').val(type);
+        $('#DeptId').val(dept);
+        location.href = "#gridRevenueDetail";
+
+        $('#revDetails_row').show();
+        $('#revDetailHeading').html('Revenue Detail (' + deptName + ')');
+        $('#gridRevenueDetail').data("kendoGrid").dataSource.read();
+    }
+    function RevDetailParam() {
+        return {
+            StartDate: $('#StartDate').val() == "" ? "2020-06-01" : $('#StartDate').val(),
+            EndDate: $('#EndDate').val() == "" ? today : $('#EndDate').val(),
+            ReportType: $('#hdType').val(),
+            DepartmentId: $('#DeptId').val(),
+            SubDepartmentId: '0',
+            BankId:'0'
+        }
+    }
+    function DisplayChallan(challanId) {
+        if ($('#DeptId').val() == "4") {
+            //$("#divChallanBody2").html($(tr).children("td:eq(2)").text());
+            $("#divChallanBody2").html("");
+            $(".popup-window").data("kendoWindow").open();
+            $(".popup-window").data("kendoWindow").center();
+            $('.popup-window').animate({ scrollTop: "0px" });
+        }
+        else {
+            var model = {
+            DisplayType: "View",
+            Challan_Id: challanId
+        };
+        $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ model: model }),
+                url: '/Challan/GetChallanDetailsForDisplay',
+                success: function (result) {
+                    if (result != null) {
+                        if (result.ReturnTypeId == '@ReturnType.Mismatch') {
+                            alertify.error("Record not Found.");
+                        }
+                        else {
+                            $("#divChallanBody2").html(result.HtmlContent);
+                            $(".popup-window").data("kendoWindow").open();
+                            $(".popup-window").data("kendoWindow").center();
+                            $('.popup-window').animate({ scrollTop: "0px" });
+                        }
+                    }
+                    else {
+                        alertify.error("Provider failed to create challan, try again.");
+                    }
+                },
+                error: function (ajaxRequest, strError) {
+                    var respText = ajaxRequest.responseText;
+                    alertify.error("Network Error, please try again later.");
+                }
+            });
+        }
+    }
+</script>

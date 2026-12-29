@@ -1,0 +1,196 @@
+﻿@using NST.Noida.ERP.FMS.Common.Helpers
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LayoutBlank.cshtml";
+}
+
+<style>
+    .red {
+        color: red;
+    }
+
+    .form-control {
+        display: inline;
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .login-page {
+        /*width: 500px;*/
+        padding: 5% 0 0;
+        margin: auto;
+        vertical-align: central !important;
+    }
+
+    .login-form {
+        position: relative;
+        z-index: 1;
+        background: #006cac; /*background: #FFFFFF;*/
+        max-width: 500px;
+        margin: 0 auto 100px;
+        padding: 45px;
+        text-align: center;
+        box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+    }
+
+        .login-form input {
+            font-family: "Roboto", sans-serif;
+            outline: 0;
+            background: #f2f2f2;
+            width: 100%;
+            border: 0;
+            margin: 0 0 15px;
+            padding: 10px;
+            box-sizing: border-box;
+            font-size: 14px;
+            height: auto;
+            background-color: #eee;
+            border: 1px solid #ccc;
+        }
+
+        .login-form button {
+            font-family: "Roboto", sans-serif;
+            text-transform: uppercase;
+            outline: 0;
+            background: #7dc34a;
+            width: 100%;
+            border: 0;
+            padding: 10px;
+            color: #FFFFFF;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+            .login-form button:hover {
+                background: #43A047;
+            }
+
+        .login-form .message {
+            margin: 15px 0 0;
+            color: #b3b3b3;
+            font-size: 12px;
+        }
+
+            .login-form .message a {
+                color: #00A182;
+                text-decoration: none;
+            }
+
+    .input-group > .custom-select:not(:first-child), .input-group > .form-control:not(:first-child) {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+</style>
+
+<div class="login-page" id="divLoginPad">
+    <div class="login-form">
+        <form action="/Home/Index" method="Post" id="CommonLoginForm">
+            <div class="hidden">
+                @*<input type="hidden" id="Uname" name="Uname" value="euiCl3NckW4sBwczQI040DKhFhmK3HhaPLpTIX1FOi8=" />*@
+                <input type="hidden" id="ApplicationId" name="ApplicationId" value="108" />
+                <input type="hidden" id="LoginFrom" name="LoginFrom" value="localhost" />
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <input type="text" id="Uname" name="Uname" class="form-control" />
+                </div>
+            </div>
+            <div class="row" style="height:20px">
+                <div class="col-sm-10 col-sm-offset-1">
+                    <label id="errormessage"><span class="field-validation-valid red" data-valmsg-for="ErrorMessage" data-valmsg-replace="true"></span></label>
+                </div>
+            </div>
+
+            <div class="row" style="margin-bottom: 25px">
+                <div class="col-md-12">
+                    @*<input type="text" class="form-control" id="Department" name="Department" value="c766dcfaaf1bb61a23e9d8ac873a34fa" />*@
+                    <input type="text" class="form-control" id="Upassword" name="Upassword" />
+                </div>
+            </div>
+
+            <button type="submit" id="btn-login">Login</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.onkeypress = function (event) {
+        event = (event || window.event);
+        if (event.keyCode == 123) {
+            return false;
+        }
+    }
+    document.onmousedown = function (event) {
+        event = (event || window.event);
+        if (event.keyCode == 123) {
+            return false;
+        }
+    }
+    document.onkeydown = function (event) {
+        event = (event || window.event);
+        if (event.keyCode == 123) {
+            return false;
+        }
+    }
+</script>
+
+<script type="text/javascript">
+
+    var urlFMS = "/Home/Index";
+    var password = "e6d71ae58ebda0084fab98d09f51739f";
+    var fmsApplicationId = 108;
+
+    function SelectUserType() {
+        var fmsuser = $('#UserTypeId').children("option:selected").text();
+        var encrypteduser = $('#UserTypeId').children("option:selected").val(); //"euiCl3NckW4sBwczQI040DKhFhmK3HhaPLpTIX1FOi8="; // fms admin
+        switch (fmsuser) {
+            case "FMS Admin":
+                password = "c766dcfaaf1bb61a23e9d8ac873a34fa";
+                break;
+            case "FMS DEO":
+                password = "ddf4240b680d323e4b7590cd44e08cb5";
+                break;
+            case "FMS USER":
+                password = "e6d71ae58ebda0084fab98d09f51739f";
+                break;
+            case "FMS APPROVER Level 1":
+                password = "e6d71ae58ebda0084fab98d09f51739f";
+                break;
+            case "FMS APPROVER Level 2":
+                password = "e6d71ae58ebda0084fab98d09f51739f";
+                break;
+            case "FMS APPROVER Level 3":
+                password = "e6d71ae58ebda0084fab98d09f51739f";
+                break;
+            case "FMS APPROVER Level 4":
+                password = "e6d71ae58ebda0084fab98d09f51739f";
+                break;
+            case "FMS AO":
+                password = "e6d71ae58ebda0084fab98d09f51739f";
+                break;
+            case "FMS CFAO":
+                password = "e6d71ae58ebda0084fab98d09f51739f";
+                break;
+            case "FMS FC":
+                password = "e6d71ae58ebda0084fab98d09f51739f";
+                break;
+            case "FMS Accountant":
+                password = "c766dcfaaf1bb61a23e9d8ac873a34fa";
+                break;
+            case "PAYROLL ADMIN":
+                password = "c766dcfaaf1bb61a23e9d8ac873a34fa";
+                fmsApplicationId = 109;
+                break;
+        }
+
+        //password = "c766dcfaaf1bb61a23e9d8ac873a34fa";
+
+        $('#Uname').val(encrypteduser);
+        $('#Department').val(password);
+        $('#ApplicationId').val(fmsApplicationId)
+        $('#CommonLoginForm').attr('action', urlFMS);
+    }
+</script>
+

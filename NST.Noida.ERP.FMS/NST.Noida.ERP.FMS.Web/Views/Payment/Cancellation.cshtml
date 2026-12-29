@@ -1,0 +1,261 @@
+﻿
+@{
+    ViewBag.Title = "Voucher Cancellation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    input {
+        border-radius: 0 !important;
+    }
+
+    .k-dropdown .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+    .panel h1{
+        font-size: 16px !important;
+        cursor: pointer !important;
+    }
+    .btn-sm {
+        padding: 0.15rem 0.5rem !important;
+    }
+    .panel-hd-bg1{
+        background-color:#d8eee9;
+    }
+    .panel-hd-bg2{
+        background-color:#76e8f3;
+    }
+    i{
+        cursor: pointer !important;
+    }
+</style>
+<div id="PaymentContainer" class="content-area page-spcaing">
+    <div class="col-12 pl-0 pr-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pt-2 pb-2" style="color:#293685;font-family:Impact">Voucher Cancellation</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:30%;flex:30%;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <label class="input-group-prepend blue-bg border-blue input-group-text rounded-0">Financial Year</label>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _voucher.PaymentVM().FinancialYearCode" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="panel-group" id="accordion">
+            <div class="panel panel-default">
+                <div class="panel-heading bdr-btm-green panel-hd-bg1">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 pl-2 p-0 pt-2 pb-2" data-toggle="collapse" data-parent="#accordion" href="#collapse1" data-bind="click: _voucher.ActivateVoucherPanel(1)">Payment Voucher</h1>
+                </div>
+                <div id="collapse1" class="panel-collapse collapse">
+                    <div class="panel-body bdr-btm-green">
+                        <div class="col-12 p-0">
+                            <div class="row m-0">
+                                <div class="col-3 pl-0">
+                                    <label>Payment Voucher</label>
+                                    <input id="VoucherDropDownList" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().VoucherCode" />
+                                </div>
+                                <div class="col-3 col-20 pl-0">
+                                    <label>Bank Name</label>
+                                    <input id="BankName" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().BankName" />
+                                </div>
+                                <div class="col-3 col-20 pl-0">
+                                    <label>Branch Address</label>
+                                    <input id="BranchName" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().BranchName" />
+                                </div>
+                                <div class="col-3 col-20 pr-0">
+                                    <label>Amount</label>
+                                    <input id="PaidAmount" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().PaidAmount" />
+                                </div>
+                            </div>
+                            <div class="row m-0">
+                                <div class="col-3 pl-0">
+                                    <label>Party Code</label>
+                                    <input id="PartyCode" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().PartyCode" />
+                                </div>
+                                <div class="col-9 col-20 pl-0 pr-0">
+                                    <label>Party Name</label>
+                                    <input id="PartyName" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().PartyName" />
+                                </div>
+                            </div>
+                            <div class="row m-0">
+                                <div class="col-9 col-20 pl-0">
+                                    <label class="required">Narration</label>
+                                    <input id="Narration" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.PaymentVM().Narration" />
+                                </div>
+
+                                <div class="col-3 col-20 pr-0">
+                                    <label class="full-width" style="visibility:hidden">Add Button</label>
+                                    <input title="submit" id="btn-submit" type="button" value="Add for Cancellation" class="btn btn-primary btn-sm btn-submit w-100 text-uppercase" data-bind="click: _voucher.AddPaymentVoucher" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 p-0">
+                            <div class="row m-0">
+                                <div class="col-12 k-content p-0 mt-2">
+                                    <div id="PaymentVoucherGrid" class="custom-grid" data-bind="kendoGrid: {
+                                            data: _voucher.PaymentVoucherTempList,
+                                            columns: [
+                                                { field:'VoucherNumber()', title: 'Voucher No',width: '15%'},
+                                                { field:'VoucherDate()', title: 'Voucher Date',width: '15%'},
+                                                { field:'Narration()', title: 'Narration',width: '63%'},
+                                                { title: 'Action',width: '7%'}
+                                            ],
+                                            noRecords: { template: 'No Records Found.' },
+                                            rowTemplate: 'PaymentVoucherTmpl',
+                                            useKOTemplates: true
+                                            }"></div>
+
+                                    <script id="PaymentVoucherTmpl" type="text/html">
+                                        <tr class="header">
+                                            <td>
+                                                <span data-bind="text: VoucherNumber()"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text: VoucherDate()!=undefined? moment(VoucherDate()).format('DD-MM-YYYY'):VoucherDate()"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text: Narration()"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="click:_voucher.RemoveVoucher"><i class="fa fa-trash"></i></span>
+                                            </td>
+                                        </tr>
+                                    </script>
+                                </div>
+                            </div>
+
+                            <div class="row m-0">
+                                <div class="col-12 text-center p-0 mt-3 mb-4">
+                                    <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _voucher.Back" />
+                                    <input type="button" value="Update Cancellation" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _voucher.SavePaymentVoucher" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-default">
+                <div class="panel-heading bdr-btm-green panel-hd-bg2">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 pl-2 p-0 pt-2 pb-2" data-toggle="collapse" data-parent="#accordion" href="#collapse2" data-bind="click: _voucher.ActivateVoucherPanel(2)">Expense Voucher</h1>
+                </div>
+                <div id="collapse2" class="panel-body bdr-btm-green panel-collapse collapse">
+                    <div class="row m-0">
+                        <div class="col-3 pl-0">
+                            <label>Expense Voucher</label>
+                            <input id="DropDownExVoucherMaster" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.ExpenseVM().ExVoucherCode" />
+                        </div>
+                        <div class="col-3 pl-0">
+                            <label>Party Code</label>
+                            <input id="PartyCode" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.ExpenseVM().PartyCode" />
+                        </div>
+                        <div class="col-6 col-20 pl-0 pr-0">
+                            <label>Party Name</label>
+                            <input id="PartyName" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.ExpenseVM().PartyName" />
+                        </div>
+
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-3 col-20 pl-0">
+                            <label>Gross Amount</label>
+                            <input id="GrossAmount" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.ExpenseVM().GrossAmount" />
+                        </div>
+                        <div class="col-3 col-20 pl-0">
+                            <label>Net Payable</label>
+                            <input id="NetPayable" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.ExpenseVM().NetPayable" />
+                        </div>
+                        <div class="col-3 col-20 pl-0">
+                            <label>TDS</label>
+                            <input id="TDSAmount" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.ExpenseVM().TDSAmount" />
+                        </div>
+                        <div class="col-3 col-20 pr-0">
+                            <label>GST/IGST</label>
+                            <input id="TotalGST" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.ExpenseVM().TotalGST" />
+                        </div>
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-9 col-20 pl-0">
+                            <label class="required">Narration</label>
+                            <input id="Narration" class="form-control rounded-0 setWidth full-width" data-bind="value: _voucher.ExpenseVM().Narration" />
+                        </div>
+
+                        <div class="col-3 col-20 pr-0">
+                            <label class="full-width" style="visibility:hidden">Add Button</label>
+                            <input title="submit" id="btn-submit" type="button" value="Add for Cancellation" class="btn btn-primary btn-sm btn-submit w-100 text-uppercase" data-bind="click: _voucher.AddExpenseVoucher" />
+                        </div>
+                    </div>
+
+                    <div class="row m-0">
+                        <div class="col-12 k-content p-0 mt-2">
+                            <div id="ExpenseVoucherGrid" class="custom-grid" data-bind="kendoGrid: {
+                                            data: _voucher.ExpenseVoucherTempList,
+                                            columns: [
+                                                { field:'ExVoucherNumber()', title: 'Voucher No',width: '15%'},
+                                                { field:'ExVoucherDate()', title: 'Voucher Date',width: '15%'},
+                                                { field:'Narration()', title: 'Narration',width: '63%'},
+                                                { title: '',width: '7%'}
+                                            ],
+                                            noRecords: { template: 'No Records Found.' },
+                                            rowTemplate: 'ExpenseVoucherTmpl',
+                                            useKOTemplates: true
+                                            }"></div>
+
+                            <script id="ExpenseVoucherTmpl" type="text/html">
+                                <tr class="header">
+                                    <td>
+                                        <span data-bind="text: ExVoucherNumber()"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: ExVoucherDate()!=undefined? moment(ExVoucherDate()).format('DD-MM-YYYY'):ExVoucherDate()"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: Narration()"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="click:_voucher.RemoveExpenseVoucher"><i class="fa fa-trash"></i></span>
+                                    </td>
+                                </tr>
+                            </script>
+                        </div>
+                    </div>
+
+                    <div class="row m-0">
+                        <div class="col-12 text-center p-0 mt-3 mb-4">
+                            <input type="button" value="Back" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _voucher.Back" />
+                            <input type="button" value="Update Cancellation" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _voucher.SaveExpenseVoucher" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Payment/CancellationKOVM.js"></script>
+<script>
+    ko.bindingHandlers.kendoDatePicker.options = {
+        min: new Date(2000, 1, 1)//,
+        //max: new Date(2015, 11, 31)
+    }
+    var _voucher = new PaymentVoucherVM();
+    ko.applyBindings(_voucher, document.getElementById('PaymentContainer'));
+    //$("#PaymentContainer").validationEngine('attach');
+
+    $(document).ready(function () {
+        _voucher.InitializeBasicData();
+    });
+</script>
+

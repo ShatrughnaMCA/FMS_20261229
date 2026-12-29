@@ -1,0 +1,178 @@
+﻿@using NST.Noida.ERP.FMS.Common.Constants
+
+@{
+    if (ViewBag.DocumentId > 0) { ViewBag.Title = "Edit Document Numbering Scheme"; }
+    else { ViewBag.Title = "Add Document Numbering Scheme"; }
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .k-pager-wrap .k-link.k-state-disabled {
+        display: none !important;
+    }
+
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-combobox, .k-dropdown-wrap {
+        border-radius: 0 !important;
+    }
+</style>
+<form id="addEditDocument" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:70%;flex:70% !important;">
+                @{
+                    if (ViewBag.DocumentId > 0)
+                    { <h2 class="blue sub-title di-blck text-uppercase pt-2">   Edit Document Numbering Scheme</h2> }
+                    else
+                    { <h2 class="blue sub-title di-blck text-uppercase pt-2">   Add  Document Numbering Scheme</h2> }
+                }
+            </div>
+            <div class="col-md-4 pl-0 pr-0" style="max-width:30%;flex:30% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-1">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 validate[required]" data-bind="value: DocumentNumberingSchemeVM().FinancialYear">Financial Year</div>
+                        </div>
+                        <div class="validate[required]" data-bind="value: DocumentNumberingSchemeVM().FinancialYear" style="flex:auto;">
+                            <input class="form-control full-width rounded-0" style="flex:auto;" data-bind="kendoDropDownList: { data: FinancialYearList, dataTextField   :'FYYearCode', dataValueField  :'Id', value: DocumentNumberingSchemeVM().FinancialYear, optionLabel : ' -- Select --'}" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <input type="hidden" data-bind="value:DocumentNumberingSchemeVM().DocStartDate()!=undefined? moment(DocumentNumberingSchemeVM().DocStartDate()).format('DD-MM-YYYY'):DocumentNumberingSchemeVM.DocStartDate" />
+            <input type="hidden" data-bind="value:DocumentNumberingSchemeVM().DocEndDate()!=undefined? moment(DocumentNumberingSchemeVM().DocEndDate()).format('DD-MM-YYYY'):DocumentNumberingSchemeVM.DocEndDate" />
+
+            <div class="col-md-3">
+                <label class="required">Module Type</label>
+                <div class="validate[required]" data-bind="value: DocumentNumberingSchemeVM().ModuleName">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: ModuleList, dataTextField   :'ConfigText', dataValueField  :'ConfigType', value: DocumentNumberingSchemeVM().ModuleName, optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Numbering Style</label>
+                <div class="validate[required]" data-bind="value: DocumentNumberingSchemeVM().DocType">
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: StyleList, dataTextField   :'ConfigText', dataValueField  :'ConfigText', value: DocumentNumberingSchemeVM().DocType, optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Prefix</label>
+                <input type="text" data-bind="value:DocumentNumberingSchemeVM().DocPrefix,enable:!documentNumberingSchemeKOVM.IsEnableStyle()" class="form-control rounded-0 mb-1 text-left validate[required]">
+            </div>
+            <div class="col-md-3">
+                <label class="">Suffix</label>
+                <input type="text" data-bind="value:DocumentNumberingSchemeVM().DocSuffix,enable:!documentNumberingSchemeKOVM.IsEnableStyle()" class="form-control rounded-0 mb-1 text-left">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="required">Body Length </label><label><small>&nbsp;(max length 8)</small></label>
+                <input type="text" maxlength="1" max="8" min="1" data-bind="value:DocumentNumberingSchemeVM().DocBodyLen" class="form-control rounded-0 mb-1 text-right validate[required,custom[integer],max[8]]">
+            </div>
+            <div class="col-md-3">
+                <label class="required">Start No.</label>
+                <input type="text" data-bind="value:DocumentNumberingSchemeVM().DocStartNo, attr: { id: 'StartNo_' + DocumentNumberingSchemeVM().DocEndNo() + '_' + DocumentNumberingSchemeVM().DocStartNo() + '_' + DocumentNumberingSchemeVM().DocCurrNo() }" class="form-control rounded-0 mb-1 text-right validate[required,custom[integer], funcCall[checkStartNo[StartNo]]]">
+            </div>
+            <div class="col-md-3">
+                <label class="required">End No.</label>
+                <input type="text" data-bind="value:DocumentNumberingSchemeVM().DocEndNo, attr: { id: 'EndNo_' + DocumentNumberingSchemeVM().DocEndNo() + '_' + DocumentNumberingSchemeVM().DocStartNo() + '_' + DocumentNumberingSchemeVM().DocCurrNo() }" class="form-control rounded-0 mb-1 text-right validate[required,custom[integer], funcCall[checkStartNo[EndNo]]]">
+            </div>
+            <div class="col-md-3">
+                <label class="required">Current No.</label>
+                <input type="text" data-bind="value:DocumentNumberingSchemeVM().DocCurrNo, css: parseInt(DocumentNumberingSchemeVM().DocCurrNo()) > parseInt(DocumentNumberingSchemeVM().DocEndNo()) ? 'validate[required,custom[integer],custom[DocLessThan]]' : (parseInt(DocumentNumberingSchemeVM().DocCurrNo()) < parseInt(DocumentNumberingSchemeVM().DocStartNo())? 'validate[required,custom[integer],custom[DocGreaterThan]]' : 'validate[required,custom[integer]]')" class="form-control rounded-0 mb-1 text-right">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3" data-bind="css : DocumentNumberingSchemeVM().CreatedBy()!=null ? '' : 'di-none'">
+                <label class="required">Start No.</label>
+                <input type="text" readonly data-bind="value:DocumentNumberingSchemeVM().DocStartNo, attr: { id: 'StartNo_' + DocumentNumberingSchemeVM().DocEndNo() + '_' + DocumentNumberingSchemeVM().DocStartNo() + '_' + DocumentNumberingSchemeVM().DocCurrNo() }" class="form-control rounded-0 mb-1 text-right validate[required,custom[integer], funcCall[checkStartNo[StartNo]]]">
+            </div>
+            <div class="col-md-3" data-bind="css : DocumentNumberingSchemeVM().CreatedBy()!=null ? '' : 'di-none'">
+                <label class="required">End No.</label>
+                <input type="text" readonly data-bind="value:DocumentNumberingSchemeVM().DocEndNo, attr: { id: 'EndNo_' + DocumentNumberingSchemeVM().DocEndNo() + '_' + DocumentNumberingSchemeVM().DocStartNo() + '_' + DocumentNumberingSchemeVM().DocCurrNo() }" class="form-control rounded-0 mb-1 text-right validate[required,custom[integer], funcCall[checkStartNo[EndNo]]]">
+            </div>
+            <div class="col-md-6">
+                <label class="required">Description</label>
+                <input maxlength="250" data-bind="value:DocumentNumberingSchemeVM().DocDesc" class="form-control rounded-0 mb-1 text-left validate[required]" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mb-3">
+        <div class="row mx-0 mt-3">
+            <div class="col-12 text-center">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: documentNumberingSchemeKOVM.CancelData" />
+                <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: documentNumberingSchemeKOVM.SaveData" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<script type="text/javascript">
+    var _duplicateRecord = '@ReturnType.Exist';
+</script>
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/Custom/Setup/documentNumberingScheme.js"></script>
+<script type="text/javascript">
+
+    var documentId = '@ViewBag.DocumentId' != '' ? '@ViewBag.DocumentId' : '';
+    var documentNumberingSchemeKOVM = new DocumentNumberingSchemeKOVM();
+    ko.applyBindings(documentNumberingSchemeKOVM, document.getElementById('addEditDocument'));
+
+    $(document).ready(function () {
+        $("#addEditDocument").validationEngine('attach');
+        if (documentId != '') {
+            documentNumberingSchemeKOVM.GetDocumentNumberingSchemebyId(documentId);
+        }
+    });
+
+    var checkStartNo = function (field, rules, i, options) {
+        var count = 0;
+        var returnmesage = ''
+        var name = (field[0].id).split('_');
+        if (name != '' && name.length > 0) {
+            var StartNo = name[2] != undefined ? parseInt(name[2]) : null;
+            var EndNo = name[1] != undefined ? parseInt(name[1]) : null;
+            var CurrentNo = name[3] != undefined ? parseInt(name[3]) : null;
+            var result = '';
+            if (!isNaN(StartNo) && !isNaN(EndNo)) {
+                if (StartNo > EndNo) {
+                    return "Start no should be less than or equal to end no.";
+                }
+
+                if (EndNo < StartNo) {
+                    return "end no should be greater than or equal to start no.";
+                }
+            }
+        }
+    }
+
+    //var checkCurrentNo = function (field, rules, i, options) {
+    //    var count = 0;
+    //    var returnmesage = ''
+    //    var name = (field[0].id).split('_');
+    //    if (name != '' && name.length > 0) {
+    //        var StartNo = name[2] != undefined ? parseInt(name[2]) : null;
+    //        var EndNo = name[1] != undefined ? parseInt(name[1]) : null;
+    //        var CurrentNo = name[3] != undefined ? parseInt(name[3]) : null;
+    //        var result = '';
+    //        if (!isNaN(StartNo) && !isNaN(EndNo)) {
+
+    //            if (!isNaN(CurrentNo)) {
+    //                if (CurrentNo > EndNo) {
+    //                    return "current no should be less than or equal to end no.";
+    //                }
+    //                if (CurrentNo < StartNo) {
+    //                    return "current no should be greater than or equal to start no.";
+    //                }
+    //            }
+    //        }
+    //    }
+    //}
+
+</script>
